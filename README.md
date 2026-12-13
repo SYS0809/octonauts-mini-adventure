@@ -1,6 +1,6 @@
 # Octonauts Mini Adventure
 
-A mobile-friendly collection of ocean-themed mini-games for young children. Explore with the crew, complete activities, and collect sea-friend stickers.
+A mobile-friendly collection of ocean-themed mini-games for young children. Explore 15 levels with the crew, complete activities, and collect sea-friend stickers.
 
 **[Play the game](https://octonauts-mini-adventure.vercel.app/)**
 
@@ -8,10 +8,31 @@ This is an unofficial fan project inspired by Octonauts. It is not affiliated wi
 
 ## Features
 
-- Ten activities covering counting, matching, memory, searching, and touch interaction.
-- Two age settings, spoken instructions, and an audio mute control.
-- Collectible stickers and locally saved player profiles.
+- Fifteen activities (Levels 1–15) covering counting, matching, memory, searching, size ordering, timing, and touch interaction.
+- Optional **Order 1–15** sequential unlock toggle alongside open-play mode.
+- Two age settings (`Ages 4–5` and `Ages 6–8`), spoken instructions, and an audio mute control.
+- 15 collectible sea-friend stickers and locally saved player profiles with shareable links.
 - Responsive layout, keyboard-accessible controls, and reduced-motion support.
+
+## Levels 1–15
+
+| Level | Game | Crew | Skill | Sticker |
+|---|---|---|---|---|
+| 1 | Deep Dive Rescue | Captain Barnacles | Driving & steering | Blue Whale |
+| 2 | Count the Cookies | Peso | Counting 1–10 | Starfish |
+| 3 | Who's Hiding? | Professor Inkling | Sea creatures | Seahorse |
+| 4 | Find Irving! | Kwazii | Looking & searching | Irving the Giant Squid |
+| 5 | Feed Irving | Professor Inkling | Waiting your turn | Octopus |
+| 6 | Octo-Alert! | Dashi | Memory & listening | Jellyfish |
+| 7 | Wash the Gup-A! | Tweak | Scrubbing clean | Penguin |
+| 8 | Connect the Cables | Tweak | Matching plugs | Crab |
+| 9 | Turtle Bubble Rings | Professor Inkling | Spotting & tapping | Sea Turtle |
+| 10 | Shark Smile Check | Peso | Careful looking | Friendly Shark |
+| 11 | Treasure Chest Sort | Kwazii | Color matching | Narwhal |
+| 12 | Line Them Up! | Captain Barnacles | Small to big | Clownfish |
+| 13 | Snap the Sea Friend! | Dashi | Camera timing | Dolphin |
+| 14 | Spot the Different One! | Professor Inkling | Careful looking | Manta Ray |
+| 15 | Catch the Pearls! | Tweak | Drag & catch | Sea Otter |
 
 ## Run locally
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#063a5e">
-<meta name="description" content="A friendly mobile-web Octonauts mini-game adventure for ages 4–8. Find Irving the Giant Squid through six gentle ocean games.">
+<meta name="description" content="A friendly mobile-web Octonauts mini-game adventure for ages 4–8. Play 15 gentle ocean levels and collect all 15 sea-friend stickers.">
 <title>Octonauts Mini Adventure — Find Irving!</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -48,9 +48,10 @@
     <div class="mission-copy">
       <p class="eyebrow">Today's mission</p>
       <h2 id="missionTitle">Find Irving the Giant Squid!</h2>
-      <p>Sail through the ocean, play the crew's games, collect sea-friend stickers — and help Irving feel at home.</p>
+      <p>Sail through 15 ocean levels with the crew, collect all 15 sea-friend stickers — and help Irving feel at home.</p>
       <div class="mission-track" id="missionTrack" aria-label="Mission progress"></div>
-      <p class="mission-status" id="missionStatus" role="status">Play any game to begin.</p>
+      <p class="mission-status" id="missionStatus" role="status">15 ocean levels await — start at Level 1 or tap any game!</p>
+      <button id="missionNextBtn" class="big-btn primary mission-next-btn" type="button">Play Level 1</button>
     </div>
     <div class="mission-art" id="missionArt" aria-hidden="true"></div>
   </section>
@@ -60,6 +61,7 @@
       <button type="button" data-level="little" class="age-btn is-active" aria-pressed="true"><span>Ages 4–5</span><small>Little Explorers</small></button>
       <button type="button" data-level="big" class="age-btn" aria-pressed="false"><span>Ages 6–8</span><small>Big Explorers</small></button>
     </div>
+    <button id="seqBtn" class="seq-btn" type="button" aria-pressed="false">Order 1–15: Off</button>
     <button id="howBtn" class="how-btn" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9.5 9.2A2.6 2.6 0 1 1 12 14v1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.5" fill="currentColor"/></svg>
       For grown-ups
@@ -133,6 +135,7 @@
   <ul class="parent-list">
     <li><strong>Built for the web:</strong> works in a phone or tablet browser — no install, no ads, no accounts.</li>
     <li><strong>For ages 4–8:</strong> huge tap targets (64px+), pictures before words, no timers, no losing.</li>
+    <li><strong>15 levels &amp; order toggle:</strong> Levels 1–15 are all open by default, or toggle <em>Order 1–15</em> to unlock them one by one in sequence.</li>
     <li><strong>Two levels:</strong> Ages 4–5 uses fewer choices and shorter rounds; Ages 6–8 adds bigger numbers and longer memory strings.</li>
     <li><strong>Sound:</strong> gentle synthesized pops and chimes. Use the speaker button to mute everything.</li>
     <li><strong>Profiles &amp; saving:</strong> tap the profile chip (top right) — e.g. <em>?profile=kshraiyash</em> — to play under a name. Stickers save forever under that profile on this device, and <em>Copy my profile link</em> makes a link that carries the score to any device. Reset any time from the profile sheet. <button id="resetBtn" class="link-btn" type="button">Reset current profile</button></li>
