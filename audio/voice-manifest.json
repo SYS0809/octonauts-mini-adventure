@@ -47,6 +47,69 @@
       "text": "Watch and listen... then copy Dashi's light pattern!"
     },
     {
+      "id": "inst-wash",
+      "file": "audio/inst-wash.mp3",
+      "durationSec": 5.56,
+      "bytes": 22691,
+      "text": "Oh no, the Gup-A is covered in ink! Rub the spots to wash it clean."
+    },
+    {
+      "id": "inst-cables",
+      "file": "audio/inst-cables.mp3",
+      "durationSec": 4.446,
+      "bytes": 18303,
+      "text": "Help Tweak! Tap a plug, then tap the matching socket."
+    },
+    {
+      "id": "inst-bubbles",
+      "file": "audio/inst-bubbles.mp3",
+      "durationSec": 4.443,
+      "bytes": 18303,
+      "text": "Pop the bubbles with the starfish inside. Turtle is watching!"
+    },
+    {
+      "id": "inst-teeth",
+      "file": "audio/inst-teeth.mp3",
+      "durationSec": 4.547,
+      "bytes": 18721,
+      "text": "Tap each dirty tooth to make the friendly shark smile sparkly!"
+    },
+    {
+      "id": "inst-treasure",
+      "file": "audio/inst-treasure.mp3",
+      "durationSec": 4.473,
+      "bytes": 18304,
+      "text": "Ahoy! Tap the chest that matches each shiny treasure!"
+    },
+    {
+      "id": "inst-sizes",
+      "file": "audio/inst-sizes.mp3",
+      "durationSec": 5.361,
+      "bytes": 21856,
+      "text": "Help Captain Barnacles! Tap the sea friends from smallest to biggest."
+    },
+    {
+      "id": "inst-photo",
+      "file": "audio/inst-photo.mp3",
+      "durationSec": 5.339,
+      "bytes": 21752,
+      "text": "Wait until the right sea friend swims into the camera frame, then tap Snap!"
+    },
+    {
+      "id": "inst-oddone",
+      "file": "audio/inst-oddone.mp3",
+      "durationSec": 4.616,
+      "bytes": 18826,
+      "text": "Look closely at the sea friends! Tap the one that is different."
+    },
+    {
+      "id": "inst-catch",
+      "file": "audio/inst-catch.mp3",
+      "durationSec": 4.551,
+      "bytes": 18617,
+      "text": "Drag the basket left and right to catch the falling ocean pearls!"
+    },
+    {
       "id": "num-1",
       "file": "audio/num-1.mp3",
       "durationSec": 0.902,
@@ -187,6 +250,41 @@
       "text": "Irving the Giant Squid! Professor Inkling's cousin. He was just hungry!"
     },
     {
+      "id": "friend-narwhal",
+      "file": "audio/friend-narwhal.mp3",
+      "durationSec": 5.961,
+      "bytes": 24260,
+      "text": "Narwhal! The unicorn of the sea! Its long tusk is actually a giant tooth."
+    },
+    {
+      "id": "friend-clownfish",
+      "file": "audio/friend-clownfish.mp3",
+      "durationSec": 4.751,
+      "bytes": 19349,
+      "text": "Clownfish! Lives safely inside stinging sea anemones!"
+    },
+    {
+      "id": "friend-dolphin",
+      "file": "audio/friend-dolphin.mp3",
+      "durationSec": 5.187,
+      "bytes": 21125,
+      "text": "Dolphin! Swims in playful pods and talks with clicks and whistles!"
+    },
+    {
+      "id": "friend-manta",
+      "file": "audio/friend-manta.mp3",
+      "durationSec": 5.247,
+      "bytes": 21334,
+      "text": "Manta Ray! Glides gracefully through the ocean like an underwater bird!"
+    },
+    {
+      "id": "friend-otter",
+      "file": "audio/friend-otter.mp3",
+      "durationSec": 5.482,
+      "bytes": 22274,
+      "text": "Sea Otter! Holds hands with a friend while floating so they stay together!"
+    },
+    {
       "id": "sticker-whale",
       "file": "audio/sticker-whale.mp3",
       "durationSec": 3.356,
@@ -227,6 +325,69 @@
       "durationSec": 3.429,
       "bytes": 14228,
       "text": "Great job! You earned the Jellyfish sticker!"
+    },
+    {
+      "id": "sticker-shark",
+      "file": "audio/sticker-shark.mp3",
+      "durationSec": 3.702,
+      "bytes": 15273,
+      "text": "Great job! You earned the Friendly Shark sticker!"
+    },
+    {
+      "id": "sticker-turtle",
+      "file": "audio/sticker-turtle.mp3",
+      "durationSec": 3.435,
+      "bytes": 14228,
+      "text": "Great job! You earned the Sea Turtle sticker!"
+    },
+    {
+      "id": "sticker-crab",
+      "file": "audio/sticker-crab.mp3",
+      "durationSec": 3.217,
+      "bytes": 13392,
+      "text": "Great job! You earned the Crab sticker!"
+    },
+    {
+      "id": "sticker-penguin",
+      "file": "audio/sticker-penguin.mp3",
+      "durationSec": 3.28,
+      "bytes": 13601,
+      "text": "Great job! You earned the Penguin sticker!"
+    },
+    {
+      "id": "sticker-narwhal",
+      "file": "audio/sticker-narwhal.mp3",
+      "durationSec": 3.186,
+      "bytes": 13184,
+      "text": "Great job! You earned the Narwhal sticker!"
+    },
+    {
+      "id": "sticker-clownfish",
+      "file": "audio/sticker-clownfish.mp3",
+      "durationSec": 3.442,
+      "bytes": 14124,
+      "text": "Great job! You earned the Clownfish sticker!"
+    },
+    {
+      "id": "sticker-dolphin",
+      "file": "audio/sticker-dolphin.mp3",
+      "durationSec": 3.379,
+      "bytes": 13915,
+      "text": "Great job! You earned the Dolphin sticker!"
+    },
+    {
+      "id": "sticker-manta",
+      "file": "audio/sticker-manta.mp3",
+      "durationSec": 3.511,
+      "bytes": 14438,
+      "text": "Great job! You earned the Manta Ray sticker!"
+    },
+    {
+      "id": "sticker-otter",
+      "file": "audio/sticker-otter.mp3",
+      "durationSec": 3.436,
+      "bytes": 14124,
+      "text": "Great job! You earned the Sea Otter sticker!"
     },
     {
       "id": "crew-barnacles",
@@ -276,63 +437,7 @@
       "durationSec": 1.887,
       "bytes": 8063,
       "text": "Found you, Irving!"
-    },
-    {
-      "id": "sticker-shark",
-      "file": "audio/sticker-shark.mp3",
-      "durationSec": 3.702,
-      "bytes": 15273,
-      "text": "Great job! You earned the Friendly Shark sticker!"
-    },
-    {
-      "id": "sticker-turtle",
-      "file": "audio/sticker-turtle.mp3",
-      "durationSec": 3.435,
-      "bytes": 14228,
-      "text": "Great job! You earned the Sea Turtle sticker!"
-    },
-    {
-      "id": "sticker-crab",
-      "file": "audio/sticker-crab.mp3",
-      "durationSec": 3.217,
-      "bytes": 13392,
-      "text": "Great job! You earned the Crab sticker!"
-    },
-    {
-      "id": "sticker-penguin",
-      "file": "audio/sticker-penguin.mp3",
-      "durationSec": 3.28,
-      "bytes": 13601,
-      "text": "Great job! You earned the Penguin sticker!"
-    },
-    {
-      "id": "inst-wash",
-      "file": "audio/inst-wash.mp3",
-      "durationSec": 5.56,
-      "bytes": 22691,
-      "text": "Oh no, the Gup-A is covered in ink! Rub the spots to wash it clean."
-    },
-    {
-      "id": "inst-cables",
-      "file": "audio/inst-cables.mp3",
-      "durationSec": 4.446,
-      "bytes": 18303,
-      "text": "Help Tweak! Tap a plug, then tap the matching socket."
-    },
-    {
-      "id": "inst-bubbles",
-      "file": "audio/inst-bubbles.mp3",
-      "durationSec": 4.443,
-      "bytes": 18303,
-      "text": "Pop the bubbles with the starfish inside. Turtle is watching!"
-    },
-    {
-      "id": "inst-teeth",
-      "file": "audio/inst-teeth.mp3",
-      "durationSec": 4.547,
-      "bytes": 18721,
-      "text": "Tap each dirty tooth to make the friendly shark smile sparkly!"
     }
   ],
-  "totalBytes": 699212
+  "totalBytes": 976694
 }

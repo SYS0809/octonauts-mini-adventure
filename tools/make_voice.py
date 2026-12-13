@@ -14,6 +14,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(PROJECT, "audio")
@@ -100,6 +101,7 @@ def main():
     ap.add_argument("--voice", default="en-IN-NeerjaNeural")
     ap.add_argument("--rate", default="-8%")
     ap.add_argument("--pitch", default="+6Hz")
+    ap.add_argument("--only-missing", action="store_true", help="Keep existing MP3 files and generate only missing clips")
     args = ap.parse_args()
 
     ffmpeg = find_bin("ffmpeg", ["/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg"])
@@ -110,21 +112,30 @@ def main():
     for cid, text in CLIPS:
         raw = os.path.join(OUT_DIR, f"{cid}_raw.mp3")
         out = os.path.join(OUT_DIR, f"{cid}.mp3")
-        subprocess.run(
-            [sys.executable, "-m", "edge_tts", "--voice", args.voice,
-             f"--rate={args.rate}", f"--pitch={args.pitch}",
-             "--text", text, "--write-media", raw],
-            check=True, capture_output=True,
-        )
-        # trim silence (generate_vo.py filter) -> loudnorm -16 LUFS (finalize_video.sh) -> small mono mp3
-        subprocess.run(
-            [ffmpeg, "-y", "-v", "error", "-i", raw,
-             "-af", "silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.35:stop_threshold=-45dB,"
-                    "apad=pad_dur=0.12,loudnorm=I=-16:TP=-1.5:LRA=11",
-             "-ac", "1", "-ar", "22050", "-b:a", "32k", out],
-            check=True,
-        )
-        os.remove(raw)
+        if not (args.only_missing and os.path.exists(out)):
+            for attempt in range(3):
+                try:
+                    subprocess.run(
+                        [sys.executable, "-m", "edge_tts", "--voice", args.voice,
+                         f"--rate={args.rate}", f"--pitch={args.pitch}",
+                         "--text", text, "--write-media", raw],
+                        check=True, capture_output=True,
+                    )
+                    break
+                except subprocess.CalledProcessError:
+                    if attempt == 2:
+                        raise
+                    time.sleep(1.0 * (attempt + 1))
+            time.sleep(0.3)
+            # trim silence (generate_vo.py filter) -> loudnorm -16 LUFS (finalize_video.sh) -> small mono mp3
+            subprocess.run(
+                [ffmpeg, "-y", "-v", "error", "-i", raw,
+                 "-af", "silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.35:stop_threshold=-45dB,"
+                        "apad=pad_dur=0.12,loudnorm=I=-16:TP=-1.5:LRA=11",
+                 "-ac", "1", "-ar", "22050", "-b:a", "32k", out],
+                check=True,
+            )
+            os.remove(raw)
         dur = float(subprocess.check_output(
             [ffprobe, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out]
         ).decode().strip())
