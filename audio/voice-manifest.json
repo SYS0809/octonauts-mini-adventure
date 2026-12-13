@@ -1,0 +1,338 @@
+{
+  "voice": "en-IN-NeerjaNeural",
+  "rate": "-8%",
+  "pitch": "+6Hz",
+  "targetLUFS": -16,
+  "clips": [
+    {
+      "id": "inst-dive",
+      "file": "audio/inst-dive.mp3",
+      "durationSec": 5.009,
+      "bytes": 20497,
+      "text": "Help Captain Barnacles! Drag the Gup-A to collect all the stars."
+    },
+    {
+      "id": "inst-count",
+      "file": "audio/inst-count.mp3",
+      "durationSec": 4.54,
+      "bytes": 18616,
+      "text": "Tap each fish cookie to count it. Then tap the right number!"
+    },
+    {
+      "id": "inst-silhouette",
+      "file": "audio/inst-silhouette.mp3",
+      "durationSec": 4.234,
+      "bytes": 17467,
+      "text": "A sea friend is hiding in shadow. Can you guess who it is?"
+    },
+    {
+      "id": "inst-hide",
+      "file": "audio/inst-hide.mp3",
+      "durationSec": 4.962,
+      "bytes": 20288,
+      "text": "Irving is hiding! Tap the seaweed, rocks and shells to find him."
+    },
+    {
+      "id": "inst-feed",
+      "file": "audio/inst-feed.mp3",
+      "durationSec": 3.398,
+      "bytes": 14123,
+      "text": "Tap the cookie when Irving's mouth is wide open!"
+    },
+    {
+      "id": "inst-memory",
+      "file": "audio/inst-memory.mp3",
+      "durationSec": 3.91,
+      "bytes": 16108,
+      "text": "Watch and listen... then copy Dashi's light pattern!"
+    },
+    {
+      "id": "num-1",
+      "file": "audio/num-1.mp3",
+      "durationSec": 0.902,
+      "bytes": 4092,
+      "text": "One!"
+    },
+    {
+      "id": "num-2",
+      "file": "audio/num-2.mp3",
+      "durationSec": 0.797,
+      "bytes": 3674,
+      "text": "Two!"
+    },
+    {
+      "id": "num-3",
+      "file": "audio/num-3.mp3",
+      "durationSec": 0.857,
+      "bytes": 3883,
+      "text": "Three!"
+    },
+    {
+      "id": "num-4",
+      "file": "audio/num-4.mp3",
+      "durationSec": 0.922,
+      "bytes": 4197,
+      "text": "Four!"
+    },
+    {
+      "id": "num-5",
+      "file": "audio/num-5.mp3",
+      "durationSec": 0.998,
+      "bytes": 4510,
+      "text": "Five!"
+    },
+    {
+      "id": "num-6",
+      "file": "audio/num-6.mp3",
+      "durationSec": 1.002,
+      "bytes": 4510,
+      "text": "Six!"
+    },
+    {
+      "id": "num-7",
+      "file": "audio/num-7.mp3",
+      "durationSec": 0.982,
+      "bytes": 4406,
+      "text": "Seven!"
+    },
+    {
+      "id": "num-8",
+      "file": "audio/num-8.mp3",
+      "durationSec": 0.828,
+      "bytes": 3779,
+      "text": "Eight!"
+    },
+    {
+      "id": "num-9",
+      "file": "audio/num-9.mp3",
+      "durationSec": 1.006,
+      "bytes": 4510,
+      "text": "Nine!"
+    },
+    {
+      "id": "num-10",
+      "file": "audio/num-10.mp3",
+      "durationSec": 0.832,
+      "bytes": 3779,
+      "text": "Ten!"
+    },
+    {
+      "id": "friend-whale",
+      "file": "audio/friend-whale.mp3",
+      "durationSec": 3.862,
+      "bytes": 15899,
+      "text": "Blue Whale! The biggest animal in the whole ocean!"
+    },
+    {
+      "id": "friend-turtle",
+      "file": "audio/friend-turtle.mp3",
+      "durationSec": 4.547,
+      "bytes": 18721,
+      "text": "Sea Turtle! Swims slowly and takes deep breaths at the top."
+    },
+    {
+      "id": "friend-crab",
+      "file": "audio/friend-crab.mp3",
+      "durationSec": 4.402,
+      "bytes": 18094,
+      "text": "Crab! Walks sideways and loves to hide under rocks."
+    },
+    {
+      "id": "friend-octopus",
+      "file": "audio/friend-octopus.mp3",
+      "durationSec": 4.958,
+      "bytes": 20288,
+      "text": "Octopus! Has eight arms and can squeeze itself very small!"
+    },
+    {
+      "id": "friend-jellyfish",
+      "file": "audio/friend-jellyfish.mp3",
+      "durationSec": 5.28,
+      "bytes": 21646,
+      "text": "Jellyfish! No brain and no bones. Just floats and glows!"
+    },
+    {
+      "id": "friend-seahorse",
+      "file": "audio/friend-seahorse.mp3",
+      "durationSec": 5.275,
+      "bytes": 21542,
+      "text": "Seahorse! Daddy seahorses carry the babies in a tummy pocket!"
+    },
+    {
+      "id": "friend-starfish",
+      "file": "audio/friend-starfish.mp3",
+      "durationSec": 4.485,
+      "bytes": 18407,
+      "text": "Starfish! Has five arms, and can grow a new one!"
+    },
+    {
+      "id": "friend-shark",
+      "file": "audio/friend-shark.mp3",
+      "durationSec": 4.609,
+      "bytes": 18930,
+      "text": "Friendly Shark! A gentle story shark with a happy smile."
+    },
+    {
+      "id": "friend-penguin",
+      "file": "audio/friend-penguin.mp3",
+      "durationSec": 4.104,
+      "bytes": 16944,
+      "text": "Penguin! Cannot fly, but swims like a rocket!"
+    },
+    {
+      "id": "friend-squid",
+      "file": "audio/friend-squid.mp3",
+      "durationSec": 5.711,
+      "bytes": 23318,
+      "text": "Irving the Giant Squid! Professor Inkling's cousin. He was just hungry!"
+    },
+    {
+      "id": "sticker-whale",
+      "file": "audio/sticker-whale.mp3",
+      "durationSec": 3.356,
+      "bytes": 13914,
+      "text": "Great job! You earned the Blue Whale sticker!"
+    },
+    {
+      "id": "sticker-starfish",
+      "file": "audio/sticker-starfish.mp3",
+      "durationSec": 3.41,
+      "bytes": 14123,
+      "text": "Great job! You earned the Starfish sticker!"
+    },
+    {
+      "id": "sticker-seahorse",
+      "file": "audio/sticker-seahorse.mp3",
+      "durationSec": 3.409,
+      "bytes": 14123,
+      "text": "Great job! You earned the Seahorse sticker!"
+    },
+    {
+      "id": "sticker-squid",
+      "file": "audio/sticker-squid.mp3",
+      "durationSec": 5.056,
+      "bytes": 20706,
+      "text": "Great job! You found Irving! You earned the Giant Squid sticker!"
+    },
+    {
+      "id": "sticker-octopus",
+      "file": "audio/sticker-octopus.mp3",
+      "durationSec": 3.489,
+      "bytes": 14437,
+      "text": "Great job! You earned the Octopus sticker!"
+    },
+    {
+      "id": "sticker-jellyfish",
+      "file": "audio/sticker-jellyfish.mp3",
+      "durationSec": 3.429,
+      "bytes": 14228,
+      "text": "Great job! You earned the Jellyfish sticker!"
+    },
+    {
+      "id": "crew-barnacles",
+      "file": "audio/crew-barnacles.mp3",
+      "durationSec": 5.189,
+      "bytes": 21228,
+      "text": "Captain Barnacles the polar bear drives the Gup-A and leads every rescue!"
+    },
+    {
+      "id": "crew-kwazii",
+      "file": "audio/crew-kwazii.mp3",
+      "durationSec": 4.67,
+      "bytes": 19139,
+      "text": "Kwazii the cat kitten loves pirate stories and exciting missions!"
+    },
+    {
+      "id": "crew-peso",
+      "file": "audio/crew-peso.mp3",
+      "durationSec": 4.856,
+      "bytes": 19870,
+      "text": "Peso the penguin is the medic. He helps every hurt sea creature!"
+    },
+    {
+      "id": "crew-inkling",
+      "file": "audio/crew-inkling.mp3",
+      "durationSec": 5.202,
+      "bytes": 21333,
+      "text": "Professor Inkling the octopus studies the ocean and loves old photos."
+    },
+    {
+      "id": "crew-tweak",
+      "file": "audio/crew-tweak.mp3",
+      "durationSec": 5.117,
+      "bytes": 20915,
+      "text": "Tweak the rabbit is the engineer. She fixes everything with gadgets!"
+    },
+    {
+      "id": "crew-dashi",
+      "file": "audio/crew-dashi.mp3",
+      "durationSec": 4.975,
+      "bytes": 20393,
+      "text": "Dashi the dog works the computers and takes pictures of creatures."
+    },
+    {
+      "id": "found",
+      "file": "audio/found.mp3",
+      "durationSec": 1.887,
+      "bytes": 8063,
+      "text": "Found you, Irving!"
+    },
+    {
+      "id": "sticker-shark",
+      "file": "audio/sticker-shark.mp3",
+      "durationSec": 3.702,
+      "bytes": 15273,
+      "text": "Great job! You earned the Friendly Shark sticker!"
+    },
+    {
+      "id": "sticker-turtle",
+      "file": "audio/sticker-turtle.mp3",
+      "durationSec": 3.435,
+      "bytes": 14228,
+      "text": "Great job! You earned the Sea Turtle sticker!"
+    },
+    {
+      "id": "sticker-crab",
+      "file": "audio/sticker-crab.mp3",
+      "durationSec": 3.217,
+      "bytes": 13392,
+      "text": "Great job! You earned the Crab sticker!"
+    },
+    {
+      "id": "sticker-penguin",
+      "file": "audio/sticker-penguin.mp3",
+      "durationSec": 3.28,
+      "bytes": 13601,
+      "text": "Great job! You earned the Penguin sticker!"
+    },
+    {
+      "id": "inst-wash",
+      "file": "audio/inst-wash.mp3",
+      "durationSec": 5.56,
+      "bytes": 22691,
+      "text": "Oh no, the Gup-A is covered in ink! Rub the spots to wash it clean."
+    },
+    {
+      "id": "inst-cables",
+      "file": "audio/inst-cables.mp3",
+      "durationSec": 4.446,
+      "bytes": 18303,
+      "text": "Help Tweak! Tap a plug, then tap the matching socket."
+    },
+    {
+      "id": "inst-bubbles",
+      "file": "audio/inst-bubbles.mp3",
+      "durationSec": 4.443,
+      "bytes": 18303,
+      "text": "Pop the bubbles with the starfish inside. Turtle is watching!"
+    },
+    {
+      "id": "inst-teeth",
+      "file": "audio/inst-teeth.mp3",
+      "durationSec": 4.547,
+      "bytes": 18721,
+      "text": "Tap each dirty tooth to make the friendly shark smile sparkly!"
+    }
+  ],
+  "totalBytes": 699212
+}

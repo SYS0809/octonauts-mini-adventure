@@ -1,0 +1,1436 @@
+/* Octonauts Mini Adventure: a collection of browser-based mini-games. */
+"use strict";
+
+/* ---------- Game settings ---------- */
+const TUNING = {
+  targetMinPx: 64,          // smallest tappable element we ship
+  diveStars:      { little: 4, big: 6 },
+  diveSpeed:      { little: 26, big: 40 },   // px/s creature wander
+  countRounds:    { little: 3, big: 4 },
+  countRange:     { little: [1, 5], big: [3, 10] },
+  silhouetteRounds:{ little: 3, big: 4 },
+  silhouetteChoices:{ little: 3, big: 4 },
+  hideRounds:     { little: 2, big: 3 },
+  feedNeeded:     { little: 4, big: 6 },
+  memoryRounds:   { little: 2, big: 3 },
+  memoryStart:    { little: 3, big: 4 },
+  memoryMax:      { little: 4, big: 6 },
+  // the 4 "level-5" adventures: more steps, still impossible to fail
+  washSpots:      { little: 5, big: 8 },
+  cablePairs:     { little: 3, big: 4 },
+  cableRounds:    { little: 2, big: 2 },
+  bubbleNeed:     { little: 5, big: 8 },
+  teethCount:     { little: 6, big: 10 },
+};
+
+/* ---------- tiny utils ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const rand = (a, b) => a + Math.random() * (b - a);
+const randInt = (a, b) => Math.floor(rand(a, b + 1));
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+function shuffle(arr){ for (let i = arr.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+const level = () => state.level; // "little" | "big"
+
+/* ============================================================
+   ART — one SVG creature family (create-game-assets)
+   Shared stroke #07304d, flat fills, round caps, faces forward.
+   ============================================================ */
+const INK = "#07304d";
+function svgWrap(inner, vb = "0 0 200 160", cls = ""){
+  return `<svg viewBox="${vb}" class="${cls}" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">${inner}</svg>`;
+}
+const face = (x, y, r = 7) => `
+  <circle cx="${x - 16}" cy="${y}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="4"/>
+  <circle cx="${x + 16}" cy="${y}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="4"/>
+  <circle cx="${x - 16}" cy="${y + 1}" r="${r * .45}" fill="${INK}"/>
+  <circle cx="${x + 16}" cy="${y + 1}" r="${r * .45}" fill="${INK}"/>
+  <path d="M${x - 12} ${y + 16} Q${x} ${y + 26} ${x + 12} ${y + 16}" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="${x - 30}" cy="${y + 13}" r="7" fill="#ffb3c7" opacity=".85"/>
+  <circle cx="${x + 30}" cy="${y + 13}" r="7" fill="#ffb3c7" opacity=".85"/>`;
+
+const CREATURE_ART = {
+  whale: () => svgWrap(`
+    <path d="M168 62 Q196 50 190 84 Q196 104 168 100" fill="#2bb3e6" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="98" cy="86" rx="80" ry="48" fill="#38bdf8" stroke="${INK}" stroke-width="5"/>
+    <path d="M34 104 Q98 142 162 104 Q150 136 98 138 Q46 136 34 104Z" fill="#e0f2fe"/>
+    <path d="M84 42 Q80 24 64 18 M104 40 Q104 20 96 10 M122 44 Q130 26 142 20" fill="none" stroke="#2bb3e6" stroke-width="7" stroke-linecap="round"/>
+    <path d="M78 92 Q92 106 108 92 Q92 98 78 92Z" fill="#0a6ea8"/>
+    <ellipse cx="92" cy="116" rx="22" ry="13" fill="#7dd3fc" stroke="${INK}" stroke-width="4"/>
+    ${face(72, 76, 8)}`),
+
+  turtle: () => svgWrap(`
+    <ellipse cx="52" cy="118" rx="22" ry="12" fill="#34d399" stroke="${INK}" stroke-width="4" transform="rotate(-18 52 118)"/>
+    <ellipse cx="146" cy="118" rx="22" ry="12" fill="#34d399" stroke="${INK}" stroke-width="4" transform="rotate(18 146 118)"/>
+    <circle cx="164" cy="92" r="24" fill="#6ee7b7" stroke="${INK}" stroke-width="5"/>
+    ${face(164, 88, 6)}
+    <ellipse cx="96" cy="92" rx="68" ry="50" fill="#10b981" stroke="${INK}" stroke-width="5"/>
+    <ellipse cx="96" cy="88" rx="40" ry="28" fill="#34d399" stroke="${INK}" stroke-width="4"/>
+    <circle cx="96" cy="88" r="12" fill="#6ee7b7" stroke="${INK}" stroke-width="4"/>
+    <circle cx="68" cy="102" r="9" fill="#6ee7b7"/><circle cx="124" cy="102" r="9" fill="#6ee7b7"/>`),
+
+  crab: () => svgWrap(`
+    <path d="M58 108 L24 130 M142 108 L176 130 M66 118 L44 142 M134 118 L156 142" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="30" cy="64" r="24" fill="#f87171" stroke="${INK}" stroke-width="5"/>
+    <path d="M30 40 L16 52 L38 56Z" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="172" cy="64" r="24" fill="#f87171" stroke="${INK}" stroke-width="5"/>
+    <path d="M172 40 L186 52 L164 56Z" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="100" cy="102" rx="62" ry="42" fill="#ef4444" stroke="${INK}" stroke-width="5"/>
+    <path d="M84 64 L84 52 M116 64 L116 52" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="84" cy="48" r="10" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="116" cy="48" r="10" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <circle cx="84" cy="49" r="4" fill="${INK}"/><circle cx="116" cy="49" r="4" fill="${INK}"/>
+    <path d="M82 106 Q100 122 118 106" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="72" cy="98" r="8" fill="#fca5a5"/><circle cx="128" cy="98" r="8" fill="#fca5a5"/>`),
+
+  octopus: () => svgWrap(`
+    <path d="M52 108 Q40 132 58 138 Q74 132 68 112 M84 118 Q80 142 98 144 Q114 140 112 118 M128 112 Q122 136 140 140 Q158 134 146 108" fill="#a78bfa" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M40 96 Q40 34 100 32 Q160 34 160 96 L160 112 Q100 128 40 112Z" fill="#8b5cf6" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="68" cy="58" r="8" fill="#c4b5fd"/><circle cx="132" cy="52" r="6" fill="#c4b5fd"/><circle cx="100" cy="44" r="5" fill="#c4b5fd"/>
+    ${face(100, 84, 8)}`),
+
+  jellyfish: () => svgWrap(`
+    <path d="M64 118 Q56 140 68 148 M88 124 Q82 146 94 152 M112 124 Q118 146 106 152 M136 118 Q144 140 132 148" fill="none" stroke="#f472b6" stroke-width="7" stroke-linecap="round"/>
+    <path d="M36 88 Q36 30 100 28 Q164 30 164 88 Q146 74 132 88 Q118 74 100 88 Q82 74 68 88 Q54 74 36 88Z" fill="#f9a8d4" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="72" cy="52" r="10" fill="#fbcfe8"/><circle cx="128" cy="46" r="7" fill="#fbcfe8"/>
+    ${face(100, 70, 7)}`),
+
+  seahorse: () => svgWrap(`
+    <path d="M108 108 Q150 118 140 138 Q130 154 112 144 Q126 138 120 128 Q114 118 100 122" fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round"/>
+    <path d="M92 30 Q128 26 132 58 Q134 78 118 92 Q104 104 92 116 Q72 130 58 116 Q70 104 86 98 Q96 84 92 66 Q84 50 92 30Z" fill="#fbbf24" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M104 34 L92 14 L84 36 M122 44 L114 22 L104 42" fill="#f97316" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="112" cy="56" r="10" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="113" cy="57" r="4" fill="${INK}"/>
+    <path d="M126 66 L152 72 L126 80Z" fill="#fbbf24" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M92 84 Q76 90 84 104 M96 100 Q80 106 88 118" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>`),
+
+  starfish: () => svgWrap(`
+    <polygon points="100,22 118,76 174,78 130,112 146,166 100,134 54,166 70,112 26,78 82,76" fill="#fb923c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="72" cy="96" r="6" fill="#fdba74"/><circle cx="128" cy="96" r="6" fill="#fdba74"/><circle cx="100" cy="124" r="6" fill="#fdba74"/>
+    ${face(100, 88, 6)}`),
+
+  shark: () => svgWrap(`
+    <path d="M176 84 Q196 74 190 98 Q196 118 174 110Z" fill="#64748b" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M28 88 Q70 40 130 48 Q172 56 176 90 Q172 124 126 132 Q64 140 28 88Z" fill="#94a3b8" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M44 106 Q90 134 150 112 Q128 136 88 134 Q56 130 44 106Z" fill="#f1f5f9"/>
+    <path d="M92 48 Q104 16 126 22 Q118 42 116 52Z" fill="#64748b" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M74 118 L90 96 L104 120 L120 100 L132 116 Q100 132 74 118Z" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    ${face(66, 80, 7)}`),
+
+  penguin: () => svgWrap(`
+    <ellipse cx="76" cy="124" rx="18" ry="9" fill="#fb923c" stroke="${INK}" stroke-width="4"/>
+    <ellipse cx="126" cy="124" rx="18" ry="9" fill="#fb923c" stroke="${INK}" stroke-width="4"/>
+    <ellipse cx="100" cy="88" rx="54" ry="62" fill="#334155" stroke="${INK}" stroke-width="5"/>
+    <ellipse cx="100" cy="102" rx="34" ry="42" fill="#fff"/>
+    <path d="M88 70 L112 70 L100 86Z" fill="#fb923c" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="82" cy="58" r="8" fill="#fff"/><circle cx="118" cy="58" r="8" fill="#fff"/>
+    <circle cx="83" cy="59" r="3.5" fill="${INK}"/><circle cx="117" cy="59" r="3.5" fill="${INK}"/>
+    <path d="M48 88 Q30 112 44 128 Q60 122 58 100Z" fill="#334155" stroke="${INK}" stroke-width="4"/>
+    <path d="M152 88 Q170 112 156 128 Q140 122 142 100Z" fill="#334155" stroke="${INK}" stroke-width="4"/>`),
+
+  squid: () => svgWrap(`
+    <path d="M58 118 Q44 142 66 148 Q84 142 78 120 M90 126 Q86 152 104 156 Q122 152 116 126 M128 118 Q120 144 140 148 Q158 142 146 116" fill="#c084fc" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M100 8 Q152 44 148 108 Q146 128 126 132 L74 132 Q54 128 52 108 Q48 44 100 8Z" fill="#a855f7" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M60 66 Q52 46 68 34 M140 66 Q148 46 132 34" fill="#7e22ce" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="74" cy="54" r="9" fill="#d8b4fe"/><circle cx="124" cy="48" r="6" fill="#d8b4fe"/><circle cx="104" cy="70" r="5" fill="#d8b4fe"/>
+    <ellipse cx="52" cy="104" rx="18" ry="13" fill="#9333ea" stroke="${INK}" stroke-width="4" transform="rotate(-24 52 104)"/>
+    <ellipse cx="148" cy="104" rx="18" ry="13" fill="#9333ea" stroke="${INK}" stroke-width="4" transform="rotate(24 148 104)"/>
+    ${face(100, 96, 10)}`),
+
+  fish: (body = "#fb923c", stripe = "#ea580c") => svgWrap(`
+    <path d="M158 80 L190 48 Q184 80 190 112Z" fill="${stripe}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="96" cy="80" rx="70" ry="44" fill="${body}" stroke="${INK}" stroke-width="5"/>
+    <path d="M84 42 Q74 80 84 118 M118 48 Q108 80 118 112" fill="none" stroke="${stripe}" stroke-width="9"/>
+    <path d="M88 48 Q100 28 118 40 Q104 54 88 48Z" fill="${stripe}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    ${face(66, 74, 7)}`),
+
+  squidplain: () => svgWrap(`
+    <path d="M58 118 Q44 142 66 148 Q84 142 78 120 M90 126 Q86 152 104 156 Q122 152 116 126 M128 118 Q120 144 140 148 Q158 142 146 116" fill="#c084fc" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M100 8 Q152 44 148 108 Q146 128 126 132 L74 132 Q54 128 52 108 Q48 44 100 8Z" fill="#a855f7" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M60 66 Q52 46 68 34 M140 66 Q148 46 132 34" fill="#7e22ce" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="74" cy="54" r="9" fill="#d8b4fe"/><circle cx="124" cy="48" r="6" fill="#d8b4fe"/><circle cx="104" cy="70" r="5" fill="#d8b4fe"/>
+    <ellipse cx="52" cy="104" rx="18" ry="13" fill="#9333ea" stroke="${INK}" stroke-width="4" transform="rotate(-24 52 104)"/>
+    <ellipse cx="148" cy="104" rx="18" ry="13" fill="#9333ea" stroke="${INK}" stroke-width="4" transform="rotate(24 148 104)"/>
+    <circle cx="78" cy="74" r="10" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="122" cy="74" r="10" fill="#fff" stroke="${INK}" stroke-width="5"/>
+    <circle cx="79" cy="75" r="4.5" fill="${INK}"/><circle cx="121" cy="75" r="4.5" fill="${INK}"/>`),
+
+  fishcookie: () => svgWrap(`
+    <path d="M150 80 L178 56 Q172 80 178 104Z" fill="#d97706" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="94" cy="80" rx="64" ry="40" fill="#f59e0b" stroke="${INK}" stroke-width="5"/>
+    <path d="M80 44 Q70 80 80 116 M112 48 Q102 80 112 112" fill="none" stroke="#b45309" stroke-width="8"/>
+    <circle cx="62" cy="74" r="8" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="63" cy="75" r="3.5" fill="${INK}"/>
+    <path d="M42 88 Q54 96 66 88" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`),
+
+  seaweed: () => svgWrap(`
+    <path d="M60 150 Q40 105 66 74 Q86 50 64 16" fill="none" stroke="#059669" stroke-width="13" stroke-linecap="round"/>
+    <path d="M118 150 Q138 108 114 78 Q96 54 120 20" fill="none" stroke="#10b981" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="140" cy="118" r="13" fill="#f472b6" stroke="${INK}" stroke-width="4"/><circle cx="140" cy="118" r="4" fill="#fff"/>`),
+
+  rock: () => svgWrap(`
+    <path d="M34 122 Q30 74 76 58 Q110 38 142 62 Q172 84 164 122 Q100 140 34 122Z" fill="#94a3b8" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M64 92 Q92 72 122 84" fill="none" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="88" cy="106" r="6" fill="#cbd5e1"/><circle cx="126" cy="100" r="5" fill="#cbd5e1"/>`),
+
+  shell: () => svgWrap(`
+    <path d="M100 18 Q168 44 162 104 Q158 138 100 140 Q42 138 38 104 Q32 44 100 18Z" fill="#fda4af" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M100 22 L100 136 M62 44 Q78 86 70 132 M138 44 Q122 86 130 132" fill="none" stroke="#e11d48" stroke-width="6"/>
+    <circle cx="100" cy="132" r="12" fill="#fff" stroke="${INK}" stroke-width="4"/>`),
+};
+function creature(id, cls = ""){ const f = CREATURE_ART[id]; return f ? f() : CREATURE_ART.fish(); }
+function silhouette(id){ return `<span class="silhouette-svg" style="display:block">${creature(id)}</span>`; }
+
+const CREW_ART = {
+  barnacles: () => svgWrap(`
+    <circle cx="30" cy="34" r="17" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="30" cy="34" r="8" fill="#fde68a"/>
+    <circle cx="94" cy="34" r="17" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="94" cy="34" r="8" fill="#fde68a"/>
+    <circle cx="62" cy="66" r="42" fill="#fff" stroke="${INK}" stroke-width="5"/>
+    <ellipse cx="62" cy="80" rx="22" ry="15" fill="#fde68a" stroke="${INK}" stroke-width="4"/>
+    <ellipse cx="62" cy="74" rx="9" ry="7" fill="${INK}"/>
+    <path d="M52 88 Q62 96 72 88" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="46" cy="58" r="6" fill="${INK}"/><circle cx="78" cy="58" r="6" fill="${INK}"/>`, "0 0 124 124"),
+  kwazii: () => svgWrap(`
+    <path d="M24 58 L28 16 L56 38Z" fill="#fb923c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M100 58 L96 16 L68 38Z" fill="#fb923c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M35 48 L39 30 L50 40Z" fill="#fbcfe8"/><path d="M89 48 L85 30 L74 40Z" fill="#fbcfe8"/>
+    <circle cx="62" cy="72" r="40" fill="#fdba74" stroke="${INK}" stroke-width="5"/>
+    <path d="M52 44 L52 58 M62 42 L62 56 M72 44 L72 58" stroke="#ea580c" stroke-width="5" stroke-linecap="round"/>
+    <path d="M18 78 L36 82 M20 94 L36 88 M106 78 L88 82 M104 94 L88 88" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M56 84 L68 84 L62 92Z" fill="#f472b6" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M62 92 Q54 100 46 94 M62 92 Q70 100 78 94" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="46" cy="68" r="6" fill="${INK}"/><circle cx="78" cy="68" r="6" fill="${INK}"/>`, "0 0 124 124"),
+  peso: () => svgWrap(`
+    <ellipse cx="62" cy="64" rx="44" ry="50" fill="#334155" stroke="${INK}" stroke-width="5"/>
+    <ellipse cx="62" cy="78" rx="27" ry="33" fill="#fff"/>
+    <path d="M52 62 L72 62 L62 76Z" fill="#fb923c" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="46" cy="52" r="6" fill="#fff"/><circle cx="78" cy="52" r="6" fill="#fff"/>
+    <circle cx="47" cy="53" r="3" fill="${INK}"/><circle cx="77" cy="53" r="3" fill="${INK}"/>
+    <path d="M58 34 Q62 24 68 34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`, "0 0 124 124"),
+  inkling: () => svgWrap(`
+    <path d="M28 92 Q20 110 36 112 Q48 108 44 94 M54 100 Q52 118 66 118 Q78 116 76 100 M88 94 Q84 112 98 112 Q110 108 102 90" fill="#a78bfa" stroke="${INK}" stroke-width="4"/>
+    <path d="M24 84 Q24 28 66 28 Q108 28 108 84 Q92 96 66 94 Q40 96 24 84Z" fill="#8b5cf6" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="48" cy="62" r="13" fill="none" stroke="${INK}" stroke-width="4"/><circle cx="84" cy="62" r="13" fill="none" stroke="${INK}" stroke-width="4"/>
+    <path d="M61 62 L71 62" stroke="${INK}" stroke-width="4"/>
+    <circle cx="48" cy="63" r="5" fill="${INK}"/><circle cx="84" cy="63" r="5" fill="${INK}"/>
+    <path d="M56 82 Q66 90 76 82" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`, "0 0 124 124"),
+  tweak: () => svgWrap(`
+    <ellipse cx="42" cy="30" rx="12" ry="28" fill="#e2e8f0" stroke="${INK}" stroke-width="5" transform="rotate(-10 42 30)"/>
+    <ellipse cx="84" cy="30" rx="12" ry="28" fill="#e2e8f0" stroke="${INK}" stroke-width="5" transform="rotate(10 84 30)"/>
+    <ellipse cx="42" cy="32" rx="6" ry="18" fill="#fbcfe8" transform="rotate(-10 42 32)"/>
+    <ellipse cx="84" cy="32" rx="6" ry="18" fill="#fbcfe8" transform="rotate(10 84 32)"/>
+    <circle cx="63" cy="78" r="38" fill="#f1f5f9" stroke="${INK}" stroke-width="5"/>
+    <circle cx="49" cy="70" r="6" fill="${INK}"/><circle cx="77" cy="70" r="6" fill="${INK}"/>
+    <ellipse cx="63" cy="82" rx="8" ry="6" fill="#f472b6" stroke="${INK}" stroke-width="3.5"/>
+    <rect x="57" y="90" width="12" height="11" rx="3" fill="#fff" stroke="${INK}" stroke-width="3.5"/>`, "0 0 124 124"),
+  dashi: () => svgWrap(`
+    <ellipse cx="26" cy="66" rx="15" ry="28" fill="#b45309" stroke="${INK}" stroke-width="5" transform="rotate(12 26 66)"/>
+    <ellipse cx="100" cy="66" rx="15" ry="28" fill="#b45309" stroke="${INK}" stroke-width="5" transform="rotate(-12 100 66)"/>
+    <circle cx="63" cy="66" r="42" fill="#f59e0b" stroke="${INK}" stroke-width="5"/>
+    <ellipse cx="63" cy="82" rx="23" ry="16" fill="#fde68a" stroke="${INK}" stroke-width="4"/>
+    <ellipse cx="63" cy="76" rx="9" ry="7" fill="${INK}"/>
+    <path d="M63 84 L63 92 M52 96 Q63 104 74 96" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="46" cy="58" r="6" fill="${INK}"/><circle cx="80" cy="58" r="6" fill="${INK}"/>`, "0 0 124 124"),
+};
+const crewArt = id => (CREW_ART[id] || CREW_ART.barnacles)();
+
+function subArt(){ return svgWrap(`
+  <path d="M150 58 L168 44 L164 78Z" fill="#f97316" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M34 96 L10 80 L14 112Z" fill="#f97316" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="72" y="26" width="52" height="34" rx="14" fill="#fb923c" stroke="${INK}" stroke-width="5"/>
+  <path d="M98 26 L98 8 L118 8" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="96" cy="86" rx="76" ry="38" fill="#ffc93c" stroke="${INK}" stroke-width="5"/>
+  <circle cx="70" cy="84" r="15" fill="#bae6fd" stroke="${INK}" stroke-width="5"/>
+  <circle cx="112" cy="84" r="15" fill="#bae6fd" stroke="${INK}" stroke-width="5"/>
+  <circle cx="148" cy="86" r="11" fill="#bae6fd" stroke="${INK}" stroke-width="5"/>
+  <path d="M52 110 Q96 128 140 110" fill="none" stroke="#d97706" stroke-width="7" stroke-linecap="round"/>`, "0 0 200 140"); }
+
+function missionArt(){ return svgWrap(`
+  <circle cx="36" cy="30" r="5" fill="#7dd3fc"/><circle cx="168" cy="24" r="7" fill="#7dd3fc"/><circle cx="182" cy="52" r="4" fill="#7dd3fc"/>
+  <g transform="translate(18 30) scale(.72)">${CREATURE_ART.squid().replace(/<\/?svg[^>]*>/g, "")}</g>
+</svg>`.replace("</svg></svg>", "</svg>"), "0 18 220 148"); }
+
+/* ============================================================
+   DATA
+   ============================================================ */
+const SEA_FRIENDS = [
+  { id: "whale",    name: "Blue Whale",   fact: "The biggest animal in the whole ocean!", hint: "Play Deep Dive Rescue!" },
+  { id: "turtle",   name: "Sea Turtle",   fact: "Swims slowly and takes deep breaths at the top.", hint: "Play Turtle Bubble Rings!" },
+  { id: "crab",     name: "Crab",         fact: "Walks sideways and loves to hide under rocks.", hint: "Play Connect the Cables!" },
+  { id: "octopus",  name: "Octopus",      fact: "Has 8 arms and can squeeze itself very small!", hint: "Play Feed Irving!" },
+  { id: "jellyfish",name: "Jellyfish",    fact: "No brain and no bones — just floats and glows.", hint: "Play Octo-Alert!" },
+  { id: "seahorse", name: "Seahorse",     fact: "Dad seahorses carry the babies in a tummy pocket!", hint: "Play Who's Hiding?" },
+  { id: "starfish", name: "Starfish",     fact: "Has 5 arms, and can grow a new one!", hint: "Play Count the Cookies!" },
+  { id: "shark",    name: "Friendly Shark", fact: "A gentle story shark with a happy smile.", hint: "Play Shark Smile Check!" },
+  { id: "penguin",  name: "Penguin",      fact: "Cannot fly, but swims like a rocket!", hint: "Play Wash the Gup-A!" },
+  { id: "squid",    name: "Irving the Giant Squid", fact: "Professor Inkling's cousin. He was just hungry!", gold: true, hint: "Play Find Irving!" },
+];
+const friendById = id => SEA_FRIENDS.find(f => f.id === id);
+
+const CREW = [
+  { id: "barnacles", name: "Captain Barnacles", job: "Captain Barnacles the polar bear drives the Gup-A and leads every rescue!" },
+  { id: "kwazii",    name: "Kwazii",            job: "Kwazii the cat kitten loves pirate stories and exciting missions!" },
+  { id: "peso",      name: "Peso",              job: "Peso the penguin is the medic. He helps every hurt sea creature!" },
+  { id: "inkling",   name: "Professor Inkling", job: "Professor Inkling the octopus studies the ocean and loves old photos." },
+  { id: "tweak",     name: "Tweak",             job: "Tweak the rabbit is the engineer. She fixes everything with gadgets!" },
+  { id: "dashi",     name: "Dashi",             job: "Dashi the dog works the computers and takes pictures of creatures." },
+];
+
+const GAMES = [
+  { id: "dive",       title: "Deep Dive Rescue",    skill: "Driving & steering", host: "barnacles", hostName: "Captain Barnacles",
+    sticker: "whale", time: "2 min", thumb: "thumb-dive",
+    say: "Help Captain Barnacles! Drag the Gup-A to collect all the stars." },
+  { id: "count",      title: "Count the Cookies",   skill: "Counting 1–10", host: "peso", hostName: "Peso",
+    sticker: "starfish", time: "2 min", thumb: "thumb-count",
+    say: "Tap each fish cookie to count it. Then tap the right number!" },
+  { id: "silhouette", title: "Who's Hiding?",       skill: "Sea creatures", host: "inkling", hostName: "Professor Inkling",
+    sticker: "seahorse", time: "2 min", thumb: "thumb-silhouette",
+    say: "A sea friend is hiding in shadow. Can you guess who it is?" },
+  { id: "hide",       title: "Find Irving!",        skill: "Looking & searching", host: "kwazii", hostName: "Kwazii",
+    sticker: "squid", time: "2 min", thumb: "thumb-hide",
+    say: "Irving is hiding! Tap the seaweed, rocks and shells to find him." },
+  { id: "feed",       title: "Feed Irving",         skill: "Waiting your turn", host: "inkling", hostName: "Professor Inkling",
+    sticker: "octopus", time: "2 min", thumb: "thumb-feed",
+    say: "Tap the cookie when Irving's mouth is wide open!" },
+  { id: "memory",     title: "Octo-Alert!",         skill: "Memory & listening", host: "dashi", hostName: "Dashi",
+    sticker: "jellyfish", time: "2 min", thumb: "thumb-memory",
+    say: "Watch and listen… then copy Dashi's light pattern!" },
+  // --- four level-5 adventures (more steps, still impossible to fail) ---
+  { id: "wash",       title: "Wash the Gup-A!",     skill: "Scrubbing clean", host: "tweak", hostName: "Tweak",
+    sticker: "penguin", time: "3 min", thumb: "thumb-wash",
+    say: "Oh no, the Gup-A is covered in ink! Rub the spots to wash it clean." },
+  { id: "cables",     title: "Connect the Cables",  skill: "Matching plugs", host: "tweak", hostName: "Tweak",
+    sticker: "crab", time: "3 min", thumb: "thumb-cables",
+    say: "Help Tweak! Tap a plug, then tap the matching socket." },
+  { id: "bubbles",    title: "Turtle Bubble Rings", skill: "Spotting & tapping", host: "inkling", hostName: "Professor Inkling",
+    sticker: "turtle", time: "3 min", thumb: "thumb-bubbles",
+    say: "Pop the bubbles with the starfish inside. Turtle is watching!" },
+  { id: "teeth",      title: "Shark Smile Check",   skill: "Careful looking", host: "peso", hostName: "Peso",
+    sticker: "shark", time: "3 min", thumb: "thumb-teeth",
+    say: "Tap each dirty tooth to make the friendly shark smile sparkly!" },
+];
+const gameById = id => GAMES.find(g => g.id === id);
+
+/* ============================================================
+   STATE + PROFILES + SAVE
+   "Login" = ?profile=<name> in the URL. Each profile's stickers/done are
+   kept in localStorage (per device/browser, forever until reset), AND can
+   be encoded into a shareable profile link (?profile=x&s=...) — opening
+   that link on any device restores the score there. No accounts, no ads.
+   ============================================================ */
+const SAVE_KEY = "octonauts-mini-adventure-v1";            // legacy single-profile save (migrated once)
+const PROFILE_KEY = "octonauts-mini-profiles-v2";
+let state = { stickers: [], done: {}, muted: false, level: "little" };
+let profiles = {}, currentProfile = "explorer", prefs = { muted: false, level: "little" };
+
+function sanitizeProfileName(name){
+  return String(name || "").toLowerCase().trim().replace(/\s+/g, "-")
+    .replace(/[^a-z0-9\-_]/g, "").slice(0, 24);
+}
+function displayName(name){ return name ? name.charAt(0).toUpperCase() + name.slice(1) : "Explorer"; }
+function encodeState(s){
+  const json = JSON.stringify({ stickers: s.stickers, done: s.done });
+  return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function decodeState(str){
+  try {
+    const b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+    const json = decodeURIComponent(escape(atob(b64)));
+    const obj = JSON.parse(json);
+    const validStickers = new Set(SEA_FRIENDS.map(f => f.id));
+    const validGames = new Set(GAMES.map(g => g.id));
+    return {
+      stickers: (obj.stickers || []).filter(id => validStickers.has(id)),
+      done: Object.fromEntries(Object.entries(obj.done || {}).filter(([k, v]) => validGames.has(k) && v)),
+    };
+  } catch (e) { return null; }
+}
+function persistAll(){
+  try { localStorage.setItem(PROFILE_KEY, JSON.stringify({ current: currentProfile, profiles, prefs })); } catch (e) {}
+}
+function save(){
+  profiles[currentProfile] = { stickers: state.stickers, done: state.done };
+  prefs = { muted: state.muted, level: state.level };
+  persistAll();
+}
+function applyProfile(name, imported){
+  currentProfile = name;
+  if (imported) profiles[name] = { stickers: imported.stickers, done: imported.done };
+  else if (!profiles[name]) profiles[name] = { stickers: [], done: {} };
+  state = {
+    stickers: [...profiles[name].stickers], done: { ...profiles[name].done },
+    muted: prefs.muted, level: prefs.level,
+  };
+  save();
+}
+function loadProfiles(){
+  try {
+    const raw = localStorage.getItem(PROFILE_KEY);
+    if (raw){ const data = JSON.parse(raw); profiles = data.profiles || {}; prefs = data.prefs || prefs; currentProfile = data.current || currentProfile; }
+    else {
+      const legacy = localStorage.getItem(SAVE_KEY);
+      if (legacy){
+        const old = JSON.parse(legacy);
+        profiles.explorer = { stickers: old.stickers || [], done: old.done || {} };
+        prefs = { muted: !!old.muted, level: old.level === "big" ? "big" : "little" };
+      }
+    }
+  } catch (e) { /* private mode: play unsaved */ }
+  const params = new URLSearchParams(location.search);
+  const urlProfile = sanitizeProfileName(params.get("profile"));
+  const imported = params.get("s") ? decodeState(params.get("s")) : null;
+  applyProfile(urlProfile || sanitizeProfileName(currentProfile) || "explorer", imported);
+  if (imported){
+    // score now lives in this profile — strip it from the URL, keep ?profile=
+    try {
+      params.delete("s"); params.set("profile", currentProfile);
+      history.replaceState(null, "", location.pathname + "?" + params.toString() + location.hash);
+    } catch (e) {}
+    setTimeout(() => toast(`Welcome back, ${displayName(currentProfile)}! Your stickers travelled with the link.`), 600);
+  }
+}
+loadProfiles();
+function profileShareUrl(){
+  const u = new URL(location.href);
+  u.searchParams.set("profile", currentProfile);
+  u.searchParams.set("s", encodeState({ stickers: state.stickers, done: state.done }));
+  return u.toString();
+}
+function renderProfileChip(){
+  const nameEl = $("#profileName"), avatarEl = $("#profileAvatar"), btn = $("#profileBtn");
+  if (!nameEl || !btn) return;
+  const disp = displayName(currentProfile);
+  nameEl.textContent = disp;
+  avatarEl.textContent = disp.charAt(0) || "E";
+  btn.setAttribute("aria-label", `Profile ${disp}. Tap to switch profile or copy your profile link.`);
+}
+
+/* ============================================================
+   AUDIO — one synth bus, pitch variation (audio-design)
+   ============================================================ */
+let actx = null;
+function audioCtx(){
+  if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); }
+  if (actx && actx.state === "suspended") actx.resume();
+  return actx;
+}
+function tone(freq, dur = .18, type = "sine", vol = .16, delay = 0){
+  if (state.muted) return;
+  const ctx = audioCtx(); if (!ctx) return;
+  const t0 = ctx.currentTime + delay;
+  const osc = ctx.createOscillator(), g = ctx.createGain();
+  // small random detune = SFX variation so repeats don't machine-gun
+  osc.frequency.value = freq * rand(.97, 1.03);
+  osc.type = type;
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol, t0 + .02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  osc.connect(g).connect(ctx.destination);
+  osc.start(t0); osc.stop(t0 + dur + .05);
+}
+const sfxPop   = (step = 0) => tone(520 + step * 90, .12, "triangle", .18);
+const sfxGood  = () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .22, "triangle", .16, i * .09));
+const sfxGentle= () => tone(240, .22, "sine", .1);
+const sfxBloop = () => tone(rand(300, 420), .16, "sine", .14);
+
+/* Human storyteller voice: clips pre-generated with edge-tts
+   (en-IN-NeerjaNeural, -8% rate, +6Hz pitch, loudnorm -16 LUFS) by
+   tools/make_voice.py — see audio/voice-manifest.json. The device
+   speechSynthesis voice below is ONLY a fallback if a clip can't play.
+   One clip at a time, previous one stopped first (no overlaps). */
+const VOICE_CLIPS = {
+  "inst-dive": "audio/inst-dive.mp3",
+  "inst-count": "audio/inst-count.mp3",
+  "inst-silhouette": "audio/inst-silhouette.mp3",
+  "inst-hide": "audio/inst-hide.mp3",
+  "inst-feed": "audio/inst-feed.mp3",
+  "inst-memory": "audio/inst-memory.mp3",
+  "num-1": "audio/num-1.mp3",
+  "num-2": "audio/num-2.mp3",
+  "num-3": "audio/num-3.mp3",
+  "num-4": "audio/num-4.mp3",
+  "num-5": "audio/num-5.mp3",
+  "num-6": "audio/num-6.mp3",
+  "num-7": "audio/num-7.mp3",
+  "num-8": "audio/num-8.mp3",
+  "num-9": "audio/num-9.mp3",
+  "num-10": "audio/num-10.mp3",
+  "friend-whale": "audio/friend-whale.mp3",
+  "friend-turtle": "audio/friend-turtle.mp3",
+  "friend-crab": "audio/friend-crab.mp3",
+  "friend-octopus": "audio/friend-octopus.mp3",
+  "friend-jellyfish": "audio/friend-jellyfish.mp3",
+  "friend-seahorse": "audio/friend-seahorse.mp3",
+  "friend-starfish": "audio/friend-starfish.mp3",
+  "friend-shark": "audio/friend-shark.mp3",
+  "friend-penguin": "audio/friend-penguin.mp3",
+  "friend-squid": "audio/friend-squid.mp3",
+  "sticker-whale": "audio/sticker-whale.mp3",
+  "sticker-starfish": "audio/sticker-starfish.mp3",
+  "sticker-seahorse": "audio/sticker-seahorse.mp3",
+  "sticker-squid": "audio/sticker-squid.mp3",
+  "sticker-octopus": "audio/sticker-octopus.mp3",
+  "sticker-jellyfish": "audio/sticker-jellyfish.mp3",
+  "crew-barnacles": "audio/crew-barnacles.mp3",
+  "crew-kwazii": "audio/crew-kwazii.mp3",
+  "crew-peso": "audio/crew-peso.mp3",
+  "crew-inkling": "audio/crew-inkling.mp3",
+  "crew-tweak": "audio/crew-tweak.mp3",
+  "crew-dashi": "audio/crew-dashi.mp3",
+  "found": "audio/found.mp3",
+  "sticker-shark": "audio/sticker-shark.mp3",
+  "sticker-turtle": "audio/sticker-turtle.mp3",
+  "sticker-crab": "audio/sticker-crab.mp3",
+  "sticker-penguin": "audio/sticker-penguin.mp3",
+  "inst-wash": "audio/inst-wash.mp3",
+  "inst-cables": "audio/inst-cables.mp3",
+  "inst-bubbles": "audio/inst-bubbles.mp3",
+  "inst-teeth": "audio/inst-teeth.mp3"
+};
+const voiceEl = new Audio();
+voiceEl.preload = "auto";
+function synthSpeak(text){
+  if (!("speechSynthesis" in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = .92; u.pitch = 1.12;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function speak(text, clipKey){
+  if (state.muted) return;
+  try { voiceEl.pause(); } catch (e) {}
+  try { speechSynthesis.cancel(); } catch (e) {}
+  const src = clipKey && VOICE_CLIPS[clipKey];
+  if (!src){ synthSpeak(text); return; }
+  voiceEl.src = src;
+  voiceEl.onerror = () => synthSpeak(text);
+  const played = voiceEl.play();
+  if (played && played.catch) played.catch(() => synthSpeak(text));
+}
+function stopSpeaking(){
+  try { voiceEl.pause(); voiceEl.currentTime = 0; } catch (e) {}
+  try { speechSynthesis.cancel(); } catch (e) {}
+}
+
+/* ============================================================
+   FEEDBACK HELPERS (game-feel: small tier — pops + bursts)
+   ============================================================ */
+function burst(stage, x, y){
+  const colors = ["#ffc93c", "#ff7a59", "#2bb3e6", "#ff6fa5", "#3ecf6e"];
+  for (let i = 0; i < 10; i++){
+    const p = document.createElement("span");
+    p.className = "burst-particle";
+    p.style.background = pick(colors);
+    p.style.left = x + "px"; p.style.top = y + "px";
+    stage.appendChild(p);
+    const ang = (i / 10) * Math.PI * 2 + rand(-.2, .2), dist = rand(44, 92);
+    if (p.animate){
+      p.animate([
+        { transform: "translate(-50%,-50%) scale(1)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px), calc(-50% + ${Math.sin(ang) * dist}px)) scale(.3)`, opacity: 0 },
+      ], { duration: 550, easing: "ease-out" }).onfinish = () => p.remove();
+    } else setTimeout(() => p.remove(), 550);
+  }
+}
+let toastTimer = null;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+function feedback(msg){ $("#gameFeedback").textContent = msg; }
+function setDots(done, total){
+  const wrap = $("#progressDots");
+  wrap.innerHTML = Array.from({ length: total }, (_, i) =>
+    `<span class="${i < done ? "filled" : ""}"></span>`).join("");
+}
+
+/* ============================================================
+   HUB RENDERING
+   ============================================================ */
+function renderHub(){
+  $("#stickerCount").textContent = state.stickers.length;
+  $("#brandBadge").innerHTML = crewArt("inkling");
+  $("#missionArt").innerHTML = missionArt();
+
+  // mission progress dots (locked → done check)
+  const doneCount = GAMES.filter(g => state.done[g.id]).length;
+  $("#missionTrack").innerHTML = GAMES.map(g => `
+    <span class="mission-dot ${state.done[g.id] ? "done" : ""}" title="${g.title}">
+      ${state.done[g.id]
+        ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+        : creature(g.sticker).replace("<svg", '<svg width="26" height="26"')}
+    </span>`).join("");
+  $("#missionStatus").textContent =
+    state.stickers.length >= SEA_FRIENDS.length ? "Mission complete! You found Irving and collected every sticker. Amazing, explorer!" :
+    doneCount === 0 ? "Play any game to begin." :
+    `${state.stickers.length} of ${SEA_FRIENDS.length} stickers found — replay a game to find bonus stickers!`;
+
+  // game cards
+  $("#gameGrid").innerHTML = GAMES.map(g => `
+    <button type="button" class="game-card" data-game="${g.id}" aria-label="Play ${g.title}">
+      ${state.done[g.id] ? `<span class="done-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#07293f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>` : ""}
+      <span class="thumb ${g.thumb}">${g.id === "dive" || g.id === "wash" ? subArt() : creature(g.sticker)}</span>
+      <span class="tag">${g.skill}</span>
+      <h3>${g.title}</h3>
+      <span class="card-foot"><span class="duration">${g.time}</span>
+        <span class="play-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>Play</span></span>
+    </button>`).join("");
+  $$("#gameGrid .game-card").forEach(btn =>
+    btn.addEventListener("click", () => { sfxBloop(); openGame(btn.dataset.game, btn); }));
+
+  // sticker album (names + facts always visible once found)
+  $("#albumGrid").innerHTML = SEA_FRIENDS.map(f => {
+    const owned = state.stickers.includes(f.id);
+    return `<div class="sticker ${owned ? "owned" : "locked"} ${owned && f.gold ? "gold" : ""}">
+      ${creature(f.id)}
+      <span class="s-name">${owned ? f.name : "???"}</span>
+      <span class="s-fact">${owned ? f.fact : f.hint}</span>
+    </div>`;
+  }).join("");
+  $("#albumHint").textContent = `${state.stickers.length} of ${SEA_FRIENDS.length} stickers found`;
+
+  // crew strip
+  $("#crewRow").innerHTML = CREW.map(c => `
+    <button type="button" class="crew-btn" data-crew="${c.id}" aria-label="${c.name}">
+      ${crewArt(c.id)}<span>${c.name.split(" ").pop()}</span>
+    </button>`).join("");
+  $$("#crewRow .crew-btn").forEach(btn => btn.addEventListener("click", () => {
+    const c = CREW.find(x => x.id === btn.dataset.crew);
+    $("#crewFact").textContent = c.job;
+    sfxPop(randInt(0, 3)); speak(c.job, "crew-" + c.id);
+    btn.animate?.([{ transform: "scale(1)" }, { transform: "scale(.92)" }, { transform: "scale(1)" }], { duration: 250 });
+  }));
+
+  // age switch
+  $$(".age-btn").forEach(b => {
+    const on = b.dataset.level === state.level;
+    b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on);
+  });
+
+  renderSoundBtn();
+  renderProfileChip();
+}
+function renderSoundBtn(){
+  const btn = $("#soundBtn");
+  btn.setAttribute("aria-pressed", String(!state.muted));
+  btn.setAttribute("aria-label", state.muted ? "Sound off" : "Sound on");
+  btn.innerHTML = state.muted
+    ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>`
+    : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+}
+
+/* ============================================================
+   SCREEN STACK (game-ui-ux): hub ⇄ game, focus first control
+   ============================================================ */
+let currentGame = null, currentCleanup = null, lastCardBtn = null;
+function setInstruction(game){
+  $("#instructionText").textContent = game.say;
+  $("#instructionAvatar").innerHTML = crewArt(game.host);
+}
+function openGame(id, opener){
+  cleanupGame();
+  currentGame = gameById(id);
+  lastCardBtn = opener || null;
+  $("#hubScreen").hidden = true;
+  const gs = $("#gameScreen"); gs.hidden = false;
+  $("#gameTitle").textContent = currentGame.title;
+  $("#gameSkill").textContent = currentGame.skill;
+  $("#winPanel").hidden = true;
+  feedback("");
+  setInstruction(currentGame);
+  speak(currentGame.say, "inst-" + currentGame.id);
+  window.scrollTo({ top: 0 });
+  const starter = GAME_STARTERS[currentGame.id];
+  starter($("#gameStage"), { finish: finishGame });
+  $("#backBtn").focus({ preventScroll: true });
+}
+function closeGame(){
+  cleanupGame(); stopSpeaking();
+  currentGame = null;
+  $("#gameScreen").hidden = true;
+  $("#hubScreen").hidden = false;
+  renderHub();
+  window.scrollTo({ top: 0 });
+  if (lastCardBtn) lastCardBtn.focus({ preventScroll: true });
+}
+function cleanupGame(){
+  if (currentCleanup){ try { currentCleanup(); } catch (e) {} currentCleanup = null; }
+  const stage = $("#gameStage");
+  stage.innerHTML = "";
+  stage.onpointerdown = stage.onpointermove = stage.onpointerup = stage.onpointercancel = null;
+}
+function onCleanup(fn){ currentCleanup = fn; }
+
+function finishGame(){
+  const g = currentGame; if (!g) return;
+  // First win -> primary sticker. Replay win -> bonus sticker (sticker2),
+  // so every album sticker is winnable: 6 primary + 4 replay bonuses = 10.
+  let awarded = g.sticker;
+  if (state.stickers.includes(awarded) && g.sticker2 && !state.stickers.includes(g.sticker2)) awarded = g.sticker2;
+  const isNew = !state.stickers.includes(awarded);
+  if (isNew) state.stickers.push(awarded);
+  state.done[g.id] = true; save();
+  const friend = friendById(awarded);
+  $("#winSticker").innerHTML = creature(awarded);
+  $("#winTitle").textContent = isNew ? "Great job, explorer!" : "You did it again!";
+  $("#winText").textContent = isNew
+    ? `You earned a new sticker: ${friend.name}! ${friend.fact}`
+    : `You already have the ${friend.name} sticker. Play another adventure!`;
+  $("#winPanel").hidden = false;
+  // bring the reward buttons into view on short screens (no hunting/scrolling needed)
+  requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
+  sfxGood();
+  speak(`Great job! You earned the ${friend.name} sticker!`, "sticker-" + awarded);
+  const stage = $("#gameStage"), r = stage.getBoundingClientRect();
+  burst(stage, r.width / 2, r.height / 2.4);
+  renderHubProgressOnly();
+  $("#playAgainBtn").focus({ preventScroll: true });
+}
+function renderHubProgressOnly(){ /* hub re-renders when closed; keep sticker chip fresh underneath */ }
+
+/* ============================================================
+   MINI-GAMES — each starter(stage, {finish})
+   ============================================================ */
+
+/* ---- 1. Deep Dive Rescue (creature movement and drag controls) ---- */
+function startDive(stage, { finish }){
+  const starsNeeded = TUNING.diveStars[level()];
+  const speed = TUNING.diveSpeed[level()];
+  let collected = 0, raf = 0, last = performance.now(), alive = true;
+
+  stage.innerHTML = `<div class="dive-stage" id="diveStage">
+    <div class="dive-sub" id="diveSub">${subArt()}</div>
+    <div class="dive-hint">Drag the Gup-A through the water!</div>
+  </div>`;
+  const field = $("#diveStage"), sub = $("#diveSub");
+  setDots(0, starsNeeded);
+
+  const place = (el, xPct, yPct) => { el.style.left = xPct + "%"; el.style.top = yPct + "%"; };
+
+  // stars to collect
+  const stars = [];
+  for (let i = 0; i < starsNeeded; i++){
+    const s = document.createElement("div");
+    s.className = "dive-item";
+    s.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 63,38 97,38 69,59 80,93 50,72 20,93 31,59 3,38 37,38" fill="#ffc93c" stroke="#b45309" stroke-width="5" stroke-linejoin="round"/></svg>`;
+    place(s, rand(8, 82), rand(10, 74));
+    field.appendChild(s); stars.push(s);
+  }
+  // friendly rocks (soft bump only — never punish)
+  [[10, 70], [44, 76], [76, 71]].forEach(([x, y]) => {
+    const rk = document.createElement("div");
+    rk.className = "dive-rock"; rk.style.width = "92px"; rk.style.height = "64px";
+    rk.innerHTML = creature("rock"); place(rk, x, y); field.appendChild(rk);
+  });
+
+  // sea creatures: Wander with hysteresis to avoid abrupt direction changes
+  const wanderers = [];
+  ["turtle", "fish", "jellyfish"].forEach((kind, idx) => {
+    const el = document.createElement("div");
+    el.className = "dive-creature"; el.innerHTML = creature(kind);
+    place(el, 14 + idx * 28, 12 + idx * 12); field.appendChild(el);
+    wanderers.push({
+      el, x: 14 + idx * 28, y: 12 + idx * 12, tx: rand(8, 88), ty: rand(8, 76),
+      nextAt: performance.now() + rand(2200, 3800), phase: rand(0, 6.28),
+    });
+  });
+
+  let subX = 0, subY = 0, dragging = false, pointerId = null, subPlaced = false;
+  const clampSub = () => {
+    const r = field.getBoundingClientRect();
+    if (!subPlaced){ subX = r.width * .38; subY = r.height * .42; subPlaced = true; }
+    subX = Math.max(0, Math.min(r.width - 118, subX));
+    subY = Math.max(0, Math.min(r.height - 92, subY));
+    sub.style.transform = `translate(${subX}px, ${subY}px)`;
+  };
+  const fromEvent = e => {
+    const r = field.getBoundingClientRect();
+    subX = e.clientX - r.left - 59; subY = e.clientY - r.top - 46; clampSub(); checkCollect();
+  };
+  function checkCollect(){
+    const r = field.getBoundingClientRect();
+    const cx = subX + 59, cy = subY + 46;
+    stars.forEach(s => {
+      if (!s.isConnected) return;
+      const sx = s.offsetLeft + 33, sy = s.offsetTop + 33;
+      if (Math.hypot(cx - sx, cy - sy) < 74){
+        s.remove(); collected++;
+        sfxPop(collected - 1);
+        burst(field, sx, sy);
+        setDots(collected, starsNeeded);
+        feedback(collected < starsNeeded ? `Star ${collected} of ${starsNeeded}!` : "All the stars!");
+        if (collected >= starsNeeded){ alive = false; cancelAnimationFrame(raf); setTimeout(finish, 650); }
+      }
+    });
+    void r;
+  }
+  field.style.touchAction = "none";
+  field.addEventListener("pointerdown", e => { dragging = true; pointerId = e.pointerId; try { field.setPointerCapture(e.pointerId); } catch (err) {} fromEvent(e); });
+  field.addEventListener("pointermove", e => { if (dragging && e.pointerId === pointerId) fromEvent(e); });
+  const endDrag = e => { if (e.pointerId === pointerId){ dragging = false; pointerId = null; } };
+  field.addEventListener("pointerup", endDrag);
+  field.addEventListener("pointercancel", endDrag);
+
+  function tick(now){
+    if (!alive) return;
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const r = field.getBoundingClientRect();
+    wanderers.forEach(w => {
+      // decide: pick a new destination only when close or time elapsed (hysteresis)
+      const dx = w.tx - (w.x / 100 * r.width), dy = w.ty - (w.y / 100 * r.height);
+      if (Math.hypot(dx, dy) < 40 || now > w.nextAt){
+        w.tx = rand(6, 88); w.ty = rand(8, 78); w.nextAt = now + rand(2600, 4400);
+      }
+      // steer: gentle velocity toward target + bob
+      const dist = Math.max(1, Math.hypot(dx, dy));
+      const vx = dx / dist * speed, vy = dy / dist * speed;
+      w.x += vx * dt / Math.max(1, r.width) * 100;
+      w.y += vy * dt / Math.max(1, r.height) * 100;
+      w.phase += dt * 2.2;
+      w.el.style.left = w.x + "%";
+      w.el.style.top = `calc(${w.y}% + ${Math.sin(w.phase) * 5}px)`;
+      w.el.style.transform = `scaleX(${vx >= 0 ? 1 : -1})`;
+    });
+    raf = requestAnimationFrame(tick);
+  }
+  clampSub();
+  raf = requestAnimationFrame(tick);
+  onCleanup(() => { alive = false; cancelAnimationFrame(raf); });
+}
+
+/* ---- 2. Count the Cookies (puzzle: count-then-choose) ---- */
+function startCount(stage, { finish }){
+  const rounds = TUNING.countRounds[level()];
+  const [lo, hi] = TUNING.countRange[level()];
+  let round = 0, counted = 0, target = 0, busy = false;
+  setDots(0, rounds);
+
+  function newRound(){
+    busy = false; counted = 0;
+    target = randInt(lo, hi);
+    const items = Array.from({ length: target }, (_, i) => i)
+      .map(() => `<button type="button" class="cookie-item" style="animation-delay:${randInt(0, 8) * 60}ms" aria-label="Fish cookie">${creature("fishcookie")}</button>`).join("");
+    const opts = shuffle([...new Set([target,
+      Math.max(1, target - pick([1, 2, 3])),
+      Math.min(hi + 2, target + pick([1, 2, 3]))])].filter((v, i, a) => a.indexOf(v) === i));
+    while (opts.length < 3) opts.push(target + opts.length + 1);
+
+    stage.innerHTML = `
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+        <span class="count-badge" id="countBadge" aria-live="polite">Tap to count!</span>
+        <div class="tray" id="cookieTray">${items}</div>
+        <div class="choice-row" role="group" aria-label="How many cookies?">
+          ${opts.map(n => `<button type="button" class="choice-btn number-btn" data-n="${n}" aria-label="${n}">${n}</button>`).join("")}
+        </div>
+      </div>`;
+    feedback(round === 0 ? "Count slowly… tap each cookie!" : `Round ${round + 1} of ${rounds} — count them!`);
+
+    $$("#cookieTray .cookie-item").forEach(btn => btn.addEventListener("click", () => {
+      if (busy || btn.classList.contains("counted")) return;
+      btn.classList.add("counted");
+      counted++; sfxPop(counted - 1);
+      $("#countBadge").textContent = counted;
+      speak(String(counted), "num-" + counted);
+      btn.animate?.([{ transform: "scale(1)" }, { transform: "scale(1.25) rotate(-6deg)" }, { transform: "scale(1.12)" }], { duration: 220 });
+    }));
+
+    $$(".choice-btn", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (busy) return;
+      const n = Number(btn.dataset.n);
+      if (n === target){
+        busy = true; btn.classList.add("correct"); sfxGood();
+        $$(".choice-btn", stage).forEach(b => b.disabled = true);
+        const r = stage.getBoundingClientRect();
+        burst(stage, r.width / 2, r.height / 2);
+        feedback(`Yes! There are ${target} cookies!`);
+        speak(`Yes! ${target} fish cookies!`, "num-" + target);
+        round++; setDots(round, rounds);
+        setTimeout(() => { if (round >= rounds) finish(); else newRound(); }, 1300);
+      } else {
+        btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+        sfxGentle();
+        feedback("Not yet — count each cookie slowly, then try again!");
+      }
+    }));
+  }
+  newRound();
+  onCleanup(() => {});
+}
+
+/* ---- 3. Who's Hiding? Silhouette matcher ---- */
+function startSilhouette(stage, { finish }){
+  const rounds = TUNING.silhouetteRounds[level()];
+  const nChoices = TUNING.silhouetteChoices[level()];
+  // only creatures whose outline alone is recognisable (distinctive silhouettes)
+  const pool = SEA_FRIENDS.filter(f => ["whale", "crab", "jellyfish", "seahorse", "shark", "octopus"].includes(f.id));
+  let round = 0, busy = false;
+  setDots(0, rounds);
+
+  function newRound(){
+    busy = false;
+    const target = pick(pool);
+    const choices = shuffle([target, ...shuffle(pool.filter(f => f.id !== target.id)).slice(0, nChoices - 1)]);
+    stage.innerHTML = `
+      <div class="silhouette-stage">
+        <div class="silhouette-box" id="siloBox">${silhouette(target.id)}</div>
+        <div class="choice-row" role="group" aria-label="Who is it?">
+          ${choices.map(f => `<button type="button" class="choice-btn" data-id="${f.id}" aria-label="${f.name}">${creature(f.id)}</button>`).join("")}
+        </div>
+      </div>`;
+    feedback("Who is hiding in the shadow?");
+    const box = $("#siloBox"); box.setAttribute("aria-label", "A mystery sea friend in shadow");
+
+    $$(".choice-btn", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (busy) return;
+      if (btn.dataset.id === target.id){
+        busy = true; btn.classList.add("correct"); sfxGood();
+        box.innerHTML = creature(target.id);
+        box.animate?.([{ transform: "scale(.92)" }, { transform: "scale(1.06)" }, { transform: "scale(1)" }], { duration: 400 });
+        feedback(`${target.name}! ${target.fact}`);
+        speak(`${target.name}! ${target.fact}`, "friend-" + target.id);
+        round++; setDots(round, rounds);
+        setTimeout(() => { if (round >= rounds) finish(); else newRound(); }, 2100);
+      } else {
+        btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+        sfxGentle(); feedback("Good try! Look at the shape again.");
+      }
+    }));
+  }
+  newRound();
+  onCleanup(() => {});
+}
+
+/* ---- 4. Find Irving! Hide & seek ---- */
+function startHide(stage, { finish }){
+  const rounds = TUNING.hideRounds[level()];
+  const decoys = ["seaweed", "rock", "shell", "starfish", "turtle", "crab"];
+  let round = 0;
+  setDots(0, rounds);
+
+  function newRound(){
+    const hiddenAt = randInt(0, 5);
+    const spots = decoys.map((d, i) => i === hiddenAt ? null : d);
+    stage.innerHTML = `<div class="hide-grid" role="group" aria-label="Hiding spots">
+      ${spots.map((d, i) => `
+        <button type="button" class="hide-spot" data-i="${i}" aria-label="Hiding spot ${i + 1}">
+          ${d ? creature(d) : creature("seaweed")}
+        </button>`).join("")}
+    </div>`;
+    feedback(`Irving is hiding somewhere! (${round + 1} of ${rounds})`);
+
+    $$(".hide-spot", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (btn.disabled) return;
+      const i = Number(btn.dataset.i);
+      if (i === hiddenAt){
+        btn.disabled = true; btn.classList.add("found");
+        btn.innerHTML = creature("squid"); sfxGood();
+        const r = stage.getBoundingClientRect();
+        burst(stage, r.width / 2, r.height / 3);
+        feedback("Found you, Irving!");
+        speak("Found you, Irving!", "found");
+        round++; setDots(round, rounds);
+        setTimeout(() => { if (round >= rounds) finish(); else newRound(); }, 1500);
+      } else {
+        btn.disabled = true; btn.style.opacity = ".45";
+        sfxBloop();
+        btn.animate?.([{ transform: "rotate(-3deg)" }, { transform: "rotate(3deg)" }, { transform: "rotate(0)" }], { duration: 300 });
+        feedback("Not here… keep looking, explorer!");
+      }
+    }));
+  }
+  newRound();
+  onCleanup(() => {});
+}
+
+/* ---- 5. Feed Irving (timing with a huge, forgiving window) ---- */
+function startFeed(stage, { finish }){
+  const needed = TUNING.feedNeeded[level()];
+  let fed = 0, mouthOpen = false, flying = false, timer = null, alive = true;
+  setDots(0, needed);
+
+  stage.innerHTML = `
+    <div class="feed-stage">
+      <div class="irving-wrap" id="irvingWrap">
+        ${creature("squidplain")}
+        <div class="irving-mouth" id="irvingMouth" aria-hidden="true"></div>
+      </div>
+      <div class="feed-btns">
+        <button type="button" class="cookie-toss-btn" id="tossBtn" aria-label="Toss a fish cookie">${creature("fishcookie")}</button>
+        <span style="color:#fff;font-weight:900;font-size:1.1rem">Tap the cookie<br>when Irving opens wide!</span>
+      </div>
+    </div>`;
+  const wrap = $("#irvingWrap"), mouth = $("#irvingMouth"), tossBtn = $("#tossBtn");
+
+  function mouthCycle(){
+    if (!alive) return;
+    mouthOpen = true; mouth.classList.add("open"); sfxBloop();
+    timer = setTimeout(() => {
+      if (!alive) return;
+      mouthOpen = false; mouth.classList.remove("open");
+      timer = setTimeout(mouthCycle, level() === "big" ? rand(700, 1100) : rand(1000, 1500));
+    }, level() === "big" ? rand(1500, 2000) : rand(1900, 2500));
+  }
+  timer = setTimeout(mouthCycle, 500);
+
+  tossBtn.addEventListener("click", () => {
+    if (flying || !alive) return;
+    flying = true;
+    const cookie = document.createElement("div");
+    cookie.className = "flying-cookie"; cookie.innerHTML = creature("fishcookie");
+    stage.appendChild(cookie);
+    const sr = stage.getBoundingClientRect(), wr = wrap.getBoundingClientRect(), br = tossBtn.getBoundingClientRect();
+    const sx = br.left - sr.left + br.width / 2 - 28, sy = br.top - sr.top - 10;
+    const mx = wr.left - sr.left + wr.width / 2 - 28, my = wr.top - sr.top + wr.height * .65 - 28;
+    cookie.style.left = sx + "px"; cookie.style.top = sy + "px";
+    sfxPop(0);
+    const anim = cookie.animate([
+      { transform: "translate(0,0) rotate(0deg) scale(1)" },
+      { transform: `translate(${(mx - sx) * .55}px, ${(my - sy) * .45 - 120}px) rotate(200deg) scale(.9)`, offset: .55 },
+      { transform: `translate(${mx - sx}px, ${my - sy}px) rotate(360deg) scale(.55)` },
+    ], { duration: 600, easing: "ease-in" });
+    anim.onfinish = () => {
+      cookie.remove(); flying = false;
+      if (!alive) return;
+      if (mouthOpen){
+        fed++; sfxPop(fed); setDots(fed, needed);
+        burst(stage, mx + 28, my + 28);
+        feedback(fed < needed ? `Yum! ${fed} of ${needed} cookies.` : "Irving is full and happy!");
+        if (fed >= needed){ alive = false; clearTimeout(timer); setTimeout(finish, 700); }
+      } else {
+        sfxGentle();
+        feedback("Oops — wait until Irving opens wide!");
+      }
+    };
+  });
+  onCleanup(() => { alive = false; clearTimeout(timer); });
+}
+
+/* ---- 6. Octo-Alert memory (puzzle: Simon with replay, never a fail) ---- */
+function startMemory(stage, { finish }){
+  const pads = [
+    { id: "turtle",    name: "Turtle",    color: "#0e9f6e", freq: 523 },
+    { id: "fish",      name: "Fish",      color: "#e86a17", freq: 659 },
+    { id: "jellyfish", name: "Jellyfish", color: "#d6337a", freq: 784 },
+    { id: "whale",     name: "Whale",     color: "#2563eb", freq: 1046 },
+  ];
+  const totalRounds = TUNING.memoryRounds[level()];
+  let round = 0, seq = [], playerIdx = 0, accepting = false, timers = [];
+  setDots(0, totalRounds);
+
+  stage.innerHTML = `
+    <div style="display:flex;flex-direction:column;align-items:center">
+      <div class="memory-grid" role="group" aria-label="Octo-Alert lights">
+        ${pads.map((p, i) => `<button type="button" class="memory-btn" data-i="${i}" style="background:${p.color}" aria-label="${p.name} light">
+          ${creature(p.id)}<span>${p.name}</span></button>`).join("")}
+      </div>
+      <button type="button" class="big-btn secondary memory-replay" id="replayBtn">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 5v6h6M20 19v-6h-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 9A8 8 0 0 0 6.2 5.2L4 7M4 15a8 8 0 0 0 13.8 3.8L20 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        Watch again
+      </button>
+    </div>`;
+
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  function light(pad, dur = 520){
+    const btn = $(`.memory-btn[data-i="${pad}"]`, stage);
+    btn.classList.add("lit"); tone(pads[pad].freq, .35, "triangle", .18);
+    later(() => btn.classList.remove("lit"), dur);
+  }
+  function playSeq(){
+    accepting = false; playerIdx = 0;
+    feedback("Watch Dashi's pattern…");
+    seq.forEach((pad, i) => later(() => light(pad), 600 + i * 780));
+    later(() => { accepting = true; feedback("Your turn! Copy the pattern."); }, 600 + seq.length * 780);
+  }
+  function newRound(){
+    const len = Math.min(TUNING.memoryMax[level()], TUNING.memoryStart[level()] + round);
+    seq = Array.from({ length: len }, () => randInt(0, 3));
+    playSeq();
+  }
+  $$(".memory-btn", stage).forEach(btn => btn.addEventListener("click", () => {
+    const i = Number(btn.dataset.i);
+    if (!accepting){ light(i, 300); return; }
+    light(i, 380);
+    if (i === seq[playerIdx]){
+      playerIdx++; sfxPop(playerIdx);
+      if (playerIdx >= seq.length){
+        accepting = false; round++; setDots(round, totalRounds); sfxGood();
+        feedback("Octo-Alert success!");
+        later(() => { if (round >= totalRounds) finish(); else newRound(); }, 1200);
+      }
+    } else {
+      accepting = false; sfxGentle();
+      feedback("Hmm, that one was different. Watch again — no rush!");
+      $("#replayBtn").focus({ preventScroll: true });
+    }
+  }));
+  $("#replayBtn", stage).addEventListener("click", () => { timers.forEach(clearTimeout); timers = []; playSeq(); });
+
+  newRound();
+  onCleanup(() => { timers.forEach(clearTimeout); });
+}
+
+/* ---- 7. Wash the Gup-A! (scrub the ink off) ---- */
+function startWash(stage, { finish }){
+  const total = TUNING.washSpots[level()];
+  let cleaned = 0, scrubbing = false, alive = true;
+  const inkSvg = `<svg viewBox="0 0 80 70" aria-hidden="true"><path d="M40 6 Q66 12 70 34 Q76 58 56 64 Q40 70 22 62 Q4 56 10 32 Q14 10 40 6Z" fill="#2b2140"/><circle cx="28" cy="26" r="7" fill="#45336b"/><circle cx="54" cy="44" r="6" fill="#45336b"/></svg>`;
+  const spongeSvg = `<svg viewBox="0 0 80 64" aria-hidden="true"><rect x="6" y="10" width="68" height="46" rx="14" fill="#fde68a" stroke="#b45309" stroke-width="5"/><circle cx="24" cy="26" r="6" fill="#f59e0b"/><circle cx="52" cy="38" r="8" fill="#f59e0b"/><circle cx="40" cy="20" r="4" fill="#f59e0b"/></svg>`;
+  const spots = Array.from({ length: total }, (_, i) => {
+    const t = total === 1 ? .5 : i / (total - 1);
+    return { x: 21 + 60 * t + rand(-3, 3), y: 46 + 26 * Math.abs(Math.sin(t * 9)) + rand(-3, 3), hits: 0, last: 0, el: null };
+  });
+  stage.innerHTML = `<div class="wash-stage" id="washStage" style="position:relative;width:100%">
+      <div class="wash-wrap" id="washWrap">${subArt()}
+        ${spots.map((s, i) => `<div class="ink-spot" data-i="${i}" style="left:${s.x}%;top:${s.y}%">${inkSvg}</div>`).join("")}
+      </div>
+      <div class="sponge-cursor" id="sponge" hidden>${spongeSvg}</div>
+      <p style="text-align:center;color:#bfe3f7;font-weight:900;margin:14px 0 0">Rub, rub, rub the ink away!</p>
+    </div>`;
+  const field = $("#washStage"), sponge = $("#sponge");
+  spots.forEach(s => { s.el = $(`.ink-spot[data-i="${spots.indexOf(s)}"]`, field); });
+  setDots(0, total);
+  feedback(`Wash ${total} ink spots!`);
+
+  function pointerPos(e){
+    const r = stage.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  function scrubAt(e){
+    const r = stage.getBoundingClientRect();
+    const px = e.clientX, py = e.clientY;
+    sponge.hidden = false;
+    const pos = pointerPos(e);
+    sponge.style.left = pos.x + "px"; sponge.style.top = pos.y + "px";
+    const now = performance.now();
+    spots.forEach(s => {
+      if (!s.el || now - s.last < 70) return;
+      const b = s.el.getBoundingClientRect();
+      const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+      if (Math.hypot(px - cx, py - cy) < 70){
+        s.last = now; s.hits++;
+        const scale = Math.max(.3, 1 - s.hits * .26);
+        s.el.style.transform = `scale(${scale}) rotate(${s.hits * 6}deg)`;
+        s.el.style.opacity = String(Math.max(.4, 1 - s.hits * .2));
+        tone(300 + s.hits * 40, .07, "sine", .07);
+        if (s.hits >= 3){
+          const sr = stage.getBoundingClientRect();
+          burst(stage, cx - sr.left, cy - sr.top);
+          s.el.remove(); s.el = null;
+          cleaned++; sfxPop(cleaned - 1); setDots(cleaned, total);
+          feedback(cleaned < total ? `${cleaned} of ${total} spots washed!` : "The Gup-A is sparkling clean!");
+          if (cleaned >= total && alive){ alive = false; setTimeout(finish, 650); }
+        }
+      }
+    });
+    void r;
+  }
+  field.style.touchAction = "none";
+  field.addEventListener("pointerdown", e => { scrubbing = true; try { field.setPointerCapture(e.pointerId); } catch (err) {} scrubAt(e); });
+  field.addEventListener("pointermove", e => { if (scrubbing) scrubAt(e); else { sponge.hidden = false; const pos = pointerPos(e); sponge.style.left = pos.x + "px"; sponge.style.top = pos.y + "px"; } });
+  field.addEventListener("pointerup", () => { scrubbing = false; });
+  field.addEventListener("pointercancel", () => { scrubbing = false; });
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- 8. Connect Tweak's Cables (plug -> matching socket) ---- */
+function startCables(stage, { finish }){
+  const pairsPerRound = TUNING.cablePairs[level()];
+  const rounds = TUNING.cableRounds[level()];
+  const total = pairsPerRound * rounds;
+  let doneCount = 0, round = 0, selected = null;
+  setDots(0, total);
+  const SHAPES = [
+    { id: "circle",   color: "#ef4444" }, { id: "star", color: "#f59e0b" },
+    { id: "triangle", color: "#22c55e" }, { id: "square", color: "#3b82f6" },
+    { id: "heart",    color: "#ec4899" },
+  ];
+  const shapeSvg = (id, fill) => ({
+    circle: `<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="20" fill="${fill}" stroke="#07304d" stroke-width="4"/></svg>`,
+    star: `<svg viewBox="0 0 60 60" aria-hidden="true"><polygon points="30,6 37,23 55,24 41,35 46,53 30,43 14,53 19,35 5,24 23,23" fill="${fill}" stroke="#07304d" stroke-width="4" stroke-linejoin="round"/></svg>`,
+    triangle: `<svg viewBox="0 0 60 60" aria-hidden="true"><polygon points="30,8 54,50 6,50" fill="${fill}" stroke="#07304d" stroke-width="4" stroke-linejoin="round"/></svg>`,
+    square: `<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="10" y="10" width="40" height="40" rx="7" fill="${fill}" stroke="#07304d" stroke-width="4"/></svg>`,
+    heart: `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 52 Q6 34 8 18 Q10 6 22 8 Q28 10 30 16 Q32 10 38 8 Q50 6 52 18 Q54 34 30 52Z" fill="${fill}" stroke="#07304d" stroke-width="4" stroke-linejoin="round"/></svg>`,
+  })[id];
+
+  function newRound(){
+    selected = null;
+    const chosen = shuffle([...SHAPES]).slice(0, pairsPerRound);
+    const sockets = shuffle([...chosen]);
+    stage.innerHTML = `<div class="cables-stage">
+      <div class="cable-cols">
+        <div class="cable-col"><span class="cable-col-label">Plugs</span>
+          ${chosen.map(s => `<button type="button" class="plug-btn" data-shape="${s.id}" style="background:${s.color}" aria-label="${s.id} plug">${shapeSvg(s.id, "#ffffff")}</button>`).join("")}
+        </div>
+        <div class="cable-col"><span class="cable-col-label">Sockets</span>
+          ${sockets.map(s => `<button type="button" class="socket-btn" data-shape="${s.id}" aria-label="${s.id} socket">${shapeSvg(s.id, s.color)}</button>`).join("")}
+        </div>
+      </div>
+      <p style="color:#bfe3f7;font-weight:900;margin:0;text-align:center">Tap a plug, then tap its matching socket!</p>
+    </div>`;
+    feedback(round === 0 ? "Tap a colorful plug first!" : `Round ${round + 1} — keep matching!`);
+
+    $$(".plug-btn", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (btn.classList.contains("connected")) return;
+      selected = btn;
+      $$(".plug-btn", stage).forEach(b => b.classList.toggle("selected", b === btn));
+      sfxPop(randInt(0, 4));
+      feedback("Now find the matching socket!");
+    }));
+    $$(".socket-btn", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (btn.classList.contains("connected")) return;
+      if (!selected){ sfxGentle(); feedback("Tap a plug first, then its socket!"); return; }
+      if (btn.dataset.shape === selected.dataset.shape){
+        btn.classList.add("connected"); selected.classList.add("connected");
+        selected.classList.remove("selected");
+        const plug = selected; selected = null;
+        doneCount++; setDots(doneCount, total); sfxPop(doneCount % 6);
+        const r = btn.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+        burst(stage, r.left - sr.left + r.width / 2, r.top - sr.top + r.height / 2);
+        feedback("Click! Connected!");
+        void plug;
+        if ($$(".socket-btn:not(.connected)", stage).length === 0){
+          round++; sfxGood();
+          setTimeout(() => { if (round >= rounds) finish(); else newRound(); }, 1100);
+        }
+      } else {
+        btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+        sfxGentle();
+        feedback("Not that one — match the color AND shape!");
+      }
+    }));
+  }
+  newRound();
+  onCleanup(() => {});
+}
+
+/* ---- 9. Turtle Bubble Rings (pop the star bubbles) ---- */
+function startBubbles(stage, { finish }){
+  const need = TUNING.bubbleNeed[level()];
+  const speedBase = level() === "big" ? 85 : 55;
+  let popped = 0, alive = true, raf = 0, last = performance.now(), spawnTimer = null;
+  const bubbles = [];
+  setDots(0, need);
+  stage.innerHTML = `<div class="bubble-field" id="bubbleField">
+      <div class="bubble-turtle">${creature("turtle")}</div>
+    </div>`;
+  const field = $("#bubbleField");
+  feedback(`Pop ${need} bubbles with a starfish!`);
+
+  function spawnBubble(){
+    if (!alive || popped >= need || bubbles.length >= 7) return;
+    const isTarget = Math.random() < .55;
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "rising-bubble";
+    el.setAttribute("aria-label", isTarget ? "Star bubble — pop me" : "Jellyfish bubble");
+    el.innerHTML = creature(isTarget ? "starfish" : "jellyfish");
+    field.appendChild(el);
+    const fw = field.clientWidth || 360;
+    const b = { el, isTarget, x: rand(6, Math.max(20, fw - 100)), y: field.clientHeight + 10, speed: speedBase * rand(.8, 1.25), phase: rand(0, 6.28) };
+    el.style.left = b.x + "px"; el.style.top = b.y + "px";
+    el.addEventListener("click", () => {
+      if (!alive) return;
+      if (b.isTarget){
+        const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+        burst(stage, r.left - sr.left + r.width / 2, r.top - sr.top + r.height / 2);
+        removeBubble(b);
+        popped++; sfxPop(popped - 1); setDots(popped, need);
+        feedback(popped < need ? `${popped} of ${need} star bubbles!` : "Turtle is so happy!");
+        if (popped >= need){ alive = false; cancelAnimationFrame(raf); clearInterval(spawnTimer); setTimeout(finish, 700); }
+      } else {
+        el.animate?.([{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(0)" }], { duration: 300 });
+        sfxGentle();
+        feedback("That one has a jellyfish! Pop the star bubbles.");
+      }
+    });
+    bubbles.push(b);
+  }
+  function removeBubble(b){
+    const i = bubbles.indexOf(b);
+    if (i >= 0) bubbles.splice(i, 1);
+    b.el.remove();
+  }
+  function tick(now){
+    if (!alive) return;
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    for (let i = bubbles.length - 1; i >= 0; i--){
+      const b = bubbles[i];
+      b.y -= b.speed * dt; b.phase += dt * 2;
+      b.el.style.top = b.y + "px";
+      b.el.style.transform = `translateX(${Math.sin(b.phase) * 8}px)`;
+      if (b.y < -95) removeBubble(b);
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  spawnBubble(); spawnBubble(); spawnBubble();
+  spawnTimer = setInterval(spawnBubble, level() === "big" ? 750 : 1050);
+  raf = requestAnimationFrame(tick);
+  onCleanup(() => { alive = false; cancelAnimationFrame(raf); clearInterval(spawnTimer); });
+}
+
+/* ---- 10. Shark Smile Check (brush every dirty tooth) ---- */
+function startTeeth(stage, { finish }){
+  const total = TUNING.teethCount[level()];
+  let cleaned = 0, alive = true;
+  setDots(0, total);
+  const teeth = Array.from({ length: total }, (_, i) => {
+    const t = total === 1 ? .5 : i / (total - 1);
+    return { left: 38 + 25 * t, top: 64 + 3 * Math.sin(t * Math.PI) };
+  });
+  stage.innerHTML = `<div style="width:100%">
+      <p style="text-align:center;color:#bfe3f7;font-weight:900;margin:0 0 8px">Tap every dirty tooth until it sparkles!</p>
+      <div class="shark-wrap" id="sharkWrap">${creature("shark")}
+        ${teeth.map((t, i) => `<button type="button" class="tooth-btn" data-i="${i}" style="left:${t.left}%;top:${t.top}%" aria-label="Dirty tooth ${i + 1}"><span class="tooth-shape"></span></button>`).join("")}
+      </div>
+    </div>`;
+  feedback(`Brush ${total} teeth!`);
+  $$(".tooth-btn", stage).forEach(btn => btn.addEventListener("click", () => {
+    if (!alive || btn.classList.contains("clean")) return;
+    btn.classList.add("clean"); btn.disabled = true;
+    cleaned++; sfxPop(cleaned - 1);
+    const r = btn.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    burst(stage, r.left - sr.left + r.width / 2, r.top - sr.top + r.height / 2);
+    setDots(cleaned, total);
+    feedback(cleaned < total ? `${cleaned} sparkling teeth!` : "What a sparkly smile!");
+    if (cleaned >= total && alive){ alive = false; setTimeout(finish, 650); }
+  }));
+  onCleanup(() => { alive = false; });
+}
+
+const GAME_STARTERS = {
+  dive: startDive, count: startCount, silhouette: startSilhouette,
+  hide: startHide, feed: startFeed, memory: startMemory,
+  wash: startWash, cables: startCables, bubbles: startBubbles, teeth: startTeeth,
+};
+
+/* ============================================================
+   WIRING
+   ============================================================ */
+$("#backBtn").addEventListener("click", () => { sfxBloop(); closeGame(); });
+$("#speakBtn").addEventListener("click", () => { if (currentGame) speak(currentGame.say, "inst-" + currentGame.id); sfxPop(1); });
+$("#playAgainBtn").addEventListener("click", () => {
+  if (!currentGame) return;
+  cleanupGame(); $("#winPanel").hidden = true; feedback("");
+  setInstruction(currentGame);
+  GAME_STARTERS[currentGame.id]($("#gameStage"), { finish: finishGame });
+  $("#backBtn").focus({ preventScroll: true });
+});
+$("#nextBtn").addEventListener("click", () => {
+  if (!currentGame) return;
+  const idx = GAMES.findIndex(g => g.id === currentGame.id);
+  const next = GAMES[(idx + 1) % GAMES.length];
+  cleanupGame(); currentGame = null;
+  openGame(next.id, lastCardBtn);
+});
+$("#soundBtn").addEventListener("click", () => {
+  state.muted = !state.muted; save(); renderSoundBtn();
+  if (state.muted) stopSpeaking();
+  toast(state.muted ? "Sound off" : "Sound on");
+  if (!state.muted) sfxPop(2);
+});
+$("#stickerCountBtn").addEventListener("click", () => {
+  $("#albumSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  sfxPop(1);
+});
+$$(".age-btn").forEach(b => b.addEventListener("click", () => {
+  state.level = b.dataset.level; save(); renderHub();
+  toast(state.level === "little" ? "Little Explorers (4–5)" : "Big Explorers (6–8)");
+  sfxPop(2);
+}));
+
+// parent sheet
+const sheet = $("#parentSheet"), backdrop = $("#sheetBackdrop");
+function openSheet(){ backdrop.hidden = false; sheet.hidden = false; $("#closeSheetBtn").focus(); }
+function closeSheet(){ backdrop.hidden = true; sheet.hidden = true; $("#howBtn").focus(); }
+$("#howBtn").addEventListener("click", openSheet);
+$("#closeSheetBtn").addEventListener("click", closeSheet);
+backdrop.addEventListener("click", () => { if (!profileSheet.hidden) closeProfile(); else closeSheet(); });
+$("#resetBtn").addEventListener("click", () => {
+  state.stickers = []; state.done = {}; save(); renderHub(); closeSheet();
+  toast("Progress reset. Fresh adventure awaits!");
+});
+
+// profile sheet (?profile=<name> login, forever link, reset)
+const profileSheet = $("#profileSheet");
+let resetArmed = false;
+function updateResetBtn(){
+  const b = $("#resetProfileBtn");
+  b.textContent = resetArmed ? "Tap again to erase all my stickers" : "Reset my stickers";
+}
+function renderProfileSheet(){
+  const disp = displayName(currentProfile);
+  $("#profileSheetName").textContent = disp;
+  $("#profileSheetAvatar").textContent = disp.charAt(0) || "E";
+  $("#profileSheetCount").textContent = `${state.stickers.length} of ${SEA_FRIENDS.length} stickers found`;
+  $("#profileInput").value = "";
+  const list = $("#profileList");
+  list.innerHTML = Object.keys(profiles).sort().map(n =>
+    `<button type="button" class="profile-pill ${n === currentProfile ? "is-current" : ""}" data-profile="${n}">
+       <span class="profile-avatar small" aria-hidden="true">${displayName(n).charAt(0)}</span>${displayName(n)} · ${profiles[n].stickers.length} sticker${profiles[n].stickers.length === 1 ? "" : "s"}
+     </button>`).join("") || '<p class="profile-hint">No saved profiles yet.</p>';
+  $$(".profile-pill", list).forEach(b => b.addEventListener("click", () => switchProfile(b.dataset.profile)));
+  resetArmed = false; updateResetBtn();
+}
+function openProfile(){
+  backdrop.hidden = false; profileSheet.hidden = false;
+  renderProfileSheet();
+  $("#profileInput").focus({ preventScroll: true });
+}
+function closeProfile(){
+  profileSheet.hidden = true;
+  if (sheet.hidden) backdrop.hidden = true;
+  $("#profileBtn").focus({ preventScroll: true });
+}
+function switchProfile(name){
+  const clean = sanitizeProfileName(name);
+  if (!clean){ toast("Type a profile name first!"); $("#profileInput").focus(); return; }
+  applyProfile(clean, null);
+  try {
+    const u = new URL(location.href);
+    u.searchParams.set("profile", clean); u.searchParams.delete("s");
+    history.replaceState(null, "", u.toString());
+  } catch (e) {}
+  renderHub(); renderProfileSheet(); sfxPop(2);
+  toast(`Now playing as ${displayName(clean)}!`);
+}
+$("#profileBtn").addEventListener("click", () => { sfxBloop(); openProfile(); });
+$("#closeProfileBtn").addEventListener("click", closeProfile);
+$("#switchProfileBtn").addEventListener("click", () => switchProfile($("#profileInput").value));
+$("#profileInput").addEventListener("keydown", e => { if (e.key === "Enter") switchProfile(e.target.value); });
+$("#copyLinkBtn").addEventListener("click", async () => {
+  const url = profileShareUrl();
+  try {
+    await navigator.clipboard.writeText(url);
+    toast("Profile link copied! Open it on any device to load your stickers.");
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("Profile link copied! Open it on any device to load your stickers."); }
+    catch (e2) { toast(url); }
+    ta.remove();
+  }
+  sfxPop(2);
+});
+$("#resetProfileBtn").addEventListener("click", () => {
+  if (!resetArmed){
+    resetArmed = true; updateResetBtn();
+    toast("Tap reset again to erase this profile's stickers.");
+    return;
+  }
+  state.stickers = []; state.done = {}; save();
+  renderHub(); renderProfileSheet(); sfxGentle();
+  toast("Fresh start! Stickers reset — play again!");
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape"){
+    if (!profileSheet.hidden) closeProfile();
+    else if (!sheet.hidden) closeSheet();
+    else if (currentGame && !$("#gameScreen").hidden) closeGame();
+  }
+});
+
+// unlock audio + speech on first real tap (mobile policy)
+document.addEventListener("pointerdown", () => audioCtx(), { once: true });
+
+renderHub();
+$("#albumHint").textContent = `${state.stickers.length} of ${SEA_FRIENDS.length} stickers found`;

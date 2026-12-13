@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#063a5e">
+<meta name="description" content="A friendly mobile-web Octonauts mini-game adventure for ages 4–8. Find Irving the Giant Squid through six gentle ocean games.">
+<title>Octonauts Mini Adventure — Find Irving!</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sea-bg" aria-hidden="true">
+  <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+  <span class="bubble b4"></span><span class="bubble b5"></span><span class="bubble b6"></span>
+  <svg class="seaweed s1" viewBox="0 0 60 180"><path d="M30 180 C10 130 50 100 28 55 C15 28 34 12 30 0" fill="none" stroke="#0e9f8a" stroke-width="11" stroke-linecap="round"/></svg>
+  <svg class="seaweed s2" viewBox="0 0 60 180"><path d="M30 180 C50 135 12 105 32 60 C45 32 24 14 30 0" fill="none" stroke="#12b981" stroke-width="9" stroke-linecap="round"/></svg>
+</div>
+
+<!-- ============ HUB SCREEN ============ -->
+<main id="hubScreen" class="screen">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge" id="brandBadge" aria-hidden="true"></span>
+      <div>
+        <p class="brand-kicker">OCTOPOD • Ages 4–8</p>
+        <h1>Octonauts <span>Mini Adventure</span></h1>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="profileBtn" class="chip-btn profile-chip" type="button" aria-label="Profile">
+        <span id="profileAvatar" class="profile-avatar" aria-hidden="true">E</span>
+        <span id="profileName">Explorer</span>
+      </button>
+      <button id="stickerCountBtn" class="chip-btn" type="button" aria-label="Open sticker album">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="currentColor"/></svg>
+        <span id="stickerCount">0</span>
+      </button>
+      <button id="soundBtn" class="chip-btn icon-only" type="button" aria-label="Sound on" aria-pressed="true"></button>
+    </div>
+  </header>
+
+  <section class="mission-card" aria-labelledby="missionTitle">
+    <div class="mission-copy">
+      <p class="eyebrow">Today's mission</p>
+      <h2 id="missionTitle">Find Irving the Giant Squid!</h2>
+      <p>Sail through the ocean, play the crew's games, collect sea-friend stickers — and help Irving feel at home.</p>
+      <div class="mission-track" id="missionTrack" aria-label="Mission progress"></div>
+      <p class="mission-status" id="missionStatus" role="status">Play any game to begin.</p>
+    </div>
+    <div class="mission-art" id="missionArt" aria-hidden="true"></div>
+  </section>
+
+  <section class="controls-row" aria-label="Game settings">
+    <div class="age-switch" role="group" aria-label="Choose age level">
+      <button type="button" data-level="little" class="age-btn is-active" aria-pressed="true"><span>Ages 4–5</span><small>Little Explorers</small></button>
+      <button type="button" data-level="big" class="age-btn" aria-pressed="false"><span>Ages 6–8</span><small>Big Explorers</small></button>
+    </div>
+    <button id="howBtn" class="how-btn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9.5 9.2A2.6 2.6 0 1 1 12 14v1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.5" fill="currentColor"/></svg>
+      For grown-ups
+    </button>
+  </section>
+
+  <section aria-labelledby="gamesTitle">
+    <div class="section-head"><h2 id="gamesTitle">Choose an adventure</h2><p>Tap a card to play</p></div>
+    <div id="gameGrid" class="game-grid"></div>
+  </section>
+
+  <section id="albumSection" class="album" aria-labelledby="albumTitle">
+    <div class="section-head"><h2 id="albumTitle">My sticker album</h2><p id="albumHint">Win games to discover new sea friends</p></div>
+    <div id="albumGrid" class="album-grid"></div>
+  </section>
+
+  <section class="crew-strip" aria-label="Meet the crew">
+    <div class="section-head"><h2>Meet the crew</h2><p>Tap a friend to hear their job</p></div>
+    <div id="crewRow" class="crew-row"></div>
+    <p id="crewFact" class="crew-fact" role="status">Tap a crew member!</p>
+  </section>
+
+  <footer class="foot">
+    <p>A fan-made, mobile-web prototype inspired by Octonauts-style mini-games. Not affiliated with the BBC or Tap Tap Tales. No ads, no logins, no purchases — everything saves only on this device.</p>
+  </footer>
+</main>
+
+<!-- ============ GAME SCREEN (screen stack top) ============ -->
+<section id="gameScreen" class="screen game-screen" hidden aria-labelledby="gameTitle">
+  <header class="game-topbar">
+    <button id="backBtn" class="round-btn" type="button" aria-label="Back to adventures">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="game-title-wrap">
+      <p id="gameSkill" class="eyebrow"></p>
+      <h2 id="gameTitle">Game</h2>
+    </div>
+    <button id="speakBtn" class="round-btn" type="button" aria-label="Hear the instructions">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <div class="instruction-card">
+    <span id="instructionAvatar" class="instruction-avatar" aria-hidden="true"></span>
+    <p id="instructionText" role="status">Get ready…</p>
+    <div id="progressDots" class="progress-dots" aria-hidden="true"></div>
+  </div>
+
+  <div id="gameStage" class="game-stage"></div>
+
+  <div id="gameFeedback" class="game-feedback" role="status" aria-live="polite"></div>
+
+  <div id="winPanel" class="win-panel" hidden>
+    <div class="win-sticker" id="winSticker" aria-hidden="true"></div>
+    <div>
+      <h3 id="winTitle">Great job!</h3>
+      <p id="winText">You earned a sticker.</p>
+    </div>
+    <div class="win-actions">
+      <button id="playAgainBtn" class="big-btn primary" type="button">Play again</button>
+      <button id="nextBtn" class="big-btn secondary" type="button">Next adventure</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GROWN-UPS SHEET ============ -->
+<div id="sheetBackdrop" class="backdrop" hidden></div>
+<section id="parentSheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="parentTitle" tabindex="-1">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <h2 id="parentTitle">For grown-ups</h2>
+  <ul class="parent-list">
+    <li><strong>Built for the web:</strong> works in a phone or tablet browser — no install, no ads, no accounts.</li>
+    <li><strong>For ages 4–8:</strong> huge tap targets (64px+), pictures before words, no timers, no losing.</li>
+    <li><strong>Two levels:</strong> Ages 4–5 uses fewer choices and shorter rounds; Ages 6–8 adds bigger numbers and longer memory strings.</li>
+    <li><strong>Sound:</strong> gentle synthesized pops and chimes. Use the speaker button to mute everything.</li>
+    <li><strong>Profiles &amp; saving:</strong> tap the profile chip (top right) — e.g. <em>?profile=kshraiyash</em> — to play under a name. Stickers save forever under that profile on this device, and <em>Copy my profile link</em> makes a link that carries the score to any device. Reset any time from the profile sheet. <button id="resetBtn" class="link-btn" type="button">Reset current profile</button></li>
+    <li><strong>Tip:</strong> tap the speaker in any game to hear instructions read aloud — helpful before reading age.</li>
+  </ul>
+  <button id="closeSheetBtn" class="big-btn primary full" type="button">Got it</button>
+</section>
+
+<!-- ============ PROFILE SHEET ============ -->
+<section id="profileSheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="profileTitle" tabindex="-1">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <div class="profile-head">
+    <span id="profileSheetAvatar" class="profile-avatar big" aria-hidden="true">E</span>
+    <div>
+      <h2 id="profileTitle">My profile</h2>
+      <p class="profile-sub">Playing as <strong id="profileSheetName">Explorer</strong> · <span id="profileSheetCount">0 stickers</span></p>
+    </div>
+  </div>
+  <label class="profile-label" for="profileInput">Switch explorer</label>
+  <div class="profile-switch-row">
+    <input id="profileInput" class="profile-input" type="text" maxlength="24" placeholder="Name, e.g. Avyan" autocomplete="off" enterkeyhint="go">
+    <button id="switchProfileBtn" class="big-btn primary" type="button">Switch</button>
+  </div>
+  <div id="profileList" class="profile-list" aria-label="Saved profiles on this device"></div>
+  <p class="profile-hint">Your stickers are saved forever under this name on this device. Tap <strong>Copy my profile link</strong> to carry your score anywhere — opening that link on any phone or tablet loads your stickers there.</p>
+  <button id="copyLinkBtn" class="big-btn secondary full" type="button">Copy my profile link</button>
+  <button id="resetProfileBtn" class="big-btn danger full" type="button">Reset my stickers</button>
+  <button id="closeProfileBtn" class="big-btn primary full" type="button">Done</button>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

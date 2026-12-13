@@ -1,0 +1,13 @@
+{
+  "name": "Octonauts Mini Adventure",
+  "short_name": "Octo Mini",
+  "description": "A gentle mobile-web mini-game adventure for ages 4-8. Find Irving the Giant Squid!",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#063a5e",
+  "theme_color": "#063a5e",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
