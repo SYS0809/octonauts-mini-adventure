@@ -50,6 +50,6 @@ Open `http://localhost:8765` in a browser. Google Fonts are loaded when availabl
 - `styles.css` — responsive styles
 - `app.js` — games, illustrations, audio, and saved progress
 - `audio/` — spoken instructions and rewards
-- `tools/` — utilities for generating voice clips and a single-file version
+- `tools/` — utilities for generating voice clips, building a single-file version, and running integrity checks (`python3 tools/check_repo.py`)
 
 Voice clips can be regenerated using `tools/make_voice.py`; the script requires `edge-tts`, `ffmpeg`, and `ffprobe`.

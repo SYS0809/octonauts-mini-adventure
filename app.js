@@ -362,23 +362,23 @@ const GAMES = [
   { id: "bubbles",    title: "Turtle Bubble Rings", skill: "Spotting & tapping", host: "inkling", hostName: "Professor Inkling",
     sticker: "turtle", time: "3 min", thumb: "thumb-bubbles",
     say: "Pop the bubbles with the starfish inside. Turtle is watching!" },
-  { id: "teeth",      level: 10, title: "Shark Smile Check",   skill: "Careful looking", host: "peso", hostName: "Peso",
+  { id: "teeth",      title: "Shark Smile Check",   skill: "Careful looking", host: "peso", hostName: "Peso",
     sticker: "shark", time: "3 min", thumb: "thumb-teeth",
     say: "Tap each dirty tooth to make the friendly shark smile sparkly!" },
   // --- levels 11-15: five more gentle ocean adventures ---
-  { id: "treasure",   level: 11, title: "Treasure Chest Sort", skill: "Color matching", host: "kwazii", hostName: "Kwazii",
+  { id: "treasure",   title: "Treasure Chest Sort", skill: "Color matching", host: "kwazii", hostName: "Kwazii",
     sticker: "narwhal", time: "2 min", thumb: "thumb-treasure",
     say: "Ahoy! Tap the chest that matches each shiny treasure!" },
-  { id: "sizes",      level: 12, title: "Line Them Up!",       skill: "Small to big", host: "barnacles", hostName: "Captain Barnacles",
+  { id: "sizes",      title: "Line Them Up!",       skill: "Small to big", host: "barnacles", hostName: "Captain Barnacles",
     sticker: "clownfish", time: "2 min", thumb: "thumb-sizes",
     say: "Help Captain Barnacles! Tap the sea friends from smallest to biggest." },
-  { id: "photo",      level: 13, title: "Snap the Sea Friend!",skill: "Camera timing", host: "dashi", hostName: "Dashi",
+  { id: "photo",      title: "Snap the Sea Friend!",skill: "Camera timing", host: "dashi", hostName: "Dashi",
     sticker: "dolphin", time: "2 min", thumb: "thumb-photo",
     say: "Wait until the right sea friend swims into the camera frame, then tap Snap!" },
-  { id: "oddone",     level: 14, title: "Spot the Different One!", skill: "Careful looking", host: "inkling", hostName: "Professor Inkling",
+  { id: "oddone",     title: "Spot the Different One!", skill: "Careful looking", host: "inkling", hostName: "Professor Inkling",
     sticker: "manta", time: "2 min", thumb: "thumb-oddone",
     say: "Look closely at the sea friends! Tap the one that is different." },
-  { id: "catch",      level: 15, title: "Catch the Pearls!",   skill: "Drag & catch", host: "tweak", hostName: "Tweak",
+  { id: "catch",      title: "Catch the Pearls!",   skill: "Drag & catch", host: "tweak", hostName: "Tweak",
     sticker: "otter", time: "2 min", thumb: "thumb-catch",
     say: "Drag the basket left and right to catch the falling ocean pearls!" },
 ];
@@ -485,7 +485,7 @@ function renderProfileChip(){
 let actx = null;
 function audioCtx(){
   if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); }
-  if (actx && actx.state === "suspended") actx.resume();
+  if (actx && actx.state !== "running") actx.resume().catch(() => {});
   return actx;
 }
 function tone(freq, dur = .18, type = "sine", vol = .16, delay = 0){
@@ -599,6 +599,7 @@ function speak(text, clipKey){
   if (played && played.catch) played.catch(() => synthSpeak(text));
 }
 function stopSpeaking(){
+  voiceEl.onerror = null;
   try { voiceEl.pause(); voiceEl.currentTime = 0; } catch (e) {}
   try { speechSynthesis.cancel(); } catch (e) {}
 }
@@ -756,7 +757,15 @@ function renderSoundBtn(){
 /* ============================================================
    SCREEN STACK (game-ui-ux): hub ⇄ game, focus first control
    ============================================================ */
-let currentGame = null, currentCleanup = null, lastCardBtn = null;
+let currentGame = null, currentCleanup = null, lastCardBtn = null, activeTimers = [];
+function gameTimeout(fn, ms){
+  const id = setTimeout(() => {
+    activeTimers = activeTimers.filter(t => t !== id);
+    fn();
+  }, ms);
+  activeTimers.push(id);
+  return id;
+}
 function setInstruction(game){
   $("#instructionText").textContent = game.say;
   $("#instructionAvatar").innerHTML = crewArt(game.host);
@@ -788,6 +797,8 @@ function closeGame(){
   if (lastCardBtn) lastCardBtn.focus({ preventScroll: true });
 }
 function cleanupGame(){
+  activeTimers.forEach(clearTimeout);
+  activeTimers = [];
   if (currentCleanup){ try { currentCleanup(); } catch (e) {} currentCleanup = null; }
   const stage = $("#gameStage");
   stage.innerHTML = "";
@@ -797,10 +808,8 @@ function onCleanup(fn){ currentCleanup = fn; }
 
 function finishGame(){
   const g = currentGame; if (!g) return;
-  // First win -> primary sticker. Replay win -> bonus sticker (sticker2),
-  // so every album sticker is winnable: 6 primary + 4 replay bonuses = 10.
-  let awarded = g.sticker;
-  if (state.stickers.includes(awarded) && g.sticker2 && !state.stickers.includes(g.sticker2)) awarded = g.sticker2;
+  // First win awards the level's sea-friend sticker; replays celebrate it again.
+  const awarded = g.sticker;
   const isNew = !state.stickers.includes(awarded);
   if (isNew) state.stickers.push(awarded);
   state.done[g.id] = true; save();
@@ -818,10 +827,8 @@ function finishGame(){
   speak(`Great job! You earned the ${friend.name} sticker!`, "sticker-" + awarded);
   const stage = $("#gameStage"), r = stage.getBoundingClientRect();
   burst(stage, r.width / 2, r.height / 2.4);
-  renderHubProgressOnly();
   $("#playAgainBtn").focus({ preventScroll: true });
 }
-function renderHubProgressOnly(){ /* hub re-renders when closed; keep sticker chip fresh underneath */ }
 
 /* ============================================================
    MINI-GAMES — each starter(stage, {finish})
@@ -894,7 +901,7 @@ function startDive(stage, { finish }){
         burst(field, sx, sy);
         setDots(collected, starsNeeded);
         feedback(collected < starsNeeded ? `Star ${collected} of ${starsNeeded}!` : "All the stars!");
-        if (collected >= starsNeeded){ alive = false; cancelAnimationFrame(raf); setTimeout(finish, 650); }
+        if (collected >= starsNeeded){ alive = false; cancelAnimationFrame(raf); gameTimeout(finish, 650); }
       }
     });
     void r;
@@ -937,18 +944,21 @@ function startDive(stage, { finish }){
 function startCount(stage, { finish }){
   const rounds = TUNING.countRounds[level()];
   const [lo, hi] = TUNING.countRange[level()];
-  let round = 0, counted = 0, target = 0, busy = false;
+  let round = 0, counted = 0, target = 0, busy = false, alive = true;
   setDots(0, rounds);
 
   function newRound(){
+    if (!alive) return;
     busy = false; counted = 0;
     target = randInt(lo, hi);
     const items = Array.from({ length: target }, (_, i) => i)
       .map(() => `<button type="button" class="cookie-item" style="animation-delay:${randInt(0, 8) * 60}ms" aria-label="Fish cookie">${creature("fishcookie")}</button>`).join("");
-    const opts = shuffle([...new Set([target,
+    const optsSet = new Set([target,
       Math.max(1, target - pick([1, 2, 3])),
-      Math.min(hi + 2, target + pick([1, 2, 3]))])].filter((v, i, a) => a.indexOf(v) === i));
-    while (opts.length < 3) opts.push(target + opts.length + 1);
+      Math.min(hi + 2, target + pick([1, 2, 3]))]);
+    let nextExtra = target + 1;
+    while (optsSet.size < 3) optsSet.add(nextExtra++);
+    const opts = shuffle([...optsSet]);
 
     stage.innerHTML = `
       <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
@@ -961,7 +971,7 @@ function startCount(stage, { finish }){
     feedback(round === 0 ? "Count slowly… tap each cookie!" : `Round ${round + 1} of ${rounds} — count them!`);
 
     $$("#cookieTray .cookie-item").forEach(btn => btn.addEventListener("click", () => {
-      if (busy || btn.classList.contains("counted")) return;
+      if (!alive || busy || btn.classList.contains("counted")) return;
       btn.classList.add("counted");
       counted++; sfxPop(counted - 1);
       $("#countBadge").textContent = counted;
@@ -970,7 +980,7 @@ function startCount(stage, { finish }){
     }));
 
     $$(".choice-btn", stage).forEach(btn => btn.addEventListener("click", () => {
-      if (busy) return;
+      if (!alive || busy) return;
       const n = Number(btn.dataset.n);
       if (n === target){
         busy = true; btn.classList.add("correct"); sfxGood();
@@ -980,7 +990,7 @@ function startCount(stage, { finish }){
         feedback(`Yes! There are ${target} cookies!`);
         speak(`Yes! ${target} fish cookies!`, "num-" + target);
         round++; setDots(round, rounds);
-        setTimeout(() => { if (round >= rounds) finish(); else newRound(); }, 1300);
+        gameTimeout(() => { if (!alive) return; if (round >= rounds) finish(); else newRound(); }, 1300);
       } else {
         btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
         sfxGentle();
@@ -989,7 +999,7 @@ function startCount(stage, { finish }){
     }));
   }
   newRound();
-  onCleanup(() => {});
+  onCleanup(() => { alive = false; });
 }
 
 /* ---- 3. Who's Hiding? Silhouette matcher ---- */
@@ -998,10 +1008,11 @@ function startSilhouette(stage, { finish }){
   const nChoices = TUNING.silhouetteChoices[level()];
   // only creatures whose outline alone is recognisable (distinctive silhouettes)
   const pool = SEA_FRIENDS.filter(f => ["whale", "crab", "jellyfish", "seahorse", "shark", "octopus", "narwhal", "dolphin", "manta"].includes(f.id));
-  let round = 0, busy = false;
+  let round = 0, busy = false, alive = true;
   setDots(0, rounds);
 
   function newRound(){
+    if (!alive) return;
     busy = false;
     const target = pick(pool);
     const choices = shuffle([target, ...shuffle(pool.filter(f => f.id !== target.id)).slice(0, nChoices - 1)]);
@@ -1016,7 +1027,7 @@ function startSilhouette(stage, { finish }){
     const box = $("#siloBox"); box.setAttribute("aria-label", "A mystery sea friend in shadow");
 
     $$(".choice-btn", stage).forEach(btn => btn.addEventListener("click", () => {
-      if (busy) return;
+      if (!alive || busy) return;
       if (btn.dataset.id === target.id){
         busy = true; btn.classList.add("correct"); sfxGood();
         box.innerHTML = creature(target.id);
@@ -1024,7 +1035,7 @@ function startSilhouette(stage, { finish }){
         feedback(`${target.name}! ${target.fact}`);
         speak(`${target.name}! ${target.fact}`, "friend-" + target.id);
         round++; setDots(round, rounds);
-        setTimeout(() => { if (round >= rounds) finish(); else newRound(); }, 2100);
+        gameTimeout(() => { if (!alive) return; if (round >= rounds) finish(); else newRound(); }, 2100);
       } else {
         btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
         sfxGentle(); feedback("Good try! Look at the shape again.");
@@ -1032,17 +1043,18 @@ function startSilhouette(stage, { finish }){
     }));
   }
   newRound();
-  onCleanup(() => {});
+  onCleanup(() => { alive = false; });
 }
 
 /* ---- 4. Find Irving! Hide & seek ---- */
 function startHide(stage, { finish }){
   const rounds = TUNING.hideRounds[level()];
   const decoys = ["seaweed", "rock", "shell", "starfish", "turtle", "crab"];
-  let round = 0;
+  let round = 0, alive = true;
   setDots(0, rounds);
 
   function newRound(){
+    if (!alive) return;
     const hiddenAt = randInt(0, 5);
     const spots = decoys.map((d, i) => i === hiddenAt ? null : d);
     stage.innerHTML = `<div class="hide-grid" role="group" aria-label="Hiding spots">
@@ -1054,7 +1066,7 @@ function startHide(stage, { finish }){
     feedback(`Irving is hiding somewhere! (${round + 1} of ${rounds})`);
 
     $$(".hide-spot", stage).forEach(btn => btn.addEventListener("click", () => {
-      if (btn.disabled) return;
+      if (!alive || btn.disabled) return;
       const i = Number(btn.dataset.i);
       if (i === hiddenAt){
         btn.disabled = true; btn.classList.add("found");
@@ -1064,7 +1076,7 @@ function startHide(stage, { finish }){
         feedback("Found you, Irving!");
         speak("Found you, Irving!", "found");
         round++; setDots(round, rounds);
-        setTimeout(() => { if (round >= rounds) finish(); else newRound(); }, 1500);
+        gameTimeout(() => { if (!alive) return; if (round >= rounds) finish(); else newRound(); }, 1500);
       } else {
         btn.disabled = true; btn.style.opacity = ".45";
         sfxBloop();
@@ -1074,7 +1086,7 @@ function startHide(stage, { finish }){
     }));
   }
   newRound();
-  onCleanup(() => {});
+  onCleanup(() => { alive = false; });
 }
 
 /* ---- 5. Feed Irving (timing with a huge, forgiving window) ---- */
@@ -1130,7 +1142,7 @@ function startFeed(stage, { finish }){
         fed++; sfxPop(fed); setDots(fed, needed);
         burst(stage, mx + 28, my + 28);
         feedback(fed < needed ? `Yum! ${fed} of ${needed} cookies.` : "Irving is full and happy!");
-        if (fed >= needed){ alive = false; clearTimeout(timer); setTimeout(finish, 700); }
+        if (fed >= needed){ alive = false; clearTimeout(timer); gameTimeout(finish, 700); }
       } else {
         sfxGentle();
         feedback("Oops — wait until Irving opens wide!");
@@ -1227,11 +1239,10 @@ function startWash(stage, { finish }){
   feedback(`Wash ${total} ink spots!`);
 
   function pointerPos(e){
-    const r = stage.getBoundingClientRect();
+    const r = field.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   }
   function scrubAt(e){
-    const r = stage.getBoundingClientRect();
     const px = e.clientX, py = e.clientY;
     sponge.hidden = false;
     const pos = pointerPos(e);
@@ -1253,17 +1264,18 @@ function startWash(stage, { finish }){
           s.el.remove(); s.el = null;
           cleaned++; sfxPop(cleaned - 1); setDots(cleaned, total);
           feedback(cleaned < total ? `${cleaned} of ${total} spots washed!` : "The Gup-A is sparkling clean!");
-          if (cleaned >= total && alive){ alive = false; setTimeout(finish, 650); }
+          if (cleaned >= total && alive){ alive = false; gameTimeout(finish, 650); }
         }
       }
     });
-    void r;
   }
   field.style.touchAction = "none";
   field.addEventListener("pointerdown", e => { scrubbing = true; try { field.setPointerCapture(e.pointerId); } catch (err) {} scrubAt(e); });
-  field.addEventListener("pointermove", e => { if (scrubbing) scrubAt(e); else { sponge.hidden = false; const pos = pointerPos(e); sponge.style.left = pos.x + "px"; sponge.style.top = pos.y + "px"; } });
-  field.addEventListener("pointerup", () => { scrubbing = false; });
-  field.addEventListener("pointercancel", () => { scrubbing = false; });
+  field.addEventListener("pointermove", e => { if (scrubbing) scrubAt(e); else if (e.pointerType === "mouse") { sponge.hidden = false; const pos = pointerPos(e); sponge.style.left = pos.x + "px"; sponge.style.top = pos.y + "px"; } });
+  const endScrub = e => { scrubbing = false; if (e.pointerType !== "mouse") sponge.hidden = true; };
+  field.addEventListener("pointerup", endScrub);
+  field.addEventListener("pointercancel", endScrub);
+  field.addEventListener("pointerleave", () => { if (!scrubbing) sponge.hidden = true; });
   onCleanup(() => { alive = false; });
 }
 
@@ -1272,7 +1284,7 @@ function startCables(stage, { finish }){
   const pairsPerRound = TUNING.cablePairs[level()];
   const rounds = TUNING.cableRounds[level()];
   const total = pairsPerRound * rounds;
-  let doneCount = 0, round = 0, selected = null;
+  let doneCount = 0, round = 0, selected = null, alive = true;
   setDots(0, total);
   const SHAPES = [
     { id: "circle",   color: "#ef4444" }, { id: "star", color: "#f59e0b" },
@@ -1288,6 +1300,7 @@ function startCables(stage, { finish }){
   })[id];
 
   function newRound(){
+    if (!alive) return;
     selected = null;
     const chosen = shuffle([...SHAPES]).slice(0, pairsPerRound);
     const sockets = shuffle([...chosen]);
@@ -1305,14 +1318,14 @@ function startCables(stage, { finish }){
     feedback(round === 0 ? "Tap a colorful plug first!" : `Round ${round + 1} — keep matching!`);
 
     $$(".plug-btn", stage).forEach(btn => btn.addEventListener("click", () => {
-      if (btn.classList.contains("connected")) return;
+      if (!alive || btn.classList.contains("connected")) return;
       selected = btn;
       $$(".plug-btn", stage).forEach(b => b.classList.toggle("selected", b === btn));
       sfxPop(randInt(0, 4));
       feedback("Now find the matching socket!");
     }));
     $$(".socket-btn", stage).forEach(btn => btn.addEventListener("click", () => {
-      if (btn.classList.contains("connected")) return;
+      if (!alive || btn.classList.contains("connected")) return;
       if (!selected){ sfxGentle(); feedback("Tap a plug first, then its socket!"); return; }
       if (btn.dataset.shape === selected.dataset.shape){
         btn.classList.add("connected"); selected.classList.add("connected");
@@ -1325,7 +1338,7 @@ function startCables(stage, { finish }){
         void plug;
         if ($$(".socket-btn:not(.connected)", stage).length === 0){
           round++; sfxGood();
-          setTimeout(() => { if (round >= rounds) finish(); else newRound(); }, 1100);
+          gameTimeout(() => { if (!alive) return; if (round >= rounds) finish(); else newRound(); }, 1100);
         }
       } else {
         btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
@@ -1335,7 +1348,7 @@ function startCables(stage, { finish }){
     }));
   }
   newRound();
-  onCleanup(() => {});
+  onCleanup(() => { alive = false; });
 }
 
 /* ---- 9. Turtle Bubble Rings (pop the star bubbles) ---- */
@@ -1371,7 +1384,7 @@ function startBubbles(stage, { finish }){
         removeBubble(b);
         popped++; sfxPop(popped - 1); setDots(popped, need);
         feedback(popped < need ? `${popped} of ${need} star bubbles!` : "Turtle is so happy!");
-        if (popped >= need){ alive = false; cancelAnimationFrame(raf); clearInterval(spawnTimer); setTimeout(finish, 700); }
+        if (popped >= need){ alive = false; cancelAnimationFrame(raf); clearInterval(spawnTimer); gameTimeout(finish, 700); }
       } else {
         el.animate?.([{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(0)" }], { duration: 300 });
         sfxGentle();
@@ -1410,7 +1423,7 @@ function startTeeth(stage, { finish }){
   setDots(0, total);
   const teeth = Array.from({ length: total }, (_, i) => {
     const t = total === 1 ? .5 : i / (total - 1);
-    return { left: 38 + 25 * t, top: 64 + 3 * Math.sin(t * Math.PI) };
+    return { left: 36 + 29 * t, top: 64 + 3 * Math.sin(t * Math.PI) };
   });
   stage.innerHTML = `<div style="width:100%">
       <p style="text-align:center;color:#bfe3f7;font-weight:900;margin:0 0 8px">Tap every dirty tooth until it sparkles!</p>
@@ -1427,7 +1440,7 @@ function startTeeth(stage, { finish }){
     burst(stage, r.left - sr.left + r.width / 2, r.top - sr.top + r.height / 2);
     setDots(cleaned, total);
     feedback(cleaned < total ? `${cleaned} sparkling teeth!` : "What a sparkly smile!");
-    if (cleaned >= total && alive){ alive = false; setTimeout(finish, 650); }
+    if (cleaned >= total && alive){ alive = false; gameTimeout(finish, 650); }
   }));
   onCleanup(() => { alive = false; });
 }
@@ -1834,7 +1847,7 @@ $("#backBtn").addEventListener("click", () => { sfxBloop(); closeGame(); });
 $("#speakBtn").addEventListener("click", () => { if (currentGame) speak(currentGame.say, "inst-" + currentGame.id); sfxPop(1); });
 $("#playAgainBtn").addEventListener("click", () => {
   if (!currentGame) return;
-  cleanupGame(); $("#winPanel").hidden = true; feedback("");
+  cleanupGame(); stopSpeaking(); $("#winPanel").hidden = true; feedback("");
   setInstruction(currentGame);
   GAME_STARTERS[currentGame.id]($("#gameStage"), { finish: finishGame });
   $("#backBtn").focus({ preventScroll: true });
@@ -1872,25 +1885,53 @@ $$(".age-btn").forEach(b => b.addEventListener("click", () => {
   sfxPop(2);
 }));
 
+function bindTwoTapReset({ btn, defaultLabel, armedLabel, armToast, onConfirmed }){
+  let armed = false;
+  const disarm = () => { armed = false; btn.textContent = defaultLabel; };
+  btn.addEventListener("click", () => {
+    if (!armed){
+      armed = true; btn.textContent = armedLabel;
+      toast(armToast);
+      return;
+    }
+    disarm();
+    state.stickers = []; state.done = {}; save();
+    renderHub(); sfxGentle();
+    onConfirmed();
+  });
+  return disarm;
+}
+
 // parent sheet
 const sheet = $("#parentSheet"), backdrop = $("#sheetBackdrop");
-function openSheet(){ backdrop.hidden = false; sheet.hidden = false; $("#closeSheetBtn").focus(); }
-function closeSheet(){ backdrop.hidden = true; sheet.hidden = true; $("#howBtn").focus(); }
+const disarmSheetReset = bindTwoTapReset({
+  btn: $("#resetBtn"),
+  defaultLabel: "Reset current profile",
+  armedLabel: "Tap again to erase all stickers",
+  armToast: "Tap again to erase this profile's stickers.",
+  onConfirmed: () => { closeSheet(); toast("Progress reset. Fresh adventure awaits!"); },
+});
+function openSheet(){
+  disarmSheetReset();
+  backdrop.hidden = false; sheet.hidden = false; $("#closeSheetBtn").focus();
+}
+function closeSheet(){
+  disarmSheetReset();
+  backdrop.hidden = true; sheet.hidden = true; $("#howBtn").focus();
+}
 $("#howBtn").addEventListener("click", openSheet);
 $("#closeSheetBtn").addEventListener("click", closeSheet);
 backdrop.addEventListener("click", () => { if (!profileSheet.hidden) closeProfile(); else closeSheet(); });
-$("#resetBtn").addEventListener("click", () => {
-  state.stickers = []; state.done = {}; save(); renderHub(); closeSheet();
-  toast("Progress reset. Fresh adventure awaits!");
-});
 
 // profile sheet (?profile=<name> login, forever link, reset)
 const profileSheet = $("#profileSheet");
-let resetArmed = false;
-function updateResetBtn(){
-  const b = $("#resetProfileBtn");
-  b.textContent = resetArmed ? "Tap again to erase all my stickers" : "Reset my stickers";
-}
+const disarmProfileReset = bindTwoTapReset({
+  btn: $("#resetProfileBtn"),
+  defaultLabel: "Reset my stickers",
+  armedLabel: "Tap again to erase all my stickers",
+  armToast: "Tap reset again to erase this profile's stickers.",
+  onConfirmed: () => { renderProfileSheet(); toast("Fresh start! Stickers reset — play again!"); },
+});
 function renderProfileSheet(){
   const disp = displayName(currentProfile);
   $("#profileSheetName").textContent = disp;
@@ -1903,7 +1944,7 @@ function renderProfileSheet(){
        <span class="profile-avatar small" aria-hidden="true">${displayName(n).charAt(0)}</span>${displayName(n)} · ${profiles[n].stickers.length} sticker${profiles[n].stickers.length === 1 ? "" : "s"}
      </button>`).join("") || '<p class="profile-hint">No saved profiles yet.</p>';
   $$(".profile-pill", list).forEach(b => b.addEventListener("click", () => switchProfile(b.dataset.profile)));
-  resetArmed = false; updateResetBtn();
+  disarmProfileReset();
 }
 function openProfile(){
   backdrop.hidden = false; profileSheet.hidden = false;
@@ -1938,23 +1979,13 @@ $("#copyLinkBtn").addEventListener("click", async () => {
     toast("Profile link copied! Open it on any device to load your stickers.");
   } catch (e) {
     const ta = document.createElement("textarea");
-    ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select();
+    ta.value = url; ta.readOnly = true; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, url.length);
     try { document.execCommand("copy"); toast("Profile link copied! Open it on any device to load your stickers."); }
     catch (e2) { toast(url); }
     ta.remove();
   }
   sfxPop(2);
-});
-$("#resetProfileBtn").addEventListener("click", () => {
-  if (!resetArmed){
-    resetArmed = true; updateResetBtn();
-    toast("Tap reset again to erase this profile's stickers.");
-    return;
-  }
-  state.stickers = []; state.done = {}; save();
-  renderHub(); renderProfileSheet(); sfxGentle();
-  toast("Fresh start! Stickers reset — play again!");
 });
 
 document.addEventListener("keydown", e => {
@@ -1965,8 +1996,8 @@ document.addEventListener("keydown", e => {
   }
 });
 
-// unlock audio + speech on first real tap (mobile policy)
-document.addEventListener("pointerdown", () => audioCtx(), { once: true });
+// unlock audio + resume after iOS Safari backgrounding/interruption
+document.addEventListener("pointerdown", () => audioCtx(), { passive: true });
 
 renderHub();
 $("#albumHint").textContent = `${state.stickers.length} of ${SEA_FRIENDS.length} stickers found`;
