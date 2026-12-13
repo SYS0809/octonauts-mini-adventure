@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#063a5e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Octo Mini">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="A friendly mobile-web Octonauts mini-game adventure for ages 4–8. Play 15 gentle ocean levels and collect all 15 sea-friend stickers.">
+<meta name="description" content="A friendly mobile-web Octonauts mini-game adventure for ages 4–8. Play 25 gentle ocean levels and collect 15 sea-friend stickers.">
 <title>Octonauts Mini Adventure — Find Irving!</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -52,12 +52,30 @@
   </header>
 
   <section class="mission-card" aria-labelledby="missionTitle">
+    <div class="mission-scene" aria-hidden="true">
+      <span class="scene-label">OCEAN ADVENTURE</span>
+      <svg class="scene-landscape" viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice">
+        <path d="M0 0h600v180H0z" fill="#35bde6"/>
+        <path d="M70 0h70l90 180h-42zM285 0h52l30 180h-36zM500 0h55L454 180h-40z" fill="#fff" opacity=".1"/>
+        <circle cx="62" cy="38" r="5" fill="#d5f7ff" opacity=".8"/><circle cx="82" cy="23" r="3" fill="#d5f7ff" opacity=".8"/><circle cx="510" cy="48" r="7" fill="none" stroke="#d5f7ff" stroke-width="3" opacity=".75"/>
+        <path d="M0 144c105-36 160 25 270-1s218-30 330 2v35H0z" fill="#087aa7" opacity=".55"/>
+        <path d="M0 161c94-26 141 14 243 1s230-18 357 0v18H0z" fill="#07577f" opacity=".65"/>
+        <g transform="translate(54 70) rotate(-7 100 45)" stroke="#06435e" stroke-width="5" stroke-linejoin="round">
+          <path d="M50 30 65 8h52l12 22" fill="#ffbd36"/><path d="M83 9V0h18v9" fill="#ffda60"/>
+          <path d="M16 51c0-22 28-36 78-36h49c27 0 47 15 47 36s-22 37-52 37H73C41 88 16 73 16 51z" fill="#ffd451"/>
+          <circle cx="80" cy="51" r="22" fill="#d5f7ff"/><circle cx="80" cy="51" r="15" fill="#77d5ed" stroke="none"/>
+          <circle cx="137" cy="51" r="15" fill="#d5f7ff"/><path d="M189 43l22-14v43l-22-13" fill="#ffac3a"/>
+        </g>
+        <g fill="#ffdf76" opacity=".95"><path d="m403 53 5 10 11 2-8 7 2 11-10-5-10 5 2-11-8-7 11-2z"/><path d="m465 100 3 6 7 1-5 5 1 6-6-3-6 3 1-6-5-5 7-1z"/></g>
+      </svg>
+      <div class="mission-art" id="missionArt"></div>
+    </div>
     <div class="mission-copy">
       <p class="eyebrow">Today's mission</p>
       <h2 id="missionTitle">Find Irving the Giant Squid!</h2>
-      <p>Sail through 15 ocean levels with the crew, collect all 15 sea-friend stickers — and help Irving feel at home.</p>
+      <p>Explore the ocean, meet sea friends and help Irving find his way home!</p>
       <div class="mission-track" id="missionTrack" aria-label="Mission progress"></div>
-      <p class="mission-status" id="missionStatus" role="status">15 ocean levels await — start at Level 1 or tap any game!</p>
+      <p class="mission-status" id="missionStatus" role="status">25 ocean adventures await — pick a game and dive in!</p>
       <div class="mission-actions">
         <button id="missionNextBtn" class="big-btn primary mission-next-btn" type="button">Play Level 1</button>
         <button id="openBuddyBtn" class="big-btn secondary mission-next-btn buddy-launch-btn" type="button">
@@ -66,7 +84,6 @@
         </button>
       </div>
     </div>
-    <div class="mission-art" id="missionArt" aria-hidden="true"></div>
   </section>
 
   <section class="controls-row" aria-label="Game settings">
@@ -74,7 +91,7 @@
       <button type="button" data-level="little" class="age-btn is-active" aria-pressed="true"><span>Ages 4–5</span><small>Little Explorers</small></button>
       <button type="button" data-level="big" class="age-btn" aria-pressed="false"><span>Ages 6–8</span><small>Big Explorers</small></button>
     </div>
-    <button id="seqBtn" class="seq-btn" type="button" aria-pressed="false">Order 1–15: Off</button>
+    <button id="seqBtn" class="seq-btn" type="button" aria-pressed="false">Order 1–25: Off</button>
     <button id="howBtn" class="how-btn" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9.5 9.2A2.6 2.6 0 1 1 12 14v1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.5" fill="currentColor"/></svg>
       For grown-ups
@@ -148,8 +165,9 @@
   <h2 id="parentTitle">For grown-ups</h2>
   <ul class="parent-list">
     <li><strong>Built for the web:</strong> works in a phone or tablet browser — no install, no ads, no accounts.</li>
+    <li><strong>Add to your home screen:</strong> on iPhone or iPad, open this page in Safari, tap Share, then Add to Home Screen. On Android, open the browser menu and choose Install app or Add to Home screen. Open the game once online to prepare it for offline play; the Crew's online answers need a connection.</li>
     <li><strong>For ages 4–8:</strong> huge tap targets (64px+), pictures before words, no timers, no losing.</li>
-    <li><strong>15 levels &amp; order toggle:</strong> Levels 1–15 are all open by default, or toggle <em>Order 1–15</em> to unlock them one by one in sequence.</li>
+    <li><strong>25 levels &amp; order toggle:</strong> All levels are open by default, or toggle <em>Order 1–25</em> to unlock them in sequence. Levels 1–15 award sea-friend stickers, and levels 16–25 offer extra challenges.</li>
     <li><strong>Ask the Crew (AI Buddy):</strong> <em>Ask the Crew!</em> uses Groq's free tier (<code>openai/gpt-oss-20b</code>) via <code>/api/crew-buddy</code> for fresh ocean facts, stories, and riddles (never storing child data), with browser voice and automatic offline fallback.</li>
     <li><strong>Two levels:</strong> Ages 4–5 uses fewer choices and shorter rounds; Ages 6–8 adds bigger numbers and longer memory strings.</li>
     <li><strong>Sound:</strong> gentle synthesized pops and chimes. Use the speaker button to mute everything.</li>

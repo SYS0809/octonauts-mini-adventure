@@ -1,6 +1,6 @@
 # Octonauts Mini Adventure
 
-A mobile-friendly collection of ocean-themed mini-games for young children. Explore 15 levels with the crew, complete activities, and collect sea-friend stickers.
+A mobile-friendly collection of ocean-themed mini-games for young children. Explore 25 levels with the crew, complete activities, and collect sea-friend stickers.
 
 **[Play the game](https://octonauts-mini-adventure.vercel.app/)**
 
@@ -8,14 +8,14 @@ This is an unofficial fan project inspired by Octonauts. It is not affiliated wi
 
 ## Features
 
-- Fifteen activities (Levels 1–15) covering counting, matching, memory, searching, size ordering, timing, and touch interaction.
-- Optional **Order 1–15** sequential unlock toggle alongside open-play mode.
+- Twenty-five activities: the original 15 games followed by 10 more challenging puzzles.
+- Optional **Order 1–25** sequential unlock toggle alongside open-play mode.
 - Two age settings (`Ages 4–5` and `Ages 6–8`), spoken instructions, and an audio mute control.
 - **Ask the Crew!** AI buddy & ocean riddles powered by Groq free tier (`openai/gpt-oss-20b` with automatic model fallback) via `api/crew-buddy.js`, with browser voice and automatic offline fallback.
 - 15 collectible sea-friend stickers and locally saved player profiles with shareable links.
 - Responsive layout, keyboard-accessible controls, and reduced-motion support.
 
-## Levels 1–15
+## Levels 1–25
 
 | Level | Game | Crew | Skill | Sticker |
 |---|---|---|---|---|
@@ -34,6 +34,18 @@ This is an unofficial fan project inspired by Octonauts. It is not affiliated wi
 | 13 | Snap the Sea Friend! | Dashi | Camera timing | Dolphin |
 | 14 | Spot the Different One! | Professor Inkling | Careful looking | Manta Ray |
 | 15 | Catch the Pearls! | Tweak | Drag & catch | Sea Otter |
+| 16 | Sea Friend Riddles | Captain Barnacles | Ocean facts | — |
+| 17 | Colour Lab | Dashi | Mixing colours | — |
+| 18 | Bubble Addition | Peso | Adding groups | — |
+| 19 | Shape Detective | Tweak | Shape properties | — |
+| 20 | Find My Twin | Professor Inkling | Careful matching | — |
+| 21 | Size Challenge | Captain Barnacles | Comparing sizes | — |
+| 22 | Pattern Puzzle | Dashi | Three-part patterns | — |
+| 23 | Shadow Rescue | Kwazii | Silhouette matching | — |
+| 24 | Bubble Comparison | Peso | Comparing groups | — |
+| 25 | Skip-counting Trail | Professor Inkling | Number patterns | — |
+
+The original 15 levels still award their original stickers. The ten extra challenges award level completion; existing saved progress remains attached to its original game.
 
 ## Run locally
 

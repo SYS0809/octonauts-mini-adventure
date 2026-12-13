@@ -124,7 +124,9 @@ def main() -> int:
     check(set(game_ids) == starters, f"GAMES vs GAME_STARTERS mismatch: {sorted(set(game_ids) ^ starters)}")
     check(set(game_thumbs) <= css_thumbs, f"GAMES missing CSS .thumb-* classes: {sorted(set(game_thumbs) - css_thumbs)}")
 
-    for gid in game_ids:
+    # The bonus challenges use the browser's speech synthesis for instructions.
+    bonus_games = {"hello", "colors", "bubblesort", "shapes", "matching", "bigsmall", "patterns", "rescue", "moreless", "sequence"}
+    for gid in set(game_ids) - bonus_games:
         check(f"inst-{gid}" in vc_map, f"Missing instruction voice clip: inst-{gid}")
     for fid in friend_ids:
         check(f"friend-{fid}" in vc_map, f"Missing friend voice clip: friend-{fid}")

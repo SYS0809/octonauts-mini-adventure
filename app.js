@@ -381,6 +381,16 @@ const GAMES = [
   { id: "catch",      title: "Catch the Pearls!",   skill: "Drag & catch", host: "tweak", hostName: "Tweak",
     sticker: "otter", time: "2 min", thumb: "thumb-catch",
     say: "Drag the basket left and right to catch the falling ocean pearls!" },
+  { id: "hello", title: "Sea Friend Riddles", skill: "Ocean knowledge", host: "barnacles", hostName: "Captain Barnacles", art: "whale", time: "3 min", thumb: "thumb-dive", say: "Listen to the clue and find the sea friend it describes." },
+  { id: "colors", title: "Colour Lab", skill: "Mixing colours", host: "dashi", hostName: "Dashi", art: "starfish", time: "3 min", thumb: "thumb-count", say: "Which colour do the two paints make together?" },
+  { id: "bubblesort", title: "Bubble Addition", skill: "Adding groups", host: "peso", hostName: "Peso", art: "turtle", time: "3 min", thumb: "thumb-bubbles", say: "Count both groups of bubbles and add them together." },
+  { id: "shapes", title: "Shape Detective", skill: "Shape properties", host: "tweak", hostName: "Tweak", art: "crab", time: "3 min", thumb: "thumb-cables", say: "Use the clue about sides and corners to identify the shape." },
+  { id: "matching", title: "Find My Twin", skill: "Careful matching", host: "inkling", hostName: "Professor Inkling", art: "octopus", time: "3 min", thumb: "thumb-silhouette", say: "Look carefully at the sea friend and find its match among four choices." },
+  { id: "bigsmall", title: "Size Challenge", skill: "Comparing sizes", host: "barnacles", hostName: "Captain Barnacles", art: "whale", time: "3 min", thumb: "thumb-sizes", say: "Choose the smallest, biggest, or middle-sized sea friend." },
+  { id: "patterns", title: "Pattern Puzzle", skill: "Three-part patterns", host: "dashi", hostName: "Dashi", art: "clownfish", time: "3 min", thumb: "thumb-memory", say: "Look carefully at the three-shape pattern. What comes next?" },
+  { id: "rescue", title: "Shadow Rescue", skill: "Silhouette matching", host: "kwazii", hostName: "Kwazii", art: "seahorse", time: "3 min", thumb: "thumb-hide", say: "A friend is hiding in the shadows! Match the outline to the right creature." },
+  { id: "moreless", title: "Bubble Comparison", skill: "Comparing groups", host: "peso", hostName: "Peso", art: "penguin", time: "3 min", thumb: "thumb-photo", say: "Count carefully and pick the group with more or fewer bubbles." },
+  { id: "sequence", title: "Skip-counting Trail", skill: "Number patterns", host: "inkling", hostName: "Professor Inkling", art: "dolphin", time: "3 min", thumb: "thumb-treasure", say: "Follow the number pattern and work out which number comes next." },
 ];
 GAMES.forEach((g, idx) => { g.level = idx + 1; });
 const gameById = id => GAMES.find(g => g.id === id);
@@ -640,7 +650,7 @@ function setDots(done, total){
    HUB RENDERING
    ============================================================ */
 function isLevelUnlocked(game){
-  return !state.sequential || game.level === 1 || !!state.done[GAMES[game.level - 2].id];
+  return !state.sequential || !!state.done[game.id] || game.level === 1 || !!state.done[GAMES[game.level - 2].id];
 }
 function nextUnplayedGame(){
   return GAMES.find(g => !state.done[g.id]) || GAMES[0];
@@ -651,7 +661,7 @@ function renderSequentialBtn(){
   const on = !!state.sequential;
   btn.classList.toggle("is-active", on);
   btn.setAttribute("aria-pressed", String(on));
-  btn.textContent = on ? "Order 1–15: On" : "Order 1–15: Off";
+  btn.textContent = on ? "Order 1–25: On" : "Order 1–25: Off";
 }
 
 let activeCrewId = "inkling";
@@ -671,9 +681,9 @@ function renderHub(){
     </span>`).join("");
   $("#missionStatus").textContent =
     doneCount >= GAMES.length && state.stickers.length >= SEA_FRIENDS.length
-      ? "Mission complete! All 15 levels cleared and every sea friend collected!"
+      ? "Mission complete! All 25 levels cleared and every sea friend collected!"
       : doneCount === 0
-      ? "15 ocean levels await — start at Level 1 or tap any game!"
+      ? "25 ocean adventures await — pick a game and dive in!"
       : `${doneCount} of ${GAMES.length} levels cleared · ${state.stickers.length} of ${SEA_FRIENDS.length} stickers found!`;
 
   const nextPill = $("#missionNextBtn");
@@ -693,7 +703,7 @@ function renderHub(){
       ${!unlocked ? `<span class="lock-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>` : ""}
       <span class="thumb ${g.thumb}">
         <span class="level-badge">Level ${g.level}</span>
-        ${g.id === "dive" || g.id === "wash" ? subArt() : creature(g.sticker)}
+        ${g.id === "dive" || g.id === "wash" ? subArt() : creature(g.art || g.sticker)}
       </span>
       <span class="tag">${g.skill}</span>
       <h3>${g.title}</h3>
@@ -825,13 +835,13 @@ function finishGame(){
   const g = currentGame; if (!g) return;
   // First win awards the level's sea-friend sticker; replays celebrate it again.
   const awarded = g.sticker;
-  const isNew = !state.stickers.includes(awarded);
+  const isNew = !!awarded && !state.stickers.includes(awarded);
   if (isNew) state.stickers.push(awarded);
   state.done[g.id] = true; save();
   const friend = friendById(awarded);
-  $("#winSticker").innerHTML = creature(awarded);
-  $("#winTitle").textContent = isNew ? "Great job, explorer!" : "You did it again!";
-  $("#winText").textContent = isNew
+  $("#winSticker").innerHTML = creature(awarded || g.art);
+  $("#winTitle").textContent = !awarded || isNew ? "Great job, explorer!" : "You did it again!";
+  $("#winText").textContent = !awarded ? "Adventure complete! Ready for the next one?" : isNew
     ? `You earned a new sticker: ${friend.name}! ${friend.fact}`
     : `You already have the ${friend.name} sticker. Play another adventure!`;
   $("#winPanel").hidden = false;
@@ -839,7 +849,8 @@ function finishGame(){
   // bring the reward buttons into view on short screens (no hunting/scrolling needed)
   requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
   sfxGood();
-  speak(`Great job! You earned the ${friend.name} sticker!`, "sticker-" + awarded);
+  if (friend) speak(`Great job! You earned the ${friend.name} sticker!`, "sticker-" + awarded);
+  else speak("Great job, explorer! Adventure complete!");
   const stage = $("#gameStage"), r = stage.getBoundingClientRect();
   burst(stage, r.width / 2, r.height / 2.4);
   $("#playAgainBtn").focus({ preventScroll: true });
@@ -1848,7 +1859,77 @@ function startCatch(stage, { finish }){
   onCleanup(() => { alive = false; cancelAnimationFrame(raf); clearInterval(spawnTimer); timers.forEach(clearTimeout); document.removeEventListener("keydown", onKey); });
 }
 
+// The final ten adventures offer longer puzzles and multi-step challenges.
+function startStarter(stage, { finish }){
+  const id = currentGame.id;
+  const total = level() === "little" ? 4 : 6;
+  const friends = ["whale", "turtle", "crab", "octopus", "starfish", "dolphin"];
+  const colors = [{name:"green",hex:"#16a34a"},{name:"purple",hex:"#9333ea"},{name:"orange",hex:"#f97316"},{name:"blue",hex:"#2563eb"}];
+  const shapes = [{name:"circle",symbol:"●",clue:"has no straight sides"},{name:"star",symbol:"★",clue:"has five points"},{name:"triangle",symbol:"▲",clue:"has three sides"},{name:"square",symbol:"■",clue:"has four equal sides"}];
+  let round = 0, busy = false, alive = true;
+  const choice = (label, visual, answer = false) => ({ label, visual, answer });
+  const bubbles = n => `<span class="starter-bubbles" aria-hidden="true">${"<i></i>".repeat(n)}</span>`;
+  function render(){
+    if (!alive) return;
+    busy = false;
+    const picked = shuffle([...friends]).slice(0, 4);
+    let prompt = "", clue = "", options = [];
+    if (id === "hello" || id === "rescue" || id === "matching") {
+      const target = friendById(picked[0]);
+      prompt = id === "matching" ? "Find the matching friend!" : id === "rescue" ? "Whose shadow is this?" : target.fact;
+      if (id === "matching" || id === "rescue") clue = `<div class="starter-clue-art ${id === "rescue" ? "starter-shadow" : ""}">${creature(target.id)}</div>`;
+      options = picked.map((f, i) => choice(friendById(f).name, creature(f), i === 0));
+    } else if (id === "colors") {
+      const mix = pick([{prompt:"Blue + yellow = ?",answer:"green"},{prompt:"Red + blue = ?",answer:"purple"},{prompt:"Red + yellow = ?",answer:"orange"}]);
+      prompt = mix.prompt;
+      options = colors.map(c => choice(c.name, `<span class="starter-swatch" style="background:${c.hex}"></span><span>${c.name}</span>`, c.name === mix.answer));
+    } else if (id === "shapes") {
+      const selected = shuffle([...shapes]), target = selected[0];
+      prompt = `Which shape ${target.clue}?`;
+      options = selected.map(s => choice(s.name, `<span class="starter-shape" aria-hidden="true">${s.symbol}</span><span>${s.name}</span>`, s === target));
+    } else if (id === "bubblesort") {
+      const a = randInt(2, level() === "little" ? 4 : 5), b = randInt(1, level() === "little" ? 3 : 5), n = a + b;
+      prompt = "How many bubbles altogether?"; clue = `<div class="starter-sum">${bubbles(a)} <strong>+</strong> ${bubbles(b)}</div>`;
+      const values = shuffle([n, n - 1, n + 1, n + 2]);
+      options = values.map(v => choice(String(v), `<span class="starter-number">${v}</span>`, v === n));
+    } else if (id === "bigsmall") {
+      const target = round % 3;
+      prompt = `Tap the ${["smallest", "middle-sized", "biggest"][target]} friend!`;
+      options = [0,1,2].map((v) => choice(["Small", "Medium", "Big"][v], `<span class="starter-size size-${v}">${creature(picked[0])}</span>`, v === target));
+    } else if (id === "patterns") {
+      const selected = shuffle([...shapes]).slice(0, 3);
+      prompt = "What comes next?";
+      clue = `<div class="starter-pattern" aria-label="${selected[0].name}, ${selected[1].name}, ${selected[2].name}, ${selected[0].name}, ${selected[1].name}, ${selected[2].name}, what comes next?">${selected[0].symbol} ${selected[1].symbol} ${selected[2].symbol} ${selected[0].symbol} ${selected[1].symbol} ${selected[2].symbol} ?</div>`;
+      options = selected.map((s,i) => choice(s.name, `<span class="starter-shape" aria-hidden="true">${s.symbol}</span><span>${s.name}</span>`, i === 0));
+    } else if (id === "moreless") {
+      const more = round % 2 === 0;
+      prompt = `Which group has ${more ? "more" : "fewer"} bubbles?`;
+      const small = randInt(3, 5), large = small + 1;
+      options = [small,large].map(n => choice(`${n} bubbles`, bubbles(n), n === (more ? large : small)));
+    } else if (id === "sequence") {
+      const n = randInt(1, 5), step = level() === "little" ? 2 : pick([2,3]);
+      prompt = "Which number comes next?"; clue = `<div class="starter-pattern">${n} &nbsp; ${n + step} &nbsp; ${n + step * 2} &nbsp; ?</div>`;
+      options = [n + step * 3, n + step * 3 - 1, n + step * 3 + 1, n + step * 3 + 2].map(v => choice(String(v), `<span class="starter-number">${v}</span>`, v === n + step * 3));
+    }
+    options = shuffle(options);
+    stage.innerHTML = `<div class="starter-game"><h3 class="starter-prompt">${prompt}</h3>${clue}<div class="starter-options" role="group" aria-label="Choose an answer">${options.map((o,i) => `<button type="button" class="starter-choice" data-choice="${i}" aria-label="${o.label}">${o.visual}</button>`).join("")}</div></div>`;
+    feedback(`Round ${round + 1} of ${total}`); setDots(round, total);
+    speak(id === "patterns" ? "What comes next? Look at the repeating shapes." : prompt);
+    $$(".starter-choice", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (!alive || busy) return;
+      if (!options[Number(btn.dataset.choice)].answer) { sfxGentle(); feedback("Nice try! Have another look."); return; }
+      busy = true; btn.classList.add("correct"); sfxGood(); round++; setDots(round, total); feedback("You found it! Great job!");
+      $$(".starter-choice", stage).forEach(b => { b.disabled = true; });
+      gameTimeout(() => { if (!alive) return; if (round >= total) finish(); else render(); }, 900);
+    }));
+  }
+  render();
+  onCleanup(() => { alive = false; });
+}
+
 const GAME_STARTERS = {
+  hello: startStarter, colors: startStarter, bubblesort: startStarter, shapes: startStarter, matching: startStarter,
+  bigsmall: startStarter, patterns: startStarter, rescue: startStarter, moreless: startStarter, sequence: startStarter,
   dive: startDive, count: startCount, silhouette: startSilhouette,
   hide: startHide, feed: startFeed, memory: startMemory,
   wash: startWash, cables: startCables, bubbles: startBubbles, teeth: startTeeth,
@@ -1881,7 +1962,7 @@ $("#missionNextBtn")?.addEventListener("click", () => {
 });
 $("#seqBtn")?.addEventListener("click", () => {
   state.sequential = !state.sequential; save(); renderHub();
-  toast(state.sequential ? "Levels unlock in order (1 → 15)" : "All 15 levels open to play anytime!");
+  toast(state.sequential ? "Levels unlock in order (1 → 25)" : "All 25 levels open to play anytime!");
   sfxPop(2);
 });
 $("#soundBtn").addEventListener("click", () => {
@@ -2271,3 +2352,10 @@ document.addEventListener("pointerdown", () => audioCtx(), { passive: true });
 
 renderHub();
 $("#albumHint").textContent = `${state.stickers.length} of ${SEA_FRIENDS.length} stickers found`;
+
+// Cache the game for home-screen and offline use on secure origins.
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline setup unavailable:", error));
+  });
+}

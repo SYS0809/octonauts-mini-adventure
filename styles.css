@@ -201,6 +201,26 @@ button.sticker.owned:active{transform:scale(.96);}
   box-shadow:var(--shadow); padding:16px; position:relative; overflow:hidden; min-height:46dvh;
   display:flex; align-items:center; justify-content:center; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;}
 .game-stage > *{width:100%;}
+.starter-game{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;position:relative;z-index:1;text-align:center;}
+.starter-prompt{margin:0;color:#fff;font-size:clamp(1.35rem,5vw,2rem);line-height:1.2;text-shadow:0 2px 0 rgba(2,32,54,.35);}
+.starter-options{display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap;gap:10px;width:100%;}
+.starter-choice{width:clamp(84px,26%,150px);min-height:112px;padding:8px;border:4px solid #d9f3ff;border-radius:22px;background:#fff;color:#07304d;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 5px 0 #0b7093;}
+.starter-choice svg{width:100%;max-width:112px;height:78px;}
+.starter-choice.correct{border-color:#3ecf6e;background:#e7ffed;}
+.starter-choice:disabled{opacity:1;}
+.starter-clue-art{width:110px;height:90px;border-radius:20px;background:#e6f7ff;}
+.starter-clue-art svg{width:100%;height:100%;}
+.starter-shadow svg{filter:brightness(0) opacity(.75);}
+.starter-swatch{width:52px;height:52px;border-radius:50%;border:4px solid #07304d;}
+.starter-shape,.starter-number{font-size:3.5rem;line-height:1;color:#086493;font-weight:900;}
+.starter-pattern{color:#fff;font-size:clamp(2rem,9vw,3rem);font-weight:900;letter-spacing:.08em;}
+.starter-bubbles{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;max-width:170px;}
+.starter-bubbles i{display:block;width:29px;height:29px;border:3px solid #fff;border-radius:50%;background:#8de1fa;box-shadow:inset 4px 4px 0 rgba(255,255,255,.45);}
+.starter-sum{display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;font-size:2rem;}
+.starter-size{display:flex;align-items:center;justify-content:center;height:90px;}
+.starter-choice .size-0 svg{width:40px;height:40px;}
+.starter-choice .size-1 svg{width:65px;height:65px;}
+.starter-choice .size-2 svg{width:95px;height:90px;}
 .game-stage::after{content:""; position:absolute; inset:auto 0 0 0; height:90px; pointer-events:none; opacity:.5;
   background:
    radial-gradient(circle at 12% 70%, rgba(255,255,255,.35) 0 5px, transparent 6px),
@@ -498,6 +518,69 @@ button.sticker.owned:active{transform:scale(.96);}
   .buddy-actions{gap:6px;}
   .buddy-mode-btn{min-height:52px; padding:8px 6px; font-size:.92rem;}
 }
+/* A compact, app-like harbour for small screens and home-screen mode. */
+@media (max-width:760px){
+  .screen{padding-top:calc(12px + var(--safe-t));}
+  .topbar{gap:12px 8px;}
+  .brand{gap:9px;}
+  .brand-badge{width:50px;height:50px;}
+  .brand h1{font-size:clamp(1.35rem,6vw,1.9rem);}
+  .brand-kicker{font-size:.7rem;}
+  .top-actions{width:100%;gap:8px;}
+  .top-actions .profile-chip{flex:1;min-width:0;}
+  .profile-chip #profileName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .chip-btn{min-height:50px;padding:8px 15px;}
+  .chip-btn.icon-only{width:50px;}
+  .mission-card{position:relative;overflow:hidden;margin-top:16px;padding:20px;border-radius:26px;background:linear-gradient(145deg,#fff 35%,#e8f8ff 100%);}
+  .mission-copy{position:relative;z-index:1;}
+  .mission-copy h2{font-size:clamp(1.5rem,6.6vw,1.9rem);line-height:1.08;max-width:12ch;min-height:2.2em;}
+  .mission-copy > p:not(.eyebrow):not(.mission-status){font-size:.96rem;}
+  .mission-track{gap:4px;margin:12px 0 8px;}
+  .mission-dot{width:25px;height:25px;border-width:2px;font-size:.68rem;}
+  .mission-status{font-size:.86rem;}
+  .mission-actions{display:grid;grid-template-columns:1fr;gap:10px;}
+  .mission-next-btn{width:100%;min-height:56px;}
+  .mission-art{position:absolute;top:18px;right:12px;width:clamp(100px,31%,145px);margin:0;}
+  .mission-art svg{max-height:115px;}
+  .controls-row{gap:10px;margin-top:16px;}
+  .age-switch{flex-basis:100%;}
+  .seq-btn,.how-btn{flex:1;justify-content:center;min-height:52px;padding:8px 12px;font-size:.9rem;}
+  .section-head{margin-top:28px;gap:4px;}
+  .section-head h2{width:100%;}
+  .game-grid{gap:14px 12px;}
+  .game-card{border-radius:23px;padding:10px;gap:8px;min-height:210px;box-shadow:0 6px 0 rgba(2,32,54,.3),0 10px 20px rgba(0,10,25,.2);}
+  .game-card .thumb{border-radius:16px;min-height:106px;}
+  .game-card .thumb svg{height:94px;}
+  .game-card h3{line-height:1.2;}
+  .game-card .card-foot{gap:4px;flex-wrap:wrap;}
+  .play-pill{padding:9px 13px;font-size:.9rem;}
+  .game-stage{min-height:42dvh;}
+  .sheet{max-height:calc(100dvh - var(--safe-t) - 12px);}
+}
+@media (max-width:350px){
+  .game-grid{grid-template-columns:1fr;}
+  .game-card{min-height:0;}
+  .seq-btn,.how-btn{flex-basis:100%;}
+}
+/* An illustrated ocean postcard introduces the mission at every screen size. */
+.mission-card{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;background:#fff;}
+.mission-scene{height:clamp(150px,23vw,205px);position:relative;overflow:hidden;background:#35bde6;}
+.scene-landscape{display:block;width:100%;height:100%;}
+.scene-label{position:absolute;z-index:2;top:14px;left:16px;padding:6px 11px;border-radius:999px;background:rgba(4,53,80,.76);color:#fff;font-size:.68rem;font-weight:900;letter-spacing:.12em;}
+.mission-scene .mission-art{position:absolute;top:auto;right:7%;bottom:1px;width:clamp(118px,25%,180px);max-width:none;margin:0;filter:drop-shadow(0 5px 0 rgba(2,32,54,.16));}
+.mission-scene .mission-art svg{display:block;width:100%;height:auto;max-height:170px;}
+.mission-copy{padding:22px;}
+.mission-copy h2{max-width:none;min-height:0;}
+@media (max-width:760px){
+  .mission-card{padding:0;background:#fff;}
+  .mission-scene{height:145px;}
+  .mission-scene .mission-art{right:5%;bottom:0;width:135px;}
+  .mission-scene .mission-art svg{max-height:135px;}
+  .mission-copy{padding:17px 20px 20px;}
+  .mission-copy h2{max-width:none;min-height:0;font-size:clamp(1.45rem,6vw,1.8rem);}
+  .mission-actions{grid-template-columns:minmax(0,1fr);}
+}
+@media (max-width:350px){.mission-scene{height:125px}.mission-copy{padding:16px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
   .bubble{display:none;}
