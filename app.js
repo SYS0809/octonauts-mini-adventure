@@ -21,6 +21,16 @@ const TUNING = {
   cableRounds:    { little: 2, big: 2 },
   bubbleNeed:     { little: 5, big: 8 },
   teethCount:     { little: 6, big: 10 },
+  // levels 11-15: five more gentle, distinct ocean games
+  treasureCount:  { little: 6, big: 9 },
+  treasureChests: { little: 3, big: 4 },
+  sizeRounds:     { little: 2, big: 3 },
+  sizeCount:      { little: 3, big: 4 },
+  photoNeed:      { little: 3, big: 5 },
+  oddRounds:      { little: 3, big: 4 },
+  oddCards:       { little: 4, big: 6 },
+  catchNeed:      { little: 6, big: 10 },
+  catchSpeed:     { little: 105, big: 145 },
 };
 
 /* ---------- tiny utils ---------- */
@@ -173,6 +183,52 @@ const CREATURE_ART = {
     <path d="M100 18 Q168 44 162 104 Q158 138 100 140 Q42 138 38 104 Q32 44 100 18Z" fill="#fda4af" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
     <path d="M100 22 L100 136 M62 44 Q78 86 70 132 M138 44 Q122 86 130 132" fill="none" stroke="#e11d48" stroke-width="6"/>
     <circle cx="100" cy="132" r="12" fill="#fff" stroke="${INK}" stroke-width="4"/>`),
+
+  narwhal: () => svgWrap(`
+    <path d="M158 76 Q190 62 186 92 Q192 114 156 106Z" fill="#38bdf8" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="98" cy="92" rx="68" ry="42" fill="#67e8f9" stroke="${INK}" stroke-width="5"/>
+    <path d="M46 112 Q98 140 150 112 Q136 134 98 134 Q60 134 46 112Z" fill="#ecfeff"/>
+    <polygon points="38,76 6,34 52,64" fill="#fde047" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M22 54 L36 48 M30 64 L44 58" stroke="#ca8a04" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="88" cy="64" r="6" fill="#a5f3fc"/><circle cx="118" cy="72" r="8" fill="#a5f3fc"/>
+    ${face(74, 84, 7)}`),
+
+  clownfish: () => svgWrap(`
+    <path d="M154 84 L186 52 Q180 84 186 116Z" fill="#fb923c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="96" cy="84" rx="68" ry="44" fill="#f97316" stroke="${INK}" stroke-width="5"/>
+    <path d="M84 42 Q74 84 84 126 L102 126 Q92 84 102 42Z" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <path d="M124 46 Q116 84 124 122 L138 120 Q130 84 138 48Z" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <path d="M90 42 Q104 22 122 36 Q108 50 90 42Z" fill="#fb923c" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    ${face(62, 78, 7)}`),
+
+  dolphin: () => svgWrap(`
+    <path d="M162 84 Q194 68 188 94 Q196 114 160 104Z" fill="#0284c7" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M92 48 Q106 16 126 24 Q118 44 114 54Z" fill="#0284c7" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M22 92 Q42 52 104 50 Q158 52 166 90 Q154 128 96 128 Q42 126 22 92Z" fill="#38bdf8" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M16 94 Q32 82 44 90 Q34 104 16 94Z" fill="#7dd3fc" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M44 108 Q96 134 148 106 Q132 128 96 128 Q60 128 44 108Z" fill="#e0f2fe"/>
+    ${face(68, 82, 7)}`),
+
+  manta: () => svgWrap(`
+    <path d="M100 116 L100 154" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M100 32 Q132 48 186 72 Q156 106 100 126 Q44 106 14 72 Q68 48 100 32Z" fill="#6366f1" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M74 44 Q64 24 76 18 M126 44 Q136 24 124 18" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="100" cy="88" rx="34" ry="26" fill="#c7d2fe"/>
+    <circle cx="52" cy="72" r="7" fill="#a5b4fc"/><circle cx="148" cy="72" r="7" fill="#a5b4fc"/>
+    ${face(100, 74, 7)}`),
+
+  otter: () => svgWrap(`
+    <circle cx="58" cy="36" r="14" fill="#b45309" stroke="${INK}" stroke-width="5"/>
+    <circle cx="142" cy="36" r="14" fill="#b45309" stroke="${INK}" stroke-width="5"/>
+    <ellipse cx="100" cy="116" rx="54" ry="34" fill="#b45309" stroke="${INK}" stroke-width="5"/>
+    <ellipse cx="100" cy="122" rx="32" ry="22" fill="#fde68a"/>
+    <circle cx="100" cy="68" r="46" fill="#d97706" stroke="${INK}" stroke-width="5"/>
+    <ellipse cx="100" cy="80" rx="28" ry="20" fill="#fef3c7" stroke="${INK}" stroke-width="4"/>
+    <ellipse cx="100" cy="72" rx="9" ry="7" fill="${INK}"/>
+    <path d="M100 79 L100 86 M88 89 Q100 97 112 89" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+    <path d="M58 78 L76 80 M58 88 L76 86 M142 78 L124 80 M142 88 L124 86" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="80" cy="58" r="7" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="120" cy="58" r="7" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <circle cx="81" cy="59" r="3" fill="${INK}"/><circle cx="119" cy="59" r="3" fill="${INK}"/>`),
 };
 function creature(id, cls = ""){ const f = CREATURE_ART[id]; return f ? f() : CREATURE_ART.fish(); }
 function silhouette(id){ return `<span class="silhouette-svg" style="display:block">${creature(id)}</span>`; }
@@ -250,16 +306,21 @@ function missionArt(){ return svgWrap(`
    DATA
    ============================================================ */
 const SEA_FRIENDS = [
-  { id: "whale",    name: "Blue Whale",   fact: "The biggest animal in the whole ocean!", hint: "Play Deep Dive Rescue!" },
-  { id: "turtle",   name: "Sea Turtle",   fact: "Swims slowly and takes deep breaths at the top.", hint: "Play Turtle Bubble Rings!" },
-  { id: "crab",     name: "Crab",         fact: "Walks sideways and loves to hide under rocks.", hint: "Play Connect the Cables!" },
-  { id: "octopus",  name: "Octopus",      fact: "Has 8 arms and can squeeze itself very small!", hint: "Play Feed Irving!" },
-  { id: "jellyfish",name: "Jellyfish",    fact: "No brain and no bones — just floats and glows.", hint: "Play Octo-Alert!" },
-  { id: "seahorse", name: "Seahorse",     fact: "Dad seahorses carry the babies in a tummy pocket!", hint: "Play Who's Hiding?" },
-  { id: "starfish", name: "Starfish",     fact: "Has 5 arms, and can grow a new one!", hint: "Play Count the Cookies!" },
-  { id: "shark",    name: "Friendly Shark", fact: "A gentle story shark with a happy smile.", hint: "Play Shark Smile Check!" },
-  { id: "penguin",  name: "Penguin",      fact: "Cannot fly, but swims like a rocket!", hint: "Play Wash the Gup-A!" },
-  { id: "squid",    name: "Irving the Giant Squid", fact: "Professor Inkling's cousin. He was just hungry!", gold: true, hint: "Play Find Irving!" },
+  { id: "whale",     name: "Blue Whale",   fact: "The biggest animal in the whole ocean!", hint: "Play Level 1: Deep Dive Rescue!" },
+  { id: "starfish",  name: "Starfish",     fact: "Has 5 arms, and can grow a new one!", hint: "Play Level 2: Count the Cookies!" },
+  { id: "seahorse",  name: "Seahorse",     fact: "Dad seahorses carry the babies in a tummy pocket!", hint: "Play Level 3: Who's Hiding?" },
+  { id: "squid",     name: "Irving the Giant Squid", fact: "Professor Inkling's cousin. He was just hungry!", gold: true, hint: "Play Level 4: Find Irving!" },
+  { id: "octopus",   name: "Octopus",      fact: "Has 8 arms and can squeeze itself very small!", hint: "Play Level 5: Feed Irving!" },
+  { id: "jellyfish", name: "Jellyfish",    fact: "No brain and no bones — just floats and glows.", hint: "Play Level 6: Octo-Alert!" },
+  { id: "penguin",   name: "Penguin",      fact: "Cannot fly, but swims like a rocket!", hint: "Play Level 7: Wash the Gup-A!" },
+  { id: "crab",      name: "Crab",         fact: "Walks sideways and loves to hide under rocks.", hint: "Play Level 8: Connect the Cables!" },
+  { id: "turtle",    name: "Sea Turtle",   fact: "Swims slowly and takes deep breaths at the top.", hint: "Play Level 9: Turtle Bubble Rings!" },
+  { id: "shark",     name: "Friendly Shark", fact: "A gentle story shark with a happy smile.", hint: "Play Level 10: Shark Smile Check!" },
+  { id: "narwhal",   name: "Narwhal",      fact: "The unicorn of the sea! Its long tusk is actually a giant tooth.", hint: "Play Level 11: Treasure Chest Sort!" },
+  { id: "clownfish", name: "Clownfish",    fact: "Lives safely inside stinging sea anemones!", hint: "Play Level 12: Line Them Up!" },
+  { id: "dolphin",   name: "Dolphin",      fact: "Swims in playful pods and talks with clicks and whistles!", hint: "Play Level 13: Snap the Sea Friend!" },
+  { id: "manta",     name: "Manta Ray",    fact: "Glides gracefully through the ocean like an underwater bird!", hint: "Play Level 14: Spot the Different One!" },
+  { id: "otter",     name: "Sea Otter",    fact: "Holds hands with a friend while floating so they stay together!", hint: "Play Level 15: Catch the Pearls!" },
 ];
 const friendById = id => SEA_FRIENDS.find(f => f.id === id);
 
@@ -301,10 +362,27 @@ const GAMES = [
   { id: "bubbles",    title: "Turtle Bubble Rings", skill: "Spotting & tapping", host: "inkling", hostName: "Professor Inkling",
     sticker: "turtle", time: "3 min", thumb: "thumb-bubbles",
     say: "Pop the bubbles with the starfish inside. Turtle is watching!" },
-  { id: "teeth",      title: "Shark Smile Check",   skill: "Careful looking", host: "peso", hostName: "Peso",
+  { id: "teeth",      level: 10, title: "Shark Smile Check",   skill: "Careful looking", host: "peso", hostName: "Peso",
     sticker: "shark", time: "3 min", thumb: "thumb-teeth",
     say: "Tap each dirty tooth to make the friendly shark smile sparkly!" },
+  // --- levels 11-15: five more gentle ocean adventures ---
+  { id: "treasure",   level: 11, title: "Treasure Chest Sort", skill: "Color matching", host: "kwazii", hostName: "Kwazii",
+    sticker: "narwhal", time: "2 min", thumb: "thumb-treasure",
+    say: "Ahoy! Tap the chest that matches each shiny treasure!" },
+  { id: "sizes",      level: 12, title: "Line Them Up!",       skill: "Small to big", host: "barnacles", hostName: "Captain Barnacles",
+    sticker: "clownfish", time: "2 min", thumb: "thumb-sizes",
+    say: "Help Captain Barnacles! Tap the sea friends from smallest to biggest." },
+  { id: "photo",      level: 13, title: "Snap the Sea Friend!",skill: "Camera timing", host: "dashi", hostName: "Dashi",
+    sticker: "dolphin", time: "2 min", thumb: "thumb-photo",
+    say: "Wait until the right sea friend swims into the camera frame, then tap Snap!" },
+  { id: "oddone",     level: 14, title: "Spot the Different One!", skill: "Careful looking", host: "inkling", hostName: "Professor Inkling",
+    sticker: "manta", time: "2 min", thumb: "thumb-oddone",
+    say: "Look closely at the sea friends! Tap the one that is different." },
+  { id: "catch",      level: 15, title: "Catch the Pearls!",   skill: "Drag & catch", host: "tweak", hostName: "Tweak",
+    sticker: "otter", time: "2 min", thumb: "thumb-catch",
+    say: "Drag the basket left and right to catch the falling ocean pearls!" },
 ];
+GAMES.forEach((g, idx) => { g.level = idx + 1; });
 const gameById = id => GAMES.find(g => g.id === id);
 
 /* ============================================================
@@ -316,8 +394,8 @@ const gameById = id => GAMES.find(g => g.id === id);
    ============================================================ */
 const SAVE_KEY = "octonauts-mini-adventure-v1";            // legacy single-profile save (migrated once)
 const PROFILE_KEY = "octonauts-mini-profiles-v2";
-let state = { stickers: [], done: {}, muted: false, level: "little" };
-let profiles = {}, currentProfile = "explorer", prefs = { muted: false, level: "little" };
+let state = { stickers: [], done: {}, muted: false, level: "little", sequential: false };
+let profiles = {}, currentProfile = "explorer", prefs = { muted: false, level: "little", sequential: false };
 
 function sanitizeProfileName(name){
   return String(name || "").toLowerCase().trim().replace(/\s+/g, "-")
@@ -346,7 +424,7 @@ function persistAll(){
 }
 function save(){
   profiles[currentProfile] = { stickers: state.stickers, done: state.done };
-  prefs = { muted: state.muted, level: state.level };
+  prefs = { muted: state.muted, level: state.level, sequential: !!state.sequential };
   persistAll();
 }
 function applyProfile(name, imported){
@@ -355,7 +433,7 @@ function applyProfile(name, imported){
   else if (!profiles[name]) profiles[name] = { stickers: [], done: {} };
   state = {
     stickers: [...profiles[name].stickers], done: { ...profiles[name].done },
-    muted: prefs.muted, level: prefs.level,
+    muted: prefs.muted, level: prefs.level, sequential: !!prefs.sequential,
   };
   save();
 }
@@ -481,7 +559,22 @@ const VOICE_CLIPS = {
   "inst-wash": "audio/inst-wash.mp3",
   "inst-cables": "audio/inst-cables.mp3",
   "inst-bubbles": "audio/inst-bubbles.mp3",
-  "inst-teeth": "audio/inst-teeth.mp3"
+  "inst-teeth": "audio/inst-teeth.mp3",
+  "inst-treasure": "audio/inst-treasure.mp3",
+  "inst-sizes": "audio/inst-sizes.mp3",
+  "inst-photo": "audio/inst-photo.mp3",
+  "inst-oddone": "audio/inst-oddone.mp3",
+  "inst-catch": "audio/inst-catch.mp3",
+  "friend-narwhal": "audio/friend-narwhal.mp3",
+  "friend-clownfish": "audio/friend-clownfish.mp3",
+  "friend-dolphin": "audio/friend-dolphin.mp3",
+  "friend-manta": "audio/friend-manta.mp3",
+  "friend-otter": "audio/friend-otter.mp3",
+  "sticker-narwhal": "audio/sticker-narwhal.mp3",
+  "sticker-clownfish": "audio/sticker-clownfish.mp3",
+  "sticker-dolphin": "audio/sticker-dolphin.mp3",
+  "sticker-manta": "audio/sticker-manta.mp3",
+  "sticker-otter": "audio/sticker-otter.mp3"
 };
 const voiceEl = new Audio();
 voiceEl.preload = "auto";
@@ -545,36 +638,78 @@ function setDots(done, total){
 /* ============================================================
    HUB RENDERING
    ============================================================ */
+function isLevelUnlocked(game){
+  return !state.sequential || game.level === 1 || !!state.done[GAMES[game.level - 2].id];
+}
+function nextUnplayedGame(){
+  return GAMES.find(g => !state.done[g.id]) || GAMES[0];
+}
+function renderSequentialBtn(){
+  const btn = $("#seqBtn");
+  if (!btn) return;
+  const on = !!state.sequential;
+  btn.classList.toggle("is-active", on);
+  btn.setAttribute("aria-pressed", String(on));
+  btn.textContent = on ? "Order 1–15: On" : "Order 1–15: Off";
+}
+
 function renderHub(){
   $("#stickerCount").textContent = state.stickers.length;
   $("#brandBadge").innerHTML = crewArt("inkling");
   $("#missionArt").innerHTML = missionArt();
 
-  // mission progress dots (locked → done check)
+  // mission progress dots (Levels 1-15)
   const doneCount = GAMES.filter(g => state.done[g.id]).length;
+  const nextGame = nextUnplayedGame();
   $("#missionTrack").innerHTML = GAMES.map(g => `
-    <span class="mission-dot ${state.done[g.id] ? "done" : ""}" title="${g.title}">
+    <span class="mission-dot ${state.done[g.id] ? "done" : ""} ${!isLevelUnlocked(g) ? "locked" : ""}" title="Level ${g.level}: ${g.title}">
       ${state.done[g.id]
         ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
-        : creature(g.sticker).replace("<svg", '<svg width="26" height="26"')}
+        : `<span class="dot-num">${g.level}</span>`}
     </span>`).join("");
   $("#missionStatus").textContent =
-    state.stickers.length >= SEA_FRIENDS.length ? "Mission complete! You found Irving and collected every sticker. Amazing, explorer!" :
-    doneCount === 0 ? "Play any game to begin." :
-    `${state.stickers.length} of ${SEA_FRIENDS.length} stickers found — replay a game to find bonus stickers!`;
+    doneCount >= GAMES.length && state.stickers.length >= SEA_FRIENDS.length
+      ? "Mission complete! All 15 levels cleared and every sea friend collected!"
+      : doneCount === 0
+      ? "15 ocean levels await — start at Level 1 or tap any game!"
+      : `${doneCount} of ${GAMES.length} levels cleared · ${state.stickers.length} of ${SEA_FRIENDS.length} stickers found!`;
 
-  // game cards
-  $("#gameGrid").innerHTML = GAMES.map(g => `
-    <button type="button" class="game-card" data-game="${g.id}" aria-label="Play ${g.title}">
-      ${state.done[g.id] ? `<span class="done-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#07293f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>` : ""}
-      <span class="thumb ${g.thumb}">${g.id === "dive" || g.id === "wash" ? subArt() : creature(g.sticker)}</span>
+  const nextPill = $("#missionNextBtn");
+  if (nextPill){
+    nextPill.textContent = doneCount >= GAMES.length ? "Play Level 1 again" : `Play Level ${nextGame.level}: ${nextGame.title}`;
+    nextPill.dataset.game = nextGame.id;
+  }
+
+  // game cards (Levels 1-15)
+  $("#gameGrid").innerHTML = GAMES.map(g => {
+    const done = !!state.done[g.id];
+    const unlocked = isLevelUnlocked(g);
+    const isNext = !done && unlocked && g.id === nextGame.id;
+    return `
+    <button type="button" class="game-card ${unlocked ? "" : "is-locked"} ${isNext ? "is-next" : ""}" data-game="${g.id}" aria-label="Level ${g.level}: ${g.title}${unlocked ? "" : " (locked)"}">
+      ${done ? `<span class="done-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#07293f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>` : ""}
+      ${!unlocked ? `<span class="lock-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>` : ""}
+      <span class="thumb ${g.thumb}">
+        <span class="level-badge">Level ${g.level}</span>
+        ${g.id === "dive" || g.id === "wash" ? subArt() : creature(g.sticker)}
+      </span>
       <span class="tag">${g.skill}</span>
       <h3>${g.title}</h3>
       <span class="card-foot"><span class="duration">${g.time}</span>
-        <span class="play-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>Play</span></span>
-    </button>`).join("");
+        <span class="play-pill">${unlocked ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>Play` : `Level ${g.level - 1} first`}</span></span>
+    </button>`;
+  }).join("");
   $$("#gameGrid .game-card").forEach(btn =>
-    btn.addEventListener("click", () => { sfxBloop(); openGame(btn.dataset.game, btn); }));
+    btn.addEventListener("click", () => {
+      const g = gameById(btn.dataset.game);
+      if (!isLevelUnlocked(g)){
+        sfxGentle();
+        toast(`Finish Level ${g.level - 1} first to unlock Level ${g.level}!`);
+        btn.animate?.([{ transform: "translateX(0)" }, { transform: "translateX(-5px)" }, { transform: "translateX(5px)" }, { transform: "translateX(0)" }], { duration: 280 });
+        return;
+      }
+      sfxBloop(); openGame(btn.dataset.game, btn);
+    }));
 
   // sticker album (names + facts always visible once found)
   $("#albumGrid").innerHTML = SEA_FRIENDS.map(f => {
@@ -606,6 +741,7 @@ function renderHub(){
   });
 
   renderSoundBtn();
+  renderSequentialBtn();
   renderProfileChip();
 }
 function renderSoundBtn(){
@@ -632,7 +768,7 @@ function openGame(id, opener){
   $("#hubScreen").hidden = true;
   const gs = $("#gameScreen"); gs.hidden = false;
   $("#gameTitle").textContent = currentGame.title;
-  $("#gameSkill").textContent = currentGame.skill;
+  $("#gameSkill").textContent = `Level ${currentGame.level} · ${currentGame.skill}`;
   $("#winPanel").hidden = true;
   feedback("");
   setInstruction(currentGame);
@@ -675,6 +811,7 @@ function finishGame(){
     ? `You earned a new sticker: ${friend.name}! ${friend.fact}`
     : `You already have the ${friend.name} sticker. Play another adventure!`;
   $("#winPanel").hidden = false;
+  $("#nextBtn").textContent = g.level < GAMES.length ? `Next: Level ${g.level + 1}` : "Replay Level 1";
   // bring the reward buttons into view on short screens (no hunting/scrolling needed)
   requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
   sfxGood();
@@ -771,7 +908,7 @@ function startDive(stage, { finish }){
 
   function tick(now){
     if (!alive) return;
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
     const r = field.getBoundingClientRect();
     wanderers.forEach(w => {
       // decide: pick a new destination only when close or time elapsed (hysteresis)
@@ -860,7 +997,7 @@ function startSilhouette(stage, { finish }){
   const rounds = TUNING.silhouetteRounds[level()];
   const nChoices = TUNING.silhouetteChoices[level()];
   // only creatures whose outline alone is recognisable (distinctive silhouettes)
-  const pool = SEA_FRIENDS.filter(f => ["whale", "crab", "jellyfish", "seahorse", "shark", "octopus"].includes(f.id));
+  const pool = SEA_FRIENDS.filter(f => ["whale", "crab", "jellyfish", "seahorse", "shark", "octopus", "narwhal", "dolphin", "manta"].includes(f.id));
   let round = 0, busy = false;
   setDots(0, rounds);
 
@@ -1250,7 +1387,7 @@ function startBubbles(stage, { finish }){
   }
   function tick(now){
     if (!alive) return;
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
     for (let i = bubbles.length - 1; i >= 0; i--){
       const b = bubbles[i];
       b.y -= b.speed * dt; b.phase += dt * 2;
@@ -1295,10 +1432,399 @@ function startTeeth(stage, { finish }){
   onCleanup(() => { alive = false; });
 }
 
+/* ---- 11. Treasure Chest Sort (match color + gem to chest) ---- */
+function startTreasure(stage, { finish }){
+  const total = TUNING.treasureCount[level()];
+  const chestCount = TUNING.treasureChests[level()];
+  const CHEST_TYPES = [
+    { id: "gold",   name: "Gold",   color: "#f59e0b", dark: "#b45309", icon: "star" },
+    { id: "coral",  name: "Ruby",   color: "#ef4444", dark: "#b91c1c", icon: "heart" },
+    { id: "teal",   name: "Emerald",color: "#10b981", dark: "#047857", icon: "shell" },
+    { id: "purple", name: "Pearl",  color: "#8b5cf6", dark: "#6d28d9", icon: "pearl" },
+  ].slice(0, chestCount);
+
+  const treasureSvg = (icon, fill) => ({
+    star: `<svg viewBox="0 0 80 80" aria-hidden="true"><polygon points="40,8 49,28 72,30 54,44 60,68 40,55 20,68 26,44 8,30 31,28" fill="${fill}" stroke="#07304d" stroke-width="4.5" stroke-linejoin="round"/></svg>`,
+    heart: `<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 68 Q10 46 12 24 Q14 10 28 12 Q36 14 40 22 Q44 14 52 12 Q66 10 68 24 Q70 46 40 68Z" fill="${fill}" stroke="#07304d" stroke-width="4.5" stroke-linejoin="round"/></svg>`,
+    shell: `<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 12 Q68 24 64 52 Q62 66 40 68 Q18 66 16 52 Q12 24 40 12Z" fill="${fill}" stroke="#07304d" stroke-width="4.5" stroke-linejoin="round"/><path d="M40 14 L40 65 M24 24 Q31 44 28 63 M56 24 Q49 44 52 63" fill="none" stroke="#07304d" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+    pearl: `<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="24" fill="${fill}" stroke="#07304d" stroke-width="4.5"/><circle cx="32" cy="31" r="7" fill="#fff" opacity=".75"/></svg>`,
+  })[icon];
+
+  const chestSvg = (t) => `<svg viewBox="0 0 110 88" aria-hidden="true">
+    <path d="M14 34 Q14 12 55 12 Q96 12 96 34Z" fill="${t.dark}" stroke="#07304d" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="12" y="34" width="86" height="44" rx="10" fill="${t.color}" stroke="#07304d" stroke-width="4.5"/>
+    <rect x="12" y="34" width="86" height="12" fill="#fde047" stroke="#07304d" stroke-width="4"/>
+    <rect x="47" y="38" width="16" height="16" rx="4" fill="#fff" stroke="#07304d" stroke-width="3.5"/>
+  </svg>`;
+
+  let sorted = 0, busy = false, alive = true, timers = [];
+  let queue = Array.from({ length: total }, (_, i) => CHEST_TYPES[i % CHEST_TYPES.length]);
+  queue = shuffle(queue);
+  setDots(0, total);
+
+  stage.innerHTML = `<div class="treasure-stage">
+    <div class="treasure-pedestal">
+      <div class="treasure-item" id="treasureItem"></div>
+    </div>
+    <div class="chest-row" role="group" aria-label="Treasure chests">
+      ${CHEST_TYPES.map(t => `<button type="button" class="chest-btn" data-chest="${t.id}" style="--chest-c:${t.color}" aria-label="${t.name} chest">
+        ${chestSvg(t)}
+        <span class="chest-emblem">${treasureSvg(t.icon, "#fff")}</span>
+      </button>`).join("")}
+    </div>
+  </div>`;
+
+  const itemBox = $("#treasureItem");
+  function showNext(){
+    if (!alive) return;
+    busy = false;
+    const cur = queue[sorted];
+    itemBox.innerHTML = treasureSvg(cur.icon, cur.color);
+    itemBox.animate?.([{ transform: "scale(.5) translateY(-14px)", opacity: 0 }, { transform: "scale(1) translateY(0)", opacity: 1 }], { duration: 260, easing: "ease-out" });
+  }
+  showNext();
+  feedback("Tap the chest that matches the treasure!");
+
+  $$(".chest-btn", stage).forEach(btn => btn.addEventListener("click", () => {
+    if (busy || !alive) return;
+    const cur = queue[sorted];
+    if (btn.dataset.chest === cur.id){
+      busy = true;
+      sorted++; setDots(sorted, total); sfxPop(sorted - 1);
+      const r = btn.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+      burst(stage, r.left - sr.left + r.width / 2, r.top - sr.top + r.height / 2);
+      btn.animate?.([{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: 260 });
+      feedback(sorted < total ? `Nice! ${sorted} of ${total} treasures sorted!` : "All the pirate treasure is safe!");
+      if (sorted >= total){
+        sfxGood();
+        timers.push(setTimeout(() => { if (alive) finish(); }, 650));
+      } else {
+        timers.push(setTimeout(showNext, 340));
+      }
+    } else {
+      btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+      sfxGentle();
+      feedback("Try again — match the color and shape!");
+    }
+  }));
+  onCleanup(() => { alive = false; timers.forEach(clearTimeout); });
+}
+
+/* ---- 12. Line Them Up! (smallest to biggest) ---- */
+function startSizes(stage, { finish }){
+  const rounds = TUNING.sizeRounds[level()];
+  const count = TUNING.sizeCount[level()];
+  const pool = ["clownfish", "turtle", "penguin", "whale", "crab", "octopus", "narwhal"];
+  const scales = count === 3 ? [44, 68, 96] : [32, 48, 66, 84];
+  let round = 0, nextIdx = 0, busy = false, alive = true, timers = [];
+  setDots(0, rounds);
+
+  function newRound(){
+    if (!alive) return;
+    busy = false; nextIdx = 0;
+    const kind = pick(pool);
+    const items = shuffle(scales.map((px, sizeIdx) => ({ sizeIdx, px })));
+    stage.innerHTML = `<div class="sizes-stage">
+      <div class="size-slots" aria-label="Smallest to biggest line-up">
+        ${scales.map((px, i) => `<div class="size-slot" data-slot="${i}">
+          <span class="size-ghost" style="width:${px}px;height:${px}px">${creature(kind)}</span>
+          <span class="size-num">${i + 1}</span>
+        </div>`).join("")}
+      </div>
+      <div class="size-choices" role="group" aria-label="Tap from smallest to biggest">
+        ${items.map(it => `<button type="button" class="size-btn" data-size="${it.sizeIdx}" aria-label="Size ${it.sizeIdx + 1}">
+          <span class="size-wrap" style="width:${it.px}px;height:${it.px}px">${creature(kind)}</span>
+        </button>`).join("")}
+      </div>
+    </div>`;
+    feedback(round === 0 ? "Tap the smallest sea friend first!" : `Round ${round + 1} of ${rounds} — smallest to biggest!`);
+
+    $$(".size-btn", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (busy || !alive || btn.disabled) return;
+      const idx = Number(btn.dataset.size);
+      if (idx === nextIdx){
+        const slot = $(`.size-slot[data-slot="${nextIdx}"]`, stage);
+        slot.classList.add("filled");
+        slot.querySelector(".size-ghost").classList.add("solid");
+        btn.disabled = true; btn.classList.add("used");
+        sfxPop(nextIdx);
+        const r = slot.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+        burst(stage, r.left - sr.left + r.width / 2, r.top - sr.top + r.height / 2);
+        nextIdx++;
+        if (nextIdx >= count){
+          busy = true; round++; setDots(round, rounds); sfxGood();
+          feedback("All lined up from smallest to biggest!");
+          timers.push(setTimeout(() => { if (!alive) return; if (round >= rounds) finish(); else newRound(); }, 1100));
+        } else {
+          feedback("Great! Now find the next smallest friend!");
+        }
+      } else {
+        btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+        sfxGentle();
+        feedback("Look closely — tap the smallest one left!");
+      }
+    }));
+  }
+  newRound();
+  onCleanup(() => { alive = false; timers.forEach(clearTimeout); });
+}
+
+/* ---- 13. Snap the Sea Friend! (Dashi's camera timing) ---- */
+function startPhoto(stage, { finish }){
+  const need = TUNING.photoNeed[level()];
+  const targets = shuffle(SEA_FRIENDS.filter(f => !f.gold)).slice(0, need);
+  let taken = 0, alive = true, raf = 0, last = performance.now(), busy = false, timers = [];
+  setDots(0, need);
+
+  stage.innerHTML = `<div class="photo-stage">
+    <div class="photo-target" id="photoTarget"></div>
+    <div class="photo-view" id="photoView">
+      <button type="button" class="photo-frame" id="photoFrame" aria-label="Camera viewfinder — tap to take photo">
+        <span class="frame-corner tl"></span><span class="frame-corner tr"></span>
+        <span class="frame-corner bl"></span><span class="frame-corner br"></span>
+      </button>
+      <div class="camera-flash" id="cameraFlash"></div>
+    </div>
+    <button type="button" class="big-btn primary snap-btn" id="snapBtn">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="13" r="3.5" fill="currentColor"/></svg>
+      Snap Photo!
+    </button>
+  </div>`;
+
+  const view = $("#photoView"), targetEl = $("#photoTarget"), flash = $("#cameraFlash");
+  const swimmers = [];
+
+  function spawnSwimmers(){
+    swimmers.forEach(s => s.el.remove());
+    swimmers.length = 0;
+    const cur = targets[taken];
+    targetEl.innerHTML = `<span class="photo-prompt-label">Snap:</span><span class="photo-prompt-icon">${creature(cur.id)}</span><strong>${cur.name}</strong>`;
+    const extras = level() === "big" ? 2 : 1;
+    const decoys = shuffle(SEA_FRIENDS.filter(f => f.id !== cur.id && !f.gold)).slice(0, extras);
+    const list = [cur, ...decoys];
+    const vw = view.clientWidth || 360;
+    list.forEach((f, idx) => {
+      const el = document.createElement("div");
+      el.className = "photo-swimmer";
+      el.innerHTML = creature(f.id);
+      view.appendChild(el);
+      const dir = idx % 2 === 0 ? 1 : -1;
+      const baseSpd = level() === "big" ? Math.max(120, vw * 0.22) : Math.max(85, vw * 0.16);
+      const spd = baseSpd + idx * 18;
+      const startX = idx === 0
+        ? (dir === 1 ? 16 : vw - 104)
+        : (dir === 1 ? -90 - idx * 110 : vw + 20 + idx * 110);
+      const y = idx === 0 ? 64 : 26 + idx * 54;
+      swimmers.push({ id: f.id, el, x: startX, y, dir, spd, phase: rand(0, 6.28) });
+    });
+    feedback(`Wait for the ${cur.name} inside the frame!`);
+  }
+
+  function trySnap(){
+    if (!alive || busy) return;
+    const cur = targets[taken];
+    const targetSwimmer = swimmers.find(s => s.id === cur.id);
+    if (!targetSwimmer) return;
+    const vw = view.clientWidth || 360;
+    const frameHalf = Math.min(96, vw * 0.23);
+    const swimmerCenter = targetSwimmer.x + 44;
+    if (Math.abs(swimmerCenter - vw / 2) <= frameHalf + 30){
+      busy = true;
+      flash.classList.remove("flash"); void flash.offsetWidth; flash.classList.add("flash");
+      sfxGood();
+      burst(view, vw / 2, (view.clientHeight || 200) / 2);
+      taken++; setDots(taken, need);
+      feedback(`Great shot of the ${cur.name}!`);
+      timers.push(setTimeout(() => {
+        if (!alive) return;
+        busy = false;
+        if (taken >= need) finish(); else spawnSwimmers();
+      }, 750));
+    } else {
+      sfxGentle();
+      feedback(`Almost! Wait until the ${cur.name} enters the frame!`);
+    }
+  }
+
+  $("#snapBtn").addEventListener("click", trySnap);
+  $("#photoFrame").addEventListener("click", trySnap);
+
+  function tick(now){
+    if (!alive) return;
+    const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
+    const vw = view.clientWidth || 360;
+    swimmers.forEach(s => {
+      s.x += s.dir * s.spd * dt;
+      s.phase += dt * 2.4;
+      if (s.dir === 1 && s.x > vw + 24) s.x = -100;
+      if (s.dir === -1 && s.x < -105) s.x = vw + 24;
+      s.el.style.transform = `translate(${s.x}px, ${s.y + Math.sin(s.phase) * 8}px) scaleX(${s.dir === 1 ? -1 : 1})`;
+    });
+    raf = requestAnimationFrame(tick);
+  }
+
+  spawnSwimmers();
+  raf = requestAnimationFrame(tick);
+  onCleanup(() => { alive = false; cancelAnimationFrame(raf); timers.forEach(clearTimeout); });
+}
+
+/* ---- 14. Spot the Different One! (visual discrimination) ---- */
+function startOddOne(stage, { finish }){
+  const rounds = TUNING.oddRounds[level()];
+  const cards = TUNING.oddCards[level()];
+  const pool = SEA_FRIENDS.filter(f => ["manta", "crab", "starfish", "seahorse", "octopus", "penguin", "narwhal", "dolphin", "turtle"].includes(f.id));
+  let round = 0, busy = false, alive = true, timers = [];
+  setDots(0, rounds);
+
+  function newRound(){
+    if (!alive) return;
+    busy = false;
+    const picked = shuffle([...pool]).slice(0, 2);
+    const same = picked[0], odd = picked[1];
+    const oddIdx = randInt(0, cards - 1);
+    stage.innerHTML = `<div class="odd-grid ${cards === 6 ? "is-six" : ""}" role="group" aria-label="Find the different sea friend">
+      ${Array.from({ length: cards }, (_, i) => {
+        const f = i === oddIdx ? odd : same;
+        return `<button type="button" class="choice-btn odd-card" data-odd="${i === oddIdx ? 1 : 0}" aria-label="${f.name}">
+          ${creature(f.id)}
+        </button>`;
+      }).join("")}
+    </div>`;
+    feedback(round === 0 ? "Tap the sea friend that is different!" : `Round ${round + 1} of ${rounds} — spot the odd one!`);
+
+    $$(".odd-card", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (busy || !alive) return;
+      if (btn.dataset.odd === "1"){
+        busy = true; btn.classList.add("correct"); sfxGood();
+        const r = btn.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+        burst(stage, r.left - sr.left + r.width / 2, r.top - sr.top + r.height / 2);
+        round++; setDots(round, rounds);
+        feedback(`You spotted the ${odd.name}!`);
+        timers.push(setTimeout(() => { if (!alive) return; if (round >= rounds) finish(); else newRound(); }, 1050));
+      } else {
+        btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+        sfxGentle();
+        feedback("That one matches the others — look closely!");
+      }
+    }));
+  }
+  newRound();
+  onCleanup(() => { alive = false; timers.forEach(clearTimeout); });
+}
+
+/* ---- 15. Catch the Pearls! (drag basket horizontally) ---- */
+function startCatch(stage, { finish }){
+  const need = TUNING.catchNeed[level()];
+  const fallSpeed = TUNING.catchSpeed[level()];
+  let caught = 0, alive = true, raf = 0, last = performance.now(), spawnTimer = null, timers = [];
+  const pearls = [];
+  setDots(0, need);
+
+  const basketSvg = `<svg viewBox="0 0 120 72" aria-hidden="true">
+    <path d="M14 22 L106 22 L92 64 L28 64Z" fill="#ffc93c" stroke="#07304d" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="8" y="14" width="104" height="14" rx="7" fill="#fb923c" stroke="#07304d" stroke-width="5"/>
+    <path d="M40 28 L44 62 M60 28 L60 62 M80 28 L76 62" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+  </svg>`;
+  const pearlColors = ["#fef08a", "#fbcfe8", "#a5f3fc", "#ddd6fe"];
+  const pearlSvg = (c) => `<svg viewBox="0 0 56 56" aria-hidden="true">
+    <circle cx="28" cy="28" r="21" fill="${c}" stroke="#07304d" stroke-width="4"/>
+    <circle cx="21" cy="20" r="6" fill="#fff" opacity=".85"/>
+  </svg>`;
+
+  stage.innerHTML = `<div class="catch-stage" id="catchStage">
+    <div class="catch-basket" id="catchBasket">${basketSvg}</div>
+    <div class="dive-hint">Drag the basket left &amp; right to catch pearls!</div>
+  </div>`;
+  const field = $("#catchStage"), basket = $("#catchBasket");
+  field.style.touchAction = "none";
+
+  let basketX = 140, placed = false, dragging = false, pointerId = null;
+  function clampBasket(){
+    const fw = field.clientWidth || 360;
+    if (!placed){ basketX = fw / 2 - 58; placed = true; }
+    basketX = Math.max(4, Math.min(fw - 120, basketX));
+    basket.style.transform = `translateX(${basketX}px)`;
+  }
+  function moveFromEvent(e){
+    const r = field.getBoundingClientRect();
+    basketX = e.clientX - r.left - 58;
+    clampBasket();
+  }
+  field.addEventListener("pointerdown", e => { dragging = true; pointerId = e.pointerId; try { field.setPointerCapture(e.pointerId); } catch (err) {} moveFromEvent(e); });
+  field.addEventListener("pointermove", e => { if (dragging && e.pointerId === pointerId) moveFromEvent(e); });
+  const endDrag = e => { if (e.pointerId === pointerId){ dragging = false; pointerId = null; } };
+  field.addEventListener("pointerup", endDrag);
+  field.addEventListener("pointercancel", endDrag);
+
+  function onKey(e){
+    if (!alive) return;
+    if (e.key === "ArrowLeft"){ basketX -= 32; clampBasket(); }
+    if (e.key === "ArrowRight"){ basketX += 32; clampBasket(); }
+  }
+  document.addEventListener("keydown", onKey);
+
+  function spawnPearl(){
+    if (!alive || caught >= need || pearls.length >= 5) return;
+    const fw = field.clientWidth || 360;
+    const el = document.createElement("div");
+    el.className = "falling-pearl";
+    el.innerHTML = pearlSvg(pick(pearlColors));
+    field.appendChild(el);
+    const p = { el, x: rand(16, Math.max(40, fw - 68)), y: -48, speed: fallSpeed * rand(.85, 1.2), phase: rand(0, 6.28) };
+    el.style.left = p.x + "px"; el.style.top = p.y + "px";
+    pearls.push(p);
+  }
+
+  function removePearl(p){
+    const idx = pearls.indexOf(p);
+    if (idx >= 0) pearls.splice(idx, 1);
+    p.el.remove();
+  }
+
+  function tick(now){
+    if (!alive) return;
+    const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
+    const fh = field.clientHeight || 340;
+    const catchY = fh - 94;
+    const bCenter = basketX + 58;
+    for (let i = pearls.length - 1; i >= 0; i--){
+      const p = pearls[i];
+      p.y += p.speed * dt;
+      p.phase += dt * 3;
+      const swayX = Math.sin(p.phase) * 8;
+      p.el.style.top = p.y + "px";
+      p.el.style.transform = `translateX(${swayX}px)`;
+      const pCenter = p.x + 26 + swayX;
+      if (p.y >= catchY - 26 && p.y <= catchY + 34 && Math.abs(pCenter - bCenter) < 68){
+        burst(field, pCenter, catchY);
+        removePearl(p);
+        caught++; sfxPop(caught - 1); setDots(caught, need);
+        feedback(caught < need ? `${caught} of ${need} pearls caught!` : "Basket full of shiny pearls!");
+        if (caught >= need){
+          alive = false; cancelAnimationFrame(raf); clearInterval(spawnTimer); sfxGood();
+          timers.push(setTimeout(finish, 650));
+          return;
+        }
+      } else if (p.y > fh + 10){
+        removePearl(p);
+      }
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  clampBasket();
+  feedback(`Catch ${need} falling pearls!`);
+  spawnPearl();
+  spawnTimer = setInterval(spawnPearl, level() === "big" ? 850 : 1150);
+  raf = requestAnimationFrame(tick);
+  onCleanup(() => { alive = false; cancelAnimationFrame(raf); clearInterval(spawnTimer); timers.forEach(clearTimeout); document.removeEventListener("keydown", onKey); });
+}
+
 const GAME_STARTERS = {
   dive: startDive, count: startCount, silhouette: startSilhouette,
   hide: startHide, feed: startFeed, memory: startMemory,
   wash: startWash, cables: startCables, bubbles: startBubbles, teeth: startTeeth,
+  treasure: startTreasure, sizes: startSizes, photo: startPhoto, oddone: startOddOne, catch: startCatch,
 };
 
 /* ============================================================
@@ -1319,6 +1845,16 @@ $("#nextBtn").addEventListener("click", () => {
   const next = GAMES[(idx + 1) % GAMES.length];
   cleanupGame(); currentGame = null;
   openGame(next.id, lastCardBtn);
+});
+$("#missionNextBtn")?.addEventListener("click", () => {
+  const next = nextUnplayedGame();
+  sfxBloop();
+  openGame(next.id, $(`#gameGrid .game-card[data-game="${next.id}"]`));
+});
+$("#seqBtn")?.addEventListener("click", () => {
+  state.sequential = !state.sequential; save(); renderHub();
+  toast(state.sequential ? "Levels unlock in order (1 → 15)" : "All 15 levels open to play anytime!");
+  sfxPop(2);
 });
 $("#soundBtn").addEventListener("click", () => {
   state.muted = !state.muted; save(); renderSoundBtn();
