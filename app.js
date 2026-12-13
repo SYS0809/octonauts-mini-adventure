@@ -1942,7 +1942,7 @@ backdrop.addEventListener("click", () => {
   else closeSheet();
 });
 
-// ask the crew (Gemini AI buddy + offline fallback)
+// ask the crew (AI buddy + offline fallback)
 const buddySheet = $("#buddySheet");
 const buddyState = {
   crewId: "inkling",
@@ -1951,7 +1951,7 @@ const buddyState = {
   lastText: "",
   lastClipKey: null,
   lastAudioUri: null,
-  geminiReady: null,
+  aiReady: null,
   opener: null,
 };
 
@@ -2015,10 +2015,10 @@ function renderBuddySheet(){
   $("#buddyCrewAvatar").innerHTML = crewArt(crew.id);
   $("#buddyTitle").textContent = `Ask ${crew.name}!`;
   const badge = $("#buddyBadge");
-  if (buddyState.geminiReady === true){
-    badge.textContent = "Gemini AI";
+  if (buddyState.aiReady === true){
+    badge.textContent = "Ocean AI";
     badge.classList.add("is-ai");
-  } else if (buddyState.geminiReady === false){
+  } else if (buddyState.aiReady === false){
     badge.textContent = "Offline Mode";
     badge.classList.remove("is-ai");
   } else {
@@ -2124,29 +2124,29 @@ async function askCrewBuddy(mode){
       if (resp.ok){
         const data = await resp.json();
         if (data && data.ok){
-          buddyState.geminiReady = true;
+          buddyState.aiReady = true;
           reply = {
             ...data,
             clipKey: null,
             audioUri: data.audioBase64
-              ? `data:${data.audioMimeType || "audio/wav"};base64,${data.audioBase64}`
+              ? `data:${data.audioMimeType || "audio/mpeg"};base64,${data.audioBase64}`
               : null,
           };
         }
       } else if (resp.status === 404 || resp.status === 503){
-        buddyState.geminiReady = false;
+        buddyState.aiReady = false;
       }
     } catch (e) {
-      buddyState.geminiReady = false;
+      buddyState.aiReady = false;
     } finally {
       if (tid) clearTimeout(tid);
     }
   } else {
-    buddyState.geminiReady = false;
+    buddyState.aiReady = false;
   }
 
   if (!reply){
-    buddyState.geminiReady = false;
+    buddyState.aiReady = false;
     reply = offlineCrewReply({
       mode,
       crewId: buddyState.crewId,

@@ -1,44 +1,31 @@
-import { GoogleGenAI } from "@google/genai";
-
-export const TEXT_MODEL = "gemini-4-hydrogen";
-export const TTS_MODEL = "gemini-3.8-flash-lite-tts";
+export const TEXT_MODEL = "llama-3.3-70b-versatile";
+export const FALLBACK_MODEL = "llama-3.1-8b-instant";
+const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 
 export const CREW_META = {
   barnacles: {
     name: "Captain Barnacles",
     persona: "brave, warm polar bear captain who leads ocean rescues and loves teamwork",
-    voice: "Orus",
-    style: "warm, steady, encouraging storyteller for young children",
   },
   kwazii: {
     name: "Kwazii",
     persona: "playful pirate cat who loves exciting ocean adventures and treasure",
-    voice: "Puck",
-    style: "upbeat, playful, adventurous pirate storyteller for kids",
   },
   peso: {
     name: "Peso",
     persona: "kind, gentle penguin medic who cares deeply for every sea creature",
-    voice: "Achird",
-    style: "gentle, caring, reassuring friend speaking to young children",
   },
   inkling: {
     name: "Professor Inkling",
     persona: "curious, wise octopus scientist who adores sharing amazing sea facts",
-    voice: "Charon",
-    style: "curious, enthusiastic, gentle teacher for young children",
   },
   tweak: {
     name: "Tweak",
     persona: "clever rabbit engineer who builds and fixes submarines and ocean gadgets",
-    voice: "Zephyr",
-    style: "bright, energetic, friendly builder talking to kids",
   },
   dashi: {
     name: "Dashi",
     persona: "cheerful dog photographer who takes underwater pictures and spots sea life",
-    voice: "Sulafat",
-    style: "warm, cheerful, friendly narrator for kids",
   },
 };
 
@@ -71,8 +58,7 @@ export function validatePayload(raw = {}) {
   const stickers = Array.isArray(raw.stickers)
     ? [...new Set(raw.stickers.filter((id) => Boolean(SEA_FRIEND_META[id])))].slice(0, 5)
     : [];
-  const wantAudio = raw.wantAudio !== false;
-  return { mode, crewId, creatureId, level, stickers, wantAudio };
+  return { mode, crewId, creatureId, level, stickers };
 }
 
 export function buildPrompt({ mode, crewId, creatureId, level, stickers }) {
@@ -87,27 +73,18 @@ export function buildPrompt({ mode, crewId, creatureId, level, stickers }) {
     `You are ${crew.name}, a ${crew.persona}, speaking in a gentle kids ocean game.`,
     ageGuide,
     "Keep everything completely safe, upbeat, and non-scary. No markdown, no emojis, plain spoken sentences only.",
+    "Always reply with a valid JSON object.",
   ].join(" ");
 
   if (mode === "riddle") {
     return {
       systemInstruction,
-      input: `Create a friendly ocean animal riddle whose answer is "${creatureName}" (id: "${creatureId}"). Never mention the animal's name inside the clue. Pick 2 different plausible sea-friend distractor IDs from [${ALL_CREATURE_IDS.join(", ")}].`,
-      schema: {
-        type: "object",
-        properties: {
-          clue: { type: "string", description: "1-2 short spoken clue sentences without naming the animal." },
-          answerId: { type: "string", enum: ALL_CREATURE_IDS },
-          distractors: {
-            type: "array",
-            items: { type: "string", enum: ALL_CREATURE_IDS },
-            minItems: 2,
-            maxItems: 3,
-          },
-          revealText: { type: "string", description: "Celebratory 1-sentence reveal with a fun fact." },
-        },
-        required: ["clue", "answerId", "distractors", "revealText"],
-      },
+      input: [
+        `Create a friendly ocean animal riddle whose answer is "${creatureName}" (id: "${creatureId}").`,
+        "Never mention the animal's name inside the clue.",
+        `Pick 2 different sea-friend distractor IDs from [${ALL_CREATURE_IDS.join(", ")}].`,
+        'Return JSON with keys: {"clue": string, "answerId": string, "distractors": [string, string], "revealText": string}.',
+      ].join(" "),
     };
   }
 
@@ -117,29 +94,20 @@ export function buildPrompt({ mode, crewId, creatureId, level, stickers }) {
       : creatureName;
     return {
       systemInstruction,
-      input: `Tell a tiny, happy underwater rescue or discovery mini-story starring ${crew.name} and ${creatureName} (you can also include: ${friendsList}). End on a warm, proud note for the young explorer.`,
-      schema: {
-        type: "object",
-        properties: {
-          title: { type: "string", description: "Short 3-6 word adventure title." },
-          text: { type: "string", description: "2-3 short spoken story sentences." },
-        },
-        required: ["title", "text"],
-      },
+      input: [
+        `Tell a tiny, happy underwater rescue or discovery mini-story starring ${crew.name} and ${creatureName} (you can also include: ${friendsList}).`,
+        "End on a warm, proud note for the young explorer.",
+        'Return JSON with keys: {"title": string, "text": string}.',
+      ].join(" "),
     };
   }
 
   return {
     systemInstruction,
-    input: `Share one surprising, kid-friendly real ocean fact about ${creatureName} in ${crew.name}'s voice.`,
-    schema: {
-      type: "object",
-      properties: {
-        title: { type: "string", description: "Short 2-5 word heading." },
-        text: { type: "string", description: "1-2 short spoken sentences sharing the ocean fact." },
-      },
-      required: ["title", "text"],
-    },
+    input: [
+      `Share one surprising, kid-friendly real ocean fact about ${creatureName} in ${crew.name}'s voice.`,
+      'Return JSON with keys: {"title": string, "text": string}.',
+    ].join(" "),
   };
 }
 
@@ -160,11 +128,41 @@ export function normalizeRiddle(raw, fallbackAnswerId) {
   }
   const choices = [answerId, ...distractors].sort(() => Math.random() - 0.5);
   return {
-    clue: String(raw?.clue || `Who swims in the ocean and loves to explore?`).trim(),
+    clue: String(raw?.clue || "Who swims in the ocean and loves to explore?").trim(),
     answerId,
     choices,
     revealText: String(raw?.revealText || `Yes! It is ${SEA_FRIEND_META[answerId]}!`).trim(),
   };
+}
+
+export function parseJsonContent(rawText) {
+  if (rawText && typeof rawText === "object") return rawText;
+  const cleaned = String(rawText || "{}")
+    .replace(/^```(?:json)?\s*|\s*```$/g, "")
+    .trim();
+  return JSON.parse(cleaned);
+}
+
+async function callGroq(fetchFn, apiKey, model, prompt) {
+  const resp = await fetchFn(GROQ_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model,
+      messages: [
+        { role: "system", content: prompt.systemInstruction },
+        { role: "user", content: prompt.input },
+      ],
+      response_format: { type: "json_object" },
+      temperature: 0.7,
+      max_tokens: 220,
+    }),
+  });
+  const json = await resp.json().catch(() => null);
+  return { ok: resp.ok, status: resp.status, json };
 }
 
 async function readBody(req) {
@@ -178,14 +176,16 @@ async function readBody(req) {
 export function createCrewBuddyHandler(deps = {}) {
   return async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
-    const apiKey = deps.apiKey ?? process.env.GEMINI_API_KEY;
+    const apiKey = deps.apiKey ?? process.env.GROQ_API_KEY;
+    const configured = Boolean(apiKey);
+    const fetchFn = deps.fetch ?? globalThis.fetch;
 
     if (req.method === "GET") {
       return res.status(200).json({
         ok: true,
-        configured: Boolean(apiKey),
+        configured,
+        provider: "groq",
         model: TEXT_MODEL,
-        ttsModel: TTS_MODEL,
       });
     }
 
@@ -194,11 +194,11 @@ export function createCrewBuddyHandler(deps = {}) {
       return res.status(405).json({ ok: false, error: "Method not allowed" });
     }
 
-    if (!apiKey) {
+    if (!configured) {
       return res.status(503).json({
         ok: false,
         configured: false,
-        error: "GEMINI_API_KEY is not configured on the server.",
+        error: "GROQ_API_KEY is not configured on the server.",
       });
     }
 
@@ -213,102 +213,61 @@ export function createCrewBuddyHandler(deps = {}) {
     const crew = CREW_META[params.crewId];
     const prompt = buildPrompt(params);
 
-    const textClient = deps.textClient ?? new GoogleGenAI({ apiKey });
-    const ttsClient = deps.ttsClient ?? new GoogleGenAI({ apiKey, httpOptions: { apiVersion: "v1beta" } });
-
     try {
-      const interaction = await textClient.interactions.create({
-        model: TEXT_MODEL,
-        input: prompt.input,
-        system_instruction: prompt.systemInstruction,
-        store: false,
-        response_format: {
-          type: "text",
-          mime_type: "application/json",
-          schema: prompt.schema,
-        },
-      });
+      let modelUsed = TEXT_MODEL;
+      let resObj = await callGroq(fetchFn, apiKey, modelUsed, prompt);
+      if (!resObj.ok && resObj.status === 429 && FALLBACK_MODEL !== TEXT_MODEL) {
+        modelUsed = FALLBACK_MODEL;
+        resObj = await callGroq(fetchFn, apiKey, modelUsed, prompt);
+      }
 
-      const rawText = String(interaction.output_text || "{}")
-        .replace(/^```(?:json)?\s*|\s*```$/g, "")
-        .trim();
-      const parsed = JSON.parse(rawText);
-      let payload;
-      let spokenText = "";
+      if (!resObj.ok) {
+        const msg = resObj.json?.error?.message || `Groq API error (${resObj.status})`;
+        throw new Error(msg);
+      }
+
+      const content = resObj.json?.choices?.[0]?.message?.content;
+      const parsed = parseJsonContent(content);
 
       if (params.mode === "riddle") {
         const riddle = normalizeRiddle(parsed, params.creatureId);
-        spokenText = riddle.clue;
-        payload = {
+        return res.status(200).json({
           ok: true,
           configured: true,
-          source: "gemini",
+          source: "groq",
+          model: modelUsed,
           mode: "riddle",
           crewId: params.crewId,
           title: `${crew.name}'s Ocean Riddle`,
           text: riddle.clue,
           riddle,
-        };
-      } else {
-        const title = String(parsed.title || `${crew.name} says`).trim();
-        const text = String(parsed.text || "").trim();
-        if (!text) throw new Error("Empty text from model");
-        spokenText = text;
-        payload = {
-          ok: true,
-          configured: true,
-          source: "gemini",
-          mode: params.mode,
-          crewId: params.crewId,
-          creatureId: params.creatureId,
-          title,
-          text,
-        };
+          audioBase64: null,
+          audioMimeType: null,
+        });
       }
 
-      let audioBase64 = null;
-      let audioMimeType = null;
-      if (params.wantAudio && spokenText) {
-        try {
-          const ttsResp = await ttsClient.interactions.create({
-            model: TTS_MODEL,
-            input: [
-              {
-                type: "user_input",
-                content: [
-                  {
-                    type: "text",
-                    text: spokenText,
-                    annotations: [{ type: "speech_metadata", style: crew.style }],
-                  },
-                ],
-              },
-            ],
-            response_format: { type: "audio" },
-            generation_config: {
-              speech_config: [{ voice: crew.voice }],
-            },
-            store: false,
-          });
-          if (ttsResp.output_audio?.data) {
-            audioBase64 = ttsResp.output_audio.data;
-            audioMimeType = ttsResp.output_audio.mime_type || "audio/wav";
-          }
-        } catch {
-          // Graceful text-only fallback if TTS fails or hits quota
-        }
-      }
+      const title = String(parsed.title || `${crew.name} says`).trim();
+      const text = String(parsed.text || "").trim();
+      if (!text) throw new Error("Empty text from model");
 
       return res.status(200).json({
-        ...payload,
-        audioBase64,
-        audioMimeType,
+        ok: true,
+        configured: true,
+        source: "groq",
+        model: modelUsed,
+        mode: params.mode,
+        crewId: params.crewId,
+        creatureId: params.creatureId,
+        title,
+        text,
+        audioBase64: null,
+        audioMimeType: null,
       });
     } catch (err) {
       return res.status(502).json({
         ok: false,
         configured: true,
-        error: err?.message || "Gemini request failed",
+        error: err?.message || "Groq request failed",
       });
     }
   };
