@@ -1,6 +1,13 @@
-export const TEXT_MODEL = "llama-3.3-70b-versatile";
-export const FALLBACK_MODEL = "llama-3.1-8b-instant";
+export const TEXT_MODEL = "openai/gpt-oss-20b";
+export const MODEL_CANDIDATES = [
+  "openai/gpt-oss-20b",
+  "meta-llama/llama-4-scout-17b-16e-instruct",
+  "llama-3.3-70b-versatile",
+  "openai/gpt-oss-120b",
+  "llama-3.1-8b-instant",
+];
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
+const GROQ_MODELS_URL = "https://api.groq.com/openai/v1/models";
 
 export const CREW_META = {
   barnacles: {
@@ -144,25 +151,50 @@ export function parseJsonContent(rawText) {
 }
 
 async function callGroq(fetchFn, apiKey, model, prompt) {
+  const payload = {
+    model,
+    messages: [
+      { role: "system", content: prompt.systemInstruction },
+      { role: "user", content: prompt.input },
+    ],
+    response_format: { type: "json_object" },
+    temperature: 0.7,
+    max_completion_tokens: 1024,
+  };
+  if (model.includes("gpt-oss") || model.includes("qwen")) {
+    payload.reasoning_effort = "low";
+  }
   const resp = await fetchFn(GROQ_URL, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      model,
-      messages: [
-        { role: "system", content: prompt.systemInstruction },
-        { role: "user", content: prompt.input },
-      ],
-      response_format: { type: "json_object" },
-      temperature: 0.7,
-      max_tokens: 220,
-    }),
+    body: JSON.stringify(payload),
   });
   const json = await resp.json().catch(() => null);
   return { ok: resp.ok, status: resp.status, json };
+}
+
+async function discoverGroqModels(fetchFn, apiKey) {
+  try {
+    const resp = await fetchFn(GROQ_MODELS_URL, {
+      method: "GET",
+      headers: { Authorization: `Bearer ${apiKey}` },
+    });
+    if (!resp.ok) return [];
+    const data = await resp.json().catch(() => null);
+    const ids = (data?.data || [])
+      .map((m) => m?.id)
+      .filter(
+        (id) =>
+          typeof id === "string" &&
+          !/whisper|guard|tts|orpheus|safeguard/i.test(id)
+      );
+    return ids;
+  } catch {
+    return [];
+  }
 }
 
 async function readBody(req) {
@@ -214,15 +246,32 @@ export function createCrewBuddyHandler(deps = {}) {
     const prompt = buildPrompt(params);
 
     try {
+      const tried = new Set();
       let modelUsed = TEXT_MODEL;
-      let resObj = await callGroq(fetchFn, apiKey, modelUsed, prompt);
-      if (!resObj.ok && resObj.status === 429 && FALLBACK_MODEL !== TEXT_MODEL) {
-        modelUsed = FALLBACK_MODEL;
-        resObj = await callGroq(fetchFn, apiKey, modelUsed, prompt);
+      let resObj = null;
+
+      for (const candidate of MODEL_CANDIDATES) {
+        tried.add(candidate);
+        modelUsed = candidate;
+        resObj = await callGroq(fetchFn, apiKey, candidate, prompt);
+        if (resObj.ok) break;
+        if (![400, 404, 429].includes(resObj.status)) break;
       }
 
-      if (!resObj.ok) {
-        const msg = resObj.json?.error?.message || `Groq API error (${resObj.status})`;
+      if (!resObj?.ok && [400, 404, 429].includes(resObj?.status)) {
+        const discovered = await discoverGroqModels(fetchFn, apiKey);
+        for (const id of discovered) {
+          if (tried.has(id)) continue;
+          tried.add(id);
+          modelUsed = id;
+          resObj = await callGroq(fetchFn, apiKey, id, prompt);
+          if (resObj.ok) break;
+          if (![400, 404, 429].includes(resObj.status)) break;
+        }
+      }
+
+      if (!resObj?.ok) {
+        const msg = resObj?.json?.error?.message || `Groq API error (${resObj?.status})`;
         throw new Error(msg);
       }
 

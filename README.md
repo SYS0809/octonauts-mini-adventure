@@ -11,7 +11,7 @@ This is an unofficial fan project inspired by Octonauts. It is not affiliated wi
 - Fifteen activities (Levels 1–15) covering counting, matching, memory, searching, size ordering, timing, and touch interaction.
 - Optional **Order 1–15** sequential unlock toggle alongside open-play mode.
 - Two age settings (`Ages 4–5` and `Ages 6–8`), spoken instructions, and an audio mute control.
-- **Ask the Crew!** AI buddy & ocean riddles powered by Groq free tier (`llama-3.3-70b-versatile`) via `api/crew-buddy.js`, with browser voice and automatic offline fallback.
+- **Ask the Crew!** AI buddy & ocean riddles powered by Groq free tier (`openai/gpt-oss-20b` with automatic model fallback) via `api/crew-buddy.js`, with browser voice and automatic offline fallback.
 - 15 collectible sea-friend stickers and locally saved player profiles with shareable links.
 - Responsive layout, keyboard-accessible controls, and reduced-motion support.
 
