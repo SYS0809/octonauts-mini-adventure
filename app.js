@@ -587,11 +587,11 @@ function synthSpeak(text){
     speechSynthesis.speak(u);
   } catch (e) {}
 }
-function speak(text, clipKey){
+function speak(text, clipKey, dataUri){
   if (state.muted) return;
   try { voiceEl.pause(); } catch (e) {}
   try { speechSynthesis.cancel(); } catch (e) {}
-  const src = clipKey && VOICE_CLIPS[clipKey];
+  const src = dataUri || (clipKey && VOICE_CLIPS[clipKey]);
   if (!src){ synthSpeak(text); return; }
   voiceEl.src = src;
   voiceEl.onerror = () => synthSpeak(text);
@@ -654,6 +654,7 @@ function renderSequentialBtn(){
   btn.textContent = on ? "Order 1–15: On" : "Order 1–15: Off";
 }
 
+let activeCrewId = "inkling";
 function renderHub(){
   $("#stickerCount").textContent = state.stickers.length;
   $("#brandBadge").innerHTML = crewArt("inkling");
@@ -712,15 +713,26 @@ function renderHub(){
       sfxBloop(); openGame(btn.dataset.game, btn);
     }));
 
-  // sticker album (names + facts always visible once found)
+  // sticker album (names + facts always visible once found; tap owned sticker to ask the crew)
   $("#albumGrid").innerHTML = SEA_FRIENDS.map(f => {
     const owned = state.stickers.includes(f.id);
-    return `<div class="sticker ${owned ? "owned" : "locked"} ${owned && f.gold ? "gold" : ""}">
+    if (owned){
+      return `<button type="button" class="sticker owned ${f.gold ? "gold" : ""}" data-friend="${f.id}" aria-label="Ask the crew about ${f.name}">
+        ${creature(f.id)}
+        <span class="s-name">${f.name}</span>
+        <span class="s-fact">${f.fact}</span>
+      </button>`;
+    }
+    return `<div class="sticker locked">
       ${creature(f.id)}
-      <span class="s-name">${owned ? f.name : "???"}</span>
-      <span class="s-fact">${owned ? f.fact : f.hint}</span>
+      <span class="s-name">???</span>
+      <span class="s-fact">${f.hint}</span>
     </div>`;
   }).join("");
+  $$("#albumGrid button.sticker.owned").forEach(btn => btn.addEventListener("click", () => {
+    sfxBloop();
+    openBuddy({ creatureId: btn.dataset.friend });
+  }));
   $("#albumHint").textContent = `${state.stickers.length} of ${SEA_FRIENDS.length} stickers found`;
 
   // crew strip
@@ -730,7 +742,10 @@ function renderHub(){
     </button>`).join("");
   $$("#crewRow .crew-btn").forEach(btn => btn.addEventListener("click", () => {
     const c = CREW.find(x => x.id === btn.dataset.crew);
+    activeCrewId = c.id;
     $("#crewFact").textContent = c.job;
+    const cb = $("#crewBuddyBtn");
+    if (cb) cb.textContent = `Ask ${c.name} for a Story or Riddle!`;
     sfxPop(randInt(0, 3)); speak(c.job, "crew-" + c.id);
     btn.animate?.([{ transform: "scale(1)" }, { transform: "scale(.92)" }, { transform: "scale(1)" }], { duration: 250 });
   }));
@@ -1921,7 +1936,261 @@ function closeSheet(){
 }
 $("#howBtn").addEventListener("click", openSheet);
 $("#closeSheetBtn").addEventListener("click", closeSheet);
-backdrop.addEventListener("click", () => { if (!profileSheet.hidden) closeProfile(); else closeSheet(); });
+backdrop.addEventListener("click", () => {
+  if (buddySheet && !buddySheet.hidden) closeBuddy();
+  else if (!profileSheet.hidden) closeProfile();
+  else closeSheet();
+});
+
+// ask the crew (Gemini AI buddy + offline fallback)
+const buddySheet = $("#buddySheet");
+const buddyState = {
+  crewId: "inkling",
+  creatureId: "whale",
+  loading: false,
+  lastText: "",
+  lastClipKey: null,
+  lastAudioUri: null,
+  geminiReady: null,
+  opener: null,
+};
+
+function availableBuddyFriends(){
+  const owned = SEA_FRIENDS.filter(f => state.stickers.includes(f.id));
+  return owned.length ? owned : SEA_FRIENDS.slice(0, 5);
+}
+
+function offlineCrewReply({ mode, crewId, creatureId }){
+  const crew = CREW.find(c => c.id === crewId) || CREW[0];
+  const friend = friendById(creatureId) || SEA_FRIENDS[0];
+  if (mode === "riddle"){
+    const distractors = shuffle(SEA_FRIENDS.filter(f => f.id !== friend.id)).slice(0, 2).map(f => f.id);
+    const clue = friend.fact.replace(new RegExp(friend.name, "gi"), "this sea friend");
+    return {
+      ok: true,
+      source: "offline",
+      mode: "riddle",
+      title: `${crew.name}'s Ocean Riddle`,
+      text: `Can you guess who? ${clue}`,
+      riddle: {
+        clue: `Can you guess who? ${clue}`,
+        answerId: friend.id,
+        choices: shuffle([friend.id, ...distractors]),
+        revealText: `Yes! It is ${friend.name}! ${friend.fact}`,
+      },
+      clipKey: null,
+      audioUri: null,
+    };
+  }
+  if (mode === "story"){
+    const text = level() === "big"
+      ? `${crew.name} spotted ${friend.name} gliding past the Octopod! Together they explored a glowing coral cave and cheered for every sea friend.`
+      : `${crew.name} swam with ${friend.name} today! They played in the bubbles and waved hello to you!`;
+    return {
+      ok: true,
+      source: "offline",
+      mode: "story",
+      title: `${crew.name} & ${friend.name}`,
+      text,
+      clipKey: null,
+      audioUri: null,
+    };
+  }
+  return {
+    ok: true,
+    source: "offline",
+    mode: "fact",
+    title: friend.name,
+    text: `${friend.name}! ${friend.fact}`,
+    clipKey: "friend-" + friend.id,
+    audioUri: null,
+  };
+}
+
+function renderBuddySheet(){
+  if (!buddySheet) return;
+  const friends = availableBuddyFriends();
+  if (!friends.some(f => f.id === buddyState.creatureId)) buddyState.creatureId = friends[0].id;
+  const crew = CREW.find(c => c.id === buddyState.crewId) || CREW[0];
+  $("#buddyCrewAvatar").innerHTML = crewArt(crew.id);
+  $("#buddyTitle").textContent = `Ask ${crew.name}!`;
+  const badge = $("#buddyBadge");
+  if (buddyState.geminiReady === true){
+    badge.textContent = "Gemini AI";
+    badge.classList.add("is-ai");
+  } else if (buddyState.geminiReady === false){
+    badge.textContent = "Offline Mode";
+    badge.classList.remove("is-ai");
+  } else {
+    badge.textContent = "Ready";
+    badge.classList.remove("is-ai");
+  }
+
+  $("#buddyCrewPills").innerHTML = CREW.map(c =>
+    `<button type="button" class="buddy-pill ${c.id === buddyState.crewId ? "is-active" : ""}" data-crew="${c.id}">
+       ${crewArt(c.id)}<span>${c.name.split(" ").pop()}</span>
+     </button>`).join("");
+  $$("#buddyCrewPills .buddy-pill").forEach(b => b.addEventListener("click", () => {
+    buddyState.crewId = b.dataset.crew;
+    activeCrewId = b.dataset.crew;
+    sfxPop(1);
+    renderBuddySheet();
+  }));
+
+  $("#buddyFriendPills").innerHTML = friends.map(f =>
+    `<button type="button" class="buddy-pill ${f.id === buddyState.creatureId ? "is-active" : ""}" data-friend="${f.id}">
+       ${creature(f.id)}<span>${f.name}</span>
+     </button>`).join("");
+  $$("#buddyFriendPills .buddy-pill").forEach(b => b.addEventListener("click", () => {
+    buddyState.creatureId = b.dataset.friend;
+    sfxPop(2);
+    renderBuddySheet();
+  }));
+  requestAnimationFrame(() => {
+    $$("#buddySheet .buddy-pill.is-active").forEach(p => p.scrollIntoView?.({ inline: "center", block: "nearest" }));
+  });
+}
+
+function showBuddyReply(res){
+  const card = $("#buddyCard");
+  card.hidden = false;
+  $("#buddyOutTitle").textContent = res.title;
+  $("#buddyOutText").textContent = res.text;
+  buddyState.lastText = res.text;
+  buddyState.lastClipKey = res.clipKey || null;
+  buddyState.lastAudioUri = res.audioUri || null;
+
+  const rWrap = $("#buddyRiddleWrap");
+  const rFeedback = $("#buddyRiddleFeedback");
+  if (res.mode === "riddle" && res.riddle){
+    rWrap.hidden = false;
+    rFeedback.textContent = "Tap the matching sea friend!";
+    let solved = false;
+    $("#buddyRiddleChoices").innerHTML = res.riddle.choices.map(id => {
+      const f = friendById(id);
+      return `<button type="button" class="choice-btn" data-id="${id}" aria-label="${f ? f.name : id}">${creature(id)}</button>`;
+    }).join("");
+    $$("#buddyRiddleChoices .choice-btn").forEach(btn => btn.addEventListener("click", () => {
+      if (solved) return;
+      if (btn.dataset.id === res.riddle.answerId){
+        solved = true;
+        btn.classList.add("correct");
+        sfxGood();
+        const r = card.getBoundingClientRect();
+        burst(card, r.width / 2, r.height / 2);
+        rFeedback.textContent = res.riddle.revealText;
+        speak(res.riddle.revealText, "friend-" + res.riddle.answerId);
+      } else {
+        btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+        sfxGentle();
+        rFeedback.textContent = "Good try! Listen to the clue again!";
+      }
+    }));
+  } else {
+    rWrap.hidden = true;
+    $("#buddyRiddleChoices").innerHTML = "";
+    rFeedback.textContent = "";
+  }
+  speak(res.text, res.clipKey, res.audioUri);
+}
+
+async function askCrewBuddy(mode){
+  if (buddyState.loading) return;
+  buddyState.loading = true;
+  $$(".buddy-mode-btn", buddySheet).forEach(b => b.disabled = true);
+  $("#buddyCard").hidden = false;
+  $("#buddyRiddleWrap").hidden = true;
+  $("#buddyOutTitle").textContent = "Thinking…";
+  $("#buddyOutText").textContent = "Radioing the Octopod…";
+
+  let reply = null;
+  if (location.protocol !== "file:"){
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const tid = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
+    try {
+      const resp = await fetch("/api/crew-buddy", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: ctrl ? ctrl.signal : undefined,
+        body: JSON.stringify({
+          mode,
+          crewId: buddyState.crewId,
+          creatureId: buddyState.creatureId,
+          level: state.level,
+          stickers: state.stickers.slice(0, 5),
+          wantAudio: !state.muted,
+        }),
+      });
+      if (resp.ok){
+        const data = await resp.json();
+        if (data && data.ok){
+          buddyState.geminiReady = true;
+          reply = {
+            ...data,
+            clipKey: null,
+            audioUri: data.audioBase64
+              ? `data:${data.audioMimeType || "audio/wav"};base64,${data.audioBase64}`
+              : null,
+          };
+        }
+      } else if (resp.status === 404 || resp.status === 503){
+        buddyState.geminiReady = false;
+      }
+    } catch (e) {
+      buddyState.geminiReady = false;
+    } finally {
+      if (tid) clearTimeout(tid);
+    }
+  } else {
+    buddyState.geminiReady = false;
+  }
+
+  if (!reply){
+    buddyState.geminiReady = false;
+    reply = offlineCrewReply({
+      mode,
+      crewId: buddyState.crewId,
+      creatureId: buddyState.creatureId,
+    });
+  }
+
+  buddyState.loading = false;
+  $$(".buddy-mode-btn", buddySheet).forEach(b => b.disabled = false);
+  renderBuddySheet();
+  showBuddyReply(reply);
+}
+
+function openBuddy(opts = {}){
+  if (!buddySheet) return;
+  if (opts.crewId) buddyState.crewId = opts.crewId;
+  else buddyState.crewId = activeCrewId || "inkling";
+  if (opts.creatureId) buddyState.creatureId = opts.creatureId;
+  buddyState.opener = opts.opener || null;
+  backdrop.hidden = false;
+  buddySheet.hidden = false;
+  renderBuddySheet();
+  $("#buddyCard").hidden = true;
+  if (opts.creatureId) askCrewBuddy("fact");
+  else $("#closeBuddyBtn").focus({ preventScroll: true });
+}
+function closeBuddy(){
+  if (!buddySheet) return;
+  stopSpeaking();
+  buddySheet.hidden = true;
+  if (sheet.hidden && profileSheet.hidden) backdrop.hidden = true;
+  if (buddyState.opener) buddyState.opener.focus({ preventScroll: true });
+}
+
+$("#openBuddyBtn")?.addEventListener("click", () => { sfxBloop(); openBuddy({ opener: $("#openBuddyBtn") }); });
+$("#crewBuddyBtn")?.addEventListener("click", () => { sfxBloop(); openBuddy({ crewId: activeCrewId, opener: $("#crewBuddyBtn") }); });
+$("#closeBuddyBtn")?.addEventListener("click", closeBuddy);
+$("#buddySpeakBtn")?.addEventListener("click", () => {
+  if (buddyState.lastText) speak(buddyState.lastText, buddyState.lastClipKey, buddyState.lastAudioUri);
+});
+$$(".buddy-mode-btn").forEach(btn => btn.addEventListener("click", () => {
+  sfxPop(1);
+  askCrewBuddy(btn.dataset.mode);
+}));
 
 // profile sheet (?profile=<name> login, forever link, reset)
 const profileSheet = $("#profileSheet");
@@ -1990,7 +2259,8 @@ $("#copyLinkBtn").addEventListener("click", async () => {
 
 document.addEventListener("keydown", e => {
   if (e.key === "Escape"){
-    if (!profileSheet.hidden) closeProfile();
+    if (buddySheet && !buddySheet.hidden) closeBuddy();
+    else if (!profileSheet.hidden) closeProfile();
     else if (!sheet.hidden) closeSheet();
     else if (currentGame && !$("#gameScreen").hidden) closeGame();
   }

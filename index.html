@@ -58,7 +58,13 @@
       <p>Sail through 15 ocean levels with the crew, collect all 15 sea-friend stickers — and help Irving feel at home.</p>
       <div class="mission-track" id="missionTrack" aria-label="Mission progress"></div>
       <p class="mission-status" id="missionStatus" role="status">15 ocean levels await — start at Level 1 or tap any game!</p>
-      <button id="missionNextBtn" class="big-btn primary mission-next-btn" type="button">Play Level 1</button>
+      <div class="mission-actions">
+        <button id="missionNextBtn" class="big-btn primary mission-next-btn" type="button">Play Level 1</button>
+        <button id="openBuddyBtn" class="big-btn secondary mission-next-btn buddy-launch-btn" type="button">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l1.9 4.7L19 9.5l-4.2 3.1L16.2 18 12 15.1 7.8 18l1.4-5.4L5 9.5l5.1-1.8z" fill="#f59e0b"/></svg>
+          Ask the Crew!
+        </button>
+      </div>
     </div>
     <div class="mission-art" id="missionArt" aria-hidden="true"></div>
   </section>
@@ -89,6 +95,7 @@
     <div class="section-head"><h2>Meet the crew</h2><p>Tap a friend to hear their job</p></div>
     <div id="crewRow" class="crew-row"></div>
     <p id="crewFact" class="crew-fact" role="status">Tap a crew member!</p>
+    <button id="crewBuddyBtn" class="big-btn secondary crew-buddy-btn" type="button">Ask Professor Inkling for a Story or Riddle!</button>
   </section>
 
   <footer class="foot">
@@ -143,6 +150,7 @@
     <li><strong>Built for the web:</strong> works in a phone or tablet browser — no install, no ads, no accounts.</li>
     <li><strong>For ages 4–8:</strong> huge tap targets (64px+), pictures before words, no timers, no losing.</li>
     <li><strong>15 levels &amp; order toggle:</strong> Levels 1–15 are all open by default, or toggle <em>Order 1–15</em> to unlock them one by one in sequence.</li>
+    <li><strong>Ask the Crew (Gemini AI):</strong> <em>Ask the Crew!</em> uses <code>gemini-4-hydrogen</code> and <code>gemini-3.8-flash-lite-tts</code> via <code>/api/crew-buddy</code> for fresh ocean facts, stories, and riddles (never storing child data), and falls back offline when no API key is configured.</li>
     <li><strong>Two levels:</strong> Ages 4–5 uses fewer choices and shorter rounds; Ages 6–8 adds bigger numbers and longer memory strings.</li>
     <li><strong>Sound:</strong> gentle synthesized pops and chimes. Use the speaker button to mute everything.</li>
     <li><strong>Profiles &amp; saving:</strong> tap the profile chip (top right) — e.g. <em>?profile=avyan</em> — to play under a name. Stickers save forever under that profile on this device, and <em>Copy my profile link</em> makes a link that carries the score to any device. Reset any time from the profile sheet. <button id="resetBtn" class="link-btn" type="button">Reset current profile</button></li>
@@ -171,6 +179,49 @@
   <button id="copyLinkBtn" class="big-btn secondary full" type="button">Copy my profile link</button>
   <button id="resetProfileBtn" class="big-btn danger full" type="button">Reset my stickers</button>
   <button id="closeProfileBtn" class="big-btn primary full" type="button">Done</button>
+</section>
+
+<!-- ============ ASK THE CREW (GEMINI AI BUDDY) SHEET ============ -->
+<section id="buddySheet" class="sheet buddy-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="buddyTitle" tabindex="-1">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <div class="buddy-head">
+    <span id="buddyCrewAvatar" class="buddy-avatar" aria-hidden="true"></span>
+    <div style="min-width:0;flex:1">
+      <div class="buddy-title-row">
+        <h2 id="buddyTitle">Ask the Crew!</h2>
+        <span id="buddyBadge" class="buddy-badge">Ready</span>
+      </div>
+      <p class="profile-sub" id="buddySub">Tap a friend and pick Fact, Story, or Riddle!</p>
+    </div>
+  </div>
+
+  <p class="buddy-label">1. Pick a crew buddy</p>
+  <div id="buddyCrewPills" class="buddy-pills" role="group" aria-label="Choose a crew buddy"></div>
+
+  <p class="buddy-label">2. Pick a sea friend</p>
+  <div id="buddyFriendPills" class="buddy-pills" role="group" aria-label="Choose a sea friend"></div>
+
+  <div class="buddy-actions" role="group" aria-label="Ask the crew">
+    <button type="button" class="big-btn secondary buddy-mode-btn" data-mode="fact">Fun Fact</button>
+    <button type="button" class="big-btn secondary buddy-mode-btn" data-mode="story">Mini Story</button>
+    <button type="button" class="big-btn primary buddy-mode-btn" data-mode="riddle">Ocean Riddle!</button>
+  </div>
+
+  <div id="buddyCard" class="buddy-card" hidden>
+    <div class="buddy-card-head">
+      <h3 id="buddyOutTitle">Ready!</h3>
+      <button id="buddySpeakBtn" class="round-btn small-round" type="button" aria-label="Hear reply again">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p id="buddyOutText" class="buddy-out-text" role="status"></p>
+    <div id="buddyRiddleWrap" class="buddy-riddle-wrap" hidden>
+      <div id="buddyRiddleChoices" class="choice-row" role="group" aria-label="Guess the sea friend"></div>
+      <p id="buddyRiddleFeedback" class="buddy-riddle-feedback" role="status"></p>
+    </div>
+  </div>
+
+  <button id="closeBuddyBtn" class="big-btn primary full" type="button">Done</button>
 </section>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>

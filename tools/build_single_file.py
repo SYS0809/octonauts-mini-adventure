@@ -7,6 +7,7 @@ Usage: python3 tools/build_single_file.py [output.html]
 """
 import base64
 import pathlib
+import re
 import sys
 import urllib.parse
 
@@ -53,7 +54,7 @@ def main():
     assert "manifest.webmanifest" not in html, "manifest.webmanifest link was not removed"
     assert 'href="apple-touch-icon.png"' not in html, "apple-touch-icon.png was not inlined"
     assert 'href="icon-192.png"' not in html, "icon-192.png was not inlined"
-    assert '"audio/' not in html, "one or more audio/*.mp3 clips were not inlined"
+    assert not re.search(r'"audio/[^"]+\.mp3"', html), "one or more audio/*.mp3 clips were not inlined"
 
     OUT.write_text(html)
     print(f"embedded {embedded} voice clips")
