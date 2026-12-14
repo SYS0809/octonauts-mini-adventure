@@ -1,6 +1,6 @@
 # Octonauts Mini Adventure
 
-A mobile-friendly collection of mini-games for young children ages 4–8. Switch between 25 **Ocean Adventures** with the Octonauts crew and 10 **Christmas Surprise** levels with Santa!
+A mobile-friendly collection of mini-games for young children ages 4–8. Switch between 25 **Christmas Surprise** (holiday, STEM & A–Z / Terra-Gup) levels with Santa and 25 **Ocean Adventures** with the Octonauts crew!
 
 **[Play the game](https://octonauts-mini-adventure.vercel.app/)**
 
@@ -8,11 +8,11 @@ This is an unofficial fan project inspired by Octonauts. It is not affiliated wi
 
 ## Features
 
-- Opens on **Christmas Surprise** (Levels 1–10 with Santa, Mummy & Daddy + reusable Jingle Bells & *"Ha ha ha, ho ho ho!"* landing audio) and **Christmas Stickers** by default, with a top switcher for all 25 **Ocean Adventures** with matching `en-IN-NeerjaNeural` spoken voice clips.
-- Optional **Order** sequential unlock toggle (**Order 1–25** on Ocean Adventures, **Order 1–10** on Christmas Surprise) alongside open-play mode.
-- Two age settings (`Ages 4–5` and `Ages 6–8`), matching `en-IN-NeerjaNeural` spoken instructions and celebrations across all 35 levels, plus an audio mute control.
+- Opens on **Christmas Surprise** (Levels 1–25: holiday classics 1–10, medium-to-hard STEM & boy-focused engineering games 11–19, and A–Z / Alpha-Beta / Terra-Gup missions 20–25 + reusable Jingle Bells & *"Ha ha ha, ho ho ho!"* landing audio) and **Christmas Stickers (`0/25`)** by default, with a top switcher for all 25 **Ocean Adventures** (`0/25` General stickers) with matching `en-IN-NeerjaNeural` spoken voice clips.
+- Optional **Order** sequential unlock toggle (**Order 1–25** on both worlds) alongside open-play mode.
+- Two age settings (`Ages 4–5` and `Ages 6–8`), matching `en-IN-NeerjaNeural` spoken instructions and celebrations across all 50 levels, plus an audio mute control.
 - **Ask the Crew!** AI buddy & ocean riddles powered by Groq free tier (`openai/gpt-oss-20b` with automatic model fallback) via `api/crew-buddy.js`, with browser voice and automatic offline fallback.
-- 25 collectible General sea-friend stickers (awarded across all 25 Ocean levels), a separate **Christmas Stickers** tab in the sticker album ending with **Mummy** (Level 9) and **Daddy** (Level 10), and locally saved player profiles with shareable links.
+- 25 collectible General sea-friend stickers and 25 **Christmas Stickers** (including **Mummy** at L9, **Daddy** at L10, STEM inventions 11–19, and **Gup A–Z / Terra-Gup / Mega Gup-Z** 20–25), plus locally saved player profiles with shareable links.
 - Responsive layout, keyboard-accessible controls, and reduced-motion support.
 
 ## Levels 1–25
@@ -47,9 +47,9 @@ This is an unofficial fan project inspired by Octonauts. It is not affiliated wi
 
 All 25 ocean levels award their own collectible General sea-friend sticker; existing saved progress remains attached to its original game.
 
-## Christmas Surprise Levels 1–10
+## Christmas Surprise Levels 1–25
 
-| Level | Game | Host | Skill | Sticker |
+| Level | Game | Host | Skill / STEM Focus | Sticker |
 |---|---|---|---|---|
 | 1 | Decorate the Tree! | Tweak | Tree making | Starry Tree |
 | 2 | Pack Santa's Gifts! | Santa Claus | Packing & bows | Wrapped Gift |
@@ -61,6 +61,21 @@ All 25 ocean levels award their own collectible General sea-friend sticker; exis
 | 8 | Catch the Presents! | Kwazii | Slide & catch | Holiday Stocking |
 | 9 | Mummy's Surprise! | Santa Claus | Mummy's sleigh | Mummy |
 | 10 | Santa & Daddy's Flight! | Santa Claus | Daddy finale | Daddy |
+| 11 | Santa's Bot Lab | Tweak | Coding paths (STEM) | Helper Bot |
+| 12 | North Pole Express | Captain Barnacles | Track rotation angles (STEM) | Turbo Train |
+| 13 | Toy Rocket Launch | Kwazii | Fuel equations & thrust (STEM) | Booster Rocket |
+| 14 | Workshop Gear Machine | Tweak | Gear ratios & spin (STEM) | Golden Gear |
+| 15 | Build the Snow Bridge | Captain Barnacles | Mass balance & spans (STEM) | Snow Plough Truck |
+| 16 | Santa's Power Grid | Dashi | AND/OR circuit switches (STEM) | Power Battery |
+| 17 | Magnetic Crane Sort | Kwazii | Magnetism physics (STEM) | Super Magnet |
+| 18 | North Pole Radar | Professor Inkling | X/Y Grid coordinates (STEM) | Radar Compass |
+| 19 | Dino Fossil Excavator | Peso | Number logic & T-Rex build | Turbo T-Rex |
+| 20 | Gup A–Z Hangar | Tweak | A–Z Gup sequencing & specs | Gup-A Holiday |
+| 21 | Turbo Gup-B & Alpha Pod | Kwazii | High-speed 3-lane Alpha race | Turbo Gup-B |
+| 22 | Gup-S Arctic Split | Captain Barnacles | Sub/Ski/Drill + thermal dial | Polar Gup-S |
+| 23 | Terra-Gup Rescue | Captain Barnacles | TG-1/2/3 dispatch & launch angle | Terra-Gup 1 |
+| 24 | Alpha & Beta Overdrive | Tweak | Even/Odd bay sort & launch code | Armored Gup-X |
+| 25 | Mega Gup-Z Finale | Santa Claus | 5-Gup combine & meteor shield | Mega Gup-Z |
 
 ## Run locally
 
