@@ -584,7 +584,392 @@
       "durationSec": 5.443,
       "bytes": 22170,
       "text": "Ho ho ho! Merry Christmas to all! Every single gift is delivered!"
+    },
+    {
+      "id": "win-hello",
+      "file": "audio/win-hello.mp3",
+      "durationSec": 5.962,
+      "bytes": 24260,
+      "text": "Sea friend expert! You solved the ocean riddles and got to know our sea friends!"
+    },
+    {
+      "id": "win-colors",
+      "file": "audio/win-colors.mp3",
+      "durationSec": 4.98,
+      "bytes": 20289,
+      "text": "Colour lab complete! You mixed the colours and made the ocean brighter!"
+    },
+    {
+      "id": "win-bubblesort",
+      "file": "audio/win-bubblesort.mp3",
+      "durationSec": 5.476,
+      "bytes": 22274,
+      "text": "Bubble maths champion! You counted and added the bubbly groups together!"
+    },
+    {
+      "id": "win-shapes",
+      "file": "audio/win-shapes.mp3",
+      "durationSec": 4.782,
+      "bytes": 19558,
+      "text": "Shape detective! You followed the clues and found the ocean shapes!"
+    },
+    {
+      "id": "win-matching",
+      "file": "audio/win-matching.mp3",
+      "durationSec": 4.943,
+      "bytes": 20185,
+      "text": "Perfect match! You spotted every sea friend and found their twin!"
+    },
+    {
+      "id": "win-bigsmall",
+      "file": "audio/win-bigsmall.mp3",
+      "durationSec": 5.567,
+      "bytes": 22692,
+      "text": "Super size sorter! You compared the sea friends from smallest to biggest!"
+    },
+    {
+      "id": "win-patterns",
+      "file": "audio/win-patterns.mp3",
+      "durationSec": 5.237,
+      "bytes": 21334,
+      "text": "Pattern explorer! You followed the repeating shapes and cracked the pattern!"
+    },
+    {
+      "id": "win-rescue",
+      "file": "audio/win-rescue.mp3",
+      "durationSec": 5.76,
+      "bytes": 23424,
+      "text": "Shadow detective! You looked closely and found the friends hiding in the shadows!"
+    },
+    {
+      "id": "win-moreless",
+      "file": "audio/win-moreless.mp3",
+      "durationSec": 6.091,
+      "bytes": 24782,
+      "text": "Bubble comparison complete! You counted carefully and compared the bubble groups!"
+    },
+    {
+      "id": "win-sequence",
+      "file": "audio/win-sequence.mp3",
+      "durationSec": 5.682,
+      "bytes": 23110,
+      "text": "Number trail complete! You followed the number patterns all the way to the end!"
+    },
+    {
+      "id": "inst-hello",
+      "file": "audio/inst-hello.mp3",
+      "durationSec": 3.761,
+      "bytes": 15483,
+      "text": "Listen to the clue and find the sea friend it describes."
+    },
+    {
+      "id": "inst-colors",
+      "file": "audio/inst-colors.mp3",
+      "durationSec": 3.048,
+      "bytes": 12557,
+      "text": "Which colour do the two paints make together?"
+    },
+    {
+      "id": "inst-bubblesort",
+      "file": "audio/inst-bubblesort.mp3",
+      "durationSec": 3.822,
+      "bytes": 15691,
+      "text": "Count both groups of bubbles and add them together."
+    },
+    {
+      "id": "inst-shapes",
+      "file": "audio/inst-shapes.mp3",
+      "durationSec": 4.298,
+      "bytes": 17572,
+      "text": "Use the clue about sides and corners to identify the shape."
+    },
+    {
+      "id": "inst-matching",
+      "file": "audio/inst-matching.mp3",
+      "durationSec": 5.376,
+      "bytes": 21856,
+      "text": "Look carefully at the sea friend and find its match among four choices."
+    },
+    {
+      "id": "inst-bigsmall",
+      "file": "audio/inst-bigsmall.mp3",
+      "durationSec": 4.626,
+      "bytes": 18931,
+      "text": "Choose the smallest, biggest, or middle-sized sea friend."
+    },
+    {
+      "id": "inst-patterns",
+      "file": "audio/inst-patterns.mp3",
+      "durationSec": 4.477,
+      "bytes": 18304,
+      "text": "Look carefully at the three-shape pattern. What comes next?"
+    },
+    {
+      "id": "inst-rescue",
+      "file": "audio/inst-rescue.mp3",
+      "durationSec": 5.245,
+      "bytes": 21334,
+      "text": "A friend is hiding in the shadows! Match the outline to the right creature."
+    },
+    {
+      "id": "inst-moreless",
+      "file": "audio/inst-moreless.mp3",
+      "durationSec": 4.445,
+      "bytes": 18199,
+      "text": "Count carefully and pick the group with more or fewer bubbles."
+    },
+    {
+      "id": "inst-sequence",
+      "file": "audio/inst-sequence.mp3",
+      "durationSec": 4.53,
+      "bytes": 18513,
+      "text": "Follow the number pattern and work out which number comes next."
+    },
+    {
+      "id": "bonus-fact-whale",
+      "file": "audio/bonus-fact-whale.mp3",
+      "durationSec": 2.78,
+      "bytes": 11512,
+      "text": "The biggest animal in the whole ocean!"
+    },
+    {
+      "id": "bonus-fact-starfish",
+      "file": "audio/bonus-fact-starfish.mp3",
+      "durationSec": 3.345,
+      "bytes": 13811,
+      "text": "Has 5 arms, and can grow a new one!"
+    },
+    {
+      "id": "bonus-fact-octopus",
+      "file": "audio/bonus-fact-octopus.mp3",
+      "durationSec": 3.789,
+      "bytes": 15587,
+      "text": "Has 8 arms and can squeeze itself very small!"
+    },
+    {
+      "id": "bonus-fact-penguin",
+      "file": "audio/bonus-fact-penguin.mp3",
+      "durationSec": 3.218,
+      "bytes": 13288,
+      "text": "Cannot fly, but swims like a rocket!"
+    },
+    {
+      "id": "bonus-fact-crab",
+      "file": "audio/bonus-fact-crab.mp3",
+      "durationSec": 3.636,
+      "bytes": 14960,
+      "text": "Walks sideways and loves to hide under rocks."
+    },
+    {
+      "id": "bonus-fact-turtle",
+      "file": "audio/bonus-fact-turtle.mp3",
+      "durationSec": 3.442,
+      "bytes": 14124,
+      "text": "Swims slowly and takes deep breaths at the top."
+    },
+    {
+      "id": "bonus-fact-shark",
+      "file": "audio/bonus-fact-shark.mp3",
+      "durationSec": 3.239,
+      "bytes": 13393,
+      "text": "A gentle story shark with a happy smile."
+    },
+    {
+      "id": "bonus-fact-narwhal",
+      "file": "audio/bonus-fact-narwhal.mp3",
+      "durationSec": 5.102,
+      "bytes": 20811,
+      "text": "The unicorn of the sea! Its long tusk is actually a giant tooth."
+    },
+    {
+      "id": "bonus-fact-clownfish",
+      "file": "audio/bonus-fact-clownfish.mp3",
+      "durationSec": 3.609,
+      "bytes": 14856,
+      "text": "Lives safely inside stinging sea anemones!"
+    },
+    {
+      "id": "bonus-fact-dolphin",
+      "file": "audio/bonus-fact-dolphin.mp3",
+      "durationSec": 4.148,
+      "bytes": 16945,
+      "text": "Swims in playful pods and talks with clicks and whistles!"
+    },
+    {
+      "id": "bonus-fact-manta",
+      "file": "audio/bonus-fact-manta.mp3",
+      "durationSec": 4.083,
+      "bytes": 16736,
+      "text": "Glides gracefully through the ocean like an underwater bird!"
+    },
+    {
+      "id": "bonus-fact-otter",
+      "file": "audio/bonus-fact-otter.mp3",
+      "durationSec": 4.241,
+      "bytes": 17363,
+      "text": "Holds hands with a friend while floating so they stay together!"
+    },
+    {
+      "id": "mix-green",
+      "file": "audio/mix-green.mp3",
+      "durationSec": 2.315,
+      "bytes": 9631,
+      "text": "Blue and yellow make which colour?"
+    },
+    {
+      "id": "mix-purple",
+      "file": "audio/mix-purple.mp3",
+      "durationSec": 2.091,
+      "bytes": 8795,
+      "text": "Red and blue make which colour?"
+    },
+    {
+      "id": "mix-orange",
+      "file": "audio/mix-orange.mp3",
+      "durationSec": 2.23,
+      "bytes": 9318,
+      "text": "Red and yellow make which colour?"
+    },
+    {
+      "id": "mix-pink",
+      "file": "audio/mix-pink.mp3",
+      "durationSec": 2.223,
+      "bytes": 9318,
+      "text": "Red and white make which colour?"
+    },
+    {
+      "id": "mix-lightblue",
+      "file": "audio/mix-lightblue.mp3",
+      "durationSec": 2.308,
+      "bytes": 9631,
+      "text": "Blue and white make which colour?"
+    },
+    {
+      "id": "mix-teal",
+      "file": "audio/mix-teal.mp3",
+      "durationSec": 2.381,
+      "bytes": 9945,
+      "text": "Blue and green make which colour?"
+    },
+    {
+      "id": "shape-circle",
+      "file": "audio/shape-circle.mp3",
+      "durationSec": 2.545,
+      "bytes": 10571,
+      "text": "Which shape has no straight sides?"
+    },
+    {
+      "id": "shape-star",
+      "file": "audio/shape-star.mp3",
+      "durationSec": 2.291,
+      "bytes": 9527,
+      "text": "Which shape has five points?"
+    },
+    {
+      "id": "shape-triangle",
+      "file": "audio/shape-triangle.mp3",
+      "durationSec": 2.237,
+      "bytes": 9318,
+      "text": "Which shape has three sides?"
+    },
+    {
+      "id": "shape-square",
+      "file": "audio/shape-square.mp3",
+      "durationSec": 2.7,
+      "bytes": 11198,
+      "text": "Which shape has four equal sides?"
+    },
+    {
+      "id": "shape-rectangle",
+      "file": "audio/shape-rectangle.mp3",
+      "durationSec": 3.183,
+      "bytes": 13079,
+      "text": "Which shape has two long and two short sides?"
+    },
+    {
+      "id": "shape-hexagon",
+      "file": "audio/shape-hexagon.mp3",
+      "durationSec": 2.193,
+      "bytes": 9213,
+      "text": "Which shape has six sides?"
+    },
+    {
+      "id": "bonus-matching",
+      "file": "audio/bonus-matching.mp3",
+      "durationSec": 2.014,
+      "bytes": 8482,
+      "text": "Find the matching friend!"
+    },
+    {
+      "id": "bonus-rescue",
+      "file": "audio/bonus-rescue.mp3",
+      "durationSec": 1.818,
+      "bytes": 7646,
+      "text": "Whose shadow is this?"
+    },
+    {
+      "id": "bonus-add",
+      "file": "audio/bonus-add.mp3",
+      "durationSec": 2.488,
+      "bytes": 10363,
+      "text": "How many bubbles altogether?"
+    },
+    {
+      "id": "bonus-small",
+      "file": "audio/bonus-small.mp3",
+      "durationSec": 2.019,
+      "bytes": 8482,
+      "text": "Tap the smallest friend!"
+    },
+    {
+      "id": "bonus-middle",
+      "file": "audio/bonus-middle.mp3",
+      "durationSec": 2.146,
+      "bytes": 9004,
+      "text": "Tap the middle-sized friend!"
+    },
+    {
+      "id": "bonus-big",
+      "file": "audio/bonus-big.mp3",
+      "durationSec": 1.813,
+      "bytes": 7646,
+      "text": "Tap the biggest friend!"
+    },
+    {
+      "id": "bonus-pattern",
+      "file": "audio/bonus-pattern.mp3",
+      "durationSec": 3.614,
+      "bytes": 14856,
+      "text": "What comes next? Look at the repeating shapes."
+    },
+    {
+      "id": "bonus-more",
+      "file": "audio/bonus-more.mp3",
+      "durationSec": 2.271,
+      "bytes": 9527,
+      "text": "Which group has more bubbles?"
+    },
+    {
+      "id": "bonus-fewer",
+      "file": "audio/bonus-fewer.mp3",
+      "durationSec": 2.301,
+      "bytes": 9631,
+      "text": "Which group has fewer bubbles?"
+    },
+    {
+      "id": "bonus-sequence",
+      "file": "audio/bonus-sequence.mp3",
+      "durationSec": 2.064,
+      "bytes": 8691,
+      "text": "Which number comes next?"
+    },
+    {
+      "id": "bonus-win",
+      "file": "audio/bonus-win.mp3",
+      "durationSec": 4.091,
+      "bytes": 16736,
+      "text": "Great job, explorer! Adventure complete!"
     }
   ],
-  "totalBytes": 1519063
+  "totalBytes": 2333405
 }
