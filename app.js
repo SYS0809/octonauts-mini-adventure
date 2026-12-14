@@ -3780,17 +3780,18 @@ function startXtrain(stage, { finish }){
   const big = level() === "big";
   const rounds = TUNING.xtrainRounds[level()];
   // dirs: 0=N, 1=E, 2=S, 3=W. S(0)=[1,3], S(1)=[0,2], C(0)=[0,1], C(1)=[1,2], C(2)=[2,3], C(3)=[3,0], T=Snowy Pine Obstacle
+  // Start enters TOP (North=0) of (0,0); Exit leaves BOTTOM (South=2) of (n-1,n-1)
   const puzzles = [
     { n: 3, cells: [
-      { k:"S", sol:0, fixed:true }, { k:"C", sol:2 }, { k:"T", sol:0 },
+      { k:"C", sol:0, fixed:true }, { k:"C", sol:2 }, { k:"T", sol:0 },
       { k:"T", sol:0 },              { k:"C", sol:0 }, { k:"C", sol:2 },
-      { k:"T", sol:0 },              { k:"T", sol:0 }, { k:"C", sol:0 },
+      { k:"T", sol:0 },              { k:"T", sol:0 }, { k:"S", sol:1 },
     ] },
     { n: 4, cells: [
-      { k:"S", sol:0, fixed:true }, { k:"S", sol:0 }, { k:"C", sol:2 }, { k:"T", sol:0 },
+      { k:"C", sol:0, fixed:true }, { k:"S", sol:0 }, { k:"C", sol:2 }, { k:"T", sol:0 },
       { k:"T", sol:0 },              { k:"T", sol:0 }, { k:"C", sol:0 }, { k:"C", sol:2 },
       { k:"T", sol:0 },              { k:"T", sol:0 }, { k:"T", sol:0 }, { k:"S", sol:1 },
-      { k:"T", sol:0 },              { k:"T", sol:0 }, { k:"T", sol:0 }, { k:"C", sol:0 },
+      { k:"T", sol:0 },              { k:"T", sol:0 }, { k:"T", sol:0 }, { k:"S", sol:1 },
     ] },
   ];
 
@@ -3817,9 +3818,9 @@ function startXtrain(stage, { finish }){
     tiles.forEach(t => t.lit = false);
     const opp = [2, 3, 0, 1], dx = [0, 1, 0, -1], dy = [-1, 0, 1, 0];
     const start = tiles[0];
-    if (!tileOpenings(start).includes(3)) return { solved: false };
-    const vis = new Set(["0,0,3"]);
-    const q = [{ x: 0, y: 0, enterDir: 3 }];
+    if (!tileOpenings(start).includes(0)) return { solved: false };
+    const vis = new Set(["0,0,0"]);
+    const q = [{ x: 0, y: 0, enterDir: 0 }];
     let solved = false;
     while (q.length){
       const cur = q.shift();
@@ -3828,7 +3829,7 @@ function startXtrain(stage, { finish }){
       if (!opens.includes(cur.enterDir)) continue;
       tile.lit = true;
       for (const out of opens){
-        if (cur.x === n - 1 && cur.y === n - 1 && out === 1) solved = true;
+        if (cur.x === n - 1 && cur.y === n - 1 && out === 2) solved = true;
         const nx = cur.x + dx[out], ny = cur.y + dy[out];
         if (nx < 0 || ny < 0 || nx >= n || ny >= n) continue;
         const nEnter = opp[out];
@@ -3857,17 +3858,17 @@ function startXtrain(stage, { finish }){
     if (!alive) return;
     const { solved } = tracePath();
     stage.innerHTML = `<div class="xstem-wrap">
-      <div class="xstem-banner">Tap glowing tracks around the pine trees to link Start &rarr; Tunnel! (${round + 1}/${rounds})</div>
-      <div class="xtrain-board">
-        <div class="xtrain-port"><span class="xstem-chip" style="background:#dc2626;color:#fff;">Start &rarr;</span></div>
+      <div class="xstem-banner">Rotate track pieces around the trees from Start down to Tunnel! (${round + 1}/${rounds})</div>
+      <div class="xtrain-stack">
+        <div class="xtrain-cap is-start"><span class="xstem-chip" style="background:#dc2626;color:#fff;">Depot Start &darr;</span></div>
         <div class="xstem-grid" style="grid-template-columns:repeat(${n},1fr);">
           ${tiles.map((t, i) => t.k === "T"
             ? `<div class="xrail-tile is-tree" aria-hidden="true">${railSvg(t)}</div>`
             : `<button type="button" class="xrail-tile ${t.lit ? "lit" : ""} ${t.fixed ? "fixed" : ""}" data-tile="${i}" aria-label="${t.fixed ? "Start rail" : "Rotate track " + (i + 1)}">${railSvg(t)}</button>`).join("")}
         </div>
-        <div class="xtrain-port is-end"><span class="xstem-chip" style="background:${solved ? "#22c55e" : "#1e293b"};color:#fff;">&rarr; Exit</span></div>
+        <div class="xtrain-cap is-end"><span class="xstem-chip" style="background:${solved ? "#22c55e" : "#0f172a"};color:#fff;">&darr; Tunnel Exit</span></div>
       </div>
-      ${solved ? `<button type="button" class="big-btn primary" data-go="1" style="background:#22c55e;box-shadow:0 6px 0 #15803d;">All Aboard! Launch Train!</button>` : `<span class="xstem-chip">Follow the golden lit rail and rotate the next piece!</span>`}
+      ${solved ? `<button type="button" class="big-btn primary" data-go="1" style="background:#22c55e;box-shadow:0 6px 0 #15803d;">All Aboard! Launch Train!</button>` : `<span class="xstem-chip">Follow the golden lit rail to Tunnel Exit!</span>`}
     </div>`;
 
     $$("[data-tile]", stage).forEach(btn => btn.addEventListener("click", () => {
@@ -4623,7 +4624,7 @@ function startXgups(stage, { finish }){
     const modeOk = mode === sc.needMode;
     stage.innerHTML = `<div class="xstem-wrap">
       <div class="xstem-banner">Stage ${round + 1}/${rounds}: <strong>${sc.terrain}</strong></div>
-      <div style="width:104px;height:78px;">${creature("gups")}</div>
+      <div style="width:82px;height:62px;">${creature("gups")}</div>
       <div class="xstem-controls">
         ${modes.map(m => `<button type="button" class="xstem-btn ${mode === m.key ? "is-active" : ""}" data-gmode="${m.key}">${m.label}</button>`).join("")}
       </div>
