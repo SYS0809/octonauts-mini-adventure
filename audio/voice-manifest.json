@@ -437,7 +437,77 @@
       "durationSec": 1.887,
       "bytes": 8063,
       "text": "Found you, Irving!"
+    },
+    {
+      "id": "win-hello",
+      "file": "audio/win-hello.mp3",
+      "durationSec": 5.962,
+      "bytes": 24260,
+      "text": "Sea friend expert! You solved the ocean riddles and got to know our sea friends!"
+    },
+    {
+      "id": "win-colors",
+      "file": "audio/win-colors.mp3",
+      "durationSec": 4.98,
+      "bytes": 20289,
+      "text": "Colour lab complete! You mixed the colours and made the ocean brighter!"
+    },
+    {
+      "id": "win-bubblesort",
+      "file": "audio/win-bubblesort.mp3",
+      "durationSec": 5.476,
+      "bytes": 22274,
+      "text": "Bubble maths champion! You counted and added the bubbly groups together!"
+    },
+    {
+      "id": "win-shapes",
+      "file": "audio/win-shapes.mp3",
+      "durationSec": 4.782,
+      "bytes": 19558,
+      "text": "Shape detective! You followed the clues and found the ocean shapes!"
+    },
+    {
+      "id": "win-matching",
+      "file": "audio/win-matching.mp3",
+      "durationSec": 4.943,
+      "bytes": 20185,
+      "text": "Perfect match! You spotted every sea friend and found their twin!"
+    },
+    {
+      "id": "win-bigsmall",
+      "file": "audio/win-bigsmall.mp3",
+      "durationSec": 5.567,
+      "bytes": 22692,
+      "text": "Super size sorter! You compared the sea friends from smallest to biggest!"
+    },
+    {
+      "id": "win-patterns",
+      "file": "audio/win-patterns.mp3",
+      "durationSec": 5.237,
+      "bytes": 21334,
+      "text": "Pattern explorer! You followed the repeating shapes and cracked the pattern!"
+    },
+    {
+      "id": "win-rescue",
+      "file": "audio/win-rescue.mp3",
+      "durationSec": 5.76,
+      "bytes": 23424,
+      "text": "Shadow detective! You looked closely and found the friends hiding in the shadows!"
+    },
+    {
+      "id": "win-moreless",
+      "file": "audio/win-moreless.mp3",
+      "durationSec": 6.091,
+      "bytes": 24782,
+      "text": "Bubble comparison complete! You counted carefully and compared the bubble groups!"
+    },
+    {
+      "id": "win-sequence",
+      "file": "audio/win-sequence.mp3",
+      "durationSec": 5.682,
+      "bytes": 23110,
+      "text": "Number trail complete! You followed the number patterns all the way to the end!"
     }
   ],
-  "totalBytes": 976694
+  "totalBytes": 1198602
 }

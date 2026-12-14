@@ -93,6 +93,16 @@ CLIPS = [
     ("crew-dashi", "Dashi the dog works the computers and takes pictures of creatures."),
     # one-off encouragements
     ("found", "Found you, Irving!"),
+    ("win-hello", "Sea friend expert! You solved the ocean riddles and got to know our sea friends!"),
+    ("win-colors", "Colour lab complete! You mixed the colours and made the ocean brighter!"),
+    ("win-bubblesort", "Bubble maths champion! You counted and added the bubbly groups together!"),
+    ("win-shapes", "Shape detective! You followed the clues and found the ocean shapes!"),
+    ("win-matching", "Perfect match! You spotted every sea friend and found their twin!"),
+    ("win-bigsmall", "Super size sorter! You compared the sea friends from smallest to biggest!"),
+    ("win-patterns", "Pattern explorer! You followed the repeating shapes and cracked the pattern!"),
+    ("win-rescue", "Shadow detective! You looked closely and found the friends hiding in the shadows!"),
+    ("win-moreless", "Bubble comparison complete! You counted carefully and compared the bubble groups!"),
+    ("win-sequence", "Number trail complete! You followed the number patterns all the way to the end!"),
 ]
 
 

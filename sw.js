@@ -71,7 +71,17 @@ const ASSETS = [
   "audio/sticker-squid.mp3",
   "audio/sticker-starfish.mp3",
   "audio/sticker-turtle.mp3",
-  "audio/sticker-whale.mp3"
+  "audio/sticker-whale.mp3",
+  "audio/win-hello.mp3",
+  "audio/win-colors.mp3",
+  "audio/win-bubblesort.mp3",
+  "audio/win-shapes.mp3",
+  "audio/win-matching.mp3",
+  "audio/win-bigsmall.mp3",
+  "audio/win-patterns.mp3",
+  "audio/win-rescue.mp3",
+  "audio/win-moreless.mp3",
+  "audio/win-sequence.mp3",
 ];
 
 self.addEventListener("install", event => {

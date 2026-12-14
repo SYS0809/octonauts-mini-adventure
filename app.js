@@ -584,7 +584,17 @@ const VOICE_CLIPS = {
   "sticker-clownfish": "audio/sticker-clownfish.mp3",
   "sticker-dolphin": "audio/sticker-dolphin.mp3",
   "sticker-manta": "audio/sticker-manta.mp3",
-  "sticker-otter": "audio/sticker-otter.mp3"
+  "sticker-otter": "audio/sticker-otter.mp3",
+  "win-hello": "audio/win-hello.mp3",
+  "win-colors": "audio/win-colors.mp3",
+  "win-bubblesort": "audio/win-bubblesort.mp3",
+  "win-shapes": "audio/win-shapes.mp3",
+  "win-matching": "audio/win-matching.mp3",
+  "win-bigsmall": "audio/win-bigsmall.mp3",
+  "win-patterns": "audio/win-patterns.mp3",
+  "win-rescue": "audio/win-rescue.mp3",
+  "win-moreless": "audio/win-moreless.mp3",
+  "win-sequence": "audio/win-sequence.mp3",
 };
 const voiceEl = new Audio();
 voiceEl.preload = "auto";
@@ -831,6 +841,19 @@ function cleanupGame(){
 }
 function onCleanup(fn){ currentCleanup = fn; }
 
+const BONUS_CELEBRATIONS = {
+  "hello": { title: "Sea friend expert!", text: "You solved the ocean riddles and got to know our sea friends!" },
+  "colors": { title: "Colour lab complete!", text: "You mixed the colours and made the ocean brighter!" },
+  "bubblesort": { title: "Bubble maths champion!", text: "You counted and added the bubbly groups together!" },
+  "shapes": { title: "Shape detective!", text: "You followed the clues and found the ocean shapes!" },
+  "matching": { title: "Perfect match!", text: "You spotted every sea friend and found their twin!" },
+  "bigsmall": { title: "Super size sorter!", text: "You compared the sea friends from smallest to biggest!" },
+  "patterns": { title: "Pattern explorer!", text: "You followed the repeating shapes and cracked the pattern!" },
+  "rescue": { title: "Shadow detective!", text: "You looked closely and found the friends hiding in the shadows!" },
+  "moreless": { title: "Bubble comparison complete!", text: "You counted carefully and compared the bubble groups!" },
+  "sequence": { title: "Number trail complete!", text: "You followed the number patterns all the way to the end!" },
+};
+
 function finishGame(){
   const g = currentGame; if (!g) return;
   // First win awards the level's sea-friend sticker; replays celebrate it again.
@@ -840,8 +863,9 @@ function finishGame(){
   state.done[g.id] = true; save();
   const friend = friendById(awarded);
   $("#winSticker").innerHTML = creature(awarded || g.art);
-  $("#winTitle").textContent = !awarded || isNew ? "Great job, explorer!" : "You did it again!";
-  $("#winText").textContent = !awarded ? "Adventure complete! Ready for the next one?" : isNew
+  const celebration = BONUS_CELEBRATIONS[g.id];
+  $("#winTitle").textContent = celebration ? celebration.title : isNew ? "Great job, explorer!" : "You did it again!";
+  $("#winText").textContent = celebration ? celebration.text : isNew
     ? `You earned a new sticker: ${friend.name}! ${friend.fact}`
     : `You already have the ${friend.name} sticker. Play another adventure!`;
   $("#winPanel").hidden = false;
@@ -850,7 +874,7 @@ function finishGame(){
   requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
   sfxGood();
   if (friend) speak(`Great job! You earned the ${friend.name} sticker!`, "sticker-" + awarded);
-  else speak("Great job, explorer! Adventure complete!");
+  else if (celebration) speak(`${celebration.title} ${celebration.text}`, "win-" + g.id);
   const stage = $("#gameStage"), r = stage.getBoundingClientRect();
   burst(stage, r.width / 2, r.height / 2.4);
   $("#playAgainBtn").focus({ preventScroll: true });
