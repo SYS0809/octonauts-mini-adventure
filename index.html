@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Octo Mini">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="A friendly mobile-web Octonauts mini-game adventure for ages 4–8. Play 25 gentle ocean levels and collect 15 sea-friend stickers.">
-<title>Octonauts Mini Adventure — Find Irving!</title>
+<meta name="description" content="A friendly mobile-web Octonauts mini-game adventure for ages 4–8. Play 25 gentle ocean levels plus 10 Christmas Surprise games with Santa.">
+<title>Octonauts Mini Adventure — Ocean &amp; Christmas Surprise!</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -24,6 +24,8 @@
 <div class="sea-bg" aria-hidden="true">
   <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
   <span class="bubble b4"></span><span class="bubble b5"></span><span class="bubble b6"></span>
+  <span class="snow s1">❄</span><span class="snow s2">✦</span><span class="snow s3">❄</span>
+  <span class="snow s4">✦</span><span class="snow s5">❄</span><span class="snow s6">❄</span>
   <svg class="seaweed s1" viewBox="0 0 60 180"><path d="M30 180 C10 130 50 100 28 55 C15 28 34 12 30 0" fill="none" stroke="#0e9f8a" stroke-width="11" stroke-linecap="round"/></svg>
   <svg class="seaweed s2" viewBox="0 0 60 180"><path d="M30 180 C50 135 12 105 32 60 C45 32 24 14 30 0" fill="none" stroke="#12b981" stroke-width="9" stroke-linecap="round"/></svg>
 </div>
@@ -51,10 +53,35 @@
     </div>
   </header>
 
+  <nav class="mode-switch" role="tablist" aria-label="Choose adventure theme">
+    <button id="tabOcean" type="button" role="tab" data-tab="ocean" class="mode-btn is-active" aria-selected="true">
+      <svg class="mode-ico" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="#0ea5e9" stroke="#07304d" stroke-width="2.5"/>
+        <path d="M8 22c3-5 7-7 13-7 5 0 10 3 11 7-2 5-6 7-11 7-6 0-11-2-13-7z" fill="#ffc93c" stroke="#07304d" stroke-width="2.3"/>
+        <circle cx="19" cy="22" r="4" fill="#bae6fd" stroke="#07304d" stroke-width="2"/>
+      </svg>
+      <span class="mode-copy">
+        <span class="mode-title">Ocean Adventures</span>
+        <small>Levels 1–25 · Sea Friends</small>
+      </span>
+    </button>
+    <button id="tabXmas" type="button" role="tab" data-tab="xmas" class="mode-btn is-xmas-tab" aria-selected="false">
+      <svg class="mode-ico" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="#dc2626" stroke="#07304d" stroke-width="2.5"/>
+        <polygon points="20,6 28,17 24,17 30,26 23,26 23,32 17,32 17,26 10,26 16,17 12,17" fill="#22c55e" stroke="#07304d" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="20" cy="7" r="2.8" fill="#fde047"/>
+      </svg>
+      <span class="mode-copy">
+        <span class="mode-title">Christmas Surprise</span>
+        <small>10 Santa &amp; Tree Levels</small>
+      </span>
+    </button>
+  </nav>
+
   <section class="mission-card" aria-labelledby="missionTitle">
-    <div class="mission-scene" aria-hidden="true">
-      <span class="scene-label">OCEAN ADVENTURE</span>
-      <svg class="scene-landscape" viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice">
+    <div id="missionScene" class="mission-scene" aria-hidden="true">
+      <span id="missionSceneLabel" class="scene-label">OCEAN ADVENTURE</span>
+      <svg id="sceneOcean" class="scene-landscape" viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice">
         <path d="M0 0h600v180H0z" fill="#35bde6"/>
         <path d="M70 0h70l90 180h-42zM285 0h52l30 180h-36zM500 0h55L454 180h-40z" fill="#fff" opacity=".1"/>
         <circle cx="62" cy="38" r="5" fill="#d5f7ff" opacity=".8"/><circle cx="82" cy="23" r="3" fill="#d5f7ff" opacity=".8"/><circle cx="510" cy="48" r="7" fill="none" stroke="#d5f7ff" stroke-width="3" opacity=".75"/>
@@ -68,12 +95,32 @@
         </g>
         <g fill="#ffdf76" opacity=".95"><path d="m403 53 5 10 11 2-8 7 2 11-10-5-10 5 2-11-8-7 11-2z"/><path d="m465 100 3 6 7 1-5 5 1 6-6-3-6 3 1-6-5-5 7-1z"/></g>
       </svg>
+      <svg id="sceneXmas" class="scene-landscape" viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice" hidden>
+        <path d="M0 0h600v180H0z" fill="#133d38"/>
+        <path d="M0 54Q170 20 340 58T600 34v50Q440 88 260 60T0 92Z" fill="#2dd4bf" opacity=".16"/>
+        <circle cx="52" cy="34" r="3" fill="#fef08a"/><circle cx="122" cy="22" r="2.5" fill="#fff"/>
+        <circle cx="240" cy="30" r="3.5" fill="#fef08a"/><circle cx="390" cy="24" r="2.5" fill="#fff"/>
+        <circle cx="545" cy="32" r="3" fill="#fef08a"/><circle cx="485" cy="54" r="2.5" fill="#fff"/>
+        <path d="M0 142c110-28 210 14 330-6s170-20 270 10v34H0z" fill="#dbeafe"/>
+        <path d="M0 156c120-20 220 12 360 0s150-12 240 6v18H0z" fill="#ffffff"/>
+        <g stroke="#07304d" stroke-width="3.5" stroke-linejoin="round">
+          <rect x="64" y="102" width="54" height="40" rx="5" fill="#dc2626"/>
+          <polygon points="56,104 91,76 126,104" fill="#991b1b"/>
+          <rect x="83" y="114" width="16" height="16" rx="3" fill="#fde047"/>
+          <polygon points="154,142 174,88 194,142" fill="#15803d"/>
+          <polygon points="212,142 238,66 264,142" fill="#16a34a"/>
+          <polygon points="238,54 242,63 252,64 245,71 247,80 238,75 229,80 231,71 224,64 234,63" fill="#fde047"/>
+          <rect x="294" y="122" width="22" height="20" rx="4" fill="#0ea5e9"/>
+          <rect x="320" y="126" width="18" height="16" rx="4" fill="#f59e0b"/>
+        </g>
+        <g fill="#fde047"><circle cx="229" cy="112" r="4"/><circle cx="247" cy="102" r="4"/><circle cx="238" cy="128" r="4"/></g>
+      </svg>
       <div class="mission-art" id="missionArt"></div>
     </div>
     <div class="mission-copy">
-      <p class="eyebrow">Today's mission</p>
+      <p id="missionEyebrow" class="eyebrow">Today's mission</p>
       <h2 id="missionTitle">Find Irving the Giant Squid!</h2>
-      <p>Explore the ocean, meet sea friends and help Irving find his way home!</p>
+      <p id="missionSubtitle">Explore the ocean, meet sea friends and help Irving find his way home!</p>
       <div class="mission-track" id="missionTrack" aria-label="Mission progress"></div>
       <p class="mission-status" id="missionStatus" role="status">25 ocean adventures await — pick a game and dive in!</p>
       <div class="mission-actions">
@@ -99,7 +146,7 @@
   </section>
 
   <section aria-labelledby="gamesTitle">
-    <div class="section-head"><h2 id="gamesTitle">Choose an adventure</h2><p>Tap a card to play</p></div>
+    <div class="section-head"><h2 id="gamesTitle">Choose an adventure</h2><p id="gamesHint">Tap a card to play</p></div>
     <div id="gameGrid" class="game-grid"></div>
   </section>
 
@@ -109,7 +156,7 @@
   </section>
 
   <section class="crew-strip" aria-label="Meet the crew">
-    <div class="section-head"><h2>Meet the crew</h2><p>Tap a friend to hear their job</p></div>
+    <div class="section-head"><h2 id="crewTitle">Meet the crew</h2><p id="crewHint">Tap a friend to hear their job</p></div>
     <div id="crewRow" class="crew-row"></div>
     <p id="crewFact" class="crew-fact" role="status">Tap a crew member!</p>
     <button id="crewBuddyBtn" class="big-btn secondary crew-buddy-btn" type="button">Ask Professor Inkling for a Story or Riddle!</button>
@@ -167,7 +214,7 @@
     <li><strong>Built for the web:</strong> works in a phone or tablet browser — no install, no ads, no accounts.</li>
     <li><strong>Add to your home screen:</strong> on iPhone or iPad, open this page in Safari, tap Share, then Add to Home Screen. On Android, open the browser menu and choose Install app or Add to Home screen. Open the game once online to prepare it for offline play; the Crew's online answers need a connection.</li>
     <li><strong>For ages 4–8:</strong> huge tap targets (64px+), pictures before words, no timers, no losing.</li>
-    <li><strong>25 levels &amp; order toggle:</strong> All levels are open by default, or toggle <em>Order 1–25</em> to unlock them in sequence. Levels 1–15 award sea-friend stickers, and levels 16–25 offer extra challenges.</li>
+    <li><strong>2 worlds &amp; order toggle:</strong> Switch at the top between <em>Ocean Adventures</em> (25 levels + 15 sea-friend stickers) and <em>Christmas Surprise</em> (10 Santa, tree &amp; gift levels + 10 festive keepsakes). Toggle <em>Order</em> to unlock in sequence or leave open-play on.</li>
     <li><strong>Ask the Crew (AI Buddy):</strong> <em>Ask the Crew!</em> uses Groq's free tier (<code>openai/gpt-oss-20b</code>) via <code>/api/crew-buddy</code> for fresh ocean facts, stories, and riddles (never storing child data), with browser voice and automatic offline fallback.</li>
     <li><strong>Two levels:</strong> Ages 4–5 uses fewer choices and shorter rounds; Ages 6–8 adds bigger numbers and longer memory strings.</li>
     <li><strong>Sound:</strong> gentle synthesized pops and chimes. Use the speaker button to mute everything.</li>

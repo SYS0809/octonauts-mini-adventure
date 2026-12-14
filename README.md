@@ -8,7 +8,7 @@ This is an unofficial fan project inspired by Octonauts. It is not affiliated wi
 
 ## Features
 
-- Twenty-five activities: the original 15 games followed by 10 more challenging puzzles.
+- Twenty-five ocean activities (the original 15 sticker adventures followed by 10 extra puzzles) plus a **Christmas Surprise** world tab on top featuring 10 Santa & Christmas-themed levels with matching `en-IN-NeerjaNeural` spoken voice clips.
 - Optional **Order 1–25** sequential unlock toggle alongside open-play mode.
 - Two age settings (`Ages 4–5` and `Ages 6–8`), spoken instructions, and an audio mute control.
 - **Ask the Crew!** AI buddy & ocean riddles powered by Groq free tier (`openai/gpt-oss-20b` with automatic model fallback) via `api/crew-buddy.js`, with browser voice and automatic offline fallback.
@@ -46,6 +46,21 @@ This is an unofficial fan project inspired by Octonauts. It is not affiliated wi
 | 25 | Skip-counting Trail | Professor Inkling | Number patterns | — |
 
 The original 15 levels still award their original stickers. The ten extra challenges award level completion; existing saved progress remains attached to its original game.
+
+## Christmas Surprise Levels 1–10
+
+| Level | Game | Host | Skill | Keepsake |
+|---|---|---|---|---|
+| 1 | Decorate the Tree! | Tweak | Tree making | Starry Tree |
+| 2 | Pack Santa's Gifts! | Santa Claus | Packing & bows | Wrapped Gift |
+| 3 | Milk & Cookies | Santa Claus | Counting treats | Santa's Cookie |
+| 4 | Jingle Bell Song | Dashi | Bell memory | Golden Bells |
+| 5 | Find Rudolph! | Santa Claus | Snowy seek | Rudolph |
+| 6 | Build a Snowman! | Peso | Size & dress | Frosty Snowman |
+| 7 | Light the Village! | Professor Inkling | Matching lights | Fairy Lights |
+| 8 | Catch the Presents! | Kwazii | Slide & catch | Holiday Stocking |
+| 9 | Pack Santa's Sleigh | Santa Claus | Sorting sacks | Magic Sleigh |
+| 10 | Santa's Sleigh Ride! | Santa Claus | Fly & deliver | Santa's Hat |
 
 ## Run locally
 

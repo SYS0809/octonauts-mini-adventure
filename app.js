@@ -31,6 +31,23 @@ const TUNING = {
   oddCards:       { little: 4, big: 6 },
   catchNeed:      { little: 6, big: 10 },
   catchSpeed:     { little: 105, big: 145 },
+  // Christmas Surprise (10 festive holiday levels)
+  xtreeSpots:     { little: 5, big: 8 },
+  xgiftRounds:    { little: 3, big: 4 },
+  xcookieRounds:  { little: 3, big: 4 },
+  xcookieRange:   { little: [1, 5], big: [3, 8] },
+  xbellRounds:    { little: 2, big: 3 },
+  xbellStart:     { little: 3, big: 4 },
+  xbellMax:       { little: 4, big: 6 },
+  xreindeerFind:  { little: 2, big: 3 },
+  xreindeerSpots: { little: 6, big: 9 },
+  xsnowRounds:    { little: 1, big: 2 },
+  xlightPairs:    { little: 3, big: 4 },
+  xstockingNeed:  { little: 7, big: 10 },
+  xstockingSpeed: { little: 100, big: 140 },
+  xsleighNeed:    { little: 6, big: 9 },
+  xsleighSacks:   { little: 3, big: 4 },
+  xchimneyNeed:   { little: 4, big: 6 },
 };
 
 /* ---------- tiny utils ---------- */
@@ -229,6 +246,99 @@ const CREATURE_ART = {
     <path d="M58 78 L76 80 M58 88 L76 86 M142 78 L124 80 M142 88 L124 86" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
     <circle cx="80" cy="58" r="7" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="120" cy="58" r="7" fill="#fff" stroke="${INK}" stroke-width="4"/>
     <circle cx="81" cy="59" r="3" fill="${INK}"/><circle cx="119" cy="59" r="3" fill="${INK}"/>`),
+
+  xmastree: () => svgWrap(`
+    <rect x="86" y="124" width="28" height="24" rx="5" fill="#92400e" stroke="${INK}" stroke-width="5"/>
+    <polygon points="100,66 164,128 36,128" fill="#15803d" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="100,44 150,96 50,96" fill="#16a34a" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="100,26 136,68 64,68" fill="#22c55e" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="100,6 107,20 122,22 111,32 114,47 100,40 86,47 89,32 78,22 93,20" fill="#fde047" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="84" cy="82" r="8" fill="#ef4444" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="118" cy="84" r="8" fill="#38bdf8" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="72" cy="114" r="9" fill="#facc15" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="104" cy="108" r="8" fill="#f472b6" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="132" cy="116" r="8" fill="#ef4444" stroke="${INK}" stroke-width="3.5"/>`),
+
+  giftbox: () => svgWrap(`
+    <rect x="44" y="56" width="112" height="86" rx="14" fill="#ef4444" stroke="${INK}" stroke-width="5"/>
+    <rect x="38" y="42" width="124" height="26" rx="10" fill="#f87171" stroke="${INK}" stroke-width="5"/>
+    <rect x="88" y="42" width="24" height="100" fill="#fde047" stroke="${INK}" stroke-width="4"/>
+    <rect x="44" y="88" width="112" height="20" fill="#fde047" stroke="${INK}" stroke-width="4"/>
+    <path d="M100 42 C78 14 54 22 66 42 Z" fill="#facc15" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M100 42 C122 14 146 22 134 42 Z" fill="#facc15" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="100" cy="42" r="9" fill="#fde047" stroke="${INK}" stroke-width="4"/>`),
+
+  gingerbread: () => svgWrap(`
+    <circle cx="100" cy="48" r="30" fill="#d97706" stroke="${INK}" stroke-width="5"/>
+    <path d="M50 86 Q100 66 150 86 Q142 106 124 98 L130 144 Q112 152 106 130 L94 130 Q88 152 70 144 L76 98 Q58 106 50 86Z" fill="#d97706" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="88" cy="44" r="5" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="112" cy="44" r="5" fill="#fff" stroke="${INK}" stroke-width="3"/>
+    <path d="M88 58 Q100 68 112 58" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="100" cy="96" r="7" fill="#ef4444" stroke="#fff" stroke-width="3"/>
+    <circle cx="100" cy="116" r="7" fill="#22c55e" stroke="#fff" stroke-width="3"/>`),
+
+  jinglebell: () => svgWrap(`
+    <path d="M68 110 C68 58 84 42 100 42 C116 42 132 58 132 110 L146 126 L54 126 Z" fill="#facc15" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="100" cy="132" r="12" fill="#eab308" stroke="${INK}" stroke-width="4.5"/>
+    <path d="M82 40 C66 20 50 26 60 44 Z" fill="#ef4444" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M118 40 C134 20 150 26 140 44 Z" fill="#ef4444" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="100" cy="40" r="10" fill="#dc2626" stroke="${INK}" stroke-width="4"/>
+    <path d="M82 72 Q80 94 74 108" fill="none" stroke="#fef9c3" stroke-width="6" stroke-linecap="round"/>`),
+
+  reindeer: () => svgWrap(`
+    <path d="M72 48 L56 16 M56 28 L42 22 M64 36 L78 24" fill="none" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+    <path d="M128 48 L144 16 M144 28 L158 22 M136 36 L122 24" fill="none" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="52" cy="64" rx="18" ry="10" fill="#b45309" stroke="${INK}" stroke-width="4.5" transform="rotate(-24 52 64)"/>
+    <ellipse cx="148" cy="64" rx="18" ry="10" fill="#b45309" stroke="${INK}" stroke-width="4.5" transform="rotate(24 148 64)"/>
+    <ellipse cx="100" cy="88" rx="46" ry="44" fill="#b45309" stroke="${INK}" stroke-width="5"/>
+    <ellipse cx="100" cy="104" rx="30" ry="24" fill="#fde68a" stroke="${INK}" stroke-width="4"/>
+    <circle cx="82" cy="74" r="7" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="118" cy="74" r="7" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <circle cx="83" cy="75" r="3" fill="${INK}"/><circle cx="117" cy="75" r="3" fill="${INK}"/>
+    <circle cx="100" cy="96" r="12" fill="#ef4444" stroke="${INK}" stroke-width="4"/>
+    <circle cx="96" cy="92" r="4" fill="#fecaca"/>
+    <path d="M88 114 Q100 124 112 114" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`),
+
+  snowman: () => svgWrap(`
+    <circle cx="100" cy="112" r="36" fill="#fff" stroke="${INK}" stroke-width="5"/>
+    <circle cx="100" cy="66" r="26" fill="#fff" stroke="${INK}" stroke-width="5"/>
+    <path d="M74 84 Q100 94 126 84" fill="none" stroke="#ef4444" stroke-width="11" stroke-linecap="round"/>
+    <path d="M114 86 L124 112" stroke="#ef4444" stroke-width="9" stroke-linecap="round"/>
+    <rect x="74" y="34" width="52" height="10" rx="5" fill="#1e293b" stroke="${INK}" stroke-width="4"/>
+    <rect x="82" y="12" width="36" height="24" rx="5" fill="#334155" stroke="${INK}" stroke-width="4"/>
+    <rect x="82" y="28" width="36" height="6" fill="#ef4444"/>
+    <circle cx="90" cy="60" r="4" fill="${INK}"/><circle cx="110" cy="60" r="4" fill="${INK}"/>
+    <polygon points="100,66 126,71 100,76" fill="#f97316" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="100" cy="104" r="4.5" fill="${INK}"/><circle cx="100" cy="120" r="4.5" fill="${INK}"/>`),
+
+  xmaslights: () => svgWrap(`
+    <path d="M18 54 Q60 92 100 58 Q140 28 182 64" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="42" cy="84" rx="14" ry="20" fill="#ef4444" stroke="${INK}" stroke-width="4"/>
+    <ellipse cx="82" cy="88" rx="14" ry="20" fill="#facc15" stroke="${INK}" stroke-width="4"/>
+    <ellipse cx="122" cy="66" rx="14" ry="20" fill="#22c55e" stroke="${INK}" stroke-width="4"/>
+    <ellipse cx="162" cy="86" rx="14" ry="20" fill="#38bdf8" stroke="${INK}" stroke-width="4"/>
+    <circle cx="42" cy="78" r="4" fill="#fecaca"/><circle cx="82" cy="82" r="4" fill="#fef9c3"/>
+    <circle cx="122" cy="60" r="4" fill="#bbf7d0"/><circle cx="162" cy="80" r="4" fill="#e0f2fe"/>`),
+
+  stocking: () => svgWrap(`
+    <path d="M98 16 Q118 4 126 24 L112 52" fill="none" stroke="#ef4444" stroke-width="14" stroke-linecap="round"/>
+    <path d="M98 16 Q118 4 126 24 L112 52" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="7 8" stroke-linecap="round"/>
+    <path d="M74 44 L126 44 L126 98 Q126 138 82 142 Q50 144 50 120 Q50 100 74 98 Z" fill="#dc2626" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M50 120 Q64 114 74 138" fill="#f87171"/>
+    <rect x="66" y="34" width="68" height="24" rx="10" fill="#fff" stroke="${INK}" stroke-width="5"/>`),
+
+  sleigh: () => svgWrap(`
+    <path d="M24 128 L158 128 Q182 128 182 102" fill="none" stroke="#facc15" stroke-width="8" stroke-linecap="round"/>
+    <path d="M62 112 L56 128 M126 112 L132 128" stroke="#ca8a04" stroke-width="7" stroke-linecap="round"/>
+    <rect x="96" y="42" width="32" height="34" rx="6" fill="#22c55e" stroke="${INK}" stroke-width="4"/>
+    <rect x="64" y="48" width="30" height="28" rx="6" fill="#38bdf8" stroke="${INK}" stroke-width="4"/>
+    <path d="M34 62 Q48 116 96 116 L152 116 Q168 82 146 68 Q128 90 92 84 Q66 80 56 54 Z" fill="#dc2626" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M40 62 L56 54 Q66 80 92 84" fill="none" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>`),
+
+  santahat: () => svgWrap(`
+    <polygon points="44,34 49,44 60,46 52,53 54,64 44,58 34,64 36,53 28,46 39,44" fill="#fde047" stroke="${INK}" stroke-width="3.5"/>
+    <polygon points="164,46 168,54 177,55 170,61 172,70 164,65 156,70 158,61 151,55 160,54" fill="#fde047" stroke="${INK}" stroke-width="3.5"/>
+    <path d="M52 102 Q72 28 134 38 Q154 42 154 78 L138 102 Z" fill="#dc2626" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="154" cy="78" r="16" fill="#fff" stroke="${INK}" stroke-width="4.5"/>
+    <rect x="42" y="96" width="112" height="30" rx="15" fill="#fff" stroke="${INK}" stroke-width="5"/>`),
 };
 function creature(id, cls = ""){ const f = CREATURE_ART[id]; return f ? f() : CREATURE_ART.fish(); }
 function silhouette(id){ return `<span class="silhouette-svg" style="display:block">${creature(id)}</span>`; }
@@ -283,6 +393,15 @@ const CREW_ART = {
     <ellipse cx="63" cy="76" rx="9" ry="7" fill="${INK}"/>
     <path d="M63 84 L63 92 M52 96 Q63 104 74 96" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
     <circle cx="46" cy="58" r="6" fill="${INK}"/><circle cx="80" cy="58" r="6" fill="${INK}"/>`, "0 0 124 124"),
+  santa: () => svgWrap(`
+    <path d="M24 54 Q52 10 92 22 L106 46 L24 54Z" fill="#dc2626" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="104" cy="36" r="11" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <circle cx="62" cy="70" r="36" fill="#fed7aa" stroke="${INK}" stroke-width="5"/>
+    <path d="M26 74 Q62 118 98 74 Q96 110 62 114 Q28 110 26 74Z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M40 74 Q62 84 84 74 Q74 88 62 82 Q50 88 40 74Z" fill="#f8fafc" stroke="${INK}" stroke-width="3.5"/>
+    <rect x="24" y="42" width="76" height="16" rx="8" fill="#fff" stroke="${INK}" stroke-width="4.5"/>
+    <circle cx="48" cy="64" r="5" fill="${INK}"/><circle cx="76" cy="64" r="5" fill="${INK}"/>
+    <circle cx="62" cy="72" r="7" fill="#f87171" stroke="${INK}" stroke-width="3"/>`, "0 0 124 124"),
 };
 const crewArt = id => (CREW_ART[id] || CREW_ART.barnacles)();
 
@@ -331,7 +450,22 @@ const CREW = [
   { id: "inkling",   name: "Professor Inkling", job: "Professor Inkling the octopus studies the ocean and loves old photos." },
   { id: "tweak",     name: "Tweak",             job: "Tweak the rabbit is the engineer. She fixes everything with gadgets!" },
   { id: "dashi",     name: "Dashi",             job: "Dashi the dog works the computers and takes pictures of creatures." },
+  { id: "santa",     name: "Santa Claus",       job: "Santa Claus rides his sleigh with Rudolph to bring Christmas gifts, music, and cheer!", xmas: true },
 ];
+
+const XMAS_KEEPSAKES = [
+  { id: "xmastree",    name: "Starry Tree",       fact: "Shines bright from snowy branches up to its golden star!", hint: "Play Christmas Level 1: Decorate the Tree!" },
+  { id: "giftbox",     name: "Wrapped Gift",      fact: "Packed with care and bowed in Santa's busy workshop!", hint: "Play Christmas Level 2: Pack Santa's Gifts!" },
+  { id: "gingerbread", name: "Santa's Cookie",    fact: "Sweet spiced treats shared by the fire on Christmas Eve!", hint: "Play Christmas Level 3: Milk & Cookies for Santa!" },
+  { id: "jinglebell",  name: "Golden Bells",      fact: "Ring out merry holiday music across the snowy sky!", hint: "Play Christmas Level 4: Santa's Jingle Bells!" },
+  { id: "reindeer",    name: "Rudolph",           fact: "His glowing red nose guides Santa's sleigh through winter clouds!", gold: true, hint: "Play Christmas Level 5: Find Santa's Reindeer!" },
+  { id: "snowman",     name: "Frosty Snowman",    fact: "Rolled from three snowy balls with a carrot nose and scarf!", hint: "Play Christmas Level 6: Build the Snowman!" },
+  { id: "xmaslights",  name: "Fairy Lights",      fact: "Twinkling rainbow bulbs warm every roof in the village!", hint: "Play Christmas Level 7: Light Up the Village!" },
+  { id: "stocking",    name: "Holiday Stocking",  fact: "Filled to the brim with sweet candy canes and surprises!", hint: "Play Christmas Level 8: Catch the Presents!" },
+  { id: "sleigh",      name: "Magic Sleigh",      fact: "Loaded high with red, gold, and blue sacks for Christmas Eve!", hint: "Play Christmas Level 9: Pack Santa's Sleigh!" },
+  { id: "santahat",    name: "Santa's Hat",       fact: "Helped Santa deliver every present across the starry night!", gold: true, hint: "Play Christmas Level 10: Santa's Starry Sleigh Ride!" },
+];
+const keepsakeById = id => XMAS_KEEPSAKES.find(k => k.id === id);
 
 const GAMES = [
   { id: "dive",       title: "Deep Dive Rescue",    skill: "Driving & steering", host: "barnacles", hostName: "Captain Barnacles",
@@ -391,8 +525,45 @@ const GAMES = [
   { id: "rescue", title: "Shadow Rescue", skill: "Silhouette matching", host: "kwazii", hostName: "Kwazii", art: "seahorse", time: "3 min", thumb: "thumb-hide", say: "A friend is hiding in the shadows! Match the outline to the right creature." },
   { id: "moreless", title: "Bubble Comparison", skill: "Comparing groups", host: "peso", hostName: "Peso", art: "penguin", time: "3 min", thumb: "thumb-photo", say: "Count carefully and pick the group with more or fewer bubbles." },
   { id: "sequence", title: "Skip-counting Trail", skill: "Number patterns", host: "inkling", hostName: "Professor Inkling", art: "dolphin", time: "3 min", thumb: "thumb-treasure", say: "Follow the number pattern and work out which number comes next." },
+  // --- Christmas Surprise (10 festive levels) ---
+  { id: "xtree",     tab: "xmas", title: "Decorate the Tree!",   skill: "Tree making",    host: "tweak",   hostName: "Tweak",
+    art: "xmastree",    keepsake: "xmastree",    time: "2 min", thumb: "thumb-xtree",
+    say: "Let's make the Christmas tree shine! Tap ornaments to hang them on the tree, then place the golden star on top!" },
+  { id: "xgift",     tab: "xmas", title: "Pack Santa's Gifts!",  skill: "Packing & bows", host: "santa",   hostName: "Santa Claus",
+    art: "giftbox",     keepsake: "giftbox",     time: "2 min", thumb: "thumb-xgift",
+    say: "Help Santa pack the presents! Tap the box that matches each toy, then tie a sparkly bow!" },
+  { id: "xcookies",  tab: "xmas", title: "Milk & Cookies",       skill: "Counting treats",host: "santa",   hostName: "Santa Claus",
+    art: "gingerbread", keepsake: "gingerbread", time: "2 min", thumb: "thumb-xcookies",
+    say: "Tap cookies onto Santa's plate to count them, then tap Santa's snack when he opens wide!" },
+  { id: "xbell",     tab: "xmas", title: "Jingle Bell Song",     skill: "Bell memory",    host: "dashi",   hostName: "Dashi",
+    art: "jinglebell",  keepsake: "jinglebell",  time: "2 min", thumb: "thumb-xbell",
+    say: "Listen to the jingle bells ring... then tap the bells in the same musical order!" },
+  { id: "xreindeer", tab: "xmas", title: "Find Rudolph!",        skill: "Snowy seek",     host: "santa",   hostName: "Santa Claus",
+    art: "reindeer",    keepsake: "reindeer",    time: "2 min", thumb: "thumb-xreindeer",
+    say: "Santa's reindeer are hiding in the snow! Tap the snowy spots to find Rudolph and his friends!" },
+  { id: "xsnowman",  tab: "xmas", title: "Build a Snowman!",     skill: "Size & dress",   host: "peso",    hostName: "Peso",
+    art: "snowman",     keepsake: "snowman",     time: "2 min", thumb: "thumb-xsnowman",
+    say: "Build a jolly snowman! Stack the snowballs from biggest to smallest, then add his nose, scarf, and hat!" },
+  { id: "xlights",   tab: "xmas", title: "Light the Village!",   skill: "Matching lights",host: "inkling", hostName: "Professor Inkling",
+    art: "xmaslights",  keepsake: "xmaslights",  time: "2 min", thumb: "thumb-xlights",
+    say: "Help light up the Christmas village! Tap a glowing plug, then tap its matching bulb socket!" },
+  { id: "xstocking", tab: "xmas", title: "Catch the Presents!",  skill: "Slide & catch",  host: "kwazii",  hostName: "Kwazii",
+    art: "stocking",    keepsake: "stocking",    time: "2 min", thumb: "thumb-xstocking",
+    say: "Slide the stocking left and right to catch all the falling Christmas gifts and candy canes!" },
+  { id: "xsleigh",   tab: "xmas", title: "Pack Santa's Sleigh",  skill: "Sorting sacks",  host: "santa",   hostName: "Santa Claus",
+    art: "sleigh",      keepsake: "sleigh",      time: "2 min", thumb: "thumb-xsleigh",
+    say: "Help Santa load the sleigh! Tap the matching sleigh bag for each Christmas present!" },
+  { id: "xchimney",  tab: "xmas", title: "Santa's Sleigh Ride!", skill: "Fly & deliver",  host: "santa",   hostName: "Santa Claus",
+    art: "santahat",    keepsake: "santahat",    time: "3 min", thumb: "thumb-xchimney",
+    say: "Fly Santa's sleigh through the starry sky! Glide over each glowing chimney to drop a Christmas gift!" },
 ];
-GAMES.forEach((g, idx) => { g.level = idx + 1; });
+const _tabCounts = { ocean: 0, xmas: 0 };
+GAMES.forEach(g => {
+  g.tab = g.tab === "xmas" ? "xmas" : "ocean";
+  _tabCounts[g.tab] += 1;
+  g.level = _tabCounts[g.tab];
+});
+const gamesForTab = (tab = state.tab) => GAMES.filter(g => g.tab === (tab === "xmas" ? "xmas" : "ocean"));
 const gameById = id => GAMES.find(g => g.id === id);
 
 /* ============================================================
@@ -404,8 +575,8 @@ const gameById = id => GAMES.find(g => g.id === id);
    ============================================================ */
 const SAVE_KEY = "octonauts-mini-adventure-v1";            // legacy single-profile save (migrated once)
 const PROFILE_KEY = "octonauts-mini-profiles-v2";
-let state = { stickers: [], done: {}, muted: false, level: "little", sequential: false };
-let profiles = {}, currentProfile = "explorer", prefs = { muted: false, level: "little", sequential: false };
+let state = { stickers: [], xmas: [], done: {}, muted: false, level: "little", sequential: false, tab: "ocean" };
+let profiles = {}, currentProfile = "explorer", prefs = { muted: false, level: "little", sequential: false, tab: "ocean" };
 
 function sanitizeProfileName(name){
   return String(name || "").toLowerCase().trim().replace(/\s+/g, "-")
@@ -413,7 +584,7 @@ function sanitizeProfileName(name){
 }
 function displayName(name){ return name ? name.charAt(0).toUpperCase() + name.slice(1) : "Explorer"; }
 function encodeState(s){
-  const json = JSON.stringify({ stickers: s.stickers, done: s.done });
+  const json = JSON.stringify({ stickers: s.stickers, xmas: s.xmas || [], done: s.done });
   return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 function decodeState(str){
@@ -422,9 +593,11 @@ function decodeState(str){
     const json = decodeURIComponent(escape(atob(b64)));
     const obj = JSON.parse(json);
     const validStickers = new Set(SEA_FRIENDS.map(f => f.id));
+    const validXmas = new Set(XMAS_KEEPSAKES.map(k => k.id));
     const validGames = new Set(GAMES.map(g => g.id));
     return {
       stickers: (obj.stickers || []).filter(id => validStickers.has(id)),
+      xmas: (obj.xmas || []).filter(id => validXmas.has(id)),
       done: Object.fromEntries(Object.entries(obj.done || {}).filter(([k, v]) => validGames.has(k) && v)),
     };
   } catch (e) { return null; }
@@ -433,17 +606,19 @@ function persistAll(){
   try { localStorage.setItem(PROFILE_KEY, JSON.stringify({ current: currentProfile, profiles, prefs })); } catch (e) {}
 }
 function save(){
-  profiles[currentProfile] = { stickers: state.stickers, done: state.done };
-  prefs = { muted: state.muted, level: state.level, sequential: !!state.sequential };
+  profiles[currentProfile] = { stickers: state.stickers, xmas: state.xmas, done: state.done };
+  prefs = { muted: state.muted, level: state.level, sequential: !!state.sequential, tab: state.tab === "xmas" ? "xmas" : "ocean" };
   persistAll();
 }
 function applyProfile(name, imported){
   currentProfile = name;
-  if (imported) profiles[name] = { stickers: imported.stickers, done: imported.done };
-  else if (!profiles[name]) profiles[name] = { stickers: [], done: {} };
+  if (imported) profiles[name] = { stickers: imported.stickers, xmas: imported.xmas || [], done: imported.done };
+  else if (!profiles[name]) profiles[name] = { stickers: [], xmas: [], done: {} };
   state = {
-    stickers: [...profiles[name].stickers], done: { ...profiles[name].done },
-    muted: prefs.muted, level: prefs.level, sequential: !!prefs.sequential,
+    stickers: [...(profiles[name].stickers || [])],
+    xmas: [...(profiles[name].xmas || [])],
+    done: { ...(profiles[name].done || {}) },
+    muted: prefs.muted, level: prefs.level, sequential: !!prefs.sequential, tab: prefs.tab === "xmas" ? "xmas" : "ocean",
   };
   save();
 }
@@ -455,12 +630,14 @@ function loadProfiles(){
       const legacy = localStorage.getItem(SAVE_KEY);
       if (legacy){
         const old = JSON.parse(legacy);
-        profiles.explorer = { stickers: old.stickers || [], done: old.done || {} };
-        prefs = { muted: !!old.muted, level: old.level === "big" ? "big" : "little" };
+        profiles.explorer = { stickers: old.stickers || [], xmas: [], done: old.done || {} };
+        prefs = { muted: !!old.muted, level: old.level === "big" ? "big" : "little", tab: "ocean" };
       }
     }
   } catch (e) { /* private mode: play unsaved */ }
   const params = new URLSearchParams(location.search);
+  const urlTab = params.get("tab");
+  if (urlTab === "xmas" || urlTab === "ocean") prefs.tab = urlTab;
   const urlProfile = sanitizeProfileName(params.get("profile"));
   const imported = params.get("s") ? decodeState(params.get("s")) : null;
   applyProfile(urlProfile || sanitizeProfileName(currentProfile) || "explorer", imported);
@@ -477,7 +654,7 @@ loadProfiles();
 function profileShareUrl(){
   const u = new URL(location.href);
   u.searchParams.set("profile", currentProfile);
-  u.searchParams.set("s", encodeState({ stickers: state.stickers, done: state.done }));
+  u.searchParams.set("s", encodeState({ stickers: state.stickers, xmas: state.xmas, done: state.done }));
   return u.toString();
 }
 function renderProfileChip(){
@@ -516,6 +693,8 @@ const sfxPop   = (step = 0) => tone(520 + step * 90, .12, "triangle", .18);
 const sfxGood  = () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .22, "triangle", .16, i * .09));
 const sfxGentle= () => tone(240, .22, "sine", .1);
 const sfxBloop = () => tone(rand(300, 420), .16, "sine", .14);
+const sfxBell  = (freq = 880, delay = 0) => { tone(freq, .28, "sine", .15, delay); tone(freq * 2, .16, "sine", .05, delay); };
+const sfxSleigh= () => [659, 784, 988, 1047].forEach((f, i) => sfxBell(f, i * .07));
 
 /* Human storyteller voice: clips pre-generated with edge-tts
    (en-IN-NeerjaNeural, -8% rate, +6Hz pitch, loudnorm -16 LUFS) by
@@ -584,7 +763,28 @@ const VOICE_CLIPS = {
   "sticker-clownfish": "audio/sticker-clownfish.mp3",
   "sticker-dolphin": "audio/sticker-dolphin.mp3",
   "sticker-manta": "audio/sticker-manta.mp3",
-  "sticker-otter": "audio/sticker-otter.mp3"
+  "sticker-otter": "audio/sticker-otter.mp3",
+  "crew-santa": "audio/crew-santa.mp3",
+  "inst-xtree": "audio/inst-xtree.mp3",
+  "inst-xgift": "audio/inst-xgift.mp3",
+  "inst-xcookies": "audio/inst-xcookies.mp3",
+  "inst-xbell": "audio/inst-xbell.mp3",
+  "inst-xreindeer": "audio/inst-xreindeer.mp3",
+  "inst-xsnowman": "audio/inst-xsnowman.mp3",
+  "inst-xlights": "audio/inst-xlights.mp3",
+  "inst-xstocking": "audio/inst-xstocking.mp3",
+  "inst-xsleigh": "audio/inst-xsleigh.mp3",
+  "inst-xchimney": "audio/inst-xchimney.mp3",
+  "xwin-xtree": "audio/xwin-xtree.mp3",
+  "xwin-xgift": "audio/xwin-xgift.mp3",
+  "xwin-xcookies": "audio/xwin-xcookies.mp3",
+  "xwin-xbell": "audio/xwin-xbell.mp3",
+  "xwin-xreindeer": "audio/xwin-xreindeer.mp3",
+  "xwin-xsnowman": "audio/xwin-xsnowman.mp3",
+  "xwin-xlights": "audio/xwin-xlights.mp3",
+  "xwin-xstocking": "audio/xwin-xstocking.mp3",
+  "xwin-xsleigh": "audio/xwin-xsleigh.mp3",
+  "xwin-xchimney": "audio/xwin-xchimney.mp3"
 };
 const voiceEl = new Audio();
 voiceEl.preload = "auto";
@@ -650,50 +850,82 @@ function setDots(done, total){
    HUB RENDERING
    ============================================================ */
 function isLevelUnlocked(game){
-  return !state.sequential || !!state.done[game.id] || game.level === 1 || !!state.done[GAMES[game.level - 2].id];
+  if (!state.sequential || state.done[game.id] || game.level === 1) return true;
+  const list = gamesForTab(game.tab);
+  const prev = list[game.level - 2];
+  return !prev || !!state.done[prev.id];
 }
-function nextUnplayedGame(){
-  return GAMES.find(g => !state.done[g.id]) || GAMES[0];
+function nextUnplayedGame(tab = state.tab){
+  const list = gamesForTab(tab);
+  return list.find(g => !state.done[g.id]) || list[0];
 }
 function renderSequentialBtn(){
   const btn = $("#seqBtn");
   if (!btn) return;
   const on = !!state.sequential;
+  const total = gamesForTab(state.tab).length;
   btn.classList.toggle("is-active", on);
   btn.setAttribute("aria-pressed", String(on));
-  btn.textContent = on ? "Order 1–25: On" : "Order 1–25: Off";
+  btn.textContent = `Order 1–${total}: ${on ? "On" : "Off"}`;
 }
 
 let activeCrewId = "inkling";
 function renderHub(){
-  $("#stickerCount").textContent = state.stickers.length;
-  $("#brandBadge").innerHTML = crewArt("inkling");
-  $("#missionArt").innerHTML = missionArt();
+  const isXmas = state.tab === "xmas";
+  document.body.classList.toggle("is-xmas", isXmas);
+  $$(".mode-btn").forEach(b => {
+    const on = b.dataset.tab === (isXmas ? "xmas" : "ocean");
+    b.classList.toggle("is-active", on);
+    b.setAttribute("aria-selected", String(on));
+  });
 
-  // mission progress dots (Levels 1-15)
-  const doneCount = GAMES.filter(g => state.done[g.id]).length;
-  const nextGame = nextUnplayedGame();
-  $("#missionTrack").innerHTML = GAMES.map(g => `
+  const list = gamesForTab(state.tab);
+  const doneCount = list.filter(g => state.done[g.id]).length;
+  const nextGame = nextUnplayedGame(state.tab);
+  const keepsakeCount = (state.xmas || []).length;
+
+  $("#stickerCount").textContent = isXmas ? keepsakeCount : state.stickers.length;
+  $("#stickerCountBtn")?.setAttribute("aria-label", isXmas ? "Open Christmas keepsakes" : "Open sticker album");
+  $("#brandBadge").innerHTML = isXmas ? crewArt("santa") : crewArt("inkling");
+  $("#missionArt").innerHTML = isXmas ? crewArt("santa") : missionArt();
+  const scOcean = $("#sceneOcean"), scXmas = $("#sceneXmas");
+  if (scOcean) scOcean.toggleAttribute("hidden", isXmas);
+  if (scXmas) scXmas.toggleAttribute("hidden", !isXmas);
+  if ($("#missionSceneLabel")) $("#missionSceneLabel").textContent = isXmas ? "CHRISTMAS SURPRISE" : "OCEAN ADVENTURE";
+  if ($("#missionEyebrow")) $("#missionEyebrow").textContent = isXmas ? "Holiday mission" : "Today's mission";
+  if ($("#missionTitle")) $("#missionTitle").textContent = isXmas ? "Help Santa's Christmas Surprise!" : "Find Irving the Giant Squid!";
+  if ($("#missionSubtitle")) $("#missionSubtitle").textContent = isXmas
+    ? "Decorate the Christmas tree, pack presents, and fly Santa's sleigh!"
+    : "Explore the ocean, meet sea friends and help Irving find his way home!";
+
+  $("#missionTrack").innerHTML = list.map(g => `
     <span class="mission-dot ${state.done[g.id] ? "done" : ""} ${!isLevelUnlocked(g) ? "locked" : ""}" title="Level ${g.level}: ${g.title}">
       ${state.done[g.id]
         ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
         : `<span class="dot-num">${g.level}</span>`}
     </span>`).join("");
-  $("#missionStatus").textContent =
-    doneCount >= GAMES.length && state.stickers.length >= SEA_FRIENDS.length
-      ? "Mission complete! All 25 levels cleared and every sea friend collected!"
-      : doneCount === 0
-      ? "25 ocean adventures await — pick a game and dive in!"
-      : `${doneCount} of ${GAMES.length} levels cleared · ${state.stickers.length} of ${SEA_FRIENDS.length} stickers found!`;
+  $("#missionStatus").textContent = isXmas
+    ? (doneCount >= list.length
+        ? "Merry Christmas! All 10 holiday levels cleared and every keepsake collected!"
+        : doneCount === 0
+        ? "10 festive Santa & tree adventures await — pick a game and celebrate!"
+        : `${doneCount} of ${list.length} Christmas levels cleared · ${keepsakeCount} of ${XMAS_KEEPSAKES.length} keepsakes found!`)
+    : (doneCount >= list.length && state.stickers.length >= SEA_FRIENDS.length
+        ? "Mission complete! All 25 levels cleared and every sea friend collected!"
+        : doneCount === 0
+        ? "25 ocean adventures await — pick a game and dive in!"
+        : `${doneCount} of ${list.length} levels cleared · ${state.stickers.length} of ${SEA_FRIENDS.length} stickers found!`);
 
   const nextPill = $("#missionNextBtn");
   if (nextPill){
-    nextPill.textContent = doneCount >= GAMES.length ? "Play Level 1 again" : `Play Level ${nextGame.level}: ${nextGame.title}`;
+    nextPill.textContent = doneCount >= list.length ? "Play Level 1 again" : `Play Level ${nextGame.level}: ${nextGame.title}`;
     nextPill.dataset.game = nextGame.id;
   }
+  if ($("#gamesTitle")) $("#gamesTitle").textContent = isXmas ? "Christmas Surprise adventures" : "Choose an adventure";
+  if ($("#gamesHint")) $("#gamesHint").textContent = isXmas ? "10 festive holiday games" : "Tap a card to play";
 
-  // game cards (Levels 1-15)
-  $("#gameGrid").innerHTML = GAMES.map(g => {
+  // game cards for active tab
+  $("#gameGrid").innerHTML = list.map(g => {
     const done = !!state.done[g.id];
     const unlocked = isLevelUnlocked(g);
     const isNext = !done && unlocked && g.id === nextGame.id;
@@ -723,40 +955,69 @@ function renderHub(){
       sfxBloop(); openGame(btn.dataset.game, btn);
     }));
 
-  // sticker album (names + facts always visible once found; tap owned sticker to ask the crew)
-  $("#albumGrid").innerHTML = SEA_FRIENDS.map(f => {
-    const owned = state.stickers.includes(f.id);
-    if (owned){
-      return `<button type="button" class="sticker owned ${f.gold ? "gold" : ""}" data-friend="${f.id}" aria-label="Ask the crew about ${f.name}">
+  // sticker / Christmas keepsake album
+  if (isXmas){
+    if ($("#albumTitle")) $("#albumTitle").textContent = "My Christmas keepsakes";
+    $("#albumHint").textContent = `${keepsakeCount} of ${XMAS_KEEPSAKES.length} keepsakes found`;
+    $("#albumGrid").innerHTML = XMAS_KEEPSAKES.map(k => {
+      const owned = (state.xmas || []).includes(k.id);
+      if (owned){
+        const gid = (GAMES.find(g => g.keepsake === k.id) || {}).id;
+        return `<button type="button" class="sticker owned ${k.gold ? "gold" : ""}" data-xwin="${gid || ""}" aria-label="Celebrate ${k.name}">
+          ${creature(k.id)}
+          <span class="s-name">${k.name}</span>
+          <span class="s-fact">${k.fact}</span>
+        </button>`;
+      }
+      return `<div class="sticker locked">
+        ${creature(k.id)}
+        <span class="s-name">???</span>
+        <span class="s-fact">${k.hint}</span>
+      </div>`;
+    }).join("");
+    $$("#albumGrid button.sticker.owned").forEach(btn => btn.addEventListener("click", () => {
+      sfxSleigh();
+      if (btn.dataset.xwin) speak("", "xwin-" + btn.dataset.xwin);
+    }));
+  } else {
+    if ($("#albumTitle")) $("#albumTitle").textContent = "My sticker album";
+    $("#albumGrid").innerHTML = SEA_FRIENDS.map(f => {
+      const owned = state.stickers.includes(f.id);
+      if (owned){
+        return `<button type="button" class="sticker owned ${f.gold ? "gold" : ""}" data-friend="${f.id}" aria-label="Ask the crew about ${f.name}">
+          ${creature(f.id)}
+          <span class="s-name">${f.name}</span>
+          <span class="s-fact">${f.fact}</span>
+        </button>`;
+      }
+      return `<div class="sticker locked">
         ${creature(f.id)}
-        <span class="s-name">${f.name}</span>
-        <span class="s-fact">${f.fact}</span>
-      </button>`;
-    }
-    return `<div class="sticker locked">
-      ${creature(f.id)}
-      <span class="s-name">???</span>
-      <span class="s-fact">${f.hint}</span>
-    </div>`;
-  }).join("");
-  $$("#albumGrid button.sticker.owned").forEach(btn => btn.addEventListener("click", () => {
-    sfxBloop();
-    openBuddy({ creatureId: btn.dataset.friend });
-  }));
-  $("#albumHint").textContent = `${state.stickers.length} of ${SEA_FRIENDS.length} stickers found`;
+        <span class="s-name">???</span>
+        <span class="s-fact">${f.hint}</span>
+      </div>`;
+    }).join("");
+    $$("#albumGrid button.sticker.owned").forEach(btn => btn.addEventListener("click", () => {
+      sfxBloop();
+      openBuddy({ creatureId: btn.dataset.friend });
+    }));
+    $("#albumHint").textContent = `${state.stickers.length} of ${SEA_FRIENDS.length} stickers found`;
+  }
 
-  // crew strip
-  $("#crewRow").innerHTML = CREW.map(c => `
+  // crew strip (Santa leads in Christmas mode; Octonauts crew in Ocean mode)
+  const crewList = isXmas ? [CREW[CREW.length - 1], ...CREW.slice(0, -1)] : CREW.filter(c => !c.xmas);
+  if (isXmas && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "santa";
+  $("#crewRow").innerHTML = crewList.map(c => `
     <button type="button" class="crew-btn" data-crew="${c.id}" aria-label="${c.name}">
-      ${crewArt(c.id)}<span>${c.name.split(" ").pop()}</span>
+      ${crewArt(c.id)}<span>${c.id === "santa" ? "Santa" : c.name.split(" ").pop()}</span>
     </button>`).join("");
   $$("#crewRow .crew-btn").forEach(btn => btn.addEventListener("click", () => {
     const c = CREW.find(x => x.id === btn.dataset.crew);
     activeCrewId = c.id;
     $("#crewFact").textContent = c.job;
     const cb = $("#crewBuddyBtn");
-    if (cb) cb.textContent = `Ask ${c.name} for a Story or Riddle!`;
-    sfxPop(randInt(0, 3)); speak(c.job, "crew-" + c.id);
+    if (cb) cb.textContent = c.id === "santa" ? "Ask the Octonauts Crew for a Story!" : `Ask ${c.name} for a Story or Riddle!`;
+    if (c.id === "santa") sfxSleigh(); else sfxPop(randInt(0, 3));
+    speak(c.job, "crew-" + c.id);
     btn.animate?.([{ transform: "scale(1)" }, { transform: "scale(.92)" }, { transform: "scale(1)" }], { duration: 250 });
   }));
 
@@ -802,7 +1063,7 @@ function openGame(id, opener){
   $("#hubScreen").hidden = true;
   const gs = $("#gameScreen"); gs.hidden = false;
   $("#gameTitle").textContent = currentGame.title;
-  $("#gameSkill").textContent = `Level ${currentGame.level} · ${currentGame.skill}`;
+  $("#gameSkill").textContent = `${currentGame.tab === "xmas" ? "Christmas " : ""}Level ${currentGame.level} · ${currentGame.skill}`;
   $("#winPanel").hidden = true;
   feedback("");
   setInstruction(currentGame);
@@ -833,6 +1094,29 @@ function onCleanup(fn){ currentCleanup = fn; }
 
 function finishGame(){
   const g = currentGame; if (!g) return;
+  const list = gamesForTab(g.tab);
+  const stage = $("#gameStage"), r = stage.getBoundingClientRect();
+  if (g.tab === "xmas"){
+    const ksId = g.keepsake;
+    if (!state.xmas) state.xmas = [];
+    const isNew = !!ksId && !state.xmas.includes(ksId);
+    if (isNew) state.xmas.push(ksId);
+    state.done[g.id] = true; save();
+    const ks = keepsakeById(ksId);
+    $("#winSticker").innerHTML = creature(ksId || g.art);
+    $("#winTitle").textContent = isNew ? "Merry Christmas, explorer!" : "Festive job again!";
+    $("#winText").textContent = ks
+      ? (isNew ? `Christmas Keepsake unlocked: ${ks.name}! ${ks.fact}` : `You already have ${ks.name}. Ready for more Christmas magic!`)
+      : "Christmas Surprise level complete!";
+    $("#winPanel").hidden = false;
+    $("#nextBtn").textContent = g.level < list.length ? `Next: Level ${g.level + 1}` : "Replay Level 1";
+    requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
+    sfxSleigh();
+    speak("Ho ho ho! Merry Christmas!", "xwin-" + g.id);
+    burst(stage, r.width / 2, r.height / 2.4);
+    $("#playAgainBtn").focus({ preventScroll: true });
+    return;
+  }
   // First win awards the level's sea-friend sticker; replays celebrate it again.
   const awarded = g.sticker;
   const isNew = !!awarded && !state.stickers.includes(awarded);
@@ -845,13 +1129,12 @@ function finishGame(){
     ? `You earned a new sticker: ${friend.name}! ${friend.fact}`
     : `You already have the ${friend.name} sticker. Play another adventure!`;
   $("#winPanel").hidden = false;
-  $("#nextBtn").textContent = g.level < GAMES.length ? `Next: Level ${g.level + 1}` : "Replay Level 1";
+  $("#nextBtn").textContent = g.level < list.length ? `Next: Level ${g.level + 1}` : "Replay Level 1";
   // bring the reward buttons into view on short screens (no hunting/scrolling needed)
   requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
   sfxGood();
   if (friend) speak(`Great job! You earned the ${friend.name} sticker!`, "sticker-" + awarded);
   else speak("Great job, explorer! Adventure complete!");
-  const stage = $("#gameStage"), r = stage.getBoundingClientRect();
   burst(stage, r.width / 2, r.height / 2.4);
   $("#playAgainBtn").focus({ preventScroll: true });
 }
@@ -1927,6 +2210,868 @@ function startStarter(stage, { finish }){
   onCleanup(() => { alive = false; });
 }
 
+/* ============================================================
+   CHRISTMAS SURPRISE MINI-GAMES (10 festive adventures)
+   ============================================================ */
+function xOrnamentSvg(kind, fill){
+  if (kind === "star") return svgWrap(`<polygon points="50,6 63,36 95,40 71,62 77,94 50,78 23,94 29,62 5,40 37,36" fill="#fde047" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`, "0 0 100 100");
+  if (kind === "cane") return svgWrap(`<path d="M58 84 L58 34 Q58 14 40 14 Q24 14 24 30" fill="none" stroke="#ef4444" stroke-width="18" stroke-linecap="round"/><path d="M58 84 L58 34 Q58 14 40 14 Q24 14 24 30" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="9 9" stroke-linecap="round"/>`, "0 0 100 100");
+  if (kind === "bow") return svgWrap(`<path d="M50 48 C28 18 8 28 18 52 C8 74 28 82 50 56 C72 82 92 74 82 52 C92 28 72 18 50 48Z" fill="${fill}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="52" r="10" fill="#fde047" stroke="${INK}" stroke-width="4"/>`, "0 0 100 100");
+  return svgWrap(`<rect x="42" y="10" width="16" height="14" rx="4" fill="#fde047" stroke="${INK}" stroke-width="4"/><circle cx="50" cy="58" r="32" fill="${fill}" stroke="${INK}" stroke-width="5"/><path d="M24 58 Q50 46 76 58" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/><circle cx="38" cy="44" r="6" fill="#fff" opacity=".6"/>`, "0 0 100 100");
+}
+function xToySvg(kind, accent){
+  if (kind === "bear") return svgWrap(`<circle cx="28" cy="30" r="14" fill="#d97706" stroke="${INK}" stroke-width="5"/><circle cx="72" cy="30" r="14" fill="#d97706" stroke="${INK}" stroke-width="5"/><circle cx="50" cy="56" r="32" fill="#f59e0b" stroke="${INK}" stroke-width="5"/><ellipse cx="50" cy="64" rx="16" ry="12" fill="#fde68a"/><circle cx="38" cy="48" r="4.5" fill="${INK}"/><circle cx="62" cy="48" r="4.5" fill="${INK}"/><circle cx="50" cy="58" r="5" fill="${INK}"/><path d="M36 86 Q50 76 64 86" fill="none" stroke="${accent}" stroke-width="10" stroke-linecap="round"/>`, "0 0 100 100");
+  if (kind === "train") return svgWrap(`<rect x="58" y="20" width="18" height="24" rx="4" fill="${accent}" stroke="${INK}" stroke-width="4.5"/><rect x="14" y="34" width="66" height="34" rx="8" fill="${accent}" stroke="${INK}" stroke-width="5"/><rect x="18" y="18" width="30" height="22" rx="5" fill="#fde047" stroke="${INK}" stroke-width="4.5"/><circle cx="32" cy="74" r="12" fill="#334155" stroke="${INK}" stroke-width="4"/><circle cx="66" cy="74" r="12" fill="#334155" stroke="${INK}" stroke-width="4"/>`, "0 0 100 100");
+  if (kind === "drum") return svgWrap(`<rect x="16" y="32" width="68" height="44" rx="10" fill="${accent}" stroke="${INK}" stroke-width="5"/><ellipse cx="50" cy="32" rx="34" ry="11" fill="#fef3c7" stroke="${INK}" stroke-width="5"/><path d="M24 44 L40 72 L56 44 L72 72" fill="none" stroke="#fde047" stroke-width="5" stroke-linejoin="round"/>`, "0 0 100 100");
+  return svgWrap(`<path d="M50 10 Q72 34 70 68 L30 68 Q28 34 50 10Z" fill="${accent}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><polygon points="30,54 14,76 30,68" fill="#fde047" stroke="${INK}" stroke-width="4"/><polygon points="70,54 86,76 70,68" fill="#fde047" stroke="${INK}" stroke-width="4"/><circle cx="50" cy="44" r="10" fill="#bae6fd" stroke="${INK}" stroke-width="4"/><polygon points="40,68 50,90 60,68" fill="#fb923c" stroke="${INK}" stroke-width="4"/>`, "0 0 100 100");
+}
+function xBoxSvg(color, dark, lidOpen){
+  return svgWrap(`
+    <rect x="20" y="38" width="60" height="48" rx="8" fill="${color}" stroke="${INK}" stroke-width="5"/>
+    <rect x="44" y="38" width="12" height="48" fill="#fde047" stroke="${INK}" stroke-width="3.5"/>
+    <g transform="${lidOpen ? "translate(-4,-16) rotate(-14 50 32)" : ""}">
+      <rect x="15" y="24" width="70" height="16" rx="6" fill="${dark}" stroke="${INK}" stroke-width="5"/>
+      <path d="M50 24 C34 8 18 14 28 26 Z" fill="#facc15" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M50 24 C66 8 82 14 72 26 Z" fill="#facc15" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="50" cy="24" r="6" fill="#fde047" stroke="${INK}" stroke-width="3.5"/>
+    </g>`, "0 0 100 100");
+}
+function xCookieSvg(kind){
+  if (kind === "star") return svgWrap(`<polygon points="50,8 62,36 92,38 69,58 76,88 50,72 24,88 31,58 8,38 38,36" fill="#f59e0b" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="52" r="12" fill="#fff"/>`, "0 0 100 100");
+  if (kind === "tree") return svgWrap(`<polygon points="50,12 84,82 16,82" fill="#22c55e" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><circle cx="44" cy="48" r="5" fill="#ef4444"/><circle cx="60" cy="64" r="5" fill="#fde047"/><circle cx="38" cy="68" r="5" fill="#fff"/>`, "0 0 100 100");
+  return svgWrap(`<circle cx="50" cy="30" r="18" fill="#d97706" stroke="${INK}" stroke-width="5"/><path d="M22 52 Q50 40 78 52 Q72 64 62 60 L66 88 L54 88 L50 74 L46 88 L34 88 L38 60 Q28 64 22 52Z" fill="#d97706" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><circle cx="43" cy="28" r="3" fill="#fff"/><circle cx="57" cy="28" r="3" fill="#fff"/><circle cx="50" cy="58" r="5" fill="#ef4444"/><circle cx="50" cy="70" r="5" fill="#22c55e"/>`, "0 0 100 100");
+}
+
+/* ---- Xmas 1: Decorate the Christmas Tree! ---- */
+function startXtree(stage, { finish }){
+  const big = level() === "big";
+  const spotCoords = big
+    ? [[50, 33], [39, 49], [61, 49], [31, 66], [50, 64], [69, 66], [41, 80], [60, 80]]
+    : [[50, 36], [38, 54], [62, 54], [34, 74], [65, 74]];
+  const palette = [
+    { key: "red",   label: "Red Bauble",  kind: "ball", fill: "#ef4444" },
+    { key: "gold",  label: "Gold Bauble", kind: "ball", fill: "#facc15" },
+    { key: "blue",  label: "Blue Bauble", kind: "ball", fill: "#38bdf8" },
+    { key: "cane",  label: "Candy Cane",  kind: "cane", fill: "#ef4444" },
+    { key: "bow",   label: "Pink Bow",    kind: "bow",  fill: "#ec4899" },
+  ];
+  const spots = spotCoords.map(([x, y], i) => ({ x, y, need: palette[i % palette.length], filled: null }));
+  const totalSteps = spots.length + 1;
+  let placed = 0, alive = true, crowned = false;
+
+  stage.innerHTML = `<div class="xmas-panel">
+    <div class="xmas-tree-board" id="xtreeBoard">
+      ${svgWrap(`
+        <rect x="132" y="216" width="56" height="44" rx="8" fill="#92400e" stroke="${INK}" stroke-width="5"/>
+        <ellipse cx="160" cy="256" rx="108" ry="12" fill="#e0f2fe" opacity=".85"/>
+        <polygon points="160,126 276,222 44,222" fill="#15803d" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+        <polygon points="160,78 248,166 72,166" fill="#16a34a" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+        <polygon points="160,36 220,112 100,112" fill="#22c55e" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M110 100 Q160 116 210 100 M84 156 Q160 176 236 156 M58 212 Q160 232 262 212" fill="none" stroke="#fde047" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/>`, "0 0 320 270")}
+      <div id="xtreeSpots"></div>
+    </div>
+    <div id="xtreeTray" class="tree-tray" role="group" aria-label="Tree decorations"></div>
+  </div>`;
+
+  const spotsEl = $("#xtreeSpots", stage), trayEl = $("#xtreeTray", stage), board = $("#xtreeBoard", stage);
+  setDots(0, totalSteps);
+  feedback(big ? "Match the colored glow on the tree!" : "Tap an ornament to hang it on the tree!");
+
+  function renderTree(){
+    if (!alive) return;
+    const allOrnsDone = placed >= spots.length;
+    spotsEl.innerHTML = spots.map((s, idx) => {
+      const isNext = !allOrnsDone && idx === placed;
+      const styleColor = isNext && big ? `box-shadow:0 0 0 4px ${s.need.fill};` : "";
+      return `<button type="button" class="tree-spot ${isNext ? "is-next" : ""} ${s.filled ? "filled" : ""}" data-idx="${idx}" data-need="${s.need.key}"
+        style="left:${s.x}%;top:${s.y}%;${styleColor}" aria-label="${s.filled ? s.filled.label : "Tree spot " + (idx + 1)}">
+        ${s.filled ? xOrnamentSvg(s.filled.kind, s.filled.fill) : ""}
+      </button>`;
+    }).join("") + `<button type="button" class="tree-spot is-star ${allOrnsDone && !crowned ? "is-next" : ""} ${crowned ? "filled" : ""}" data-star="1"
+      style="left:50%;top:11%;" aria-label="Golden Star Topper">
+      ${crowned ? xOrnamentSvg("star", "#fde047") : ""}
+    </button>`;
+
+    if (allOrnsDone && !crowned){
+      trayEl.innerHTML = `<button type="button" class="big-btn primary" data-putstar="1" style="background:#eab308;color:#07293f;box-shadow:0 6px 0 #a16207;">
+        ${xOrnamentSvg("star", "#fde047")}<span>Put the Golden Star on Top!</span>
+      </button>`;
+      trayEl.querySelector("svg").style.width = "38px";
+      trayEl.querySelector("svg").style.height = "38px";
+      feedback("Almost done! Crown the tree with the Golden Star!");
+    } else if (!crowned) {
+      const trayItems = big ? palette : [spots[placed].need, ...palette.filter(p => p.key !== spots[placed].need.key).slice(0, 2)];
+      trayEl.innerHTML = (big ? trayItems : shuffle(trayItems)).map(item =>
+        `<button type="button" class="tree-orn-btn" data-key="${item.key}" aria-label="${item.label}">
+          ${xOrnamentSvg(item.kind, item.fill)}
+        </button>`).join("");
+    } else {
+      trayEl.innerHTML = "";
+    }
+
+    $$(".tree-orn-btn", trayEl).forEach(btn => btn.addEventListener("click", () => {
+      if (!alive || allOrnsDone) return;
+      const chosen = palette.find(p => p.key === btn.dataset.key);
+      const target = spots[placed];
+      if (big && chosen.key !== target.need.key){
+        btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+        sfxGentle(); feedback(`Find the ${target.need.label} to match the glowing ring!`);
+        return;
+      }
+      target.filled = chosen;
+      placed++;
+      sfxBell(560 + placed * 65);
+      setDots(placed, totalSteps);
+      const r = board.getBoundingClientRect();
+      burst(board, r.width * (target.x / 100), r.height * (target.y / 100));
+      feedback(placed < spots.length ? `Sparkly! ${spots.length - placed} more to hang!` : "Time for the Golden Star!");
+      renderTree();
+    }));
+
+    $$(".tree-spot", spotsEl).forEach(sp => sp.addEventListener("click", () => {
+      if (!alive || crowned) return;
+      if (sp.dataset.star && allOrnsDone){ crownTree(); return; }
+      const idx = Number(sp.dataset.idx);
+      if (!allOrnsDone && idx === placed && !big){
+        const target = spots[placed];
+        target.filled = target.need;
+        placed++;
+        sfxBell(560 + placed * 65);
+        setDots(placed, totalSteps);
+        renderTree();
+      }
+    }));
+
+    $("[data-putstar]", trayEl)?.addEventListener("click", crownTree);
+  }
+
+  function crownTree(){
+    if (!alive || crowned) return;
+    crowned = true;
+    setDots(totalSteps, totalSteps);
+    renderTree();
+    sfxSleigh();
+    const r = board.getBoundingClientRect();
+    burst(board, r.width * .5, r.height * .12);
+    feedback("Twinkle, twinkle! What a beautiful Christmas tree!");
+    gameTimeout(() => { if (alive) finish(); }, 950);
+  }
+  renderTree();
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 2: Pack Santa's Gifts! (with Santa) ---- */
+function startXgift(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.xgiftRounds[level()];
+  const boxTypes = [
+    { id: "red",   label: "Red Box",   color: "#ef4444", dark: "#b91c1c", size: "Small" },
+    { id: "green", label: "Green Box", color: "#22c55e", dark: "#15803d", size: "Medium" },
+    { id: "blue",  label: "Blue Box",  color: "#38bdf8", dark: "#0369a1", size: "Large" },
+  ];
+  const toys = [
+    { kind: "bear",   name: "Teddy Bear" },
+    { kind: "train",  name: "Toy Train" },
+    { kind: "drum",   name: "Holiday Drum" },
+    { kind: "rocket", name: "Space Rocket" },
+  ];
+  let round = 0, alive = true, packedCount = 0;
+  setDots(0, rounds);
+
+  stage.innerHTML = `<div class="xgift-bench" id="xgiftBench">
+    <div class="xgift-shelf" id="xgiftShelf" aria-label="Packed presents shelf"></div>
+    <div id="xgiftArea" class="xmas-panel"></div>
+  </div>`;
+  const shelf = $("#xgiftShelf", stage), area = $("#xgiftArea", stage);
+
+  function nextRound(){
+    if (!alive) return;
+    const toy = toys[(round + randInt(0, 3)) % toys.length];
+    const targetBox = pick(boxTypes);
+    let step = "box";
+
+    function drawStep(){
+      if (!alive) return;
+      if (step === "box"){
+        area.innerHTML = `<div class="xgift-top">
+          <div class="xgift-santa" aria-hidden="true">${crewArt("santa")}</div>
+          <div class="xgift-toy-card">
+            ${xToySvg(toy.kind, targetBox.color)}
+            <strong>${toy.name}</strong>
+            <span class="xgift-toy-tag" style="background:${targetBox.color};">${big ? `${targetBox.size} · ` : ""}${targetBox.label}</span>
+          </div>
+        </div>
+        <div class="xgift-boxes" role="group" aria-label="Pick the matching box">
+          ${shuffle([...boxTypes]).map(b => `<button type="button" class="xgift-box-btn" data-box="${b.id}" aria-label="${b.label}">
+            ${xBoxSvg(b.color, b.dark, true)}
+            <span>${big ? `${b.size} ` : ""}${b.label}</span>
+          </button>`).join("")}
+        </div>`;
+        feedback(`Santa says: Pack the ${toy.name} into the matching box!`);
+        $$(".xgift-box-btn", area).forEach(btn => btn.addEventListener("click", () => {
+          if (!alive || step !== "box") return;
+          if (btn.dataset.box !== targetBox.id){
+            btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+            sfxGentle(); feedback(`Check the color tag — find the ${targetBox.label}!`);
+            return;
+          }
+          step = "bow"; sfxPop(1); drawStep();
+        }));
+      } else {
+        area.innerHTML = `<div class="xgift-top">
+          <div class="xgift-santa" aria-hidden="true">${crewArt("santa")}</div>
+          <button type="button" id="xtieBowBtn" class="big-btn primary" style="min-height:112px;background:#fff;color:#07293f;border:4px solid #fde047;box-shadow:var(--shadow-sm);">
+            ${xBoxSvg(targetBox.color, targetBox.dark, false)}
+            <span>Tap to Tie the Golden Bow!</span>
+          </button>
+        </div>`;
+        $("#xtieBowBtn svg", area).style.width = "76px";
+        $("#xtieBowBtn svg", area).style.height = "76px";
+        feedback("Great fit! Now tap to tie the shiny bow!");
+        $("#xtieBowBtn", area).addEventListener("click", () => {
+          if (!alive || step !== "bow") return;
+          step = "done";
+          packedCount++; round++;
+          setDots(round, rounds);
+          sfxBell(784 + round * 70);
+          const ico = document.createElement("div");
+          ico.className = "xgift-packed-ico";
+          ico.innerHTML = xBoxSvg(targetBox.color, targetBox.dark, false);
+          shelf.appendChild(ico);
+          const r = area.getBoundingClientRect();
+          burst(area, r.width / 2, r.height / 2);
+          feedback(`Ho ho ho! Present ${packedCount} packed and bowed!`);
+          gameTimeout(() => { if (!alive) return; if (round >= rounds) finish(); else nextRound(); }, 750);
+        });
+      }
+    }
+    drawStep();
+  }
+  nextRound();
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 3: Milk & Cookies for Santa! (with Santa) ---- */
+function startXcookies(stage, { finish }){
+  const rounds = TUNING.xcookieRounds[level()];
+  const [lo, hi] = TUNING.xcookieRange[level()];
+  const kinds = ["ginger", "star", "tree"];
+  let round = 0, lastGoal = 0, alive = true;
+  setDots(0, rounds);
+
+  function nextRound(){
+    if (!alive) return;
+    let goal = randInt(lo, hi);
+    if (goal === lastGoal) goal = lo + ((goal - lo + 1) % (hi - lo + 1));
+    lastGoal = goal;
+    let onPlate = 0, fed = false;
+    const totalBaked = goal + 2;
+
+    stage.innerHTML = `<div class="xmas-panel">
+      <div class="xcookie-head">
+        <div id="xsantaPlateBtn" class="xcookie-santa-box">${crewArt("santa")}</div>
+        <div class="xcookie-goal-bubble">
+          <span>Santa wants</span>
+          <span class="xcookie-goal-num">${goal}</span>
+          <span>cookie${goal === 1 ? "" : "s"}!</span>
+        </div>
+      </div>
+      <div class="xcookie-plate" id="xcookiePlate" aria-label="Cookies on Santa's plate"></div>
+      <div id="xfeedWrap"></div>
+      <div class="xcookie-tray" id="xcookieTray" role="group" aria-label="Christmas cookies">
+        ${Array.from({ length: totalBaked }, (_, i) =>
+          `<button type="button" class="xcookie-btn" data-idx="${i}" data-kind="${kinds[i % kinds.length]}" aria-label="Christmas cookie">${xCookieSvg(kinds[i % kinds.length])}</button>`).join("")}
+      </div>
+    </div>`;
+
+    const plate = $("#xcookiePlate", stage), santaBox = $("#xsantaPlateBtn", stage), feedWrap = $("#xfeedWrap", stage);
+    feedback(`Tap cookies one by one to count ${goal} onto Santa's plate!`);
+
+    $$(".xcookie-btn", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (!alive || onPlate >= goal || btn.classList.contains("picked")) return;
+      btn.classList.add("picked");
+      btn.disabled = true;
+      onPlate++;
+      const c = document.createElement("span");
+      c.innerHTML = xCookieSvg(btn.dataset.kind);
+      plate.appendChild(c.firstElementChild);
+      sfxPop(onPlate % 5);
+      speak(String(onPlate), "num-" + onPlate);
+      if (onPlate === goal){
+        santaBox.classList.add("open");
+        feedWrap.innerHTML = `<button type="button" id="xfeedSantaBtn" class="big-btn primary" style="background:#dc2626;box-shadow:0 6px 0 #991b1b;">
+          Ho ho! Give ${goal} Cookie${goal === 1 ? "" : "s"} to Santa!
+        </button>`;
+        feedback("Santa opened wide! Tap to give Santa the plate!");
+        $("#xfeedSantaBtn", stage).addEventListener("click", eatNow);
+      } else {
+        feedback(`${onPlate} of ${goal} on Santa's plate!`);
+      }
+    }));
+
+    function eatNow(){
+      if (!alive || fed || onPlate < goal) return;
+      fed = true;
+      round++; setDots(round, rounds);
+      santaBox.classList.remove("open");
+      plate.innerHTML = "";
+      sfxSleigh();
+      const r = santaBox.getBoundingClientRect();
+      burst(stage, stage.getBoundingClientRect().width / 2, r.height * .6);
+      feedback("Nom nom! Ho ho ho! Thank you!");
+      gameTimeout(() => { if (!alive) return; if (round >= rounds) finish(); else nextRound(); }, 850);
+    }
+    santaBox.addEventListener("click", eatNow);
+  }
+  nextRound();
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 4: Santa's Jingle Bells! ---- */
+function startXbell(stage, { finish }){
+  const bells = [
+    { name: "Ruby Bell",    color: "#dc2626", dark: "#991b1b", freq: 523.25 },
+    { name: "Emerald Bell", color: "#16a34a", dark: "#166534", freq: 659.25 },
+    { name: "Gold Bell",    color: "#eab308", dark: "#a16207", freq: 783.99 },
+    { name: "Frost Bell",   color: "#0284c7", dark: "#075985", freq: 1046.5 },
+  ];
+  const rounds = TUNING.xbellRounds[level()];
+  const startLen = TUNING.xbellStart[level()];
+  const maxLen = TUNING.xbellMax[level()];
+  let round = 0, step = 0, seq = [], locking = true, alive = true;
+
+  stage.innerHTML = `<div class="xmas-panel">
+    <div class="xbell-grid" role="group" aria-label="Christmas Jingle Bells">
+      ${bells.map((b, i) => `<button type="button" class="xbell-btn" data-i="${i}" style="background:${b.color};box-shadow:0 6px 0 ${b.dark}">
+        ${creature("jinglebell")}<span>${b.name}</span>
+      </button>`).join("")}
+    </div>
+    <button id="xbellReplayBtn" class="big-btn secondary memory-replay" type="button">Hear Bells Again</button>
+  </div>`;
+  const btns = $$(".xbell-btn", stage);
+  setDots(0, rounds);
+
+  function flash(i, dur = 430){
+    const b = btns[i]; if (!b) return;
+    b.classList.add("lit"); sfxBell(bells[i].freq);
+    gameTimeout(() => b.classList.remove("lit"), dur);
+  }
+  function playSeq(){
+    if (!alive) return;
+    locking = true; step = 0;
+    feedback("Listen to the jingle bells…");
+    seq.forEach((bIdx, k) => gameTimeout(() => { if (alive) flash(bIdx, 420); }, 480 + k * 580));
+    gameTimeout(() => { if (alive){ locking = false; feedback("Your turn! Ring the bells in order!"); } }, 540 + seq.length * 580);
+  }
+  function startRound(){
+    const len = Math.min(maxLen, startLen + round);
+    seq = Array.from({ length: len }, () => randInt(0, 3));
+    if (round === 0 && startLen === 3) seq = [1, 2, 0];
+    playSeq();
+  }
+  $("#xbellReplayBtn", stage).addEventListener("click", () => { if (!locking && alive) playSeq(); });
+  btns.forEach(btn => btn.addEventListener("click", () => {
+    if (locking || !alive) return;
+    const i = Number(btn.dataset.i);
+    flash(i, 300);
+    if (i !== seq[step]){
+      sfxGentle();
+      feedback("Almost! Watch this glowing bell!");
+      locking = true;
+      gameTimeout(() => { if (alive) flash(seq[step], 520); }, 320);
+      gameTimeout(() => { if (alive) locking = false; }, 900);
+      return;
+    }
+    step++;
+    if (step >= seq.length){
+      round++; setDots(round, rounds); locking = true;
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height / 2);
+      feedback("Ding dong merrily! What music!");
+      gameTimeout(() => { if (!alive) return; if (round >= rounds) finish(); else startRound(); }, 950);
+    }
+  }));
+  startRound();
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 5: Find Rudolph! (Winter Hide & Seek with Santa) ---- */
+function startXreindeer(stage, { finish }){
+  const totalSpots = TUNING.xreindeerSpots[level()];
+  const targetNeed = TUNING.xreindeerFind[level()];
+  const decoys = ["snowman", "gingerbread", "penguin", "xmastree", "stocking", "giftbox"];
+  const props = ["xmastree", "giftbox", "stocking", "snowman", "giftbox", "xmastree", "stocking", "giftbox", "xmastree"];
+  const reindeerSlots = new Set(shuffle(Array.from({ length: totalSpots }, (_, i) => i)).slice(0, targetNeed));
+  let found = 0, alive = true;
+  setDots(0, targetNeed);
+
+  stage.innerHTML = `<div class="xmas-panel">
+    <div class="xgift-top">
+      <div class="xgift-santa" aria-hidden="true">${crewArt("santa")}</div>
+      <div class="xcookie-goal-bubble"><span>Found:</span><span class="xcookie-goal-num" id="xreindeerNum">0</span><span>/ ${targetNeed} Reindeer!</span></div>
+    </div>
+    <div class="hide-grid" style="${totalSpots === 9 ? "max-width:660px;" : ""}">
+      ${Array.from({ length: totalSpots }, (_, i) =>
+        `<button type="button" class="hide-spot" data-i="${i}" data-prop="${props[i % props.length]}" aria-label="Snowy spot ${i + 1}">
+          ${creature(props[i % props.length])}
+        </button>`).join("")}
+    </div>
+  </div>`;
+
+  const numEl = $("#xreindeerNum", stage);
+  feedback("Tap the snowy trees and gifts to find Rudolph & friends!");
+  $$(".hide-spot", stage).forEach(btn => btn.addEventListener("click", () => {
+    if (!alive || btn.disabled) return;
+    btn.disabled = true;
+    const idx = Number(btn.dataset.i);
+    if (reindeerSlots.has(idx)){
+      found++;
+      numEl.textContent = String(found);
+      setDots(found, targetNeed);
+      btn.classList.add("peek", "found");
+      btn.innerHTML = creature("reindeer");
+      sfxSleigh();
+      const r = btn.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+      burst(stage, r.left - sr.left + r.width / 2, r.top - sr.top + r.height / 2);
+      feedback(found < targetNeed ? `Yay! Found Rudolph! ${targetNeed - found} more hiding!` : "Ho ho ho! Every reindeer is back with Santa!");
+      if (found >= targetNeed) gameTimeout(() => { if (alive) finish(); }, 900);
+    } else {
+      btn.classList.add("peek");
+      const helper = decoys[idx % decoys.length];
+      btn.innerHTML = creature(helper);
+      sfxBloop();
+      feedback("Not a reindeer yet — keep peeking!");
+    }
+  }));
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 6: Build a Snowman! ---- */
+function startXsnowman(stage, { finish }){
+  const rounds = TUNING.xsnowRounds[level()];
+  let round = 0, alive = true;
+  setDots(0, rounds);
+
+  function renderSnowSVG(parts){
+    return svgWrap(`
+      ${parts.base ? `<circle cx="100" cy="140" r="34" fill="#fff" stroke="${INK}" stroke-width="5"/>` : `<circle cx="100" cy="140" r="34" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 6" opacity=".6"/>`}
+      ${parts.mid ? `<circle cx="100" cy="94" r="24" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="100" cy="90" r="4" fill="${INK}"/><circle cx="100" cy="102" r="4" fill="${INK}"/>` : `<circle cx="100" cy="94" r="24" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 6" opacity=".6"/>`}
+      ${parts.head ? `<circle cx="100" cy="56" r="18" fill="#fff" stroke="${INK}" stroke-width="5"/>` : `<circle cx="100" cy="56" r="18" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 6" opacity=".6"/>`}
+      ${parts.scarf ? `<path d="M80 71 Q100 81 120 71" fill="none" stroke="#ef4444" stroke-width="9" stroke-linecap="round"/><path d="M112 74 L120 96" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/>` : ""}
+      ${parts.face ? `<circle cx="93" cy="52" r="3.5" fill="${INK}"/><circle cx="107" cy="52" r="3.5" fill="${INK}"/><path d="M92 64 Q100 70 108 64" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/><path d="M74 92 L50 78 M126 92 L150 78" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>` : ""}
+      ${parts.nose ? `<polygon points="100,56 122,60 100,64" fill="#f97316" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>` : ""}
+      ${parts.hat ? `<rect x="78" y="34" width="44" height="8" rx="4" fill="#1e293b" stroke="${INK}" stroke-width="3.5"/><rect x="86" y="14" width="28" height="22" rx="4" fill="#334155" stroke="${INK}" stroke-width="3.5"/><rect x="86" y="29" width="28" height="5" fill="#ef4444"/>` : ""}
+    `, "0 0 200 185");
+  }
+
+  function nextSnowman(){
+    if (!alive) return;
+    const parts = { base: false, mid: false, head: false, scarf: false, face: false, nose: false, hat: false };
+    let stackStep = 0;
+    const sizes = [
+      { key: "base", label: "Biggest", r: 24 },
+      { key: "mid",  label: "Medium",  r: 18 },
+      { key: "head", label: "Smallest",r: 13 },
+    ];
+    const items = [
+      { key: "nose",  label: "Carrot Nose", icon: svgWrap(`<polygon points="20,44 82,50 20,56" fill="#f97316" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`, "0 0 100 100") },
+      { key: "scarf", label: "Red Scarf",   icon: svgWrap(`<path d="M18 38 Q50 56 82 38" fill="none" stroke="#ef4444" stroke-width="18" stroke-linecap="round"/><path d="M62 42 L74 82" stroke="#ef4444" stroke-width="14" stroke-linecap="round"/>`, "0 0 100 100") },
+      { key: "face",  label: "Smile & Arms",icon: svgWrap(`<circle cx="34" cy="38" r="7" fill="${INK}"/><circle cx="66" cy="38" r="7" fill="${INK}"/><path d="M32 62 Q50 76 68 62" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`, "0 0 100 100") },
+      { key: "hat",   label: "Top Hat",     icon: svgWrap(`<rect x="16" y="64" width="68" height="14" rx="6" fill="#1e293b" stroke="${INK}" stroke-width="4.5"/><rect x="28" y="24" width="44" height="42" rx="6" fill="#334155" stroke="${INK}" stroke-width="4.5"/><rect x="28" y="54" width="44" height="9" fill="#ef4444"/>`, "0 0 100 100") },
+    ];
+
+    stage.innerHTML = `<div class="xsnow-yard">
+      <div class="xsnow-build-box" id="xsnowBox"></div>
+      <div class="choice-row" id="xsnowChoices" role="group" aria-label="Snowman parts"></div>
+    </div>`;
+    const box = $("#xsnowBox", stage), choices = $("#xsnowChoices", stage);
+    const shuffledSizes = shuffle([...sizes]);
+
+    function draw(){
+      if (!alive) return;
+      box.innerHTML = renderSnowSVG(parts);
+      if (stackStep < 3){
+        feedback(stackStep === 0 ? "Tap the BIGGEST snowball first!" : stackStep === 1 ? "Now tap the MEDIUM snowball!" : "Now tap the SMALLEST snowball for his head!");
+        choices.innerHTML = shuffledSizes.map(s => `<button type="button" class="xsnow-btn ${parts[s.key] ? "used" : ""}" data-s="${s.key}" ${parts[s.key] ? "disabled" : ""}>
+          ${svgWrap(`<circle cx="50" cy="50" r="${s.r * 1.45}" fill="#e0f2fe" stroke="${INK}" stroke-width="4.5"/>`, "0 0 100 100")}
+          <span>${s.label}</span>
+        </button>`).join("");
+        $$("[data-s]", choices).forEach(btn => btn.addEventListener("click", () => {
+          if (!alive || stackStep >= 3) return;
+          const expected = sizes[stackStep].key;
+          if (btn.dataset.s !== expected){
+            btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+            sfxGentle(); feedback(`Look closely — pick the ${sizes[stackStep].label.toLowerCase()} snowball next!`);
+            return;
+          }
+          parts[expected] = true; stackStep++;
+          sfxPop(stackStep); draw();
+        }));
+      } else {
+        const doneItems = items.filter(it => parts[it.key]).length;
+        feedback(doneItems === 0 ? "Snowballs stacked! Tap each piece to dress your snowman!" : `${4 - doneItems} more pieces to finish!`);
+        choices.innerHTML = items.map(it => `<button type="button" class="xsnow-btn ${parts[it.key] ? "used" : ""}" data-it="${it.key}" ${parts[it.key] ? "disabled" : ""}>
+          ${it.icon}<span>${it.label}</span>
+        </button>`).join("");
+        $$("[data-it]", choices).forEach(btn => btn.addEventListener("click", () => {
+          if (!alive) return;
+          parts[btn.dataset.it] = true;
+          sfxBell(740 + items.filter(it => parts[it.key]).length * 60);
+          draw();
+          if (items.every(it => parts[it.key])){
+            round++; setDots(round, rounds);
+            const r = box.getBoundingClientRect();
+            burst(stage, stage.getBoundingClientRect().width / 2, r.height * .6);
+            sfxSleigh();
+            feedback("Look how happy your snowman is!");
+            gameTimeout(() => { if (!alive) return; if (round >= rounds) finish(); else nextSnowman(); }, 950);
+          }
+        }));
+      }
+    }
+    draw();
+  }
+  nextSnowman();
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 7: Light the Village! (Connected Holiday Wires) ---- */
+function startXlights(stage, { finish }){
+  const totalRounds = 2, pairs = TUNING.xlightPairs[level()];
+  const colors = [
+    { id: "red",   label: "Red Star",      bg: "#ef4444", sym: "star" },
+    { id: "gold",  label: "Gold Bell",     bg: "#eab308", sym: "bell" },
+    { id: "green", label: "Green Pine",    bg: "#22c55e", sym: "pine" },
+    { id: "blue",  label: "Blue Snowflake",bg: "#38bdf8", sym: "snow" },
+  ];
+  const symSvg = (sym, c = "#fff") => {
+    if (sym === "star") return svgWrap(`<polygon points="50,12 62,38 90,42 69,62 74,90 50,76 26,90 31,62 10,42 38,38" fill="${c}" stroke="${INK}" stroke-width="5"/>`, "0 0 100 100");
+    if (sym === "bell") return svgWrap(`<path d="M32 76 C32 42 40 28 50 28 C60 28 68 42 68 76 L78 86 L22 86 Z" fill="${c}" stroke="${INK}" stroke-width="5"/><circle cx="50" cy="88" r="8" fill="${c}" stroke="${INK}" stroke-width="4"/>`, "0 0 100 100");
+    if (sym === "pine") return svgWrap(`<polygon points="50,12 82,84 18,84" fill="${c}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`, "0 0 100 100");
+    return svgWrap(`<path d="M50 14 V86 M14 50 H86 M25 25 L75 75 M75 25 L25 75" stroke="${c}" stroke-width="11" stroke-linecap="round"/>`, "0 0 100 100");
+  };
+  let round = 0, alive = true;
+  setDots(0, totalRounds);
+
+  function startRound(){
+    if (!alive) return;
+    const active = shuffle([...colors]).slice(0, pairs);
+    const leftList = shuffle([...active]), rightList = shuffle([...active]);
+    let selected = null, connected = 0;
+
+    stage.innerHTML = `<div class="xlights-board" id="xlightsBoard">
+      <div class="xlights-roof" aria-label="Village lights">
+        ${active.map(c => `<div class="xlight-bulb" data-bulb="${c.id}" style="color:${c.bg};opacity:.35;">
+          ${symSvg(c.sym, c.bg)}
+        </div>`).join("")}
+      </div>
+      <div class="xlights-cols" id="xlightsCols">
+        <svg class="xlights-wires" id="xlightsWires" aria-hidden="true"></svg>
+        <div class="cable-col"><span class="cable-col-label">Plugs</span>
+          ${leftList.map(c => `<button type="button" class="plug-btn" data-id="${c.id}" style="background:${c.bg}" aria-label="${c.label} plug">${symSvg(c.sym)}</button>`).join("")}
+        </div>
+        <div class="cable-col"><span class="cable-col-label">Sockets</span>
+          ${rightList.map(c => `<button type="button" class="socket-btn" data-id="${c.id}" style="border-color:${c.bg}" aria-label="${c.label} socket">${symSvg(c.sym, c.bg)}</button>`).join("")}
+        </div>
+      </div>
+    </div>`;
+
+    const cols = $("#xlightsCols", stage), wireSvg = $("#xlightsWires", stage);
+    const plugs = $$(".plug-btn", stage), sockets = $$(".socket-btn", stage);
+    feedback("Tap a colored plug, then tap its matching socket!");
+
+    function drawWire(pBtn, sBtn, bg){
+      const cr = cols.getBoundingClientRect(), pr = pBtn.getBoundingClientRect(), sr = sBtn.getBoundingClientRect();
+      const x1 = pr.right - cr.left, y1 = pr.top - cr.top + pr.height / 2;
+      const x2 = sr.left - cr.left, y2 = sr.top - cr.top + sr.height / 2;
+      const mx = (x1 + x2) / 2;
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", `M${x1} ${y1} C${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", bg);
+      path.setAttribute("stroke-width", "8");
+      path.setAttribute("stroke-linecap", "round");
+      wireSvg.appendChild(path);
+    }
+
+    plugs.forEach(p => p.addEventListener("click", () => {
+      if (!alive || p.classList.contains("connected")) return;
+      plugs.forEach(x => x.classList.remove("selected"));
+      selected = p; p.classList.add("selected");
+      sfxPop(1); feedback("Great! Now tap the matching socket!");
+    }));
+    sockets.forEach(s => s.addEventListener("click", () => {
+      if (!alive || s.classList.contains("connected")) return;
+      if (!selected){ sfxGentle(); feedback("Tap a colored plug on the left first!"); return; }
+      if (selected.dataset.id === s.dataset.id){
+        const col = active.find(c => c.id === s.dataset.id);
+        drawWire(selected, s, col.bg);
+        selected.classList.remove("selected"); selected.classList.add("connected"); s.classList.add("connected");
+        const bulb = $(`.xlight-bulb[data-bulb="${col.id}"]`, stage);
+        if (bulb){ bulb.classList.add("on"); bulb.style.opacity = "1"; }
+        selected = null; connected++;
+        sfxBell(660 + connected * 75);
+        feedback("Bright & glowing! Keep lighting up the village!");
+        if (connected >= pairs){
+          round++; setDots(round, totalRounds);
+          sfxSleigh();
+          const r = stage.getBoundingClientRect();
+          burst(stage, r.width / 2, r.height / 2.2);
+          feedback("Wow! The whole Christmas roof is twinkling!");
+          gameTimeout(() => { if (!alive) return; if (round >= totalRounds) finish(); else startRound(); }, 950);
+        }
+      } else {
+        sfxGentle();
+        s.animate?.([{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(0)" }], { duration: 300 });
+        feedback("Look at the color and shape — try another socket!");
+      }
+    }));
+  }
+  startRound();
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 8: Catch the Presents! ---- */
+function startXstocking(stage, { finish }){
+  const need = TUNING.xstockingNeed[level()];
+  const fallSpeed = TUNING.xstockingSpeed[level()];
+  let caught = 0, alive = true, raf = 0, last = performance.now(), bx = 50;
+
+  stage.innerHTML = `<div class="catch-stage" id="xstockingStage" style="touch-action:none;">
+    <div class="catch-basket" id="xstockingBasket" style="width:118px;height:86px;bottom:34px;">${creature("stocking")}</div>
+    <div class="dive-hint">Slide the Christmas stocking left &amp; right!</div>
+  </div>`;
+  const field = $("#xstockingStage", stage), basket = $("#xstockingBasket", stage);
+  setDots(0, need);
+
+  const items = ["giftbox", "gingerbread", "jinglebell"];
+  const activeDrops = [];
+  function spawnDrop(){
+    if (!alive) return;
+    const el = document.createElement("div");
+    el.className = "falling-pearl";
+    el.innerHTML = Math.random() < .3 ? xOrnamentSvg("cane", "#ef4444") : creature(pick(items));
+    field.appendChild(el);
+    activeDrops.push({ el, x: rand(12, 88), y: -12, sp: fallSpeed * rand(.88, 1.15) });
+  }
+  spawnDrop();
+  let spawnTimer = gameTimeout(function loopSpawn(){
+    if (!alive) return;
+    if (activeDrops.length < 3) spawnDrop();
+    spawnTimer = gameTimeout(loopSpawn, randInt(820, 1250));
+  }, 950);
+
+  let dragging = false;
+  const moveTo = cx => {
+    const r = field.getBoundingClientRect();
+    bx = Math.max(10, Math.min(90, ((cx - r.left) / r.width) * 100));
+  };
+  field.onpointerdown = e => { dragging = true; field.setPointerCapture?.(e.pointerId); moveTo(e.clientX); };
+  field.onpointermove = e => { if (dragging || e.pointerType === "mouse") moveTo(e.clientX); };
+  field.onpointerup = field.onpointercancel = () => { dragging = false; };
+
+  function step(now){
+    if (!alive) return;
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const r = field.getBoundingClientRect();
+    const bPxX = (bx / 100) * r.width - basket.offsetWidth / 2;
+    const bTop = r.height - basket.offsetHeight - 30;
+    basket.style.transform = `translate(${bPxX}px, 0)`;
+
+    for (let i = activeDrops.length - 1; i >= 0; i--){
+      const p = activeDrops[i];
+      p.y += (p.sp / Math.max(240, r.height)) * 100 * dt;
+      const px = (p.x / 100) * r.width - 26;
+      const py = (p.y / 100) * r.height;
+      p.el.style.transform = `translate(${px}px, ${py}px)`;
+      if (py + 38 >= bTop && py <= bTop + 58 && Math.abs((px + 26) - (bPxX + basket.offsetWidth / 2)) < 68){
+        p.el.remove(); activeDrops.splice(i, 1);
+        caught++; setDots(caught, need);
+        sfxBell(540 + caught * 55);
+        burst(field, bPxX + basket.offsetWidth / 2, bTop + 14);
+        feedback(caught < need ? `${caught} of ${need} holiday goodies caught!` : "Stuffed to the top! Ho ho ho!");
+        if (caught >= need){ alive = false; gameTimeout(finish, 600); return; }
+        continue;
+      }
+      if (py > r.height + 24){ p.el.remove(); activeDrops.splice(i, 1); }
+    }
+    raf = requestAnimationFrame(step);
+  }
+  raf = requestAnimationFrame(step);
+  onCleanup(() => { alive = false; cancelAnimationFrame(raf); clearTimeout(spawnTimer); });
+}
+
+/* ---- Xmas 9: Pack Santa's Sleigh! (Sorting Sacks with Santa) ---- */
+function startXsleigh(stage, { finish }){
+  const need = TUNING.xsleighNeed[level()];
+  const sackCount = TUNING.xsleighSacks[level()];
+  const defs = [
+    { id: "red",   label: "Red Toy Sack",   color: "#ef4444", kind: "bear" },
+    { id: "gold",  label: "Gold Star Sack", color: "#eab308", kind: "drum" },
+    { id: "blue",  label: "Blue Train Sack",color: "#0284c7", kind: "train" },
+    { id: "green", label: "Green Rocket Sack",color:"#16a34a",kind: "rocket" },
+  ];
+  const sacks = defs.slice(0, sackCount);
+  let sorted = 0, alive = true, current = pick(sacks);
+
+  stage.innerHTML = `<div class="xsleigh-stage">
+    <div class="xsleigh-hero">
+      <div class="xgift-santa" aria-hidden="true">${crewArt("santa")}</div>
+      <div class="xsleigh-present" id="xsleighPresent"></div>
+    </div>
+    <div class="xsleigh-sacks" role="group" aria-label="Santa's sleigh sacks">
+      ${sacks.map(s => `<button type="button" class="xsleigh-sack" data-sack="${s.id}" style="border-color:${s.color}">
+        ${svgWrap(`<path d="M22 40 Q20 88 50 88 Q80 88 78 40 Q68 26 50 28 Q32 26 22 40Z" fill="${s.color}" stroke="${INK}" stroke-width="5"/><path d="M36 28 L30 14 L50 22 L70 14 L64 28Z" fill="${s.color}" stroke="${INK}" stroke-width="4.5"/><rect x="30" y="26" width="40" height="8" rx="4" fill="#fde047" stroke="${INK}" stroke-width="3.5"/>`, "0 0 100 100")}
+        <span>${s.label}</span>
+      </button>`).join("")}
+    </div>
+  </div>`;
+
+  const card = $("#xsleighPresent", stage);
+  setDots(0, need);
+  function showGift(){
+    current = pick(sacks);
+    card.innerHTML = `${xToySvg(current.kind, current.color)}<span style="color:${current.color}">${current.label.replace(" Sack", "")}</span>`;
+    card.animate?.([{ transform: "scale(.82)" }, { transform: "scale(1)" }], { duration: 240 });
+    feedback(`Put this toy into Santa's ${current.label}!`);
+  }
+  showGift();
+
+  $$(".xsleigh-sack", stage).forEach(btn => btn.addEventListener("click", () => {
+    if (!alive) return;
+    if (btn.dataset.sack !== current.id){
+      btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+      sfxGentle(); feedback(`Check the color! Try the ${current.label}!`);
+      return;
+    }
+    sorted++; setDots(sorted, need);
+    sfxBell(600 + sorted * 55);
+    btn.animate?.([{ transform: "scale(1)" }, { transform: "scale(1.1)" }, { transform: "scale(1)" }], { duration: 240 });
+    const r = stage.getBoundingClientRect();
+    burst(stage, r.width / 2, r.height * .32);
+    if (sorted >= need){
+      alive = false; sfxSleigh();
+      feedback("Ho ho ho! Santa's sleigh is packed and ready to fly!");
+      gameTimeout(finish, 750);
+    } else showGift();
+  }));
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 10: Santa's Starry Sleigh Ride! (Grand Finale with Santa & Rudolph) ---- */
+function startXchimney(stage, { finish }){
+  const need = TUNING.xchimneyNeed[level()];
+  let delivered = 0, alive = true, activeIdx = randInt(0, 2), lastDropAt = 0, raf = 0;
+  let sx = 50, sy = 26, tx = 50, ty = 26;
+  setDots(0, need);
+
+  function houseSvg(roofColor, wallColor){
+    return svgWrap(`
+      <rect x="26" y="42" width="56" height="46" rx="5" fill="${wallColor}" stroke="${INK}" stroke-width="4.5"/>
+      <rect x="64" y="14" width="16" height="28" rx="3" fill="#9a3412" stroke="${INK}" stroke-width="4"/>
+      <polygon points="18,46 54,18 90,46" fill="${roofColor}" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect x="44" y="58" width="18" height="22" rx="4" fill="#fef08a" stroke="${INK}" stroke-width="3.5"/>`, "0 0 108 100");
+  }
+  const flyingSleighSvg = () => svgWrap(`
+    <path d="M12 68 L84 68 Q98 68 100 54" fill="none" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>
+    <path d="M18 32 Q26 60 54 60 L82 60 Q92 42 78 34 Q68 46 50 42 Z" fill="#dc2626" stroke="${INK}" stroke-width="4"/>
+    <circle cx="48" cy="26" r="14" fill="#fed7aa" stroke="${INK}" stroke-width="4"/>
+    <path d="M36 24 Q48 8 62 18" fill="#dc2626" stroke="${INK}" stroke-width="4"/>
+    <path d="M88 44 Q108 42 122 36" fill="none" stroke="#fde047" stroke-width="3.5" stroke-dasharray="5 5"/>
+    <ellipse cx="134" cy="38" rx="18" ry="14" fill="#b45309" stroke="${INK}" stroke-width="4"/>
+    <circle cx="152" cy="36" r="6" fill="#ef4444" stroke="${INK}" stroke-width="3"/>`, "0 0 165 82");
+
+  const houseColors = [["#b91c1c", "#fef2f2"], ["#15803d", "#fef9c3"], ["#1d4ed8", "#f1f5f9"]];
+  stage.innerHTML = `<div class="xchimney-stage" id="xchimneyStage">
+    <div class="xchimney-sleigh" id="xchimneySleigh">${flyingSleighSvg()}</div>
+    <div class="xchimney-houses" id="xchimneyHouses">
+      ${houseColors.map(([roof, wall], i) => `<button type="button" class="xchimney-house" data-house="${i}" aria-label="Deliver gift to house ${i + 1}">
+        <span class="xchimney-target" hidden>Drop Gift!</span>
+        ${houseSvg(roof, wall)}
+      </button>`).join("")}
+    </div>
+    <div class="dive-hint" style="top:10px;bottom:auto;">Drag Santa's sleigh over the glowing chimney (or tap it)!</div>
+  </div>`;
+
+  const field = $("#xchimneyStage", stage), sleighEl = $("#xchimneySleigh", stage);
+  const houseEls = $$(".xchimney-house", stage);
+
+  for (let i = 0; i < 4; i++){
+    const st = document.createElement("div");
+    st.className = "xchimney-star";
+    st.style.left = `${14 + i * 22}%`; st.style.top = `${14 + (i % 2) * 16}%`;
+    st.innerHTML = xOrnamentSvg("star", "#fde047");
+    field.appendChild(st);
+  }
+
+  function updateTargets(){
+    houseEls.forEach((h, i) => { $(".xchimney-target", h).hidden = i !== activeIdx; });
+  }
+  updateTargets();
+  feedback(`Fly Santa to deliver ${need} Christmas presents!`);
+
+  function deliverToHouse(idx){
+    const now = performance.now();
+    if (!alive || idx !== activeIdx || now - lastDropAt < 500) return;
+    lastDropAt = now;
+    delivered++;
+    setDots(delivered, need);
+    sfxSleigh();
+    const hr = houseEls[idx].getBoundingClientRect(), fr = field.getBoundingClientRect();
+    const cx = hr.left - fr.left + hr.width * .62, cy = hr.top - fr.top + 18;
+    const drop = document.createElement("div");
+    drop.className = "xchimney-drop";
+    drop.style.left = `${cx - 22}px`; drop.style.top = `${Math.max(40, cy - 52)}px`;
+    drop.innerHTML = xBoxSvg("#ef4444", "#b91c1c", false);
+    field.appendChild(drop);
+    if (drop.animate) drop.animate([{ transform: "translateY(0) scale(1)" }, { transform: "translateY(42px) scale(.55)", opacity: .2 }], { duration: 420, easing: "ease-in" }).onfinish = () => drop.remove();
+    else drop.remove();
+    burst(field, cx, cy);
+    feedback(delivered < need ? `Ho ho! Gift ${delivered} of ${need} delivered down the chimney!` : "Merry Christmas to all! Every gift delivered!");
+    if (delivered >= need){
+      alive = false;
+      gameTimeout(finish, 850);
+      return;
+    }
+    activeIdx = (activeIdx + randInt(1, 2)) % 3;
+    updateTargets();
+  }
+
+  houseEls.forEach(h => h.addEventListener("click", () => deliverToHouse(Number(h.dataset.house))));
+
+  let dragging = false;
+  const moveSleigh = (cx, cy) => {
+    const r = field.getBoundingClientRect();
+    tx = Math.max(8, Math.min(88, ((cx - r.left) / r.width) * 100));
+    ty = Math.max(10, Math.min(72, ((cy - r.top) / r.height) * 100));
+  };
+  field.onpointerdown = e => {
+    if (e.target.closest(".xchimney-house")) return;
+    dragging = true; field.setPointerCapture?.(e.pointerId); moveSleigh(e.clientX, e.clientY);
+  };
+  field.onpointermove = e => { if (dragging) moveSleigh(e.clientX, e.clientY); };
+  field.onpointerup = field.onpointercancel = () => { dragging = false; };
+
+  function loop(){
+    if (!alive) return;
+    sx += (tx - sx) * .22; sy += (ty - sy) * .22;
+    const r = field.getBoundingClientRect();
+    const px = (sx / 100) * r.width - sleighEl.offsetWidth / 2;
+    const py = (sy / 100) * r.height - sleighEl.offsetHeight / 2;
+    sleighEl.style.transform = `translate(${px}px, ${py}px)`;
+
+    const hr = houseEls[activeIdx].getBoundingClientRect();
+    const hcx = hr.left - r.left + hr.width / 2;
+    const htop = hr.top - r.top;
+    if (Math.abs((px + sleighEl.offsetWidth / 2) - hcx) < 62 && py + sleighEl.offsetHeight > htop - 22){
+      deliverToHouse(activeIdx);
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  raf = requestAnimationFrame(loop);
+  onCleanup(() => { alive = false; cancelAnimationFrame(raf); });
+}
+
 const GAME_STARTERS = {
   hello: startStarter, colors: startStarter, bubblesort: startStarter, shapes: startStarter, matching: startStarter,
   bigsmall: startStarter, patterns: startStarter, rescue: startStarter, moreless: startStarter, sequence: startStarter,
@@ -1934,6 +3079,8 @@ const GAME_STARTERS = {
   hide: startHide, feed: startFeed, memory: startMemory,
   wash: startWash, cables: startCables, bubbles: startBubbles, teeth: startTeeth,
   treasure: startTreasure, sizes: startSizes, photo: startPhoto, oddone: startOddOne, catch: startCatch,
+  xtree: startXtree, xgift: startXgift, xcookies: startXcookies, xbell: startXbell, xreindeer: startXreindeer,
+  xsnowman: startXsnowman, xlights: startXlights, xstocking: startXstocking, xsleigh: startXsleigh, xchimney: startXchimney,
 };
 
 /* ============================================================
@@ -1950,19 +3097,28 @@ $("#playAgainBtn").addEventListener("click", () => {
 });
 $("#nextBtn").addEventListener("click", () => {
   if (!currentGame) return;
-  const idx = GAMES.findIndex(g => g.id === currentGame.id);
-  const next = GAMES[(idx + 1) % GAMES.length];
+  const list = gamesForTab(currentGame.tab);
+  const idx = list.findIndex(g => g.id === currentGame.id);
+  const next = list[(idx + 1) % list.length];
   cleanupGame(); currentGame = null;
   openGame(next.id, lastCardBtn);
 });
 $("#missionNextBtn")?.addEventListener("click", () => {
-  const next = nextUnplayedGame();
+  const next = nextUnplayedGame(state.tab);
   sfxBloop();
   openGame(next.id, $(`#gameGrid .game-card[data-game="${next.id}"]`));
 });
+$$(".mode-btn").forEach(b => b.addEventListener("click", () => {
+  const nextTab = b.dataset.tab === "xmas" ? "xmas" : "ocean";
+  if (state.tab === nextTab) return;
+  state.tab = nextTab; save(); renderHub();
+  if (nextTab === "xmas"){ sfxSleigh(); toast("Christmas Surprise! 10 holiday games with Santa!"); }
+  else { sfxPop(2); toast("Ocean Adventures! Levels 1–25"); }
+}));
 $("#seqBtn")?.addEventListener("click", () => {
   state.sequential = !state.sequential; save(); renderHub();
-  toast(state.sequential ? "Levels unlock in order (1 → 25)" : "All 25 levels open to play anytime!");
+  const total = gamesForTab(state.tab).length;
+  toast(state.sequential ? `Levels unlock in order (1 → ${total})` : `All ${total} levels open to play anytime!`);
   sfxPop(2);
 });
 $("#soundBtn").addEventListener("click", () => {
@@ -1991,7 +3147,7 @@ function bindTwoTapReset({ btn, defaultLabel, armedLabel, armToast, onConfirmed 
       return;
     }
     disarm();
-    state.stickers = []; state.done = {}; save();
+    state.stickers = []; state.xmas = []; state.done = {}; save();
     renderHub(); sfxGentle();
     onConfirmed();
   });
@@ -2092,7 +3248,9 @@ function renderBuddySheet(){
   if (!buddySheet) return;
   const friends = availableBuddyFriends();
   if (!friends.some(f => f.id === buddyState.creatureId)) buddyState.creatureId = friends[0].id;
-  const crew = CREW.find(c => c.id === buddyState.crewId) || CREW[0];
+  const oceanCrew = CREW.filter(c => !c.xmas);
+  if (!oceanCrew.some(c => c.id === buddyState.crewId)) buddyState.crewId = "inkling";
+  const crew = oceanCrew.find(c => c.id === buddyState.crewId) || oceanCrew[0];
   $("#buddyCrewAvatar").innerHTML = crewArt(crew.id);
   $("#buddyTitle").textContent = `Ask ${crew.name}!`;
   const badge = $("#buddyBadge");
@@ -2107,7 +3265,7 @@ function renderBuddySheet(){
     badge.classList.remove("is-ai");
   }
 
-  $("#buddyCrewPills").innerHTML = CREW.map(c =>
+  $("#buddyCrewPills").innerHTML = CREW.filter(c => !c.xmas).map(c =>
     `<button type="button" class="buddy-pill ${c.id === buddyState.crewId ? "is-active" : ""}" data-crew="${c.id}">
        ${crewArt(c.id)}<span>${c.name.split(" ").pop()}</span>
      </button>`).join("");
@@ -2243,8 +3401,8 @@ async function askCrewBuddy(mode){
 
 function openBuddy(opts = {}){
   if (!buddySheet) return;
-  if (opts.crewId) buddyState.crewId = opts.crewId;
-  else buddyState.crewId = activeCrewId || "inkling";
+  if (opts.crewId && opts.crewId !== "santa") buddyState.crewId = opts.crewId;
+  else buddyState.crewId = activeCrewId === "santa" ? "inkling" : (activeCrewId || "inkling");
   if (opts.creatureId) buddyState.creatureId = opts.creatureId;
   buddyState.opener = opts.opener || null;
   backdrop.hidden = false;
@@ -2286,7 +3444,7 @@ function renderProfileSheet(){
   const disp = displayName(currentProfile);
   $("#profileSheetName").textContent = disp;
   $("#profileSheetAvatar").textContent = disp.charAt(0) || "E";
-  $("#profileSheetCount").textContent = `${state.stickers.length} of ${SEA_FRIENDS.length} stickers found`;
+  $("#profileSheetCount").textContent = `${state.stickers.length} of ${SEA_FRIENDS.length} stickers · ${(state.xmas || []).length} of ${XMAS_KEEPSAKES.length} Christmas keepsakes`;
   $("#profileInput").value = "";
   const list = $("#profileList");
   list.innerHTML = Object.keys(profiles).sort().map(n =>

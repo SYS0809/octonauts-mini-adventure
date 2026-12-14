@@ -29,7 +29,7 @@ body{
      <html> above carries no height/overflow either. */
   overflow-x:clip;
 }
-h1,h2,h3,.big-btn,.age-btn,.game-card h3{font-family:"Fredoka","Nunito",system-ui,sans-serif;}
+h1,h2,h3,.big-btn,.age-btn,.mode-btn,.game-card h3{font-family:"Fredoka","Nunito",system-ui,sans-serif;}
 button{font:inherit; color:inherit; cursor:pointer; touch-action:manipulation; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;}
 button:focus-visible, a:focus-visible{outline:4px solid var(--sun); outline-offset:3px; border-radius:12px;}
 [hidden]{display:none !important;}
@@ -49,6 +49,24 @@ button:focus-visible, a:focus-visible{outline:4px solid var(--sun); outline-offs
 .seaweed{position:absolute; bottom:0; width:52px; opacity:.5;}
 .seaweed.s1{left:2%;} .seaweed.s2{right:2%; width:64px;}
 
+/* ambient Christmas snowfall (shown when body.is-xmas) */
+.snow{display:none; position:absolute; top:-32px; color:#fff; opacity:.75; font-size:1.15rem;
+  text-shadow:0 0 8px rgba(255,255,255,.7); animation:snowfall linear infinite;}
+.snow.s1{left:8%; animation-duration:11s; font-size:1.25rem;}
+.snow.s2{left:22%; animation-duration:15s; animation-delay:-5s; font-size:.9rem; color:#fef08a;}
+.snow.s3{left:41%; animation-duration:13s; animation-delay:-8s; font-size:1.35rem;}
+.snow.s4{left:58%; animation-duration:16s; animation-delay:-3s; font-size:.95rem; color:#fef08a;}
+.snow.s5{left:77%; animation-duration:12s; animation-delay:-7s; font-size:1.2rem;}
+.snow.s6{left:90%; animation-duration:14s; animation-delay:-1s; font-size:1.05rem;}
+@keyframes snowfall{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(112dvh) rotate(180deg)}}
+
+body.is-xmas{background:linear-gradient(180deg,#0f4c3a 0%, #14532d 32%, #0c3528 68%, #071e26 100%);}
+body.is-xmas .bubble, body.is-xmas .seaweed{display:none;}
+body.is-xmas .snow{display:block;}
+body.is-xmas .section-head p{color:#bbf7d0;}
+body.is-xmas .game-stage{background:linear-gradient(180deg,#0f3d2e,#071e26);}
+body.is-xmas .game-stage::after{opacity:.18;}
+
 .screen{position:relative; z-index:1; max-width:1060px; margin:0 auto; overflow-x:clip;
   padding:calc(14px + var(--safe-t)) calc(16px + var(--safe-r)) calc(28px + var(--safe-b)) calc(16px + var(--safe-l));}
 
@@ -66,6 +84,27 @@ button:focus-visible, a:focus-visible{outline:4px solid var(--sun); outline-offs
 .chip-btn svg{width:24px;height:24px; color:var(--sun-dark);}
 .chip-btn:active{transform:translateY(3px); box-shadow:0 2px 0 rgba(2,32,54,.28);}
 .chip-btn.icon-only{width:56px; padding:0; justify-content:center; color:var(--sea-800);}
+
+/* top world switcher */
+.mode-switch{margin-top:14px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px;
+  background:rgba(4,37,61,.55); padding:6px; border-radius:26px; box-shadow:var(--shadow-sm);}
+body.is-xmas .mode-switch{background:rgba(7,30,38,.72);}
+.mode-btn{border:2px solid transparent; border-radius:20px; min-width:0; min-height:64px; padding:8px 12px;
+  background:transparent; color:#dbeafe; display:flex; align-items:center; justify-content:center; gap:10px; text-align:left; overflow:hidden;
+  transition:transform .12s ease, background .15s ease;}
+.mode-btn:active{transform:scale(.98);}
+.mode-ico{width:38px; height:38px; flex:0 0 auto;}
+.mode-copy{display:flex; flex-direction:column; min-width:0; line-height:1.15;}
+.mode-title{font-size:1.08rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.mode-btn small{font-size:.78rem; font-weight:800; opacity:.88; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.mode-btn.is-xmas-tab:not(.is-active){background:rgba(220,38,38,.28); border-color:rgba(253,224,71,.55); color:#fff7ed;}
+.mode-btn.is-active{background:#fff; color:var(--ink); box-shadow:0 4px 0 rgba(2,32,54,.35);}
+.mode-btn.is-xmas-tab.is-active{background:linear-gradient(180deg,#fff,#fef2f2); color:#7f1d1d; border-color:#facc15; box-shadow:0 4px 0 #991b1b;}
+body.is-xmas .mission-scene{background:#133d38;}
+body.is-xmas .scene-label{background:rgba(153,27,27,.9);}
+body.is-xmas .eyebrow{color:#b91c1c;}
+body.is-xmas .game-title-wrap .eyebrow{color:var(--sun);}
+body.is-xmas .mission-next-btn.primary{background:#dc2626; box-shadow:0 6px 0 #991b1b;}
 
 /* mission */
 .mission-card{margin-top:18px; background:linear-gradient(120deg,#ffffff 55%, #fff3cf); border-radius:var(--radius);
@@ -152,6 +191,125 @@ button:focus-visible, a:focus-visible{outline:4px solid var(--sun); outline-offs
 .thumb-photo{background:linear-gradient(160deg,#93c5fd,#1d4ed8);}
 .thumb-oddone{background:linear-gradient(160deg,#c7d2fe,#4f46e5);}
 .thumb-catch{background:linear-gradient(160deg,#fef08a,#0d9488);}
+.thumb-xtree{background:linear-gradient(160deg,#bbf7d0,#15803d);}
+.thumb-xgift{background:linear-gradient(160deg,#fecaca,#dc2626);}
+.thumb-xcookies{background:linear-gradient(160deg,#fde68a,#b45309);}
+.thumb-xbell{background:linear-gradient(160deg,#fef08a,#ca8a04);}
+.thumb-xreindeer{background:linear-gradient(160deg,#fed7aa,#7c2d12);}
+.thumb-xsnowman{background:linear-gradient(160deg,#e0f2fe,#0284c7);}
+.thumb-xlights{background:linear-gradient(160deg,#ddd6fe,#4338ca);}
+.thumb-xstocking{background:linear-gradient(160deg,#fda4af,#be123c);}
+.thumb-xsleigh{background:linear-gradient(160deg,#fca5a5,#991b1b);}
+.thumb-xchimney{background:linear-gradient(160deg,#1e3a8a,#0f172a);}
+
+/* --- Christmas Surprise mini-games --- */
+.xmas-panel{display:flex; flex-direction:column; align-items:center; gap:14px; position:relative; z-index:1; text-align:center;}
+.xmas-tree-board{position:relative; width:min(340px,84vw); height:270px; margin:0 auto;}
+.xmas-tree-board > svg{width:100%; height:100%; display:block;}
+.tree-spot{position:absolute; width:48px; height:48px; min-width:48px; min-height:48px; margin:-24px 0 0 -24px;
+  border-radius:50%; border:3px dashed rgba(255,255,255,.88); background:rgba(255,255,255,.22);
+  display:grid; place-items:center; padding:0; transition:transform .14s ease;}
+.tree-spot.is-next{border-color:#fde047; background:rgba(254,240,138,.35); animation:pulseSpot 1.2s ease-in-out infinite;}
+.tree-spot.is-star{width:64px; height:64px; margin:-32px 0 0 -32px;}
+.tree-spot.filled{border-style:solid; border-color:#fff; background:rgba(255,255,255,.94); animation:winpop .4s cubic-bezier(.34,1.56,.64,1);}
+.tree-spot svg{width:34px; height:34px; pointer-events:none;}
+.tree-spot.is-star svg{width:48px; height:48px;}
+@keyframes pulseSpot{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.tree-tray{display:flex; gap:10px; flex-wrap:wrap; justify-content:center;}
+.tree-orn-btn{min-width:74px; min-height:74px; border:4px solid #fff; border-radius:22px; background:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:6px; box-shadow:var(--shadow-sm);}
+.tree-orn-btn svg{width:46px; height:46px; pointer-events:none;}
+.tree-orn-btn.wrong{animation:wiggle .45s ease;}
+.tree-orn-btn.used{opacity:.25; transform:scale(.9);}
+
+.xgift-bench{display:flex; flex-direction:column; align-items:center; gap:14px; width:100%;}
+.xgift-top{display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap;}
+.xgift-santa{width:88px; height:88px; background:rgba(255,255,255,.16); border-radius:50%; padding:6px; border:3px solid rgba(255,255,255,.5);}
+.xgift-santa svg{width:100%; height:100%;}
+.xgift-toy-card{background:#fff; border-radius:24px; padding:12px 18px; border:4px solid #fde047; box-shadow:var(--shadow-sm);
+  display:flex; flex-direction:column; align-items:center; gap:4px; min-width:146px;}
+.xgift-toy-card svg{width:76px; height:76px;}
+.xgift-toy-tag{font-size:.82rem; font-weight:900; padding:3px 10px; border-radius:999px; color:#fff; text-transform:uppercase;}
+.xgift-boxes{display:flex; gap:12px; flex-wrap:wrap; justify-content:center;}
+.xgift-box-btn{min-width:104px; min-height:106px; border:4px solid #fff; border-radius:24px; background:#fff; padding:8px 10px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; box-shadow:var(--shadow-sm);}
+.xgift-box-btn svg{width:68px; height:64px; pointer-events:none;}
+.xgift-box-btn span{font-weight:900; font-size:.86rem; color:var(--ink);}
+.xgift-box-btn.wrong{animation:wiggle .45s ease;}
+.xgift-shelf{display:flex; gap:8px; align-items:center; justify-content:center; flex-wrap:wrap; min-height:44px;}
+.xgift-packed-ico{width:38px; height:38px; background:#fff; border-radius:12px; padding:4px; animation:winpop .35s ease;}
+.xgift-packed-ico svg{width:100%; height:100%;}
+
+.xcookie-head{display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap;}
+.xcookie-santa-box{position:relative; width:128px; height:128px; background:#fff; border-radius:28px; border:4px solid #fca5a5;
+  display:grid; place-items:center; padding:8px; box-shadow:var(--shadow-sm);}
+.xcookie-santa-box svg{width:100%; height:100%;}
+.xcookie-santa-box.open{transform:scale(1.06); border-color:#fde047; animation:pulseSpot .9s ease-in-out infinite;}
+.xcookie-goal-bubble{background:#fff; border-radius:22px; padding:10px 18px; font-weight:900; color:var(--ink);
+  box-shadow:var(--shadow-sm); display:flex; align-items:center; gap:10px;}
+.xcookie-goal-num{width:46px; height:46px; border-radius:50%; background:#dc2626; color:#fff; font-family:"Fredoka";
+  font-size:1.7rem; display:grid; place-items:center;}
+.xcookie-plate{display:flex; align-items:center; justify-content:center; gap:8px; min-height:76px; padding:8px 18px;
+  border-radius:999px; background:rgba(255,255,255,.94); border:4px solid #fde047; min-width:min(320px,84vw); flex-wrap:wrap;}
+.xcookie-plate svg{width:46px; height:46px; animation:popin .3s cubic-bezier(.34,1.56,.64,1);}
+.xcookie-tray{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; max-width:560px;}
+.xcookie-btn{width:76px; height:76px; min-width:76px; min-height:76px; border-radius:20px; border:3px solid rgba(255,255,255,.85);
+  background:rgba(255,255,255,.18); padding:6px; display:grid; place-items:center;}
+.xcookie-btn svg{width:100%; height:100%;}
+.xcookie-btn.picked{opacity:.25; transform:scale(.85);}
+
+.xbell-grid{display:grid; grid-template-columns:repeat(2,minmax(120px,180px)); gap:16px; justify-content:center; margin-top:8px;}
+.xbell-btn{min-height:122px; border:4px solid rgba(255,255,255,.85); border-radius:28px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:6px; font-weight:900; color:#fff; opacity:.78; transition:all .15s ease;}
+.xbell-btn svg{width:76px; height:64px; pointer-events:none; transition:transform .15s ease;}
+.xbell-btn.lit{opacity:1; transform:scale(1.07); border-color:#fff; box-shadow:0 0 0 6px rgba(253,224,71,.5), var(--shadow-sm);}
+.xbell-btn.lit svg{transform:rotate(-12deg) scale(1.08);}
+
+.xsnow-yard{display:flex; flex-direction:column; align-items:center; gap:14px; width:100%;}
+.xsnow-build-box{width:min(260px,68vw); height:210px; background:linear-gradient(180deg,#1e3a8a 0%, #3b82f6 64%, #f8fafc 64%);
+  border-radius:28px; border:4px solid #fff; box-shadow:var(--shadow-sm); display:grid; place-items:center; padding:8px;}
+.xsnow-build-box svg{width:100%; height:100%;}
+.xsnow-btn{min-width:86px; min-height:92px; border:4px solid #fff; border-radius:24px; background:#fff; padding:8px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font-weight:900; color:var(--ink); box-shadow:var(--shadow-sm);}
+.xsnow-btn svg{width:54px; height:54px; pointer-events:none;}
+.xsnow-btn.wrong{animation:wiggle .45s ease;}
+.xsnow-btn.used{opacity:.25; transform:scale(.9);}
+
+.xlights-board{position:relative; width:min(540px,100%); display:flex; flex-direction:column; align-items:center; gap:14px;}
+.xlights-roof{width:100%; max-width:440px; background:rgba(255,255,255,.12); border:3px solid rgba(255,255,255,.35);
+  border-radius:24px; padding:10px 14px; display:flex; justify-content:center; gap:14px; flex-wrap:wrap;}
+.xlight-bulb{width:50px; height:58px; display:grid; place-items:center; transition:transform .3s ease;}
+.xlight-bulb.on{transform:scale(1.14); filter:drop-shadow(0 0 10px currentColor);}
+.xlights-cols{position:relative; display:flex; justify-content:center; gap:clamp(38px,14vw,120px); align-items:center; width:100%;}
+.xlights-wires{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible;}
+
+.xsleigh-stage{display:flex; flex-direction:column; align-items:center; gap:14px; width:100%;}
+.xsleigh-hero{display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; width:100%;}
+.xsleigh-present{width:124px; height:124px; border-radius:28px; background:#fff; border:4px solid #fde047;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; box-shadow:var(--shadow-sm); padding:8px;}
+.xsleigh-present svg{width:76px; height:76px;}
+.xsleigh-present span{font-weight:900; font-size:.84rem; color:var(--ink);}
+.xsleigh-sacks{display:flex; gap:12px; flex-wrap:wrap; justify-content:center;}
+.xsleigh-sack{min-width:96px; min-height:106px; border-radius:24px; border:4px solid #fff; background:#fff; padding:8px 10px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font-weight:900; color:var(--ink); box-shadow:var(--shadow-sm);}
+.xsleigh-sack svg{width:62px; height:58px; pointer-events:none;}
+.xsleigh-sack.wrong{animation:wiggle .45s ease;}
+
+.xchimney-stage{position:relative; min-height:360px; height:100%; overflow:hidden; touch-action:none; border-radius:20px;
+  background:linear-gradient(180deg,#0f172a 0%, #1e3a8a 65%, #dbeafe 65%, #f8fafc 100%);}
+.xchimney-sleigh{position:absolute; left:0; top:0; width:136px; height:86px; z-index:5; pointer-events:none;
+  filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));}
+.xchimney-sleigh svg{width:100%; height:100%;}
+.xchimney-houses{position:absolute; inset:auto 0 0 0; height:128px; display:flex; justify-content:space-around; align-items:flex-end;
+  padding:0 8px 6px; z-index:2;}
+.xchimney-house{position:relative; width:108px; height:112px; border:0; background:transparent; padding:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-end;}
+.xchimney-house svg{width:100%; height:100%; pointer-events:none;}
+.xchimney-target{position:absolute; top:-26px; left:50%; transform:translateX(-50%); min-width:74px; padding:4px 10px;
+  border-radius:999px; background:#fde047; color:#7f1d1d; font-family:"Fredoka"; font-weight:700; font-size:.82rem;
+  border:2px solid #fff; box-shadow:0 3px 0 #b45309; animation:pulseSpot .9s ease-in-out infinite; pointer-events:none;}
+.xchimney-drop{position:absolute; width:44px; height:44px; z-index:4; pointer-events:none;}
+.xchimney-star{position:absolute; width:44px; height:44px; z-index:3; pointer-events:none;}
 
 /* album */
 .album-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(124px,1fr)); gap:12px;}
@@ -501,6 +659,13 @@ button.sticker.owned:active{transform:scale(.96);}
   .game-card{padding:11px; min-height:188px;}
   .game-card h3{font-size:1.02rem;}
   .play-pill{padding:11px 16px;}
+  .mode-btn{padding:6px 8px; gap:6px; min-height:58px;}
+  .mode-ico{width:26px; height:26px;}
+  .mode-title{font-size:.86rem; white-space:normal; line-height:1.08;}
+  .mode-btn small{font-size:.66rem; white-space:normal; line-height:1.1;}
+  .xbell-grid{gap:10px;}
+  .xbell-btn{min-height:102px;}
+  .xchimney-house{width:88px; height:96px;}
   .win-actions{margin-left:0; width:100%;}
   .win-actions .big-btn{flex:1;}
   .choice-btn{min-width:84px; min-height:88px;}
@@ -583,5 +748,5 @@ button.sticker.owned:active{transform:scale(.96);}
 @media (max-width:350px){.mission-scene{height:125px}.mission-copy{padding:16px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
-  .bubble{display:none;}
+  .bubble,.snow{display:none;}
 }
