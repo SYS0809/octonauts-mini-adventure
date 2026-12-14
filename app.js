@@ -595,6 +595,51 @@ const VOICE_CLIPS = {
   "win-rescue": "audio/win-rescue.mp3",
   "win-moreless": "audio/win-moreless.mp3",
   "win-sequence": "audio/win-sequence.mp3",
+  "inst-hello": "audio/inst-hello.mp3",
+  "inst-colors": "audio/inst-colors.mp3",
+  "inst-bubblesort": "audio/inst-bubblesort.mp3",
+  "inst-shapes": "audio/inst-shapes.mp3",
+  "inst-matching": "audio/inst-matching.mp3",
+  "inst-bigsmall": "audio/inst-bigsmall.mp3",
+  "inst-patterns": "audio/inst-patterns.mp3",
+  "inst-rescue": "audio/inst-rescue.mp3",
+  "inst-moreless": "audio/inst-moreless.mp3",
+  "inst-sequence": "audio/inst-sequence.mp3",
+  "bonus-fact-whale": "audio/bonus-fact-whale.mp3",
+  "bonus-fact-starfish": "audio/bonus-fact-starfish.mp3",
+  "bonus-fact-octopus": "audio/bonus-fact-octopus.mp3",
+  "bonus-fact-penguin": "audio/bonus-fact-penguin.mp3",
+  "bonus-fact-crab": "audio/bonus-fact-crab.mp3",
+  "bonus-fact-turtle": "audio/bonus-fact-turtle.mp3",
+  "bonus-fact-shark": "audio/bonus-fact-shark.mp3",
+  "bonus-fact-narwhal": "audio/bonus-fact-narwhal.mp3",
+  "bonus-fact-clownfish": "audio/bonus-fact-clownfish.mp3",
+  "bonus-fact-dolphin": "audio/bonus-fact-dolphin.mp3",
+  "bonus-fact-manta": "audio/bonus-fact-manta.mp3",
+  "bonus-fact-otter": "audio/bonus-fact-otter.mp3",
+  "mix-green": "audio/mix-green.mp3",
+  "mix-purple": "audio/mix-purple.mp3",
+  "mix-orange": "audio/mix-orange.mp3",
+  "mix-pink": "audio/mix-pink.mp3",
+  "mix-lightblue": "audio/mix-lightblue.mp3",
+  "mix-teal": "audio/mix-teal.mp3",
+  "shape-circle": "audio/shape-circle.mp3",
+  "shape-star": "audio/shape-star.mp3",
+  "shape-triangle": "audio/shape-triangle.mp3",
+  "shape-square": "audio/shape-square.mp3",
+  "shape-rectangle": "audio/shape-rectangle.mp3",
+  "shape-hexagon": "audio/shape-hexagon.mp3",
+  "bonus-matching": "audio/bonus-matching.mp3",
+  "bonus-rescue": "audio/bonus-rescue.mp3",
+  "bonus-add": "audio/bonus-add.mp3",
+  "bonus-small": "audio/bonus-small.mp3",
+  "bonus-middle": "audio/bonus-middle.mp3",
+  "bonus-big": "audio/bonus-big.mp3",
+  "bonus-pattern": "audio/bonus-pattern.mp3",
+  "bonus-more": "audio/bonus-more.mp3",
+  "bonus-fewer": "audio/bonus-fewer.mp3",
+  "bonus-sequence": "audio/bonus-sequence.mp3",
+  "bonus-win": "audio/bonus-win.mp3",
 };
 const voiceEl = new Audio();
 voiceEl.preload = "auto";
@@ -816,7 +861,7 @@ function openGame(id, opener){
   $("#winPanel").hidden = true;
   feedback("");
   setInstruction(currentGame);
-  speak(currentGame.say, "inst-" + currentGame.id);
+  if (GAME_STARTERS[currentGame.id] !== startStarter) speak(currentGame.say, "inst-" + currentGame.id);
   window.scrollTo({ top: 0 });
   const starter = GAME_STARTERS[currentGame.id];
   starter($("#gameStage"), { finish: finishGame });
@@ -1887,58 +1932,73 @@ function startCatch(stage, { finish }){
 function startStarter(stage, { finish }){
   const id = currentGame.id;
   const total = level() === "little" ? 4 : 6;
-  const friends = ["whale", "turtle", "crab", "octopus", "starfish", "dolphin"];
-  const colors = [{name:"green",hex:"#16a34a"},{name:"purple",hex:"#9333ea"},{name:"orange",hex:"#f97316"},{name:"blue",hex:"#2563eb"}];
-  const shapes = [{name:"circle",symbol:"●",clue:"has no straight sides"},{name:"star",symbol:"★",clue:"has five points"},{name:"triangle",symbol:"▲",clue:"has three sides"},{name:"square",symbol:"■",clue:"has four equal sides"}];
+  const friends = ["whale", "turtle", "crab", "octopus", "starfish", "dolphin", "penguin", "shark", "narwhal", "clownfish", "manta", "otter"];
+  const colors = [{name:"green",hex:"#16a34a"},{name:"purple",hex:"#9333ea"},{name:"orange",hex:"#f97316"},{name:"blue",hex:"#2563eb"},{name:"pink",hex:"#ed75a2"},{name:"light blue",hex:"#9bdcf5"},{name:"teal",hex:"#0d9488"}];
+  const mixes = [{prompt:"Blue + yellow = ?",answer:"green"},{prompt:"Red + blue = ?",answer:"purple"},{prompt:"Red + yellow = ?",answer:"orange"},{prompt:"Red + white = ?",answer:"pink"},{prompt:"Blue + white = ?",answer:"light blue"},{prompt:"Blue + green = ?",answer:"teal"}];
+  const shapes = [{name:"circle",symbol:"●",clue:"has no straight sides"},{name:"star",symbol:"★",clue:"has five points"},{name:"triangle",symbol:"▲",clue:"has three sides"},{name:"square",symbol:"■",clue:"has four equal sides"},{name:"rectangle",symbol:"▬",clue:"has two long and two short sides"},{name:"hexagon",symbol:"⬢",clue:"has six sides"}];
+  const bags = new Map();
+  const draw = (key, values) => { if (!bags.has(key) || !bags.get(key).length) bags.set(key, shuffle([...values])); return bags.get(key).pop(); };
+  const pairs = (as, bs) => as.flatMap(a => bs.map(b => [a,b]));
   let round = 0, busy = false, alive = true;
   const choice = (label, visual, answer = false) => ({ label, visual, answer });
   const bubbles = n => `<span class="starter-bubbles" aria-hidden="true">${"<i></i>".repeat(n)}</span>`;
   function render(){
     if (!alive) return;
     busy = false;
-    const picked = shuffle([...friends]).slice(0, 4);
-    let prompt = "", clue = "", options = [];
+    const targetFriend = draw("friend", friends);
+    const picked = [targetFriend, ...shuffle(friends.filter(f => f !== targetFriend)).slice(0, 3)];
+    let prompt = "", clue = "", options = [], voiceKey = "";
     if (id === "hello" || id === "rescue" || id === "matching") {
       const target = friendById(picked[0]);
       prompt = id === "matching" ? "Find the matching friend!" : id === "rescue" ? "Whose shadow is this?" : target.fact;
+      voiceKey = id === "hello" ? `bonus-fact-${target.id}` : `bonus-${id}`;
       if (id === "matching" || id === "rescue") clue = `<div class="starter-clue-art ${id === "rescue" ? "starter-shadow" : ""}">${creature(target.id)}</div>`;
       options = picked.map((f, i) => choice(friendById(f).name, creature(f), i === 0));
     } else if (id === "colors") {
-      const mix = pick([{prompt:"Blue + yellow = ?",answer:"green"},{prompt:"Red + blue = ?",answer:"purple"},{prompt:"Red + yellow = ?",answer:"orange"}]);
+      const mix = draw("mix", mixes);
       prompt = mix.prompt;
-      options = colors.map(c => choice(c.name, `<span class="starter-swatch" style="background:${c.hex}"></span><span>${c.name}</span>`, c.name === mix.answer));
+      voiceKey = `mix-${mix.answer.replace(/\s/g, "")}`;
+      const selected = [colors.find(c => c.name === mix.answer), ...shuffle(colors.filter(c => c.name !== mix.answer)).slice(0, 3)];
+      options = selected.map(c => choice(c.name, `<span class="starter-swatch" style="background:${c.hex}"></span><span>${c.name}</span>`, c.name === mix.answer));
     } else if (id === "shapes") {
-      const selected = shuffle([...shapes]), target = selected[0];
+      const target = draw("shape", shapes), selected = [target, ...shuffle(shapes.filter(s => s !== target)).slice(0, 3)];
       prompt = `Which shape ${target.clue}?`;
+      voiceKey = `shape-${target.name}`;
       options = selected.map(s => choice(s.name, `<span class="starter-shape" aria-hidden="true">${s.symbol}</span><span>${s.name}</span>`, s === target));
     } else if (id === "bubblesort") {
-      const a = randInt(2, level() === "little" ? 4 : 5), b = randInt(1, level() === "little" ? 3 : 5), n = a + b;
+      const [a,b] = draw("addition", pairs(level() === "little" ? [2,3,4] : [2,3,4,5], level() === "little" ? [1,2,3] : [1,2,3,4,5])), n = a + b;
       prompt = "How many bubbles altogether?"; clue = `<div class="starter-sum">${bubbles(a)} <strong>+</strong> ${bubbles(b)}</div>`;
+      voiceKey = "bonus-add";
       const values = shuffle([n, n - 1, n + 1, n + 2]);
       options = values.map(v => choice(String(v), `<span class="starter-number">${v}</span>`, v === n));
     } else if (id === "bigsmall") {
       const target = round % 3;
       prompt = `Tap the ${["smallest", "middle-sized", "biggest"][target]} friend!`;
+      voiceKey = ["bonus-small", "bonus-middle", "bonus-big"][target];
       options = [0,1,2].map((v) => choice(["Small", "Medium", "Big"][v], `<span class="starter-size size-${v}">${creature(picked[0])}</span>`, v === target));
     } else if (id === "patterns") {
-      const selected = shuffle([...shapes]).slice(0, 3);
+      const patternOrders = shapes.flatMap(a => shapes.filter(b => b !== a).flatMap(b => shapes.filter(c => c !== a && c !== b).map(c => [a,b,c])));
+      const selected = draw("pattern", patternOrders);
       prompt = "What comes next?";
+      voiceKey = "bonus-pattern";
       clue = `<div class="starter-pattern" aria-label="${selected[0].name}, ${selected[1].name}, ${selected[2].name}, ${selected[0].name}, ${selected[1].name}, ${selected[2].name}, what comes next?">${selected[0].symbol} ${selected[1].symbol} ${selected[2].symbol} ${selected[0].symbol} ${selected[1].symbol} ${selected[2].symbol} ?</div>`;
       options = selected.map((s,i) => choice(s.name, `<span class="starter-shape" aria-hidden="true">${s.symbol}</span><span>${s.name}</span>`, i === 0));
     } else if (id === "moreless") {
-      const more = round % 2 === 0;
+      const [small, more] = draw("comparison", pairs([3,4,5,6], [true,false]));
       prompt = `Which group has ${more ? "more" : "fewer"} bubbles?`;
-      const small = randInt(3, 5), large = small + 1;
+      voiceKey = more ? "bonus-more" : "bonus-fewer";
+      const large = small + 1;
       options = [small,large].map(n => choice(`${n} bubbles`, bubbles(n), n === (more ? large : small)));
     } else if (id === "sequence") {
-      const n = randInt(1, 5), step = level() === "little" ? 2 : pick([2,3]);
+      const [n,step] = draw("sequence", pairs([1,2,3,4,5,6], level() === "little" ? [2] : [2,3]));
       prompt = "Which number comes next?"; clue = `<div class="starter-pattern">${n} &nbsp; ${n + step} &nbsp; ${n + step * 2} &nbsp; ?</div>`;
+      voiceKey = "bonus-sequence";
       options = [n + step * 3, n + step * 3 - 1, n + step * 3 + 1, n + step * 3 + 2].map(v => choice(String(v), `<span class="starter-number">${v}</span>`, v === n + step * 3));
     }
     options = shuffle(options);
     stage.innerHTML = `<div class="starter-game"><h3 class="starter-prompt">${prompt}</h3>${clue}<div class="starter-options" role="group" aria-label="Choose an answer">${options.map((o,i) => `<button type="button" class="starter-choice" data-choice="${i}" aria-label="${o.label}">${o.visual}</button>`).join("")}</div></div>`;
     feedback(`Round ${round + 1} of ${total}`); setDots(round, total);
-    speak(id === "patterns" ? "What comes next? Look at the repeating shapes." : prompt);
+    speak(id === "patterns" ? "What comes next? Look at the repeating shapes." : prompt, voiceKey);
     $$(".starter-choice", stage).forEach(btn => btn.addEventListener("click", () => {
       if (!alive || busy) return;
       if (!options[Number(btn.dataset.choice)].answer) { sfxGentle(); feedback("Nice try! Have another look."); return; }
