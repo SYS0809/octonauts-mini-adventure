@@ -439,6 +439,223 @@
       "text": "Found you, Irving!"
     },
     {
+      "id": "crew-santa",
+      "file": "audio/crew-santa.mp3",
+      "durationSec": 6.113,
+      "bytes": 24887,
+      "text": "Santa Claus rides his sleigh with Rudolph to bring Christmas gifts, music, and cheer!"
+    },
+    {
+      "id": "inst-xtree",
+      "file": "audio/inst-xtree.mp3",
+      "durationSec": 7.798,
+      "bytes": 31574,
+      "text": "Let's make the Christmas tree shine! Tap ornaments to hang them on the tree, then place the golden star on top!"
+    },
+    {
+      "id": "inst-xgift",
+      "file": "audio/inst-xgift.mp3",
+      "durationSec": 7.267,
+      "bytes": 29484,
+      "text": "Help Santa pack the presents! Tap the box that matches each toy, then tie a sparkly bow!"
+    },
+    {
+      "id": "inst-xcookies",
+      "file": "audio/inst-xcookies.mp3",
+      "durationSec": 6.785,
+      "bytes": 27499,
+      "text": "Tap cookies onto Santa's plate to count them, then tap Santa's snack when he opens wide!"
+    },
+    {
+      "id": "inst-xbell",
+      "file": "audio/inst-xbell.mp3",
+      "durationSec": 5.485,
+      "bytes": 22379,
+      "text": "Listen to the jingle bells ring... then tap the bells in the same musical order!"
+    },
+    {
+      "id": "inst-xreindeer",
+      "file": "audio/inst-xreindeer.mp3",
+      "durationSec": 7.067,
+      "bytes": 28648,
+      "text": "Santa's reindeer are hiding in the snow! Tap the snowy spots to find Rudolph and his friends!"
+    },
+    {
+      "id": "inst-xsnowman",
+      "file": "audio/inst-xsnowman.mp3",
+      "durationSec": 8.67,
+      "bytes": 35022,
+      "text": "Build a jolly snowman! Stack the snowballs from biggest to smallest, then add his nose, scarf, and hat!"
+    },
+    {
+      "id": "inst-xlights",
+      "file": "audio/inst-xlights.mp3",
+      "durationSec": 6.696,
+      "bytes": 27185,
+      "text": "Help light up the Christmas village! Tap a glowing plug, then tap its matching bulb socket!"
+    },
+    {
+      "id": "inst-xstocking",
+      "file": "audio/inst-xstocking.mp3",
+      "durationSec": 6.03,
+      "bytes": 24469,
+      "text": "Slide the stocking left and right to catch all the falling Christmas gifts and candy canes!"
+    },
+    {
+      "id": "inst-xsleigh",
+      "file": "audio/inst-xsleigh.mp3",
+      "durationSec": 5.858,
+      "bytes": 23842,
+      "text": "Help Santa load the sleigh! Tap the matching sleigh bag for each Christmas present!"
+    },
+    {
+      "id": "inst-xchimney",
+      "file": "audio/inst-xchimney.mp3",
+      "durationSec": 7.303,
+      "bytes": 29589,
+      "text": "Fly Santa's sleigh through the starry sky! Glide over each glowing chimney to drop a Christmas gift!"
+    },
+    {
+      "id": "xwin-xtree",
+      "file": "audio/xwin-xtree.mp3",
+      "durationSec": 5.68,
+      "bytes": 23110,
+      "text": "Hurray! What a sparkly Christmas tree! You earned the Starry Tree keepsake!"
+    },
+    {
+      "id": "xwin-xgift",
+      "file": "audio/xwin-xgift.mp3",
+      "durationSec": 5.987,
+      "bytes": 24364,
+      "text": "Ho ho ho! Every gift is packed and bowed! You earned the Gift Box keepsake!"
+    },
+    {
+      "id": "xwin-xcookies",
+      "file": "audio/xwin-xcookies.mp3",
+      "durationSec": 6.275,
+      "bytes": 25514,
+      "text": "Yum yum! Santa loved the milk and cookies! You earned the Gingerbread keepsake!"
+    },
+    {
+      "id": "xwin-xbell",
+      "file": "audio/xwin-xbell.mp3",
+      "durationSec": 6.061,
+      "bytes": 24678,
+      "text": "Ding dong merrily! What a joyful song! You earned the Jingle Bells keepsake!"
+    },
+    {
+      "id": "xwin-xreindeer",
+      "file": "audio/xwin-xreindeer.mp3",
+      "durationSec": 6.943,
+      "bytes": 28126,
+      "text": "You found Rudolph and the reindeer! Now Santa can fly! You earned the Rudolph keepsake!"
+    },
+    {
+      "id": "xwin-xsnowman",
+      "file": "audio/xwin-xsnowman.mp3",
+      "durationSec": 5.077,
+      "bytes": 20707,
+      "text": "Look at that jolly snowman! You earned the Frosty Snowman keepsake!"
+    },
+    {
+      "id": "xwin-xlights",
+      "file": "audio/xwin-xlights.mp3",
+      "durationSec": 6.134,
+      "bytes": 24887,
+      "text": "So bright and cozy! The village is glowing! You earned the Fairy Lights keepsake!"
+    },
+    {
+      "id": "xwin-xstocking",
+      "file": "audio/xwin-xstocking.mp3",
+      "durationSec": 5.673,
+      "bytes": 23110,
+      "text": "Woohoo! Your stocking is full of treats! You earned the Stocking keepsake!"
+    },
+    {
+      "id": "xwin-xsleigh",
+      "file": "audio/xwin-xsleigh.mp3",
+      "durationSec": 5.172,
+      "bytes": 21125,
+      "text": "Sleigh packed and ready for takeoff! You earned Santa's Sleigh keepsake!"
+    },
+    {
+      "id": "xwin-xchimney",
+      "file": "audio/xwin-xchimney.mp3",
+      "durationSec": 5.443,
+      "bytes": 22170,
+      "text": "Ho ho ho! Merry Christmas to all! Every single gift is delivered!"
+    },
+    {
+      "id": "win-hello",
+      "file": "audio/win-hello.mp3",
+      "durationSec": 5.962,
+      "bytes": 24260,
+      "text": "Sea friend expert! You solved the ocean riddles and got to know our sea friends!"
+    },
+    {
+      "id": "win-colors",
+      "file": "audio/win-colors.mp3",
+      "durationSec": 4.98,
+      "bytes": 20289,
+      "text": "Colour lab complete! You mixed the colours and made the ocean brighter!"
+    },
+    {
+      "id": "win-bubblesort",
+      "file": "audio/win-bubblesort.mp3",
+      "durationSec": 5.476,
+      "bytes": 22274,
+      "text": "Bubble maths champion! You counted and added the bubbly groups together!"
+    },
+    {
+      "id": "win-shapes",
+      "file": "audio/win-shapes.mp3",
+      "durationSec": 4.782,
+      "bytes": 19558,
+      "text": "Shape detective! You followed the clues and found the ocean shapes!"
+    },
+    {
+      "id": "win-matching",
+      "file": "audio/win-matching.mp3",
+      "durationSec": 4.943,
+      "bytes": 20185,
+      "text": "Perfect match! You spotted every sea friend and found their twin!"
+    },
+    {
+      "id": "win-bigsmall",
+      "file": "audio/win-bigsmall.mp3",
+      "durationSec": 5.567,
+      "bytes": 22692,
+      "text": "Super size sorter! You compared the sea friends from smallest to biggest!"
+    },
+    {
+      "id": "win-patterns",
+      "file": "audio/win-patterns.mp3",
+      "durationSec": 5.237,
+      "bytes": 21334,
+      "text": "Pattern explorer! You followed the repeating shapes and cracked the pattern!"
+    },
+    {
+      "id": "win-rescue",
+      "file": "audio/win-rescue.mp3",
+      "durationSec": 5.76,
+      "bytes": 23424,
+      "text": "Shadow detective! You looked closely and found the friends hiding in the shadows!"
+    },
+    {
+      "id": "win-moreless",
+      "file": "audio/win-moreless.mp3",
+      "durationSec": 6.091,
+      "bytes": 24782,
+      "text": "Bubble comparison complete! You counted carefully and compared the bubble groups!"
+    },
+    {
+      "id": "win-sequence",
+      "file": "audio/win-sequence.mp3",
+      "durationSec": 5.682,
+      "bytes": 23110,
+      "text": "Number trail complete! You followed the number patterns all the way to the end!"
+    },
+    {
       "id": "inst-hello",
       "file": "audio/inst-hello.mp3",
       "durationSec": 3.761,
@@ -752,77 +969,7 @@
       "durationSec": 4.091,
       "bytes": 16736,
       "text": "Great job, explorer! Adventure complete!"
-    },
-    {
-      "id": "win-hello",
-      "file": "audio/win-hello.mp3",
-      "durationSec": 5.962,
-      "bytes": 24260,
-      "text": "Sea friend expert! You solved the ocean riddles and got to know our sea friends!"
-    },
-    {
-      "id": "win-colors",
-      "file": "audio/win-colors.mp3",
-      "durationSec": 4.98,
-      "bytes": 20289,
-      "text": "Colour lab complete! You mixed the colours and made the ocean brighter!"
-    },
-    {
-      "id": "win-bubblesort",
-      "file": "audio/win-bubblesort.mp3",
-      "durationSec": 5.476,
-      "bytes": 22274,
-      "text": "Bubble maths champion! You counted and added the bubbly groups together!"
-    },
-    {
-      "id": "win-shapes",
-      "file": "audio/win-shapes.mp3",
-      "durationSec": 4.782,
-      "bytes": 19558,
-      "text": "Shape detective! You followed the clues and found the ocean shapes!"
-    },
-    {
-      "id": "win-matching",
-      "file": "audio/win-matching.mp3",
-      "durationSec": 4.943,
-      "bytes": 20185,
-      "text": "Perfect match! You spotted every sea friend and found their twin!"
-    },
-    {
-      "id": "win-bigsmall",
-      "file": "audio/win-bigsmall.mp3",
-      "durationSec": 5.567,
-      "bytes": 22692,
-      "text": "Super size sorter! You compared the sea friends from smallest to biggest!"
-    },
-    {
-      "id": "win-patterns",
-      "file": "audio/win-patterns.mp3",
-      "durationSec": 5.237,
-      "bytes": 21334,
-      "text": "Pattern explorer! You followed the repeating shapes and cracked the pattern!"
-    },
-    {
-      "id": "win-rescue",
-      "file": "audio/win-rescue.mp3",
-      "durationSec": 5.76,
-      "bytes": 23424,
-      "text": "Shadow detective! You looked closely and found the friends hiding in the shadows!"
-    },
-    {
-      "id": "win-moreless",
-      "file": "audio/win-moreless.mp3",
-      "durationSec": 6.091,
-      "bytes": 24782,
-      "text": "Bubble comparison complete! You counted carefully and compared the bubble groups!"
-    },
-    {
-      "id": "win-sequence",
-      "file": "audio/win-sequence.mp3",
-      "durationSec": 5.682,
-      "bytes": 23110,
-      "text": "Number trail complete! You followed the number patterns all the way to the end!"
     }
   ],
-  "totalBytes": 1791036
+  "totalBytes": 2333405
 }
