@@ -1132,6 +1132,370 @@
       "text": "What a loving family! Namaste and smiles all around! You earned the Golden Family Frame sticker!"
     },
     {
+      "id": "fam-morn-brush",
+      "file": "audio/fam-morn-brush.mp3",
+      "durationSec": 6.837,
+      "bytes": 27708,
+      "text": "Morning time, Avyan! Rub or tap every yellow spot off your teeth until they sparkle!"
+    },
+    {
+      "id": "fam-morn-wash",
+      "file": "audio/fam-morn-wash.mp3",
+      "durationSec": 5.117,
+      "bytes": 20811,
+      "text": "Sparkly teeth! Now pop every soap bubble to wash your hands clean!"
+    },
+    {
+      "id": "fam-morn-dress",
+      "file": "audio/fam-morn-dress.mp3",
+      "durationSec": 5.732,
+      "bytes": 23319,
+      "text": "Pick your warm blue London school jumper, then eat three spoons of healthy porridge!"
+    },
+    {
+      "id": "fam-morn-tv",
+      "file": "audio/fam-morn-tv.mp3",
+      "durationSec": 5.046,
+      "bytes": 20603,
+      "text": "Oops! Screens wait until our healthy morning habits are finished!"
+    },
+    {
+      "id": "fam-morn-bag",
+      "file": "audio/fam-morn-bag.mp3",
+      "durationSec": 4.73,
+      "bytes": 19349,
+      "text": "Pack your water bottle and healthy tiffin inside your red school bag!"
+    },
+    {
+      "id": "fam-bus-look",
+      "file": "audio/fam-bus-look.mp3",
+      "durationSec": 6.32,
+      "bytes": 25723,
+      "text": "Red man at the zebra crossing! Tap Look Left and Right before stepping off the pavement!"
+    },
+    {
+      "id": "fam-bus-oyster",
+      "file": "audio/fam-bus-oyster.mp3",
+      "durationSec": 6.541,
+      "bytes": 26558,
+      "text": "Green walking man is glowing! Tap the yellow Oyster reader to board the big red London bus!"
+    },
+    {
+      "id": "fam-bus-drive1",
+      "file": "audio/fam-bus-drive1.mp3",
+      "durationSec": 6.12,
+      "bytes": 24887,
+      "text": "Off to Reception School with Daddy Abhi! Steer the red bus around orange cones!"
+    },
+    {
+      "id": "fam-bus-drive2",
+      "file": "audio/fam-bus-drive2.mp3",
+      "durationSec": 6.009,
+      "bytes": 24469,
+      "text": "Next stop, sunny Hyde Park swings! Keep steering safely in the green lane!"
+    },
+    {
+      "id": "fam-bus-drive3",
+      "file": "audio/fam-bus-drive3.mp3",
+      "durationSec": 6.09,
+      "bytes": 24782,
+      "text": "Final stop, Nani and Nana's cozy London home! Steer gently to arrive!"
+    },
+    {
+      "id": "fam-kit-soap",
+      "file": "audio/fam-kit-soap.mp3",
+      "durationSec": 6.774,
+      "bytes": 27499,
+      "text": "Step up to Mummy Nancy's kitchen sink! Scrub away every germ with warm soap bubbles!"
+    },
+    {
+      "id": "fam-kit-pack",
+      "file": "audio/fam-kit-pack.mp3",
+      "durationSec": 6.133,
+      "bytes": 24887,
+      "text": "Clean hands! Tap healthy homemade Indian foods to fill Avyan's shiny tiffin box!"
+    },
+    {
+      "id": "fam-kit-junk",
+      "file": "audio/fam-kit-junk.mp3",
+      "durationSec": 6.161,
+      "bytes": 24991,
+      "text": "Too much sugar! Mummy Nancy packs healthy homemade food to help Avyan grow strong!"
+    },
+    {
+      "id": "fam-kit-round2",
+      "file": "audio/fam-kit-round2.mp3",
+      "durationSec": 6.326,
+      "bytes": 25723,
+      "text": "Yummy tiffin one packed! Now fill one more healthy snack box with Mummy Nancy!"
+    },
+    {
+      "id": "ftree-q-avyan",
+      "file": "audio/ftree-q-avyan.mp3",
+      "durationSec": 4.582,
+      "bytes": 18722,
+      "text": "Tap Avyan, the cheerful five year old boy living in London!"
+    },
+    {
+      "id": "ftree-q-mama",
+      "file": "audio/ftree-q-mama.mp3",
+      "durationSec": 4.719,
+      "bytes": 19244,
+      "text": "Which family member is Mummy Nancy's brother, Avyan's Mama?"
+    },
+    {
+      "id": "ftree-q-mami",
+      "file": "audio/ftree-q-mami.mp3",
+      "durationSec": 5.003,
+      "bytes": 20394,
+      "text": "Which family member is Ishu Mama's kind wife, Avyan's Mami?"
+    },
+    {
+      "id": "ftree-q-nani",
+      "file": "audio/ftree-q-nani.mp3",
+      "durationSec": 3.935,
+      "bytes": 16109,
+      "text": "Tap Mummy Nancy's sweet mum, Avyan's Nani!"
+    },
+    {
+      "id": "ftree-q-nana",
+      "file": "audio/ftree-q-nana.mp3",
+      "durationSec": 3.868,
+      "bytes": 15900,
+      "text": "Tap Mummy Nancy's wise dad, Avyan's Nana!"
+    },
+    {
+      "id": "ftree-q-dada",
+      "file": "audio/ftree-q-dada.mp3",
+      "durationSec": 3.886,
+      "bytes": 15900,
+      "text": "Tap Daddy Abhi's loving dad, Avyan's Dada!"
+    },
+    {
+      "id": "ftree-q-nancy",
+      "file": "audio/ftree-q-nancy.mp3",
+      "durationSec": 2.869,
+      "bytes": 11825,
+      "text": "Tap Avyan's loving Mummy in London!"
+    },
+    {
+      "id": "ftree-q-abhi",
+      "file": "audio/ftree-q-abhi.mp3",
+      "durationSec": 2.956,
+      "bytes": 12243,
+      "text": "Tap Avyan's caring Daddy in London!"
+    },
+    {
+      "id": "fnam-q-1",
+      "file": "audio/fnam-q-1.mp3",
+      "durationSec": 8.263,
+      "bytes": 33455,
+      "text": "Ding dong! Nani, Nana, and Dada arrive at your London home! How do we greet elders warmly?"
+    },
+    {
+      "id": "fnam-q-2",
+      "file": "audio/fnam-q-2.mp3",
+      "durationSec": 5.96,
+      "bytes": 24260,
+      "text": "Splash! Coming indoors with muddy London boots! Where should dirty shoes go?"
+    },
+    {
+      "id": "fnam-q-3",
+      "file": "audio/fnam-q-3.mp3",
+      "durationSec": 6.616,
+      "bytes": 26872,
+      "text": "Mmm! Mummy Nancy serves warm dal and soft roti! What kind words do we say?"
+    },
+    {
+      "id": "fnam-q-4",
+      "file": "audio/fnam-q-4.mp3",
+      "durationSec": 6.571,
+      "bytes": 26663,
+      "text": "A friend at Hyde Park asks for a turn with your cricket bat! What makes playtime joyful?"
+    },
+    {
+      "id": "fnam-q-5",
+      "file": "audio/fnam-q-5.mp3",
+      "durationSec": 7.085,
+      "bytes": 28753,
+      "text": "Alpu Mami brings homemade festival sweets! Who do we offer sweets to first with folded hands?"
+    },
+    {
+      "id": "fnam-bad",
+      "file": "audio/fnam-bad.mp3",
+      "durationSec": 5.052,
+      "bytes": 20603,
+      "text": "Let's pause and choose the polite habit that shows respect and kindness!"
+    },
+    {
+      "id": "fam-tidy-room",
+      "file": "audio/fam-tidy-room.mp3",
+      "durationSec": 6.88,
+      "bytes": 27917,
+      "text": "Time to help Dada tidy the bedroom! Tap a toy or mess item, then tap where it belongs!"
+    },
+    {
+      "id": "fam-tidy-rain",
+      "file": "audio/fam-tidy-rain.mp3",
+      "durationSec": 7.17,
+      "bytes": 29066,
+      "text": "Pitter patter! It is raining in London! Dress Avyan with his raincoat, wellies, and umbrella!"
+    },
+    {
+      "id": "fam-tidy-flipflop",
+      "file": "audio/fam-tidy-flipflop.mp3",
+      "durationSec": 5.951,
+      "bytes": 24155,
+      "text": "Brrr! Flip flops are for sunny beaches, not rainy London puddles!"
+    },
+    {
+      "id": "fam-mama-bowl",
+      "file": "audio/fam-mama-bowl.mp3",
+      "durationSec": 5.521,
+      "bytes": 22483,
+      "text": "Watch Ishu Mama bowl the red cricket ball! Tap Swing Bat in the green zone!"
+    },
+    {
+      "id": "fam-mama-six",
+      "file": "audio/fam-mama-six.mp3",
+      "durationSec": 3.834,
+      "bytes": 15691,
+      "text": "Sixer! What a huge shot with Ishu Mama!"
+    },
+    {
+      "id": "fam-mama-four",
+      "file": "audio/fam-mama-four.mp3",
+      "durationSec": 3.162,
+      "bytes": 13079,
+      "text": "Four runs! Super batting stroke!"
+    },
+    {
+      "id": "fam-mama-chai",
+      "file": "audio/fam-mama-chai.mp3",
+      "durationSec": 7.244,
+      "bytes": 29380,
+      "text": "Awesome cricket match! Now pour warm spiced masala chai for Ishu Mama and Daddy Abhi!"
+    },
+    {
+      "id": "fam-rang-start",
+      "file": "audio/fam-rang-start.mp3",
+      "durationSec": 6.423,
+      "bytes": 26036,
+      "text": "Help Alpu Mami weave the festival Rangoli! Tap the matching color for the glowing mirror petal!"
+    },
+    {
+      "id": "fam-rang-center",
+      "file": "audio/fam-rang-center.mp3",
+      "durationSec": 5.983,
+      "bytes": 24364,
+      "text": "Lovely mirror symmetry! Tap the center marigold diya to make your Rangoli sparkle!"
+    },
+    {
+      "id": "fam-rang-hint",
+      "file": "audio/fam-rang-hint.mp3",
+      "durationSec": 4.508,
+      "bytes": 18408,
+      "text": "Look across the dotted symmetry line at the matching corner color!"
+    },
+    {
+      "id": "fam-diw-safe",
+      "file": "audio/fam-diw-safe.mp3",
+      "durationSec": 6.363,
+      "bytes": 25827,
+      "text": "Safety first on Diwali! Hold the spark stick gently together with Nana and Nani!"
+    },
+    {
+      "id": "fam-diw-order",
+      "file": "audio/fam-diw-order.mp3",
+      "durationSec": 5.504,
+      "bytes": 22379,
+      "text": "Now light each terracotta clay diya in number order to glow London's windows!"
+    },
+    {
+      "id": "fam-diw-skip",
+      "file": "audio/fam-diw-skip.mp3",
+      "durationSec": 5.755,
+      "bytes": 23424,
+      "text": "Look closely! Count by twos to light up every glowing diya along the street!"
+    },
+    {
+      "id": "fam-fst-serve",
+      "file": "audio/fam-fst-serve.mp3",
+      "durationSec": 6.773,
+      "bytes": 27499,
+      "text": "Sunday family feast! Look at who is smiling at the table and serve their favorite cultural dish!"
+    },
+    {
+      "id": "fam-fst-avyan",
+      "file": "audio/fam-fst-avyan.mp3",
+      "durationSec": 3.033,
+      "bytes": 12557,
+      "text": "Serve Avyan's cold Mango Lassi!"
+    },
+    {
+      "id": "fam-fst-nancy",
+      "file": "audio/fam-fst-nancy.mp3",
+      "durationSec": 3.414,
+      "bytes": 14020,
+      "text": "Serve Mummy Nancy's steaming Masala Chai!"
+    },
+    {
+      "id": "fam-fst-abhi",
+      "file": "audio/fam-fst-abhi.mp3",
+      "durationSec": 3.505,
+      "bytes": 14438,
+      "text": "Serve Daddy Abhi's crispy golden Samosa!"
+    },
+    {
+      "id": "fam-fst-nani",
+      "file": "audio/fam-fst-nani.mp3",
+      "durationSec": 3.161,
+      "bytes": 13079,
+      "text": "Serve Nani's warm homemade Dal and Roti!"
+    },
+    {
+      "id": "fam-fst-dada",
+      "file": "audio/fam-fst-dada.mp3",
+      "durationSec": 3.36,
+      "bytes": 13811,
+      "text": "Serve Dada's bowl of sweet creamy Kheer!"
+    },
+    {
+      "id": "fam-fst-nana",
+      "file": "audio/fam-fst-nana.mp3",
+      "durationSec": 3.669,
+      "bytes": 15065,
+      "text": "Serve Nana's sweet sliced Alphonso Mango!"
+    },
+    {
+      "id": "fam-fst-ishumama",
+      "file": "audio/fam-fst-ishumama.mp3",
+      "durationSec": 3.888,
+      "bytes": 15900,
+      "text": "Serve Ishu Mama's warm syrupy Gulab Jamun!"
+    },
+    {
+      "id": "fam-fst-alpumami",
+      "file": "audio/fam-fst-alpumami.mp3",
+      "durationSec": 3.589,
+      "bytes": 14751,
+      "text": "Serve Alpu Mami's sweet spiral Jalebi!"
+    },
+    {
+      "id": "fam-fst-bed",
+      "file": "audio/fam-fst-bed.mp3",
+      "durationSec": 5.266,
+      "bytes": 21438,
+      "text": "Yummy dinner! Now help Dada guide Avyan through calm bedtime habits!"
+    },
+    {
+      "id": "fam-fst-photo",
+      "file": "audio/fam-fst-photo.mp3",
+      "durationSec": 6.392,
+      "bytes": 25931,
+      "text": "Everyone gather close! Tap the camera to snap Avyan's happy London family portrait!"
+    },
+    {
       "id": "win-hello",
       "file": "audio/win-hello.mp3",
       "durationSec": 5.962,
@@ -1531,5 +1895,5 @@
       "text": "Jingle bells festive holiday chime melody"
     }
   ],
-  "totalBytes": 4576570
+  "totalBytes": 5699520
 }

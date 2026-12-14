@@ -1391,6 +1391,58 @@ const VOICE_CLIPS = {
   "fwin-frangoli": "audio/fwin-frangoli.mp3",
   "fwin-fdiwali": "audio/fwin-fdiwali.mp3",
   "fwin-ffeast": "audio/fwin-ffeast.mp3",
+  "fam-morn-brush": "audio/fam-morn-brush.mp3",
+  "fam-morn-wash": "audio/fam-morn-wash.mp3",
+  "fam-morn-dress": "audio/fam-morn-dress.mp3",
+  "fam-morn-tv": "audio/fam-morn-tv.mp3",
+  "fam-morn-bag": "audio/fam-morn-bag.mp3",
+  "fam-bus-look": "audio/fam-bus-look.mp3",
+  "fam-bus-oyster": "audio/fam-bus-oyster.mp3",
+  "fam-bus-drive1": "audio/fam-bus-drive1.mp3",
+  "fam-bus-drive2": "audio/fam-bus-drive2.mp3",
+  "fam-bus-drive3": "audio/fam-bus-drive3.mp3",
+  "fam-kit-soap": "audio/fam-kit-soap.mp3",
+  "fam-kit-pack": "audio/fam-kit-pack.mp3",
+  "fam-kit-junk": "audio/fam-kit-junk.mp3",
+  "fam-kit-round2": "audio/fam-kit-round2.mp3",
+  "ftree-q-avyan": "audio/ftree-q-avyan.mp3",
+  "ftree-q-mama": "audio/ftree-q-mama.mp3",
+  "ftree-q-mami": "audio/ftree-q-mami.mp3",
+  "ftree-q-nani": "audio/ftree-q-nani.mp3",
+  "ftree-q-nana": "audio/ftree-q-nana.mp3",
+  "ftree-q-dada": "audio/ftree-q-dada.mp3",
+  "ftree-q-nancy": "audio/ftree-q-nancy.mp3",
+  "ftree-q-abhi": "audio/ftree-q-abhi.mp3",
+  "fnam-q-1": "audio/fnam-q-1.mp3",
+  "fnam-q-2": "audio/fnam-q-2.mp3",
+  "fnam-q-3": "audio/fnam-q-3.mp3",
+  "fnam-q-4": "audio/fnam-q-4.mp3",
+  "fnam-q-5": "audio/fnam-q-5.mp3",
+  "fnam-bad": "audio/fnam-bad.mp3",
+  "fam-tidy-room": "audio/fam-tidy-room.mp3",
+  "fam-tidy-rain": "audio/fam-tidy-rain.mp3",
+  "fam-tidy-flipflop": "audio/fam-tidy-flipflop.mp3",
+  "fam-mama-bowl": "audio/fam-mama-bowl.mp3",
+  "fam-mama-six": "audio/fam-mama-six.mp3",
+  "fam-mama-four": "audio/fam-mama-four.mp3",
+  "fam-mama-chai": "audio/fam-mama-chai.mp3",
+  "fam-rang-start": "audio/fam-rang-start.mp3",
+  "fam-rang-center": "audio/fam-rang-center.mp3",
+  "fam-rang-hint": "audio/fam-rang-hint.mp3",
+  "fam-diw-safe": "audio/fam-diw-safe.mp3",
+  "fam-diw-order": "audio/fam-diw-order.mp3",
+  "fam-diw-skip": "audio/fam-diw-skip.mp3",
+  "fam-fst-serve": "audio/fam-fst-serve.mp3",
+  "fam-fst-avyan": "audio/fam-fst-avyan.mp3",
+  "fam-fst-nancy": "audio/fam-fst-nancy.mp3",
+  "fam-fst-abhi": "audio/fam-fst-abhi.mp3",
+  "fam-fst-nani": "audio/fam-fst-nani.mp3",
+  "fam-fst-dada": "audio/fam-fst-dada.mp3",
+  "fam-fst-nana": "audio/fam-fst-nana.mp3",
+  "fam-fst-ishumama": "audio/fam-fst-ishumama.mp3",
+  "fam-fst-alpumami": "audio/fam-fst-alpumami.mp3",
+  "fam-fst-bed": "audio/fam-fst-bed.mp3",
+  "fam-fst-photo": "audio/fam-fst-photo.mp3",
 };
 const voiceEl = new Audio();
 voiceEl.preload = "auto";
@@ -1402,10 +1454,21 @@ let bgMusicWanted = true;
 let bgMusicPlaying = false;
 let greetedXmas = false;
 
+let queuedSpeech = null;
+let voiceBusy = false;
+
 function duckMusic(ducked){
   try { bgMusicEl.volume = ducked ? 0.12 : 0.34; } catch (e) {}
 }
-voiceEl.addEventListener("ended", () => duckMusic(false));
+voiceEl.addEventListener("ended", () => {
+  voiceBusy = false;
+  duckMusic(false);
+  if (queuedSpeech){
+    const q = queuedSpeech;
+    queuedSpeech = null;
+    speak(q.text, q.clip);
+  }
+});
 function renderMusicBtn(){
   const btn = $("#musicBtn");
   if (!btn) return;
@@ -1452,19 +1515,31 @@ function synthSpeak(text){
     speechSynthesis.speak(u);
   } catch (e) {}
 }
-function speak(text, clipKey, dataUri){
+function speak(text, clipKey, dataUri, opts = {}){
   if (state.muted) return;
+  if (!opts.keepQueue) queuedSpeech = null;
+  voiceBusy = true;
   try { voiceEl.pause(); } catch (e) {}
   try { speechSynthesis.cancel(); } catch (e) {}
   const src = dataUri || (clipKey && VOICE_CLIPS[clipKey]);
-  if (!src){ synthSpeak(text); return; }
+  if (!src){ voiceBusy = false; synthSpeak(text); return; }
   duckMusic(true);
   voiceEl.src = src;
-  voiceEl.onerror = () => { duckMusic(false); synthSpeak(text); };
+  voiceEl.onerror = () => { voiceBusy = false; duckMusic(false); synthSpeak(text); };
   const played = voiceEl.play();
-  if (played && played.catch) played.catch(() => { duckMusic(false); synthSpeak(text); });
+  if (played && played.catch) played.catch(() => { voiceBusy = false; duckMusic(false); synthSpeak(text); });
+}
+function speakPrompt(text, clipKey, isInitial = false){
+  if (state.muted) return;
+  if (isInitial && voiceBusy){
+    queuedSpeech = { text, clip: clipKey };
+    return;
+  }
+  speak(text, clipKey);
 }
 function stopSpeaking(){
+  queuedSpeech = null;
+  voiceBusy = false;
   voiceEl.onerror = null;
   duckMusic(false);
   try { voiceEl.pause(); voiceEl.currentTime = 0; } catch (e) {}
@@ -5196,160 +5271,557 @@ function startXgupz(stage, { finish }){
    AVYAN'S FAMILY LEVELS 1-10 (Habits, Routine, Relations, London & Culture)
    ============================================================ */
 
-/* ---- Family 1: Avyan's Morning Routine (Good Habits) ---- */
+const FAM_VOICE_COPY = {
+  "fam-morn-brush": "Morning time, Avyan! Rub or tap every yellow spot off your teeth until they sparkle!",
+  "fam-morn-wash": "Sparkly teeth! Now pop every soap bubble to wash your hands clean!",
+  "fam-morn-dress": "Pick your warm blue London school jumper, then eat three spoons of healthy porridge!",
+  "fam-morn-tv": "Oops! Screens wait until our healthy morning habits are finished!",
+  "fam-morn-bag": "Pack your water bottle and healthy tiffin inside your red school bag!",
+  "fam-bus-look": "Red man at the zebra crossing! Tap Look Left and Right before stepping off the pavement!",
+  "fam-bus-oyster": "Green walking man is glowing! Tap the yellow Oyster reader to board the big red London bus!",
+  "fam-bus-drive1": "Off to Reception School with Daddy Abhi! Steer the red bus around orange cones!",
+  "fam-bus-drive2": "Next stop, sunny Hyde Park swings! Keep steering safely in the green lane!",
+  "fam-bus-drive3": "Final stop, Nani and Nana's cozy London home! Steer gently to arrive!",
+  "fam-kit-soap": "Step up to Mummy Nancy's kitchen sink! Scrub away every germ with warm soap bubbles!",
+  "fam-kit-pack": "Clean hands! Tap healthy homemade Indian foods to fill Avyan's shiny tiffin box!",
+  "fam-kit-junk": "Too much sugar! Mummy Nancy packs healthy homemade food to help Avyan grow strong!",
+  "fam-kit-round2": "Yummy tiffin one packed! Now fill one more healthy snack box with Mummy Nancy!",
+  "ftree-q-avyan": "Tap Avyan, the cheerful five year old boy living in London!",
+  "ftree-q-mama": "Which family member is Mummy Nancy's brother, Avyan's Mama?",
+  "ftree-q-mami": "Which family member is Ishu Mama's kind wife, Avyan's Mami?",
+  "ftree-q-nani": "Tap Mummy Nancy's sweet mum, Avyan's Nani!",
+  "ftree-q-nana": "Tap Mummy Nancy's wise dad, Avyan's Nana!",
+  "ftree-q-dada": "Tap Daddy Abhi's loving dad, Avyan's Dada!",
+  "ftree-q-nancy": "Tap Avyan's loving Mummy in London!",
+  "ftree-q-abhi": "Tap Avyan's caring Daddy in London!",
+  "fnam-q-1": "Ding dong! Nani, Nana, and Dada arrive at your London home! How do we greet elders warmly?",
+  "fnam-q-2": "Splash! Coming indoors with muddy London boots! Where should dirty shoes go?",
+  "fnam-q-3": "Mmm! Mummy Nancy serves warm dal and soft roti! What kind words do we say?",
+  "fnam-q-4": "A friend at Hyde Park asks for a turn with your cricket bat! What makes playtime joyful?",
+  "fnam-q-5": "Alpu Mami brings homemade festival sweets! Who do we offer sweets to first with folded hands?",
+  "fnam-bad": "Let's pause and choose the polite habit that shows respect and kindness!",
+  "fam-tidy-room": "Time to help Dada tidy the bedroom! Tap a toy or mess item, then tap where it belongs!",
+  "fam-tidy-rain": "Pitter patter! It is raining in London! Dress Avyan with his raincoat, wellies, and umbrella!",
+  "fam-tidy-flipflop": "Brrr! Flip flops are for sunny beaches, not rainy London puddles!",
+  "fam-mama-bowl": "Watch Ishu Mama bowl the red cricket ball! Tap Swing Bat in the green zone!",
+  "fam-mama-six": "Sixer! What a huge shot with Ishu Mama!",
+  "fam-mama-four": "Four runs! Super batting stroke!",
+  "fam-mama-chai": "Awesome cricket match! Now pour warm spiced masala chai for Ishu Mama and Daddy Abhi!",
+  "fam-rang-start": "Help Alpu Mami weave the festival Rangoli! Tap the matching color for the glowing mirror petal!",
+  "fam-rang-center": "Lovely mirror symmetry! Tap the center marigold diya to make your Rangoli sparkle!",
+  "fam-rang-hint": "Look across the dotted symmetry line at the matching corner color!",
+  "fam-diw-safe": "Safety first on Diwali! Hold the spark stick gently together with Nana and Nani!",
+  "fam-diw-order": "Now light each terracotta clay diya in number order to glow London's windows!",
+  "fam-diw-skip": "Look closely! Count by twos to light up every glowing diya along the street!",
+  "fam-fst-serve": "Sunday family feast! Look at who is smiling at the table and serve their favorite cultural dish!",
+  "fam-fst-avyan": "Serve Avyan's cold Mango Lassi!",
+  "fam-fst-nancy": "Serve Mummy Nancy's steaming Masala Chai!",
+  "fam-fst-abhi": "Serve Daddy Abhi's crispy golden Samosa!",
+  "fam-fst-nani": "Serve Nani's warm homemade Dal and Roti!",
+  "fam-fst-dada": "Serve Dada's bowl of sweet creamy Kheer!",
+  "fam-fst-nana": "Serve Nana's sweet sliced Alphonso Mango!",
+  "fam-fst-ishumama": "Serve Ishu Mama's warm syrupy Gulab Jamun!",
+  "fam-fst-alpumami": "Serve Alpu Mami's sweet spiral Jalebi!",
+  "fam-fst-bed": "Yummy dinner! Now help Dada guide Avyan through calm bedtime habits!",
+  "fam-fst-photo": "Everyone gather close! Tap the camera to snap Avyan's happy London family portrait!",
+};
+
+function famBanner(html, clipKey){
+  return `<div class="fam-banner">
+    <div class="fam-banner-text">${html}</div>
+    ${clipKey ? `<button type="button" class="fam-speak-btn" data-fspeak="${clipKey}" aria-label="Listen aloud">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>Listen</span>
+    </button>` : ""}
+  </div>`;
+}
+function famBindSpeak(stage){
+  $$("[data-fspeak]", stage).forEach(btn => btn.addEventListener("click", e => {
+    e.stopPropagation();
+    const key = btn.dataset.fspeak;
+    speak(FAM_VOICE_COPY[key] || "", key);
+  }));
+}
+function famSayStep(clipKey, isInitial = false){
+  if (clipKey) speakPrompt(FAM_VOICE_COPY[clipKey] || "", clipKey, isInitial);
+}
+
+function famFoodSvg(id){
+  const m = {
+    roti: `<svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="24" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/><circle cx="24" cy="34" r="10" fill="#d97706" stroke="#78350f" stroke-width="2"/><circle cx="22" cy="32" r="2" fill="#92400e"/><circle cx="27" cy="37" r="2" fill="#92400e"/><circle cx="40" cy="34" r="10" fill="#fde047" stroke="#b45309" stroke-width="2"/><path d="M35 33q5 3 10 0" stroke="#dc2626" stroke-width="2" fill="none"/></svg>`,
+    mango: `<svg viewBox="0 0 64 64"><path d="M18 42c-4-14 6-26 20-26 10 0 14 8 10 18-4 10-18 20-30 8z" fill="#fb923c" stroke="#9a3412" stroke-width="2.5"/><path d="M22 40c2-10 10-16 20-16 4 0 4 4 2 8-4 8-14 14-22 8z" fill="#fde047"/><path d="M40 16q6-8 12-4-4 6-12 4z" fill="#22c55e" stroke="#15803d" stroke-width="2"/></svg>`,
+    cuke: `<svg viewBox="0 0 64 64"><circle cx="24" cy="36" r="14" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/><circle cx="24" cy="36" r="9" fill="#bbf7d0"/><circle cx="42" cy="28" r="12" fill="#4ade80" stroke="#14532d" stroke-width="2.5"/><circle cx="42" cy="28" r="7" fill="#dcfce7"/></svg>`,
+    paneer: `<svg viewBox="0 0 64 64"><path d="M10 34h44c0 12-10 18-22 18S10 46 10 34z" fill="#fff" stroke="#64748b" stroke-width="2.5"/><circle cx="32" cy="33" r="18" fill="#fef9c3"/><rect x="20" y="24" width="9" height="9" rx="2" fill="#fff" stroke="#f59e0b" stroke-width="2"/><rect x="33" y="21" width="10" height="9" rx="2" fill="#fff" stroke="#f59e0b" stroke-width="2"/><rect x="27" y="32" width="10" height="8" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/></svg>`,
+    cola: `<svg viewBox="0 0 64 64"><rect x="21" y="12" width="22" height="40" rx="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/><rect x="21" y="26" width="22" height="10" fill="#fff"/><path d="M25 18h14" stroke="#fca5a5" stroke-width="3" stroke-linecap="round"/><text x="32" y="34" text-anchor="middle" font-size="8" font-weight="900" fill="#dc2626">POP</text></svg>`,
+    candy: `<svg viewBox="0 0 64 64"><rect x="18" y="22" width="28" height="20" rx="8" fill="#ec4899" stroke="#831843" stroke-width="2.5"/><polygon points="18,32 8,24 8,40" fill="#f472b6" stroke="#831843" stroke-width="2"/><polygon points="46,32 56,24 56,40" fill="#f472b6" stroke="#831843" stroke-width="2"/><path d="M24 22l8 20M34 22l8 20" stroke="#fde047" stroke-width="3"/></svg>`,
+    lassi: `<svg viewBox="0 0 64 64"><polygon points="20,18 44,18 40,54 24,54" fill="#fbbf24" stroke="#78350f" stroke-width="2.5"/><path d="M22 20h20" stroke="#fff7ed" stroke-width="4" stroke-linecap="round"/><path d="M38 18l8-10" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="19" r="3" fill="#22c55e"/></svg>`,
+    chai: `<svg viewBox="0 0 64 64"><path d="M16 28h28v16a12 12 0 0 1-12 12h-4a12 12 0 0 1-12-12V28z" fill="#fff" stroke="#78350f" stroke-width="2.5"/><path d="M44 31h5a5 5 0 0 1 0 10h-5" fill="none" stroke="#78350f" stroke-width="2.5"/><ellipse cx="30" cy="28" rx="14" ry="4" fill="#d97706"/><path d="M24 19q3-5 0-9M34 19q3-5 0-9" stroke="#fde68a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+    samosa: `<svg viewBox="0 0 64 64"><polygon points="32,12 54,48 10,48" fill="#f59e0b" stroke="#92400e" stroke-width="2.8" stroke-linejoin="round"/><path d="M24 34c4 4 12 4 16 0" stroke="#b45309" stroke-width="2.5" fill="none"/><circle cx="28" cy="41" r="2" fill="#92400e"/><circle cx="36" cy="40" r="2" fill="#92400e"/></svg>`,
+    kheer: `<svg viewBox="0 0 64 64"><path d="M12 30h40c0 14-8 22-20 22s-20-8-20-22z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/><ellipse cx="32" cy="30" rx="20" ry="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><circle cx="26" cy="29" r="2.2" fill="#22c55e"/><circle cx="36" cy="30" r="2.5" fill="#92400e"/><circle cx="31" cy="26" r="2" fill="#f97316"/></svg>`,
+    jamun: `<svg viewBox="0 0 64 64"><path d="M12 34h40c0 12-8 18-20 18S12 46 12 34z" fill="#fff" stroke="#64748b" stroke-width="2.5"/><circle cx="24" cy="31" r="9" fill="#92400e" stroke="#451a03" stroke-width="2"/><circle cx="40" cy="31" r="9" fill="#78350f" stroke="#451a03" stroke-width="2"/><circle cx="22" cy="28" r="2.5" fill="#d97706"/><circle cx="38" cy="28" r="2.5" fill="#d97706"/></svg>`,
+    jalebi: `<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="20" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><path d="M32 34c3 0 5-2 5-5 0-4-4-7-8-7-6 0-10 5-10 11 0 8 6 13 14 13 9 0 15-6 15-15" fill="none" stroke="#f97316" stroke-width="5" stroke-linecap="round"/></svg>`,
+  };
+  return m[id] || m.mango;
+}
+
+function famPropSvg(id){
+  const m = {
+    brush: `<svg viewBox="0 0 64 64"><rect x="10" y="34" width="46" height="9" rx="4.5" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/><rect x="12" y="21" width="18" height="13" rx="3" fill="#fff" stroke="#0284c7" stroke-width="2"/><path d="M16 21v13M20 21v13M25 21v13" stroke="#bae6fd" stroke-width="2"/><path d="M15 20c3-4 9-4 13 0" fill="#22d3ee"/></svg>`,
+    jumper: `<svg viewBox="0 0 64 64"><path d="M18 14l14 5 14-5 10 12-7 8-5-5v23H20V29l-5 5-7-8z" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.5" stroke-linejoin="round"/><rect x="26" y="14" width="12" height="5" rx="2" fill="#facc15"/></svg>`,
+    porridge: `<svg viewBox="0 0 64 64"><path d="M12 32h40c0 14-8 20-20 20S12 46 12 32z" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/><ellipse cx="32" cy="32" rx="20" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><path d="M24 22c0-4 2-6 0-9M34 21c0-4 2-6 0-9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M40 28l10-14" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+    tv: `<svg viewBox="0 0 64 64"><rect x="10" y="18" width="44" height="30" rx="5" fill="#1e293b" stroke="#64748b" stroke-width="2.5"/><rect x="15" y="22" width="34" height="22" rx="3" fill="#a855f7"/><path d="M24 10l8 8 8-8" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+    bottle: `<svg viewBox="0 0 64 64"><rect x="22" y="18" width="20" height="36" rx="7" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/><rect x="26" y="10" width="12" height="8" rx="3" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><path d="M26 32h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+    cape: `<svg viewBox="0 0 64 64"><path d="M22 14h20l10 38-20-6-20 6z" fill="#f43f5e" stroke="#9f1239" stroke-width="2.5" stroke-linejoin="round"/><polygon points="32,25 35,32 42,32 36,37 38,43 32,39 26,43 28,37 22,32 29,32" fill="#fde047"/></svg>`,
+    book: `<svg viewBox="0 0 64 64"><rect x="14" y="12" width="36" height="42" rx="4" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/><rect x="19" y="16" width="26" height="16" rx="2" fill="#fef3c7"/><polygon points="32,19 34,24 39,24 35,27 36,31 32,28 28,31 29,27 25,24 30,24" fill="#f59e0b"/></svg>`,
+    bus: `<svg viewBox="0 0 64 64"><rect x="12" y="16" width="40" height="28" rx="6" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/><rect x="17" y="21" width="12" height="9" rx="2" fill="#dbeafe"/><rect x="33" y="21" width="14" height="9" rx="2" fill="#dbeafe"/><circle cx="22" cy="46" r="5" fill="#1e293b"/><circle cx="42" cy="46" r="5" fill="#1e293b"/></svg>`,
+    apple: `<svg viewBox="0 0 64 64"><path d="M24 20c-8 0-12 8-10 18 2 10 8 16 14 14 3-1 5-1 8 0 6 2 12-4 14-14 2-10-2-18-10-18-3 0-5 2-8 2s-5-2-8-2z" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/><path d="M32 20c0-6 4-10 8-10" stroke="#78350f" stroke-width="3" fill="none"/><path d="M34 14q8-6 12 2-6 4-12-2z" fill="#22c55e"/></svg>`,
+    shelf: `<svg viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="42" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2.5"/><rect x="16" y="16" width="32" height="14" fill="#92400e"/><rect x="16" y="34" width="32" height="14" fill="#92400e"/><rect x="20" y="18" width="5" height="12" fill="#ef4444"/><rect x="27" y="19" width="5" height="11" fill="#38bdf8"/></svg>`,
+    toybox: `<svg viewBox="0 0 64 64"><rect x="12" y="24" width="40" height="28" rx="5" fill="#facc15" stroke="#b45309" stroke-width="2.5"/><path d="M10 24l6-10h32l6 10z" fill="#fb923c" stroke="#b45309" stroke-width="2.5"/><circle cx="32" cy="38" r="5" fill="#ef4444"/></svg>`,
+    wardrobe: `<svg viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="44" rx="4" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.5"/><path d="M32 10v44" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="28" cy="34" r="2.2" fill="#fde047"/><circle cx="36" cy="34" r="2.2" fill="#fde047"/></svg>`,
+    compost: `<svg viewBox="0 0 64 64"><rect x="18" y="20" width="28" height="34" rx="5" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/><rect x="14" y="14" width="36" height="6" rx="3" fill="#22c55e" stroke="#14532d" stroke-width="2"/><path d="M32 30c-4 4-4 10 0 12 4-2 4-8 0-12z" fill="#bbf7d0"/></svg>`,
+    coat: `<svg viewBox="0 0 64 64"><path d="M20 14h24l10 16-7 6-5-7v23H22V29l-5 7-7-6z" fill="#facc15" stroke="#a16207" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 14v38" stroke="#a16207" stroke-width="2.5"/><circle cx="35" cy="28" r="2" fill="#a16207"/><circle cx="35" cy="38" r="2" fill="#a16207"/></svg>`,
+    boots: `<svg viewBox="0 0 64 64"><path d="M16 18h12v22h8a4 4 0 0 1 4 6v4H14V18z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 20h12v20h8a4 4 0 0 1 4 6v4H32V20z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+    umb: `<svg viewBox="0 0 64 64"><path d="M10 34a22 22 0 0 1 44 0z" fill="#ec4899" stroke="#831843" stroke-width="2.5"/><path d="M21 34a11 22 0 0 1 22 0z" fill="#facc15" stroke="#831843" stroke-width="2"/><path d="M32 12v36a5 5 0 0 1-10 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/></svg>`,
+    shades: `<svg viewBox="0 0 64 64"><ellipse cx="22" cy="30" rx="8" ry="18" fill="#06b6d4" stroke="#164e63" stroke-width="2.5"/><path d="M16 26l6-7 6 7" fill="none" stroke="#facc15" stroke-width="3"/><ellipse cx="42" cy="34" rx="8" ry="18" fill="#06b6d4" stroke="#164e63" stroke-width="2.5"/><path d="M36 30l6-7 6 7" fill="none" stroke="#facc15" stroke-width="3"/></svg>`,
+    namaste: `<svg viewBox="0 0 64 64"><path d="M32 12l-10 26 10 12V12zM32 12l10 26-10 12V12z" fill="#fcd34d" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="9" r="3" fill="#f97316"/></svg>`,
+    hide: `<svg viewBox="0 0 64 64"><rect x="10" y="28" width="44" height="22" rx="6" fill="#6366f1" stroke="#312e81" stroke-width="2.5"/><circle cx="24" cy="24" r="7" fill="#cbd5e1"/><path d="M10 38h44" stroke="#312e81" stroke-width="2"/></svg>`,
+    shout: `<svg viewBox="0 0 64 64"><polygon points="14,28 38,16 38,48 14,36" fill="#f97316" stroke="#7c2d12" stroke-width="2.5"/><path d="M44 22l8-6M46 32h10M44 42l8 6" stroke="#fde047" stroke-width="3" stroke-linecap="round"/></svg>`,
+    rack: `<svg viewBox="0 0 64 64"><rect x="12" y="20" width="40" height="6" rx="2" fill="#b45309"/><rect x="12" y="38" width="40" height="6" rx="2" fill="#b45309"/><rect x="18" y="26" width="11" height="10" rx="3" fill="#2563eb"/><rect x="34" y="26" width="11" height="10" rx="3" fill="#ef4444"/></svg>`,
+    mudrug: `<svg viewBox="0 0 64 64"><rect x="10" y="22" width="44" height="24" rx="5" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5"/><ellipse cx="26" cy="34" rx="7" ry="4" fill="#78350f"/><ellipse cx="42" cy="35" rx="6" ry="4" fill="#78350f"/></svg>`,
+    throw: `<svg viewBox="0 0 64 64"><rect x="14" y="32" width="14" height="10" rx="3" fill="#ef4444" transform="rotate(-24 21 37)"/><rect x="38" y="22" width="14" height="10" rx="3" fill="#ef4444" transform="rotate(32 45 27)"/><path d="M28 24q6-8 14-2" stroke="#facc15" stroke-width="2.5" stroke-dasharray="3 3" fill="none"/></svg>`,
+    thanks: `<svg viewBox="0 0 64 64"><path d="M32 52S12 39 12 25a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 14-20 27-20 27z" fill="#ec4899" stroke="#831843" stroke-width="2.5"/><path d="M24 26l5 5 11-11" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`,
+    push: `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="20" ry="12" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/><path d="M16 20l32 32M48 20L16 52" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/></svg>`,
+    silent: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="18" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/><path d="M24 38h16" stroke="#475569" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="27" r="2" fill="#475569"/><circle cx="38" cy="27" r="2" fill="#475569"/></svg>`,
+    share: `<svg viewBox="0 0 64 64"><circle cx="22" cy="24" r="8" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="42" cy="24" r="8" fill="#fb923c" stroke="#9a3412" stroke-width="2"/><rect x="28" y="30" width="8" height="22" rx="3" fill="#eab308" stroke="#78350f" stroke-width="2"/><path d="M22 40h20" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+    run: `<svg viewBox="0 0 64 64"><circle cx="38" cy="18" r="6" fill="#94a3b8"/><path d="M36 25l-12 10 8 8-8 10M36 25l12 8" stroke="#475569" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`,
+    refuse: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="18" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/><path d="M22 22l20 20M42 22L22 42" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+    elders: `<svg viewBox="0 0 64 64"><circle cx="32" cy="40" rx="18" r="14" fill="#fde047" stroke="#b45309" stroke-width="2.5"/><circle cx="26" cy="36" r="4" fill="#f97316"/><circle cx="36" cy="36" r="4" fill="#ec4899"/><circle cx="31" cy="43" r="4" fill="#f59e0b"/><path d="M22 18l10 8 10-8" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/></svg>`,
+    greedy: `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="18" ry="12" fill="#fb923c" stroke="#9a3412" stroke-width="2.5"/><path d="M18 32c6-12 22-12 28 0" fill="#ef4444"/><path d="M24 22l16 20M40 22L24 42" stroke="#7f1d1d" stroke-width="3"/></svg>`,
+    trash: `<svg viewBox="0 0 64 64"><rect x="14" y="28" width="16" height="10" rx="2" fill="#ec4899" transform="rotate(15 22 33)"/><rect x="34" y="32" width="16" height="10" rx="2" fill="#a855f7" transform="rotate(-18 42 37)"/></svg>`,
+    lamp: `<svg viewBox="0 0 64 64"><polygon points="18,32 46,32 40,16 24,16" fill="#facc15" stroke="#b45309" stroke-width="2.5"/><rect x="30" y="32" width="4" height="14" fill="#78350f"/><rect x="20" y="46" width="24" height="6" rx="3" fill="#b45309"/></svg>`,
+    tablet: `<svg viewBox="0 0 64 64"><rect x="16" y="12" width="32" height="40" rx="5" fill="#1e293b" stroke="#64748b" stroke-width="2.5"/><rect x="20" y="16" width="24" height="30" rx="2" fill="#334155"/><circle cx="32" cy="31" r="6" fill="#38bdf8"/></svg>`,
+    camera: `<svg viewBox="0 0 64 64"><rect x="10" y="20" width="44" height="30" rx="7" fill="#334155" stroke="#fff" stroke-width="2.5"/><path d="M22 20l4-6h12l4 6z" fill="#475569"/><circle cx="32" cy="35" r="9" fill="#38bdf8" stroke="#fff" stroke-width="2.5"/><circle cx="46" cy="26" r="3" fill="#fde047"/></svg>`,
+  };
+  return m[id] || m.book;
+}
+
+function famAvyanScene(mode, opts = {}){
+  if (mode === "teeth"){
+    return `<svg viewBox="0 0 300 200" aria-hidden="true">
+      <circle cx="150" cy="100" r="88" fill="#fdba74" stroke="#9a3412" stroke-width="4"/>
+      <path d="M62 86c0-48 40-72 88-72s88 24 88 72c-16-24-48-34-88-34s-72 10-88 34z" fill="#1e293b"/>
+      <circle cx="116" cy="76" r="8" fill="#1e293b"/><circle cx="184" cy="76" r="8" fill="#1e293b"/>
+      <circle cx="113" cy="73" r="3" fill="#fff"/><circle cx="181" cy="73" r="3" fill="#fff"/>
+      <circle cx="88" cy="102" r="11" fill="#fb7185" opacity=".45"/><circle cx="212" cy="102" r="11" fill="#fb7185" opacity=".45"/>
+      <rect x="86" y="106" width="128" height="58" rx="26" fill="#881337" stroke="#7f1d1d" stroke-width="4"/>
+      <path d="M92 110h116v22H92z" fill="#fff"/>
+      <path d="M96 144h108v16H96z" fill="#f8fafc"/>
+      <path d="M115 110v22M138 110v22M162 110v22M185 110v22" stroke="#cbd5e1" stroke-width="2"/>
+    </svg>`;
+  }
+  if (mode === "hands"){
+    return `<svg viewBox="0 0 300 180" aria-hidden="true">
+      <rect x="20" y="16" width="260" height="148" rx="24" fill="#0ea5e9" opacity=".28"/>
+      <path d="M132 10h36v26h-36z" fill="#94a3b8" stroke="#475569" stroke-width="3"/>
+      <path d="M142 36v40M158 36v42M150 36v44" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/>
+      <path d="M72 130c-10-18 8-34 24-28l18-30c5-8 16-4 14 6l-4 18 14-12c7-6 18 2 12 12l-16 26c-8 14-48 24-62 8z" fill="#fdba74" stroke="#9a3412" stroke-width="3"/>
+      <path d="M228 130c10-18-8-34-24-28l-18-30c-5-8-16-4-14 6l4 18-14-12c-7-6-18 2-12 12l16 26c8 14 48 24 62 8z" fill="#fdba74" stroke="#9a3412" stroke-width="3"/>
+    </svg>`;
+  }
+  const worn = opts.worn || [];
+  const hasCoat = mode === "morning" ? !!opts.dressed : worn.includes("coat");
+  const hasBoots = worn.includes("boots");
+  const hasUmb = worn.includes("umb");
+  const coatFill = mode === "morning" ? (hasCoat ? "#2563eb" : "#a5b4fc") : (hasCoat ? "#facc15" : "#2563eb");
+  const coatStroke = mode === "morning" ? "#1e3a8a" : (hasCoat ? "#a16207" : "#1e3a8a");
+  return `<svg viewBox="0 0 220 200" aria-hidden="true">
+    ${hasUmb ? `<path d="M36 52a74 56 0 0 1 148 0z" fill="#ec4899" stroke="#831843" stroke-width="3.5"/><path d="M72 52a38 56 0 0 1 76 0z" fill="#facc15"/><path d="M110 8v94" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>` : ""}
+    <circle cx="110" cy="64" r="28" fill="#fdba74" stroke="#9a3412" stroke-width="3"/>
+    <path d="M84 56c4-18 16-26 26-26s22 8 26 26c-8-10-18-12-26-12s-18 2-26 12z" fill="#1e293b"/>
+    <circle cx="100" cy="62" r="3.5" fill="#1e293b"/><circle cx="120" cy="62" r="3.5" fill="#1e293b"/>
+    <path d="M101 74q9 7 18 0" fill="none" stroke="#9a3412" stroke-width="3" stroke-linecap="round"/>
+    <path d="M80 94h60l10 38-14 6-8-22v44H92v-44l-8 22-14-6z" fill="${coatFill}" stroke="${coatStroke}" stroke-width="3" stroke-linejoin="round"/>
+    ${!hasCoat && mode === "morning" ? `<text x="110" y="130" text-anchor="middle" font-size="14" font-weight="900" fill="#312e81">PJs</text>` : ""}
+    <rect x="92" y="156" width="14" height="22" rx="4" fill="#1e293b"/><rect x="114" y="156" width="14" height="22" rx="4" fill="#1e293b"/>
+    <rect x="86" y="172" width="22" height="14" rx="5" fill="${hasBoots ? "#ef4444" : "#f8fafc"}" stroke="#0f172a" stroke-width="2.5"/>
+    <rect x="112" y="172" width="22" height="14" rx="5" fill="${hasBoots ? "#ef4444" : "#f8fafc"}" stroke="#0f172a" stroke-width="2.5"/>
+  </svg>`;
+}
+
+function famLondonBusSvg(){
+  return `<svg viewBox="0 0 110 72" aria-hidden="true">
+    <rect x="6" y="8" width="96" height="50" rx="10" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
+    <rect x="12" y="14" width="18" height="13" rx="3" fill="#dbeafe"/><rect x="34" y="14" width="18" height="13" rx="3" fill="#dbeafe"/>
+    <rect x="56" y="14" width="18" height="13" rx="3" fill="#dbeafe"/><rect x="78" y="14" width="18" height="14" rx="3" fill="#fde047"/>
+    <rect x="12" y="34" width="20" height="14" rx="3" fill="#dbeafe"/><rect x="36" y="34" width="20" height="14" rx="3" fill="#dbeafe"/>
+    <rect x="60" y="34" width="22" height="14" rx="3" fill="#dbeafe"/>
+    <text x="54" y="31" text-anchor="middle" font-size="7.5" font-weight="900" fill="#fde047">LONDON BUS</text>
+    <circle cx="28" cy="60" r="9" fill="#0f172a" stroke="#cbd5e1" stroke-width="3"/><circle cx="80" cy="60" r="9" fill="#0f172a" stroke="#cbd5e1" stroke-width="3"/>
+  </svg>`;
+}
+function famLandmarkSvg(id){
+  if (id === "school") return `<svg viewBox="0 0 64 64"><rect x="10" y="24" width="44" height="30" rx="3" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/><polygon points="8,24 32,10 56,24" fill="#1e3a8a" stroke="#fff" stroke-width="2"/><circle cx="32" cy="24" r="5" fill="#fde047"/><rect x="27" y="38" width="10" height="16" fill="#fde047"/></svg>`;
+  if (id === "park") return `<svg viewBox="0 0 64 64"><circle cx="24" cy="24" r="14" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/><rect x="22" y="36" width="5" height="18" fill="#78350f"/><path d="M36 22h20M40 22v26M52 22v26" stroke="#b45309" stroke-width="3"/><rect x="42" y="38" width="8" height="4" fill="#facc15"/></svg>`;
+  return `<svg viewBox="0 0 64 64"><rect x="12" y="26" width="40" height="28" rx="4" fill="#f97316" stroke="#7c2d12" stroke-width="2.5"/><polygon points="8,26 32,10 56,26" fill="#dc2626" stroke="#7c2d12" stroke-width="2"/><rect x="26" y="36" width="12" height="18" fill="#fde047"/><circle cx="44" cy="36" r="4" fill="#fef08a"/></svg>`;
+}
+
+function famNamasteSceneSvg(scene, stamped){
+  const bg = scene === "door" ? "#3b82f6" : scene === "boots" ? "#0284c7" : scene === "dinner" ? "#ea580c" : scene === "park" ? "#16a34a" : "#9333ea";
+  return `<svg viewBox="0 0 320 96" style="width:min(340px,100%);height:auto;border-radius:18px;border:3px solid rgba(255,255,255,.55);background:${bg};" aria-hidden="true">
+    <rect x="0" y="64" width="320" height="32" fill="rgba(15,23,42,.28)"/>
+    ${scene === "door" ? `<rect x="24" y="14" width="46" height="72" rx="4" fill="#b45309" stroke="#fde047" stroke-width="2.5"/><circle cx="60" cy="52" r="4" fill="#fde047"/><text x="195" y="44" text-anchor="middle" font-size="16" font-weight="900" fill="#fef08a">WELCOME HOME!</text><text x="195" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Nani, Nana &amp; Dada arrive</text>`
+    : scene === "boots" ? `<path d="M26 18l8 10M44 16l8 10M62 20l8 10" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/><text x="190" y="44" text-anchor="middle" font-size="16" font-weight="900" fill="#fef08a">RAINY LONDON DOOR</text><text x="190" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Muddy boots outside!</text>`
+    : scene === "dinner" ? `<circle cx="52" cy="48" r="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/><circle cx="48" cy="45" r="10" fill="#d97706"/><text x="195" y="44" text-anchor="middle" font-size="16" font-weight="900" fill="#fef08a">WARM DAL &amp; ROTI</text><text x="195" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Mummy Nancy serves dinner</text>`
+    : scene === "park" ? `<circle cx="52" cy="46" r="22" fill="#4ade80" stroke="#fff" stroke-width="2.5"/><rect x="48" y="34" width="7" height="24" rx="3" fill="#fde047"/><text x="195" y="44" text-anchor="middle" font-size="16" font-weight="900" fill="#fef08a">HYDE PARK PLAY</text><text x="195" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Taking turns makes smiles!</text>`
+    : `<circle cx="52" cy="48" r="22" fill="#fde047" stroke="#f59e0b" stroke-width="3"/><circle cx="46" cy="44" r="5" fill="#f97316"/><circle cx="58" cy="46" r="5" fill="#ec4899"/><text x="195" y="44" text-anchor="middle" font-size="16" font-weight="900" fill="#fef08a">FESTIVAL SWEETS!</text><text x="195" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Alpu Mami brings mithai</text>`}
+    ${stamped ? `<rect x="86" y="20" width="148" height="44" rx="22" fill="#fde047" stroke="#fff" stroke-width="3"/><text x="160" y="48" text-anchor="middle" font-size="18" font-weight="900" fill="#7c2d12">★ SO KIND! ★</text>` : ""}
+  </svg>`;
+}
+
+function famDiwaliSkyline(litCount, totalCount){
+  const houses = Array.from({ length: totalCount }, (_, i) => {
+    const x = 18 + i * (460 / totalCount);
+    const w = Math.min(68, (440 / totalCount) - 8);
+    const lit = i < litCount;
+    return `<g>
+      <rect x="${x}" y="44" width="${w}" height="68" rx="4" fill="#9a3412" stroke="#431407" stroke-width="2"/>
+      <polygon points="${x - 4},44 ${x + w / 2},24 ${x + w + 4},44" fill="#312e81" stroke="#fde047" stroke-width="1.5"/>
+      <rect x="${x + 10}" y="54" width="${w - 20}" height="22" rx="3" fill="${lit ? "#fde047" : "#1e293b"}"/>
+      <circle cx="${x + w / 2}" cy="96" r="6" fill="${lit ? "#fb923c" : "#334155"}"/>
+    </g>`;
+  }).join("");
+  return `<div class="fam-skyline-box"><svg viewBox="0 0 500 116" aria-hidden="true">
+    <rect width="500" height="116" fill="#1e1b4b"/>
+    <circle cx="445" cy="24" r="14" fill="#fef08a"/><circle cx="451" cy="21" r="12" fill="#1e1b4b"/>
+    <circle cx="80" cy="18" r="2.2" fill="#fde047"/><circle cx="210" cy="14" r="2.5" fill="#fde047"/><circle cx="330" cy="22" r="2" fill="#fde047"/>
+    <rect x="462" y="28" width="18" height="84" fill="#334155"/><polygon points="462,28 471,10 480,28" fill="#475569"/><circle cx="471" cy="40" r="5" fill="#fde047"/>
+    ${houses}
+  </svg></div>`;
+}
+
+function famPitchScene(swinging){
+  return `<svg viewBox="0 0 460 128" aria-hidden="true">
+    <rect x="30" y="42" width="400" height="44" rx="14" fill="#fde68a" opacity=".82"/>
+    <path d="M52 46v36M60 46v36M68 46v36" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="50" y="44" width="20" height="4" fill="#92400e"/>
+    <circle cx="94" cy="42" r="11" fill="#fdba74" stroke="#78350f" stroke-width="2.5"/>
+    <path d="M84 54h20l4 28H80z" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+    <g transform="${swinging ? "translate(375,58) rotate(-42)" : "translate(375,58) rotate(12)"}">
+      <rect x="-4" y="0" width="9" height="34" rx="3" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+    </g>
+    <circle cx="404" cy="42" r="11" fill="#fdba74" stroke="#78350f" stroke-width="2.5"/>
+    <path d="M394 54h20l4 28h-28z" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+    <path d="M424 46v36M432 46v36M440 46v36" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+  </svg>`;
+}
+
+/* ---- Family 1: Avyan's Sparkly Morning (Scrub Teeth, Soap Bubbles, Jumper, Porridge, Bag) ---- */
 function startFmorning(stage, { finish }){
   const big = level() === "big";
-  const steps = big
-    ? [
-        { k: "brush", lbl: "1. Brush Teeth", desc: "Brush morning teeth clean!" },
-        { k: "wash",  lbl: "2. Wash Face & Hands", desc: "Wash with warm water & soap!" },
-        { k: "dress", lbl: "3. Put On Jumper", desc: "Wear cozy London school jumper!" },
-        { k: "eat",   lbl: "4. Eat Breakfast", desc: "Warm porridge & milk!" },
-        { k: "bag",   lbl: "5. Pack School Bag", desc: "Grab water bottle & lunch!" },
-      ]
-    : [
-        { k: "brush", lbl: "1. Brush Teeth", desc: "Brush morning teeth clean!" },
-        { k: "wash",  lbl: "2. Wash Hands", desc: "Wash hands with soap!" },
-        { k: "dress", lbl: "3. Wear Jumper", desc: "Put on school uniform!" },
-        { k: "eat",   lbl: "4. Eat Breakfast", desc: "Healthy milk & breakfast!" },
-      ];
-  const decoy = big ? [{ k: "tv", lbl: "Watch Cartoons First", bad: true }] : [];
-  const shuffled = shuffle([...steps, ...decoy]);
-  let doneIdx = 0, alive = true;
-  setDots(0, steps.length);
+  const phases = big ? ["brush", "wash", "dress", "eat", "bag"] : ["brush", "wash", "dress", "eat"];
+  const spotsInit = big
+    ? [[35, 59], [45, 59], [55, 59], [65, 59], [50, 75]]
+    : [[36, 59], [46, 59], [56, 59], [65, 75]];
+  let phaseIdx = 0, alive = true, spots = [...spotsInit], bubbles = big ? 5 : 4, spoons = 3, bagNeed = 2, scrubbing = false;
+  setDots(0, phases.length);
+
+  function advance(){
+    phaseIdx++; setDots(phaseIdx, phases.length); sfxGood();
+    const r = stage.getBoundingClientRect();
+    burst(stage, r.width / 2, r.height * .4);
+    if (phaseIdx >= phases.length){
+      alive = false;
+      feedback("Sparkling clean, dressed & fuelled up for London school, Avyan!");
+      gameTimeout(finish, 800);
+      return;
+    }
+    const next = phases[phaseIdx];
+    const clip = next === "wash" ? "fam-morn-wash" : next === "bag" ? "fam-morn-bag" : "fam-morn-dress";
+    famSayStep(clip);
+    render();
+  }
 
   function render(){
     if (!alive) return;
-    const cur = steps[doneIdx];
+    const p = phases[phaseIdx];
+    if (p === "brush"){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Step 1/${phases.length}: Scrub all <strong>${spots.length}</strong> fuzzy spots off Avyan's teeth!`, "fam-morn-brush")}
+        <div class="fam-scene-card">
+          <div class="fam-scrub-area" data-brushzone="1">
+            ${famAvyanScene("teeth")}
+            ${spots.map(([x, y], i) => `<button type="button" class="fam-germ-spot" data-toothspot="${i}" style="left:${x}%;top:${y}%;">★</button>`).join("")}
+            <div class="fam-brush-cursor" data-brushcur="1" style="left:22%;top:28%;">${famPropSvg("brush")}</div>
+          </div>
+          <div style="font-weight:900;color:#fde68a;font-size:.9rem;">Drag toothbrush or tap yellow spots (${spotsInit.length - spots.length}/${spotsInit.length} sparkling)</div>
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      const zone = $("[data-brushzone]", stage), curEl = $("[data-brushcur]", stage);
+      const cleanIdx = idx => {
+        if (!alive || idx < 0 || idx >= spots.length) return;
+        spots.splice(idx, 1); sfxPop(spots.length);
+        if (spots.length <= 0){ feedback("Sparkling bright teeth!"); advance(); }
+        else render();
+      };
+      $$("[data-toothspot]", stage).forEach(b => b.addEventListener("click", () => cleanIdx(Number(b.dataset.toothspot))));
+      zone.onpointerdown = e => { scrubbing = true; if (zone.setPointerCapture) try { zone.setPointerCapture(e.pointerId); } catch (err) {} };
+      zone.onpointerup = zone.onpointercancel = () => { scrubbing = false; };
+      zone.onpointermove = e => {
+        if (!alive) return;
+        const zr = zone.getBoundingClientRect();
+        const px = ((e.clientX - zr.left) / zr.width) * 100, py = ((e.clientY - zr.top) / zr.height) * 100;
+        if (curEl){ curEl.style.left = `${Math.max(10, Math.min(90, px))}%`; curEl.style.top = `${Math.max(12, Math.min(88, py))}%`; }
+        if (!scrubbing) return;
+        const hit = $$("[data-toothspot]", stage).findIndex(el => {
+          const er = el.getBoundingClientRect();
+          return Math.hypot(e.clientX - (er.left + er.width / 2), e.clientY - (er.top + er.height / 2)) < 34;
+        });
+        if (hit >= 0) cleanIdx(hit);
+      };
+      return;
+    }
+
+    if (p === "wash"){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Step 2/${phases.length}: Pop all <strong>${bubbles}</strong> soap bubbles to wash hands clean!`, "fam-morn-wash")}
+        <div class="fam-scene-card">
+          <div style="width:170px;height:108px;">${famAvyanScene("hands")}</div>
+          <div class="xstem-controls">
+            ${Array.from({ length: bubbles }, (_, i) => `<button type="button" class="fam-soap-bubble" data-washbub="${i}">Soap!</button>`).join("")}
+          </div>
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      $$("[data-washbub]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        bubbles--; sfxPop(bubbles);
+        if (bubbles <= 0){ feedback("Soapy clean hands!"); advance(); }
+        else render();
+      }));
+      return;
+    }
+
+    if (p === "dress"){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Step 3/${phases.length}: Tap Avyan's warm <strong>Blue School Jumper</strong> to get dressed!`, "fam-morn-dress")}
+        <div class="fam-scene-card" style="flex-direction:row;justify-content:center;flex-wrap:wrap;">
+          <div style="width:130px;height:118px;">${famAvyanScene("morning", { dressed: false })}</div>
+          <div class="xstem-controls">
+            <button type="button" class="fam-card-btn" data-dress="jumper">${famPropSvg("jumper")}<span>School Jumper</span></button>
+            ${big ? `<button type="button" class="fam-card-btn" data-dress="tv">${famPropSvg("tv")}<span>Cartoons First</span></button>` : ""}
+          </div>
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      $$("[data-dress]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        if (b.dataset.dress === "tv"){
+          xWiggle(b); sfxGentle();
+          famSayStep("fam-morn-tv");
+          feedback(FAM_VOICE_COPY["fam-morn-tv"]);
+          return;
+        }
+        feedback("Smart blue London school jumper on!");
+        advance();
+      }));
+      return;
+    }
+
+    if (p === "eat"){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Step 4/${phases.length}: Eat <strong>${spoons}</strong> warm spoons of healthy porridge!`, "fam-morn-dress")}
+        <div class="fam-scene-card">
+          <div style="width:132px;height:120px;">${famAvyanScene("morning", { dressed: true })}</div>
+          <button type="button" class="big-btn primary" data-spoon="1" style="background:#f59e0b;color:#1e1b4b;box-shadow:0 6px 0 #b45309;">Eat Warm Porridge (${spoons} left)</button>
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      $("[data-spoon]", stage)?.addEventListener("click", () => {
+        if (!alive) return;
+        spoons--; sfxPop(3 - spoons);
+        if (spoons <= 0){ feedback("Yummy warm breakfast done!"); advance(); }
+        else render();
+      });
+      return;
+    }
+
     stage.innerHTML = `<div class="xstem-wrap">
-      <div class="xstem-banner">Good Morning, Avyan! Tap Step <strong>${doneIdx + 1}/${steps.length}</strong>: ${cur.desc}</div>
-      <div style="width:94px;height:94px;">${crewArt("avyan")}</div>
-      <div class="xstem-controls">
-        ${shuffled.map(s => {
-          const isDone = !s.bad && steps.findIndex(x => x.k === s.k) < doneIdx;
-          return `<button type="button" class="xstem-btn ${isDone ? "is-done" : ""}" data-morn="${s.k}" ${isDone ? "disabled" : ""}>${s.lbl}</button>`;
-        }).join("")}
+      ${famBanner(`Step 5/${phases.length}: Pack <strong>${bagNeed}</strong> school items into Avyan's bag!`, "fam-morn-bag")}
+      <div class="fam-choice-grid">
+        <button type="button" class="fam-card-btn ${bagNeed < 2 ? "is-done" : ""}" data-pack="bottle" ${bagNeed < 2 ? "disabled" : ""}>${famPropSvg("bottle")}<span>Water Bottle</span></button>
+        <button type="button" class="fam-card-btn" data-pack="tiffin">${famFoodSvg("roti")}<span>Lunch Tiffin</span></button>
+        <button type="button" class="fam-card-btn" data-pack="cape">${famPropSvg("cape")}<span>Play Cape</span></button>
       </div>
     </div>`;
-    $$("[data-morn]", stage).forEach(b => b.addEventListener("click", () => {
+    famBindSpeak(stage);
+    $$("[data-pack]", stage).forEach(b => b.addEventListener("click", () => {
       if (!alive) return;
-      const k = b.dataset.morn;
-      if (k === "tv"){
+      if (b.dataset.pack === "cape"){
         xWiggle(b); sfxGentle();
-        feedback("Screens wait until we finish our healthy morning habits!");
+        feedback("Leave toy capes at home — pack Water Bottle & Tiffin!");
         return;
       }
-      if (k !== cur.k){
-        xWiggle(b); sfxGentle();
-        feedback(`Next healthy step ${doneIdx + 1}: ${cur.lbl}!`);
-        return;
-      }
-      doneIdx++; setDots(doneIdx, steps.length); sfxPop(doneIdx % 5);
-      const r = stage.getBoundingClientRect();
-      burst(stage, r.width / 2, r.height * .4);
-      if (doneIdx >= steps.length){
-        alive = false; sfxGood();
-        feedback("Sparkling clean & ready for London school, Avyan!");
-        gameTimeout(finish, 800);
-        return;
-      }
-      render();
+      b.disabled = true; b.classList.add("is-done");
+      bagNeed--; sfxPop(bagNeed);
+      if (bagNeed <= 0) advance();
     }));
   }
+
   render();
-  feedback("Tap Avyan's morning habits in the right healthy order!");
+  famSayStep("fam-morn-brush", true);
+  feedback("Scrub teeth, pop soap bubbles, wear school jumper & eat breakfast!");
   onCleanup(() => { alive = false; });
 }
 
-/* ---- Family 2: London Red Bus Ride (Road Safety + London Living) ---- */
+/* ---- Family 2: London Red Bus Ride (Interactive Zebra Crossing + Drive Red Double-Decker!) ---- */
 function startFbus(stage, { finish }){
   const big = level() === "big";
   const trips = TUNING.fbusTrips[level()];
   const stops = [
-    { id: "school", lbl: "Reception School", clue: "Avyan & Daddy Abhi are heading to morning school!" },
-    { id: "park",   lbl: "Hyde Park Swings", clue: "Time for fresh air at green Hyde Park!" },
-    { id: "nani",   lbl: "Nani & Nana's House", clue: "Let's visit Nani & Nana for warm roti!" },
+    { id: "school", lbl: "Reception School", clip: "fam-bus-drive1", clue: "Avyan & Daddy Abhi are riding to morning Reception School!" },
+    { id: "park",   lbl: "Hyde Park Swings", clip: "fam-bus-drive2", clue: "Time to steer the red bus to Hyde Park swings!" },
+    { id: "nani",   lbl: "Nani & Nana's House", clip: "fam-bus-drive3", clue: "Final trip to Nani & Nana's house for warm dal!" },
   ];
-  let trip = 0, sub = "light", light = "red", alive = true;
-  setDots(0, trips);
+  let trip = 0, sub = "cross", light = "red", alive = true, raf = 0, lastTs = 0, busLane = 0, dist = 0, obs = [], spawnT = 0, bumpLock = 0;
+  setDots(0, trips * 2);
+
+  function startDrive(){
+    sub = "drive"; busLane = 0; dist = 0; obs = []; spawnT = 0.25; bumpLock = 0; lastTs = 0;
+    const stop = stops[trip % stops.length];
+    famSayStep(stop.clip);
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Drive to <strong>${stop.lbl}</strong>! Steer the Red Bus around cones!`, stop.clip)}
+      <div class="xgauge-track"><div class="xgauge-fill" data-busbar="1" style="width:0%;background:linear-gradient(90deg,#ef4444,#22c55e);"></div></div>
+      <div class="fam-bus-road" data-busroad="1">
+        <div class="fam-bus-lane" data-lane="0"></div>
+        <div class="fam-bus-lane" data-lane="1"></div>
+        <div class="fam-bus-hero" data-bushero="1" style="top:12px;">${famLondonBusSvg()}</div>
+        <div class="fam-bus-goal">${famLandmarkSvg(stop.id)}<span>${stop.lbl}</span></div>
+        <div data-busobs="1"></div>
+      </div>
+      <div class="xstem-controls">
+        <button type="button" class="xstem-btn" data-steer="0">⬆ Top Lane</button>
+        <button type="button" class="xstem-btn" data-steer="1">⬇ Bottom Lane</button>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    const barEl = $("[data-busbar]", stage), heroEl = $("[data-bushero]", stage), obsWrap = $("[data-busobs]", stage);
+    const setLane = ln => {
+      if (!alive || sub !== "drive") return;
+      busLane = ln; sfxPop(ln);
+      if (heroEl) heroEl.style.top = busLane === 0 ? "12px" : "80px";
+    };
+    $$("[data-steer]", stage).forEach(b => b.addEventListener("click", () => setLane(Number(b.dataset.steer))));
+    $$("[data-lane]", stage).forEach(l => l.addEventListener("click", () => setLane(Number(l.dataset.lane))));
+
+    function loop(ts){
+      if (!alive || sub !== "drive") return;
+      const dt = Math.min(0.05, lastTs ? (ts - lastTs) / 1000 : 0.016);
+      lastTs = ts;
+      if (bumpLock > 0) bumpLock = Math.max(0, bumpLock - dt);
+      else dist = Math.min(100, dist + dt * 24);
+      if (barEl) barEl.style.width = `${Math.round(dist)}%`;
+
+      spawnT -= dt;
+      if (spawnT <= 0 && dist < 85){
+        spawnT = big ? 1.05 : 1.3;
+        obs.push({ x: 84, lane: Math.random() < .5 ? 0 : 1, kind: Math.random() < .42 ? "star" : "cone" });
+      }
+      obs.forEach(o => { o.x -= dt * (big ? 58 : 44); });
+      obs = obs.filter(o => {
+        if (o.x >= 10 && o.x <= 28 && o.lane === busLane){
+          if (o.kind === "star"){ dist = Math.min(100, dist + 14); sfxPop(2); }
+          else { bumpLock = 0.28; dist = Math.max(0, dist - 6); sfxGentle(); feedback("Whoa! Switch lanes to steer around orange cones!"); }
+          return false;
+        }
+        return o.x > -10;
+      });
+      if (obsWrap){
+        obsWrap.innerHTML = obs.map(o => `<div class="fam-bus-obs" style="left:${o.x}%;top:${o.lane === 0 ? 25 : 75}%;">${
+          o.kind === "star"
+            ? `<svg viewBox="0 0 40 40"><polygon points="20,4 24,14 35,14 26,21 29,32 20,25 11,32 14,21 5,14 16,14" fill="#fde047" stroke="#b45309" stroke-width="2"/></svg>`
+            : `<svg viewBox="0 0 40 40"><polygon points="20,4 32,34 8,34" fill="#f97316" stroke="#7c2d12" stroke-width="2.5"/><rect x="6" y="33" width="28" height="4" rx="2" fill="#fff"/></svg>`
+        }</div>`).join("");
+      }
+      if (dist >= 100){
+        cancelAnimationFrame(raf); trip++; setDots(trip * 2, trips * 2); sfxGood();
+        const r = stage.getBoundingClientRect();
+        burst(stage, r.width / 2, r.height * .4);
+        if (trip >= trips){
+          alive = false;
+          feedback("Ding ding! Safe London Red Bus trips completed with Daddy Abhi!");
+          gameTimeout(finish, 800);
+          return;
+        }
+        sub = "cross"; light = "red";
+        gameTimeout(() => { render(); famSayStep("fam-bus-look"); }, 650);
+        return;
+      }
+      raf = requestAnimationFrame(loop);
+    }
+    raf = requestAnimationFrame(loop);
+  }
 
   function render(){
-    if (!alive) return;
+    if (!alive || sub !== "cross") return;
     const stop = stops[trip % stops.length];
     stage.innerHTML = `<div class="xstem-wrap">
-      <div class="xstem-banner">London Trip ${trip + 1}/${trips}: <strong>${stop.clue}</strong></div>
-      <div style="width:88px;height:88px;">${crewArt("abhi")}</div>
-      ${sub === "light" ? `
-        <div class="xstem-banner" style="background:${light === "green" ? "#15803d" : "#991b1b"};width:auto;padding:10px 24px;">
-          Zebra Crossing: <strong>${light === "green" ? "GREEN MAN — Safe!" : "RED MAN — Wait & Look!"}</strong>
+      ${famBanner(`Trip ${trip + 1}/${trips}: <strong>${stop.clue}</strong>`, light === "green" ? "fam-bus-oyster" : "fam-bus-look")}
+      <div class="fam-cross-road">
+        <div class="fam-zebra-stripes"></div>
+        <div style="position:absolute;left:16px;top:8px;width:54px;height:54px;">${crewArt("abhi")}</div>
+        <div style="position:absolute;right:14px;top:10px;padding:6px 12px;border-radius:14px;font-weight:900;font-size:.82rem;color:#fff;background:${light === "green" ? "#16a34a" : "#dc2626"};border:2px solid #fff;">
+          ${light === "green" ? "GREEN MAN · GO!" : "RED MAN · WAIT"}
         </div>
-        <div class="xstem-controls">
-          <button type="button" class="xstem-btn" data-look="1">Look Left &amp; Right</button>
-          <button type="button" class="xstem-btn ${light === "green" ? "is-active" : ""}" data-cross="1">Cross &amp; Beep Oyster Card</button>
-        </div>
-      ` : `
-        <div class="xstem-banner" style="background:#dc2626;">On the Red Bus! Choose our stop:</div>
-        <div class="xstem-controls">
-          ${stops.map(s => `<button type="button" class="xstem-btn" data-stop="${s.id}">${s.lbl}</button>`).join("")}
-        </div>
-      `}
+        <div class="fam-pass-car" style="left:${light === "green" ? "12%" : "58%"};">${famLondonBusSvg()}</div>
+      </div>
+      <div class="xstem-controls">
+        <button type="button" class="xstem-btn" data-look="1">1. Look Left &amp; Right</button>
+        <button type="button" class="xstem-btn ${light === "green" ? "is-active" : ""}" data-oyster="1">2. Tap Oyster &amp; Drive Bus!</button>
+      </div>
     </div>`;
-
+    famBindSpeak(stage);
     $("[data-look]", stage)?.addEventListener("click", () => {
-      if (!alive || sub !== "light") return;
+      if (!alive || sub !== "cross") return;
       light = "green"; sfxBell(880);
-      feedback("Good habit! Cars stopped & Green Man is lit — cross safely!");
+      famSayStep("fam-bus-oyster");
+      feedback("Cars stopped! Now tap Oyster Card to board & drive!");
       render();
     });
-    $("[data-cross]", stage)?.addEventListener("click", () => {
-      if (!alive || sub !== "light") return;
+    $("[data-oyster]", stage)?.addEventListener("click", () => {
+      if (!alive || sub !== "cross") return;
       if (light !== "green"){
-        xWiggle($("[data-cross]", stage)); sfxGentle();
-        feedback("Tap 'Look Left & Right' first to wait for the Green Man!");
+        xWiggle($("[data-oyster]", stage)); sfxGentle();
+        famSayStep("fam-bus-look");
+        feedback("Look Left & Right first to wait for the Green Man!");
         return;
       }
-      sub = "bus"; sfxPop(2);
-      feedback("Beep! Oyster Card scanned! Pick the right London stop!");
-      render();
+      setDots(trip * 2 + 1, trips * 2); sfxPop(2);
+      startDrive();
     });
-    $$("[data-stop]", stage).forEach(b => b.addEventListener("click", () => {
-      if (!alive || sub !== "bus") return;
-      if (b.dataset.stop !== stop.id){
-        xWiggle(b); sfxGentle();
-        feedback(`Read Daddy Abhi's clue: ${stop.clue}`);
-        return;
-      }
-      trip++; setDots(trip, trips); sfxGood();
-      const r = stage.getBoundingClientRect();
-      burst(stage, r.width / 2, r.height * .4);
-      if (trip >= trips){
-        alive = false;
-        feedback("Ding ding! Safe London Double-Decker journey with Daddy Abhi!");
-        gameTimeout(finish, 800);
-        return;
-      }
-      sub = "light"; light = "red"; render();
-      feedback("Arrived safely! Ready for our next London trip!");
-    }));
   }
+
   render();
-  feedback("Look left & right for the Green Man before boarding the Red Bus!");
-  onCleanup(() => { alive = false; });
+  famSayStep("fam-bus-look", true);
+  feedback("Look Left & Right at the Zebra Crossing, tap Oyster, and drive the Red Bus!");
+  onCleanup(() => { alive = false; cancelAnimationFrame(raf); });
 }
 
-/* ---- Family 3: Nancy's Tiffin & Clean Hands (Hygiene + Indian Food) ---- */
+/* ---- Family 3: Mummy Nancy's Sink Scrub & Steel Tiffin Box ---- */
 function startFkitchen(stage, { finish }){
   const big = level() === "big";
   const rounds = TUNING.fkitchenRounds[level()];
   const foods = [
-    { id: "roti",   lbl: "Soft Roti & Dal", healthy: true },
-    { id: "mango",  lbl: "Fresh Mango Slices", healthy: true },
+    { id: "roti",   lbl: "Roti & Dal", healthy: true },
+    { id: "mango",  lbl: "Mango Slices", healthy: true },
     { id: "cuke",   lbl: "Crunchy Cucumber", healthy: true },
-    { id: "paneer", lbl: "Warm Paneer & Rice", healthy: true },
-    { id: "cola",   lbl: "Sugary Fizzy Pop", healthy: false },
-    { id: "candy",  lbl: "Sticky Candy Bar", healthy: false },
+    { id: "paneer", lbl: "Paneer & Rice", healthy: true },
+    { id: "cola",   lbl: "Fizzy Soda", healthy: false },
+    { id: "candy",  lbl: "Sticky Candy", healthy: false },
   ];
-  let round = 0, handsClean = false, soapLeft = big ? 4 : 3, packed = [], alive = true;
+  let round = 0, handsClean = false, germSpots = big ? [[36, 62], [48, 54], [60, 62], [44, 72], [58, 74]] : [[38, 60], [50, 56], [62, 62], [50, 74]];
+  let packed = [], alive = true, scrubbing = false;
   const needFood = 3;
   setDots(0, rounds + 1);
 
@@ -5357,308 +5829,438 @@ function startFkitchen(stage, { finish }){
     if (!alive) return;
     if (!handsClean){
       stage.innerHTML = `<div class="xstem-wrap">
-        <div class="xstem-banner">Good Habit First: Wash away all ${soapLeft} germs with warm soap!</div>
-        <div style="width:88px;height:88px;">${crewArt("nancy")}</div>
-        <div class="xstem-controls">
-          ${Array.from({ length: soapLeft }, (_, i) => `<button type="button" class="xstem-btn" data-soap="${i}" style="background:#bae6fd;">Soap Bubble!</button>`).join("")}
+        ${famBanner(`Clean Hands First! Scrub all <strong>${germSpots.length}</strong> germs at Mummy Nancy's sink!`, "fam-kit-soap")}
+        <div class="fam-scene-card">
+          <div class="fam-scrub-area" data-ksink="1">
+            ${famAvyanScene("hands")}
+            ${germSpots.map(([x, y], i) => `<button type="button" class="fam-germ-spot" data-kspot="${i}" style="left:${x}%;top:${y}%;background:radial-gradient(circle,#c084fc,#9333ea);color:#fff;">🦠</button>`).join("")}
+          </div>
+          <div style="font-weight:900;color:#bae6fd;font-size:.88rem;">Swipe or tap every germ under the warm water!</div>
         </div>
       </div>`;
-      $$("[data-soap]", stage).forEach(b => b.addEventListener("click", () => {
-        if (!alive) return;
-        soapLeft--; sfxPop(soapLeft);
-        if (soapLeft <= 0){
+      famBindSpeak(stage);
+      const sink = $("[data-ksink]", stage);
+      const popGerm = idx => {
+        if (!alive || idx < 0 || idx >= germSpots.length) return;
+        germSpots.splice(idx, 1); sfxPop(germSpots.length);
+        if (germSpots.length <= 0){
           handsClean = true; setDots(1, rounds + 1); sfxGood();
-          feedback("Sparkly clean hands! Now pack 3 healthy foods with Mummy Nancy!");
+          famSayStep("fam-kit-pack");
+          feedback("Clean hands! Now fill Avyan's steel tiffin box!");
         }
         render();
-      }));
+      };
+      $$("[data-kspot]", stage).forEach(b => b.addEventListener("click", () => popGerm(Number(b.dataset.kspot))));
+      sink.onpointerdown = e => { scrubbing = true; if (sink.setPointerCapture) try { sink.setPointerCapture(e.pointerId); } catch (err) {} };
+      sink.onpointerup = sink.onpointercancel = () => { scrubbing = false; };
+      sink.onpointermove = e => {
+        if (!alive || !scrubbing || handsClean) return;
+        const hit = $$("[data-kspot]", stage).findIndex(el => {
+          const er = el.getBoundingClientRect();
+          return Math.hypot(e.clientX - (er.left + er.width / 2), e.clientY - (er.top + er.height / 2)) < 34;
+        });
+        if (hit >= 0) popGerm(hit);
+      };
       return;
     }
+
+    const clip = round > 0 ? "fam-kit-round2" : "fam-kit-pack";
     stage.innerHTML = `<div class="xstem-wrap">
-      <div class="xstem-banner">Tiffin ${round + 1}/${rounds}: Pack ${needFood} healthy foods for Avyan (${packed.length}/${needFood})!</div>
-      <div style="width:84px;height:84px;">${crewArt("nancy")}</div>
-      <div class="xstem-controls">
+      ${famBanner(`Tiffin Box ${round + 1}/${rounds}: Pack <strong>${needFood}</strong> healthy Indian foods (${packed.length}/${needFood})!`, clip)}
+      <div class="fam-tiffin-tray">
+        ${[0, 1, 2].map(idx => {
+          const fid = packed[idx];
+          const f = fid && foods.find(x => x.id === fid);
+          return `<div class="fam-tiffin-slot ${f ? "filled" : ""}">${f ? `${famFoodSvg(f.id)}<span>${f.lbl}</span>` : `<span>Slot ${idx + 1}</span>`}</div>`;
+        }).join("")}
+      </div>
+      <div class="fam-choice-grid">
         ${shuffle([...foods]).map(f => {
           const used = packed.includes(f.id);
-          return `<button type="button" class="xstem-btn ${used ? "is-done" : ""}" data-food="${f.id}" ${used ? "disabled" : ""}>${f.lbl}</button>`;
+          return `<button type="button" class="fam-card-btn ${used ? "is-done" : ""}" data-food="${f.id}" ${used ? "disabled" : ""}>${famFoodSvg(f.id)}<span>${f.lbl}</span></button>`;
         }).join("")}
       </div>
     </div>`;
+    famBindSpeak(stage);
     $$("[data-food]", stage).forEach(b => b.addEventListener("click", () => {
       if (!alive) return;
       const f = foods.find(x => x.id === b.dataset.food);
       if (!f.healthy){
         xWiggle(b); sfxGentle();
-        feedback(`Too much sugar! Pick healthy homemade food with Mummy Nancy.`);
+        famSayStep("fam-kit-junk");
+        feedback("Too much sugar! Pick healthy homemade food with Mummy Nancy!");
         return;
       }
       packed.push(f.id); sfxPop(packed.length);
       if (packed.length >= needFood){
         round++; setDots(1 + round, rounds + 1);
         const r = stage.getBoundingClientRect();
-        burst(stage, r.width / 2, r.height * .4);
-        sfxGood();
+        burst(stage, r.width / 2, r.height * .4); sfxGood();
         if (round >= rounds){
           alive = false;
-          feedback("Delicious Indian lunch box packed with love by Mummy Nancy!");
+          feedback("Delicious Indian tiffin box packed with love by Mummy Nancy!");
           gameTimeout(finish, 800);
           return;
         }
         packed = [];
-        feedback("Yum! Pack one more healthy family tiffin box!");
-        gameTimeout(render, 700);
+        famSayStep("fam-kit-round2");
+        feedback("Tiffin 1 packed! Fill one more healthy lunch box!");
+        gameTimeout(render, 650);
         return;
       }
       render();
     }));
   }
+
   render();
-  feedback("Always wash hands with soap before packing or eating food!");
+  famSayStep("fam-kit-soap", true);
+  feedback("Wash away germs with warm soap before packing Mummy Nancy's tiffin!");
   onCleanup(() => { alive = false; });
 }
 
-/* ---- Family 4: Avyan's Family Tree (Relations: Mama, Mami, Nani, Nana, Dada) ---- */
+/* ---- Family 4: Avyan's Visual Family Tree (3-Generation Tree + Mama/Mami/Nani/Nana/Dada + Audio) ---- */
 function startFtree(stage, { finish }){
-  const big = level() === "big";
   const totalQ = TUNING.ftreeQuestions[level()];
   const questions = shuffle([
-    { prompt: "Tap Avyan, the 5-year-old boy living in London!", ans: "avyan" },
-    { prompt: "Tap Mummy Nancy's brother (Avyan's Mama)!", ans: "ishumama" },
-    { prompt: "Tap Ishu Mama's wife (Avyan's Mami)!", ans: "alpumami" },
-    { prompt: "Tap Mummy Nancy's mum (Avyan's Nani)!", ans: "nani" },
-    { prompt: "Tap Mummy Nancy's dad (Avyan's Nana)!", ans: "nana" },
-    { prompt: "Tap Daddy Abhi's dad (Avyan's Dada)!", ans: "dada" },
-    { prompt: "Tap Avyan's Mummy in London!", ans: "nancy" },
-    { prompt: "Tap Avyan's Daddy in London!", ans: "abhi" },
+    { clip: "ftree-q-avyan", prompt: "Tap Avyan, the cheerful 5-year-old boy living in London!", ans: "avyan", note: "Avyan loves buses, cricket & visiting family!" },
+    { clip: "ftree-q-mama",  prompt: "Who is Mummy Nancy's brother (Avyan's Mama)?", ans: "ishumama", note: "Yes! Ishu Mama is Mummy Nancy's brother!" },
+    { clip: "ftree-q-mami",  prompt: "Who is Ishu Mama's kind wife (Avyan's Mami)?", ans: "alpumami", note: "Yes! Alpu Mami is Ishu Mama's wife!" },
+    { clip: "ftree-q-nani",  prompt: "Tap Mummy Nancy's sweet mum (Avyan's Nani)!", ans: "nani", note: "Yes! Nani is Mummy's mum!" },
+    { clip: "ftree-q-nana",  prompt: "Tap Mummy Nancy's wise dad (Avyan's Nana)!", ans: "nana", note: "Yes! Nana is Mummy's dad!" },
+    { clip: "ftree-q-dada",  prompt: "Tap Daddy Abhi's loving dad (Avyan's Dada)!", ans: "dada", note: "Yes! Dada is Daddy Abhi's dad!" },
+    { clip: "ftree-q-nancy", prompt: "Tap Avyan's loving Mummy in London!", ans: "nancy", note: "Yes! Mummy Nancy cares for Avyan in London!" },
+    { clip: "ftree-q-abhi",  prompt: "Tap Avyan's caring Daddy in London!", ans: "abhi", note: "Yes! Daddy Abhi rides red buses with Avyan!" },
   ]).slice(0, totalQ);
-  const members = [
-    { id: "nana", lbl: "Nana" }, { id: "nani", lbl: "Nani" }, { id: "ishumama", lbl: "Ishu Mama" }, { id: "alpumami", lbl: "Alpu Mami" },
-    { id: "nancy", lbl: "Nancy" }, { id: "abhi", lbl: "Abhi" }, { id: "dada", lbl: "Dada" }, { id: "avyan", lbl: "Avyan" },
-  ];
-  let qIdx = 0, alive = true;
+
+  let qIdx = 0, alive = true, hitId = "";
   setDots(0, totalQ);
 
-  function render(){
+  const nodeBtn = (id, label, cls = "") => `<button type="button" class="ftree-node ${cls} ${hitId === id ? "is-hit" : ""}" data-fam="${id}">
+    ${crewArt(id)}<span>${label}</span>
+  </button>`;
+
+  function render(isInitial = false){
     if (!alive) return;
     const q = questions[qIdx];
     stage.innerHTML = `<div class="xstem-wrap">
-      <div class="xstem-banner">Question ${qIdx + 1}/${totalQ}: <strong>${q.prompt}</strong></div>
-      <div class="xstem-controls">
-        ${members.map(m => `<button type="button" class="xstem-btn" data-fam="${m.id}" style="flex-direction:column;min-width:94px;min-height:90px;">
-          <div style="width:46px;height:46px;">${crewArt(m.id)}</div><span>${m.lbl}</span>
-        </button>`).join("")}
+      ${famBanner(`Puzzle ${qIdx + 1}/${totalQ}: <strong>${q.prompt}</strong>`, q.clip)}
+      <div class="ftree-map">
+        <div class="ftree-sides">
+          <div class="ftree-side-pill is-mum">Mummy Nancy's Side (Nana · Nani · Mama · Mami)</div>
+          <div class="ftree-side-pill is-dad">Daddy Abhi's Side</div>
+        </div>
+        <div class="ftree-tier">
+          ${nodeBtn("nana", "Nana")}
+          ${nodeBtn("nani", "Nani")}
+          <div class="ftree-root-tag">Nana ♥ Nani<br>Parents</div>
+          ${nodeBtn("dada", "Dada")}
+        </div>
+        <svg class="ftree-wires" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 0 V7 H150 V0" fill="none" stroke="#fbbf24" stroke-width="3"/>
+          <path d="M100 7 V15 H250 V24" fill="none" stroke="#fbbf24" stroke-width="3"/>
+          <path d="M150 15 V24" fill="none" stroke="#fbbf24" stroke-width="3"/>
+          <path d="M50 24 H150" fill="none" stroke="#f472b6" stroke-width="3" stroke-dasharray="4 3"/>
+          <path d="M350 0 V24" fill="none" stroke="#38bdf8" stroke-width="3"/>
+        </svg>
+        <div class="ftree-tier">
+          ${nodeBtn("alpumami", "Alpu Mami")}
+          ${nodeBtn("ishumama", "Ishu Mama")}
+          ${nodeBtn("nancy", "Nancy")}
+          ${nodeBtn("abhi", "Abhi")}
+        </div>
+        <svg class="ftree-wires" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M250 0 V8 H350 V0" fill="none" stroke="#f472b6" stroke-width="3"/>
+          <path d="M300 8 V22" fill="none" stroke="#fde047" stroke-width="3.5"/>
+        </svg>
+        <div class="ftree-tier">
+          <div class="ftree-root-tag" style="grid-column:1 / 3;text-align:right;padding-right:8px;">Nancy ♥ Abhi<br>London Parents →</div>
+          ${nodeBtn("avyan", "Avyan (Age 5 · London)", "is-avyan")}
+        </div>
       </div>
     </div>`;
+    famBindSpeak(stage);
+    famSayStep(q.clip, isInitial);
+
     $$("[data-fam]", stage).forEach(b => b.addEventListener("click", () => {
-      if (!alive) return;
+      if (!alive || hitId) return;
       if (b.dataset.fam !== q.ans){
         xWiggle(b); sfxGentle();
-        feedback(`Think about family relations! ${q.prompt}`);
+        famSayStep(q.clip);
+        feedback(`Follow the tree lines! ${q.prompt}`);
         return;
       }
-      qIdx++; setDots(qIdx, totalQ);
+      hitId = q.ans; qIdx++; setDots(qIdx, totalQ);
       const r = stage.getBoundingClientRect();
-      burst(stage, r.width / 2, r.height * .4);
-      sfxBell(660 + qIdx * 65);
+      burst(stage, r.width / 2, r.height * .4); sfxBell(660 + qIdx * 65);
+      feedback(q.note);
+      b.classList.add("is-hit");
       if (qIdx >= totalQ){
         alive = false;
-        feedback("You know Mummy's side AND Daddy's side of the family!");
-        gameTimeout(finish, 800);
+        feedback("Amazing! You traced both Mummy Nancy's side and Daddy Abhi's side!");
+        gameTimeout(finish, 850);
         return;
       }
-      render();
+      gameTimeout(() => { hitId = ""; render(false); }, 650);
     }));
   }
-  render();
-  feedback("Meet Nani, Nana, Ishu Mama, Alpu Mami, Nancy, Abhi, Dada & Avyan!");
+
+  render(true);
+  feedback("Follow the gold and blue tree lines linking Nana, Nani, Mama, Mami, Nancy, Abhi, Dada & Avyan!");
   onCleanup(() => { alive = false; });
 }
 
-/* ---- Family 5: Namaste & Kind Manners (Greetings, Respect & Living Style) ---- */
+/* ---- Family 5: Namaste & Kind Manners (Illustrated Storybook Scenes + Spoken Prompts) ---- */
 function startFnamaste(stage, { finish }){
   const totalR = TUNING.fnamasteRounds[level()];
   const cases = [
-    { ask: "Nani, Nana & Dada arrive at our London home! What do we do?", good: "Say Namaste nicely!", opts: ["Say Namaste nicely!", "Hide behind the sofa", "Shout loudly"] },
-    { ask: "Coming inside from rainy London streets with muddy boots!", good: "Put shoes on the hallway rack!", opts: ["Put shoes on the hallway rack!", "Run on the clean rug", "Throw boots everywhere"] },
-    { ask: "Mummy Nancy hands Avyan warm dal & roti!", good: "Say Thank you, Mummy!", opts: ["Say Thank you, Mummy!", "Push the plate away", "Don't say anything"] },
-    { ask: "A friend in a London park wants a turn with our cricket bat!", good: "Share kindly & take turns!", opts: ["Share kindly & take turns!", "Run away with it", "Refuse to play"] },
-    { ask: "Alpu Mami brings homemade festival sweets for everyone!", good: "Fold hands & share with elders first!", opts: ["Fold hands & share with elders first!", "Eat every single one alone", "Drop wrappers on floor"] },
+    { clip: "fnam-q-1", scene: "door", ask: "Nani, Nana & Dada arrive at our London door! How do we greet elders?",
+      opts: [{ id: "namaste", lbl: "Say Namaste!", ok: true }, { id: "hide", lbl: "Hide Away", ok: false }, { id: "shout", lbl: "Shout Loudly", ok: false }] },
+    { clip: "fnam-q-2", scene: "boots", ask: "Muddy wellies after rainy London puddles! Where do wet boots belong?",
+      opts: [{ id: "rack", lbl: "Hallway Shoe Rack", ok: true }, { id: "mudrug", lbl: "Clean Rug", ok: false }, { id: "throw", lbl: "Toss Anywhere", ok: false }] },
+    { clip: "fnam-q-3", scene: "dinner", ask: "Mummy Nancy serves warm dal & roti! What polite habit do we show?",
+      opts: [{ id: "thanks", lbl: "Say Thank You!", ok: true }, { id: "push", lbl: "Push Plate", ok: false }, { id: "silent", lbl: "Stay Quiet", ok: false }] },
+    { clip: "fnam-q-4", scene: "park", ask: "A friend in Hyde Park asks for a turn with our cricket bat!",
+      opts: [{ id: "share", lbl: "Share & Take Turns", ok: true }, { id: "run", lbl: "Run Away", ok: false }, { id: "refuse", lbl: "Say No!", ok: false }] },
+    { clip: "fnam-q-5", scene: "sweets", ask: "Alpu Mami brings homemade festival sweets! Who do we offer first?",
+      opts: [{ id: "elders", lbl: "Elders First 🙏", ok: true }, { id: "greedy", lbl: "Eat All Alone", ok: false }, { id: "trash", lbl: "Drop Wrappers", ok: false }] },
   ].slice(0, totalR);
-  let rIdx = 0, alive = true;
+  let rIdx = 0, stamped = false, alive = true;
   setDots(0, totalR);
 
-  function render(){
+  function render(isInitial = false){
     if (!alive) return;
     const c = cases[rIdx];
     stage.innerHTML = `<div class="xstem-wrap">
-      <div class="xstem-banner">Kindness ${rIdx + 1}/${totalR}: <strong>${c.ask}</strong></div>
-      <div style="width:86px;height:86px;">${crewArt("nani")}</div>
-      <div class="xstem-controls" style="flex-direction:column;width:100%;max-width:400px;">
-        ${shuffle([...c.opts]).map(opt => `<button type="button" class="xstem-btn" data-man="${opt === c.good ? "ok" : "no"}" style="width:100%;">${opt}</button>`).join("")}
+      ${famBanner(`Kindness ${rIdx + 1}/${totalR}: <strong>${c.ask}</strong>`, c.clip)}
+      ${famNamasteSceneSvg(c.scene, stamped)}
+      <div class="fam-choice-grid">
+        ${shuffle([...c.opts]).map(opt => `<button type="button" class="fam-card-btn" data-man="${opt.ok ? "ok" : "no"}">
+          ${famPropSvg(opt.id)}<span>${opt.lbl}</span>
+        </button>`).join("")}
       </div>
     </div>`;
+    famBindSpeak(stage);
+    if (!stamped) famSayStep(c.clip, isInitial);
+
     $$("[data-man]", stage).forEach(b => b.addEventListener("click", () => {
-      if (!alive) return;
+      if (!alive || stamped) return;
       if (b.dataset.man !== "ok"){
         xWiggle(b); sfxGentle();
-        feedback("Think what shows respect, sharing & kind manners!");
+        famSayStep("fnam-bad");
+        feedback(FAM_VOICE_COPY["fnam-bad"]);
         return;
       }
+      stamped = true;
+      render(false);
       rIdx++; setDots(rIdx, totalR); sfxGood();
       const r = stage.getBoundingClientRect();
       burst(stage, r.width / 2, r.height * .4);
       if (rIdx >= totalR){
         alive = false;
-        feedback("Namaste! What wonderful respect and kind manners!");
+        feedback("Namaste! What wonderful respect, sharing & kind manners!");
         gameTimeout(finish, 800);
         return;
       }
-      render();
+      gameTimeout(() => { stamped = false; render(false); }, 650);
     }));
   }
-  render();
-  feedback("Pick the respectful Indian greeting or polite London habit!");
+
+  render(true);
+  feedback("Look at each storybook scene, listen, and choose the kind habit!");
   onCleanup(() => { alive = false; });
 }
 
-/* ---- Family 6: Tidy Room & Rain Gear (Responsibility + London Weather) ---- */
+/* ---- Family 6: Interactive Room Tidy + Dress Avyan for London Rain ---- */
 function startFtidy(stage, { finish }){
   const big = level() === "big";
   const chores = [
-    { item: "Picture Storybook", need: "Bookshelf" },
-    { item: "Red Bus Toy", need: "Toy Box" },
-    { item: "School Jumper", need: "Wardrobe" },
-    { item: "Apple Core", need: "Compost Bin" },
+    { id: "book",   item: "Storybook",  need: "shelf" },
+    { id: "bus",    item: "Red Bus Toy", need: "toybox" },
+    { id: "jumper", item: "School Jumper", need: "wardrobe" },
+    { id: "apple",  item: "Apple Core", need: "compost" },
   ].slice(0, big ? 4 : 3);
+  const zones = [
+    { id: "shelf", lbl: "Bookshelf" },
+    { id: "toybox", lbl: "Toy Box" },
+    { id: "wardrobe", lbl: "Wardrobe" },
+    { id: "compost", lbl: "Compost Bin" },
+  ];
   const rainItems = [
     { id: "coat", lbl: "Raincoat", need: true },
     { id: "boots", lbl: "Rain Wellies", need: true },
     { id: "umb", lbl: "Umbrella", need: true },
-    { id: "shades", lbl: "Beach Flip-Flops", need: false },
+    { id: "shades", lbl: "Flip-Flops", need: false },
   ];
-  let phase = "tidy", cIdx = 0, worn = [], alive = true;
-  const totalSteps = chores.length + 3;
-  setDots(0, totalSteps);
+  let phase = "tidy", remaining = [...chores], activeId = chores[0].id, worn = [], doneDots = 0, alive = true;
+  const totalDots = chores.length + 4;
+  setDots(0, totalDots);
 
-  function render(){
+  function render(isInitial = false){
     if (!alive) return;
     if (phase === "tidy"){
-      const cur = chores[cIdx];
-      const bins = ["Bookshelf", "Toy Box", "Wardrobe", "Compost Bin"];
+      const cur = remaining.find(c => c.id === activeId) || remaining[0];
+      activeId = cur.id;
       stage.innerHTML = `<div class="xstem-wrap">
-        <div class="xstem-banner">Tidy Room with Dada (${cIdx + 1}/${chores.length}): Put away <strong>${cur.item}</strong>!</div>
-        <div style="width:84px;height:84px;">${crewArt("dada")}</div>
-        <div class="xstem-controls">
-          ${bins.map(bin => `<button type="button" class="xstem-btn" data-bin="${bin}">${bin}</button>`).join("")}
+        ${famBanner(`Tidy with Dada (${chores.length - remaining.length}/${chores.length}): Tap a room item, then its Home Bin!`, "fam-tidy-room")}
+        <div class="fam-room-floor">
+          ${remaining.map(c => `<button type="button" class="fam-card-btn ${c.id === activeId ? "is-active" : ""}" data-mess="${c.id}" style="min-width:96px;min-height:86px;flex:0 1 auto;">
+            ${famPropSvg(c.id)}<span>${c.item}</span>
+          </button>`).join("")}
+        </div>
+        <div class="fam-choice-grid" style="grid-template-columns:repeat(auto-fit,minmax(108px,1fr));">
+          ${zones.map(z => `<button type="button" class="fam-card-btn" data-zone="${z.id}">${famPropSvg(z.id)}<span>${z.lbl}</span></button>`).join("")}
         </div>
       </div>`;
-      $$("[data-bin]", stage).forEach(b => b.addEventListener("click", () => {
+      famBindSpeak(stage);
+      if (isInitial) famSayStep("fam-tidy-room", true);
+
+      $$("[data-mess]", stage).forEach(b => b.addEventListener("click", () => {
+        activeId = b.dataset.mess; sfxPop(1); render(false);
+      }));
+      $$("[data-zone]", stage).forEach(b => b.addEventListener("click", () => {
         if (!alive) return;
-        if (b.dataset.bin !== cur.need){
+        const item = remaining.find(x => x.id === activeId);
+        if (b.dataset.zone !== item.need){
           xWiggle(b); sfxGentle();
-          feedback(`Where does ${cur.item} belong? Try ${cur.need}!`);
+          feedback(`Where does ${item.item} live? Try ${zones.find(z => z.id === item.need).lbl}!`);
           return;
         }
-        cIdx++; setDots(cIdx, totalSteps); sfxPop(cIdx);
-        if (cIdx >= chores.length){
+        remaining = remaining.filter(x => x.id !== item.id);
+        doneDots++; setDots(doneDots, totalDots); sfxPop(doneDots);
+        if (remaining.length <= 0){
           phase = "rain"; sfxGood();
-          feedback("Room spotless! Now dress Avyan for rainy London weather!");
-        }
-        render();
-      }));
-    } else {
-      stage.innerHTML = `<div class="xstem-wrap">
-        <div class="xstem-banner">Rainy London Morning! Put on all 3 rain items (${worn.length}/3):</div>
-        <div style="width:84px;height:84px;">${crewArt("avyan")}</div>
-        <div class="xstem-controls">
-          ${rainItems.map(it => {
-            const done = worn.includes(it.id);
-            return `<button type="button" class="xstem-btn ${done ? "is-done" : ""}" data-rain="${it.id}" ${done ? "disabled" : ""}>${it.lbl}</button>`;
-          }).join("")}
-        </div>
-      </div>`;
-      $$("[data-rain]", stage).forEach(b => b.addEventListener("click", () => {
-        if (!alive) return;
-        const it = rainItems.find(x => x.id === b.dataset.rain);
-        if (!it.need){
-          xWiggle(b); sfxGentle();
-          feedback("It's raining in London! Pick Raincoat, Wellies, or Umbrella!");
+          famSayStep("fam-tidy-rain");
+          feedback("Bedroom spotless! Now dress Avyan for rainy London weather!");
+          render(false);
           return;
         }
-        worn.push(it.id); setDots(chores.length + worn.length, totalSteps); sfxPop(worn.length);
-        if (worn.length >= 3){
-          alive = false; sfxGood();
-          const r = stage.getBoundingClientRect();
-          burst(stage, r.width / 2, r.height * .4);
-          feedback("Warm, dry & ready to splash safely with Dada!");
-          gameTimeout(finish, 800);
-          return;
-        }
-        render();
+        activeId = remaining[0].id;
+        render(false);
       }));
+      return;
     }
+
+    const readyRain = worn.length >= 3;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(readyRain ? "Avyan is snug & dry! Tap the puddle to splash happily to school!" : `Rainy London Walk! Dress Avyan (${worn.length}/3):`, "fam-tidy-rain")}
+      <div class="fam-scene-card" style="background:linear-gradient(180deg,rgba(56,189,248,.22),rgba(30,58,138,.45));">
+        <div style="width:146px;height:132px;">${famAvyanScene("rain", { worn })}</div>
+        ${readyRain ? `<button type="button" class="big-btn primary" data-puddle="1" style="background:#0284c7;box-shadow:0 6px 0 #075985;">Splash Across Puddles!</button>` : `
+          <div class="fam-choice-grid" style="grid-template-columns:repeat(2,minmax(112px,1fr));">
+            ${rainItems.map(it => {
+              const done = worn.includes(it.id);
+              return `<button type="button" class="fam-card-btn ${done ? "is-done" : ""}" data-rain="${it.id}" ${done ? "disabled" : ""}>${famPropSvg(it.id)}<span>${it.lbl}</span></button>`;
+            }).join("")}
+          </div>
+        `}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    $("[data-puddle]", stage)?.addEventListener("click", () => {
+      if (!alive) return;
+      alive = false; setDots(totalDots, totalDots); sfxGood();
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .4);
+      feedback("Splash splash! Warm, dry & polite with Dada!");
+      gameTimeout(finish, 800);
+    });
+    $$("[data-rain]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive) return;
+      const it = rainItems.find(x => x.id === b.dataset.rain);
+      if (!it.need){
+        xWiggle(b); sfxGentle();
+        famSayStep("fam-tidy-flipflop");
+        feedback(FAM_VOICE_COPY["fam-tidy-flipflop"]);
+        return;
+      }
+      worn.push(it.id); doneDots++; setDots(doneDots, totalDots); sfxPop(worn.length);
+      render(false);
+    }));
   }
-  render();
-  feedback("Put toys & books in their right home with Dada!");
+
+  render(true);
+  feedback("Put away every room item with Dada, then dress Avyan for London rain!");
   onCleanup(() => { alive = false; });
 }
 
-/* ---- Family 7: Cricket & Chai Time with Ishu Mama ---- */
+/* ---- Family 7: Ishu Mama's Pitch Cricket & Brass Kettle Masala Chai ---- */
 function startFmama(stage, { finish }){
   const big = level() === "big";
   const needRuns = TUNING.fmamaRuns[level()];
-  let runs = 0, phase = "cricket", ballX = 12, dir = 1, alive = true, raf = 0, lastTs = 0;
-  setDots(0, needRuns + 2);
+  let runs = 0, phase = "cricket", ballX = 12, dir = 1, alive = true, raf = 0, lastTs = 0, chaiPct = 0, shotBanner = "";
+  setDots(0, needRuns + 3);
 
   function render(){
     if (!alive) return;
     if (phase === "chai"){
       stage.innerHTML = `<div class="xstem-wrap">
-        <div class="xstem-banner">What a match! Pour warm Masala Chai for Ishu Mama &amp; Daddy!</div>
-        <div style="width:94px;height:94px;">${crewArt("ishumama")}</div>
-        <button type="button" class="big-btn primary" data-chai="1" style="background:#d97706;box-shadow:0 6px 0 #92400e;">Pour Warm Chai &amp; Serve!</button>
+        ${famBanner(`Match won! Pour warm Masala Chai for Ishu Mama & Daddy Abhi (${Math.round(chaiPct)}%)!`, "fam-mama-chai")}
+        <div class="fam-chai-bar">
+          <div class="fam-chai-cup"><div class="fam-mug-fill-box"><div class="fam-mug-tea" style="height:${chaiPct}%;"></div></div><span>Ishu Mama</span></div>
+          <div style="width:76px;height:76px;">${crewArt("ishumama")}</div>
+          <div class="fam-chai-cup"><div class="fam-mug-fill-box"><div class="fam-mug-tea" style="height:${chaiPct}%;"></div></div><span>Daddy Abhi</span></div>
+        </div>
+        <button type="button" class="big-btn primary" data-chai="1" style="background:#d97706;box-shadow:0 6px 0 #92400e;">Pour Masala Chai!</button>
       </div>`;
+      famBindSpeak(stage);
       $("[data-chai]", stage)?.addEventListener("click", () => {
         if (!alive) return;
-        alive = false; setDots(needRuns + 2, needRuns + 2);
-        sfxGood();
-        const r = stage.getBoundingClientRect();
-        burst(stage, r.width / 2, r.height * .4);
-        feedback("Cheers! Cricket & warm chai time with Ishu Mama!");
-        gameTimeout(finish, 800);
+        chaiPct = Math.min(100, chaiPct + 34);
+        sfxPop(Math.round(chaiPct / 30));
+        const pours = Math.round(chaiPct / 34);
+        setDots(needRuns + pours, needRuns + 3);
+        if (chaiPct >= 100){
+          alive = false; setDots(needRuns + 3, needRuns + 3); sfxGood();
+          const r = stage.getBoundingClientRect();
+          burst(stage, r.width / 2, r.height * .4);
+          feedback("Cheers! Warm cardamom chai & big boundaries with Ishu Mama!");
+          gameTimeout(finish, 800);
+          return;
+        }
+        render();
       });
       return;
     }
+
     stage.innerHTML = `<div class="xstem-wrap">
-      <div class="xstem-banner" id="fmamaHud">Cricket Score: <strong>${runs}/${needRuns} Runs</strong>! Tap SWING in the Green Zone!</div>
-      <div style="width:86px;height:86px;">${crewArt("ishumama")}</div>
-      <div class="xtemp-track" style="height:34px;">
+      ${famBanner(`Score: <strong>${runs}/${needRuns} Runs</strong>! Swing when the ball enters the Green Zone!`, "fam-mama-bowl")}
+      <div class="fam-pitch">
+        <div data-pitchsvg="1" style="width:100%;height:100%;">${famPitchScene(false)}</div>
+        <div class="fam-pitch-ball" data-pitchball="1" style="left:${ballX}%;"></div>
+        ${shotBanner ? `<div class="fam-shot-pop">${shotBanner}</div>` : ""}
+      </div>
+      <div class="xtemp-track" style="height:30px;">
         <div class="xtemp-zone" style="left:${big ? 42 : 35}%;width:${big ? 26 : 36}%;"></div>
-        <div class="xtemp-marker" id="fmamaBall" style="left:${ballX}%;width:18px;height:18px;border-radius:50%;top:5px;background:#ef4444;"></div>
+        <div class="xtemp-marker" data-barball="1" style="left:${ballX}%;width:16px;height:16px;border-radius:50%;top:4px;background:#ef4444;"></div>
       </div>
       <button type="button" class="big-btn primary" data-swing="1" style="background:#16a34a;box-shadow:0 6px 0 #14532d;">SWING BAT!</button>
     </div>`;
-
-    const ballEl = $("#fmamaBall", stage), hud = $("#fmamaHud", stage);
+    famBindSpeak(stage);
+    const pBall = $("[data-pitchball]", stage), bBall = $("[data-barball]", stage), pSvg = $("[data-pitchsvg]", stage);
     const lo = big ? 42 : 35, hi = big ? 68 : 71;
     $("[data-swing]", stage).addEventListener("click", () => {
       if (!alive || phase !== "cricket") return;
+      if (pSvg) pSvg.innerHTML = famPitchScene(true);
+      gameTimeout(() => { if (alive && pSvg && phase === "cricket") pSvg.innerHTML = famPitchScene(false); }, 220);
       if (ballX >= lo && ballX <= hi){
         const hit = (ballX >= lo + 6 && ballX <= hi - 6) ? 6 : 4;
         runs = Math.min(needRuns, runs + hit);
-        setDots(runs, needRuns + 2);
+        setDots(runs, needRuns + 3);
         sfxSleigh();
         const r = stage.getBoundingClientRect();
-        burst(stage, r.width / 2, r.height * .45);
+        burst(stage, r.width / 2, r.height * .42);
+        famSayStep(hit === 6 ? "fam-mama-six" : "fam-mama-four");
+        shotBanner = hit === 6 ? "SIX!! +6" : "FOUR! +4";
         feedback(hit === 6 ? "SIX!! Huge boundary with Ishu Mama!" : "FOUR runs! Crisp shot!");
-        if (hud) hud.innerHTML = `Cricket Score: <strong>${runs}/${needRuns} Runs</strong>! Tap SWING in the Green Zone!`;
         if (runs >= needRuns){
           phase = "chai"; cancelAnimationFrame(raf);
-          gameTimeout(render, 650);
+          gameTimeout(() => { famSayStep("fam-mama-chai"); render(); }, 700);
+          return;
         }
+        render();
       } else {
         sfxGentle();
-        feedback("Wait for the red cricket ball inside the green hit zone!");
+        feedback("Watch Ishu Mama's ball hit the green zone before swinging!");
       }
     });
 
@@ -5666,20 +6268,23 @@ function startFmama(stage, { finish }){
       if (!alive || phase !== "cricket") return;
       const dt = Math.min(0.05, lastTs ? (ts - lastTs) / 1000 : 0.016);
       lastTs = ts;
-      ballX += dir * (big ? 92 : 66) * dt;
+      ballX += dir * (big ? 90 : 64) * dt;
       if (ballX >= 92){ ballX = 92; dir = -1; }
       if (ballX <= 8){ ballX = 8; dir = 1; }
-      if (ballEl) ballEl.style.left = `${ballX}%`;
+      if (pBall) pBall.style.left = `${ballX}%`;
+      if (bBall) bBall.style.left = `${ballX}%`;
       raf = requestAnimationFrame(loop);
     }
     raf = requestAnimationFrame(loop);
   }
+
   render();
-  feedback("Tap SWING BAT! when Ishu Mama bowls the ball into the green zone!");
+  famSayStep("fam-mama-bowl", true);
+  feedback("Swing when Ishu Mama's ball lands in the green zone, then pour chai!");
   onCleanup(() => { alive = false; cancelAnimationFrame(raf); });
 }
 
-/* ---- Family 8: Alpu Mami's Diwali Rangoli (Mandala Mirror Symmetry) ---- */
+/* ---- Family 8: Alpu Mami's Floral Rangoli Symmetry ---- */
 function startFrangoli(stage, { finish }){
   const big = level() === "big";
   const rounds = TUNING.frangoliRounds[level()];
@@ -5693,70 +6298,86 @@ function startFrangoli(stage, { finish }){
     ["pink", "teal", "pink", "teal", "gold", "teal", "pink", "teal", "pink"],
     ["teal", "gold", "teal", "gold", "pink", "gold", "teal", "gold", "teal"],
   ];
-  let round = 0, holes = [], filled = new Map(), alive = true;
+  let round = 0, holes = [], filled = new Map(), centerSpark = false, alive = true;
   setDots(0, rounds);
 
   function loadRound(){
     holes = big ? [2, 5, 7, 8] : [2, 6, 8];
     filled = new Map();
+    centerSpark = false;
   }
 
-  function render(){
+  const lotusSvg = (hex, sparkle) => `<svg viewBox="0 0 44 44" aria-hidden="true">
+    <path d="M22 6l5 12 12-5-7 11 10 8-13 2-7 8-7-8-13-2 10-8-7-11 12 5z" fill="${hex}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="22" cy="24" r="5" fill="${sparkle ? "#fde047" : "#fff"}" opacity=".9"/>
+  </svg>`;
+
+  function render(isInitial = false){
     if (!alive) return;
     const grid = designs[round % designs.length];
     const nextHole = holes.find(h => !filled.has(h));
+    const readyCenter = nextHole === undefined && !centerSpark;
     stage.innerHTML = `<div class="xstem-wrap">
-      <div class="xstem-banner">Rangoli ${round + 1}/${rounds} with Alpu Mami: Complete the mirror symmetry!</div>
-      <div class="xstem-grid" style="grid-template-columns:repeat(3,1fr);">
-        ${grid.map((cKey, idx) => {
-          const shown = !holes.includes(idx) || filled.has(idx);
-          const hex = colors.find(c => c.key === cKey).hex;
-          const isNext = idx === nextHole;
-          return `<div class="xstem-cell" style="background:${shown ? hex : "rgba(255,255,255,.15)"};${isNext ? "border-color:#fde047;border-width:4px;" : ""}">
-            ${shown ? "✿" : "?"}
-          </div>`;
-        }).join("")}
+      ${famBanner(readyCenter ? "Now tap the center petal with Alpu Mami to make the Rangoli sparkle!" : `Rangoli ${round + 1}/${rounds} with Alpu Mami: Match the mirror petal!`, readyCenter ? "fam-rang-center" : "fam-rang-start")}
+      <div style="position:relative;display:inline-block;">
+        <div class="xstem-grid" style="grid-template-columns:repeat(3,1fr);">
+          ${grid.map((cKey, idx) => {
+            const shown = !holes.includes(idx) || filled.has(idx);
+            const hex = colors.find(c => c.key === cKey).hex;
+            const isNext = idx === nextHole;
+            const isMid = idx === 4 && readyCenter;
+            if (isMid) return `<button type="button" class="xstem-cell" data-rcenter="1" style="background:${hex};border-color:#fde047;border-width:4px;">${lotusSvg(hex, true)}</button>`;
+            return `<div class="xstem-cell" style="background:${shown ? "rgba(255,255,255,.16)" : "rgba(255,255,255,.08)"};${isNext ? "border-color:#fde047;border-width:4px;" : ""}">
+              ${shown ? lotusSvg(hex, idx === 4 && centerSpark) : "?"}
+            </div>`;
+          }).join("")}
+        </div>
       </div>
-      <div class="xstem-controls">
+      ${!readyCenter ? `<div class="xstem-controls">
         ${colors.map(c => `<button type="button" class="xstem-btn" data-rcol="${c.key}" style="background:${c.hex};color:#fff;">${c.lbl}</button>`).join("")}
-      </div>
+      </div>` : ""}
     </div>`;
+    famBindSpeak(stage);
+    if (isInitial) famSayStep("fam-rang-start", true);
+
+    $("[data-rcenter]", stage)?.addEventListener("click", () => {
+      if (!alive) return;
+      centerSpark = true; round++; setDots(round, rounds);
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .4); sfxSleigh();
+      if (round >= rounds){
+        alive = false;
+        feedback("Magnificent Diwali Rangoli symmetry with Alpu Mami!");
+        gameTimeout(finish, 800);
+        return;
+      }
+      loadRound();
+      feedback("Rangoli shining! Next festive mandala!");
+      gameTimeout(() => render(false), 650);
+    });
 
     $$("[data-rcol]", stage).forEach(b => b.addEventListener("click", () => {
       if (!alive || nextHole === undefined) return;
       const want = grid[nextHole];
       if (b.dataset.rcol !== want){
         xWiggle(b); sfxGentle();
-        feedback(`Look at the mirror corner of the Rangoli — needs ${colors.find(c => c.key === want).lbl}!`);
+        famSayStep("fam-rang-hint");
+        feedback(`Look across the mirror corner — needs ${colors.find(c => c.key === want).lbl}!`);
         return;
       }
       filled.set(nextHole, want); sfxBell(620 + filled.size * 80);
-      if (filled.size >= holes.length){
-        round++; setDots(round, rounds);
-        const r = stage.getBoundingClientRect();
-        burst(stage, r.width / 2, r.height * .4);
-        sfxSleigh();
-        if (round >= rounds){
-          alive = false;
-          feedback("Magnificent Diwali Rangoli symmetry with Alpu Mami!");
-          gameTimeout(finish, 800);
-          return;
-        }
-        loadRound();
-        feedback("Rangoli shining! Next festive mandala!");
-        gameTimeout(render, 700);
-        return;
-      }
-      render();
+      if (filled.size >= holes.length) famSayStep("fam-rang-center");
+      render(false);
     }));
   }
+
   loadRound();
-  render();
-  feedback("Tap the matching symmetrical color for the highlighted '?' Rangoli petal!");
+  render(true);
+  feedback("Complete the symmetrical lotus colors, then tap the middle to sparkle!");
   onCleanup(() => { alive = false; });
 }
 
-/* ---- Family 9: Light Up Diwali in London (Number Sequence + Lamp Glow) ---- */
+/* ---- Family 9: Light Up London's Diwali Street (Skyline Glow + Safe Number Order) ---- */
 function startFdiwali(stage, { finish }){
   const big = level() === "big";
   const rounds = TUNING.fdiwaliRounds[level()];
@@ -5771,149 +6392,199 @@ function startFdiwali(stage, { finish }){
     safeLit = !big;
   }
 
-  function render(){
+  function render(isInitial = false){
     if (!alive) return;
+    const isSkip = big && round > 0;
+    const clip = !safeLit ? "fam-diw-safe" : isSkip ? "fam-diw-skip" : "fam-diw-order";
     stage.innerHTML = `<div class="xstem-wrap">
-      <div class="xstem-banner">Diwali Terrace ${round + 1}/${rounds}: ${!safeLit ? "Safety First: Tap Grown-Up Spark Stick!" : `Light Diya <strong>#${nums[expectedIdx]}</strong> in number order!`}</div>
+      ${famBanner(`Diwali Street ${round + 1}/${rounds}: ${!safeLit ? "Safety First: Hold Spark Stick with Nana & Nani!" : `Light Diya <strong>#${nums[expectedIdx]}</strong> next!`}`, clip)}
+      ${famDiwaliSkyline(expectedIdx, nums.length)}
       ${!safeLit ? `
-        <div style="width:94px;height:94px;">${crewArt("nana")}</div>
-        <button type="button" class="big-btn primary" data-safe="1" style="background:#f59e0b;color:#07304d;box-shadow:0 6px 0 #b45309;">Hold Spark Stick with Nana/Nani!</button>
+        <div class="fam-scene-card" style="flex-direction:row;justify-content:center;gap:14px;">
+          <div style="width:78px;height:78px;">${crewArt("nana")}</div>
+          <button type="button" class="big-btn primary" data-safe="1" style="background:#f59e0b;color:#1e1b4b;box-shadow:0 6px 0 #b45309;">Hold Spark Stick Together!</button>
+        </div>
       ` : `
         <div class="xstem-controls">
           ${shuffle([...nums]).map(v => {
             const lit = nums.indexOf(v) < expectedIdx;
-            return `<button type="button" class="xstem-btn ${lit ? "is-active" : ""}" data-diya="${v}" ${lit ? "disabled" : ""} style="flex-direction:column;min-width:86px;min-height:88px;">
-              <div style="width:42px;height:36px;">${creature("diyalamp")}</div><span>${lit ? "Lit ✨" : v}</span>
+            return `<button type="button" class="fam-card-btn ${lit ? "is-active" : ""}" data-diya="${v}" ${lit ? "disabled" : ""} style="min-width:80px;min-height:86px;flex:0 1 auto;">
+              <div style="width:44px;height:38px;">${creature("diyalamp")}</div><span>${lit ? "Lit ✨" : `#${v}`}</span>
             </button>`;
           }).join("")}
         </div>
       `}
     </div>`;
+    famBindSpeak(stage);
+    if (isInitial) famSayStep(clip, true);
 
     $("[data-safe]", stage)?.addEventListener("click", () => {
-      safeLit = true; sfxPop(2); render();
-      feedback(`Safe & bright! Now light Diya ${nums[0]} -> ${nums[nums.length - 1]} in order!`);
+      safeLit = true; sfxPop(2);
+      famSayStep(isSkip ? "fam-diw-skip" : "fam-diw-order");
+      feedback(`Safe & bright! Now light Diya ${nums[0]} to ${nums[nums.length - 1]}!`);
+      render(false);
     });
     $$("[data-diya]", stage).forEach(b => b.addEventListener("click", () => {
       if (!alive || !safeLit) return;
       const v = Number(b.dataset.diya);
       if (v !== nums[expectedIdx]){
         xWiggle(b); sfxGentle();
-        feedback(`Next Diya in order is #${nums[expectedIdx]}!`);
+        feedback(`Next clay diya in number order is #${nums[expectedIdx]}!`);
         return;
       }
       expectedIdx++; sfxBell(580 + expectedIdx * 75);
       if (expectedIdx >= nums.length){
         round++; setDots(round, rounds);
         const r = stage.getBoundingClientRect();
-        burst(stage, r.width / 2, r.height * .4);
-        sfxSleigh();
+        burst(stage, r.width / 2, r.height * .4); sfxSleigh();
         if (round >= rounds){
           alive = false;
-          feedback("Shubh Diwali! Avyan's London house glows bright!");
+          feedback("Shubh Diwali! Every London townhouse window shines gold!");
           gameTimeout(finish, 800);
           return;
         }
         loadRound();
-        feedback("Glowing bright! Next Diwali window sill!");
-        gameTimeout(render, 700);
+        feedback("Glowing bright! Light up the next Diwali street!");
+        gameTimeout(() => { const nClip = !safeLit ? "fam-diw-safe" : "fam-diw-skip"; famSayStep(nClip); render(false); }, 700);
         return;
       }
-      render();
+      render(false);
     }));
   }
+
   loadRound();
-  render();
-  feedback("Light every terracotta clay diya safely in number order!");
+  render(true);
+  feedback("Light every terracotta diya in number order so London glows bright!");
   onCleanup(() => { alive = false; });
 }
 
-/* ---- Family 10: Sunday Family Celebration! (Tradition + Calm Bedtime + Family Photo) ---- */
+/* ---- Family 10: Sunday Feast, Calm Bedtime & Family Polaroid Portrait ---- */
 function startFfeast(stage, { finish }){
   const big = level() === "big";
   const orders = [
-    { who: "avyan",    name: "Avyan",     treat: "Mango Lassi" },
-    { who: "nancy",    name: "Nancy",     treat: "Masala Chai" },
-    { who: "abhi",     name: "Abhi",      treat: "Crispy Samosa" },
-    { who: "nani",     name: "Nani",      treat: "Warm Dal & Roti" },
-    { who: "dada",     name: "Dada",      treat: "Sweet Kheer" },
-    { who: "nana",     name: "Nana",      treat: "Fresh Mango" },
-    { who: "ishumama", name: "Ishu Mama", treat: "Gulab Jamun" },
-    { who: "alpumami", name: "Alpu Mami", treat: "Sweet Jalebi" },
+    { who: "avyan",    name: "Avyan",     food: "lassi",  treat: "Mango Lassi" },
+    { who: "nancy",    name: "Nancy",     food: "chai",   treat: "Masala Chai" },
+    { who: "abhi",     name: "Abhi",      food: "samosa", treat: "Crispy Samosa" },
+    { who: "nani",     name: "Nani",      food: "roti",   treat: "Warm Dal & Roti" },
+    { who: "dada",     name: "Dada",      food: "kheer",  treat: "Sweet Kheer" },
+    { who: "nana",     name: "Nana",      food: "mango",  treat: "Alphonso Mango" },
+    { who: "ishumama", name: "Ishu Mama", food: "jamun",  treat: "Gulab Jamun" },
+    { who: "alpumami", name: "Alpu Mami", food: "jalebi", treat: "Sweet Jalebi" },
   ].slice(0, big ? 8 : 5);
-  const bedSteps = ["Night Brush Teeth", "Screens Off Before Bed", "Cozy Story with Dada"];
+  const bedSteps = [
+    { id: "brush", lbl: "Night Brush Teeth" },
+    { id: "tablet", lbl: "Screens Off Before Bed" },
+    { id: "book", lbl: "Cozy Dada Story" },
+  ];
+  const allFam = ["avyan", "nancy", "abhi", "ishumama", "alpumami", "nani", "nana", "dada"];
   let phase = "serve", oIdx = 0, bIdx = 0, alive = true;
   const totalDots = orders.length + bedSteps.length + 1;
   setDots(0, totalDots);
 
-  function render(){
+  function render(isInitial = false){
     if (!alive) return;
     if (phase === "serve"){
       const cur = orders[oIdx];
-      const opts = shuffle([cur.treat, ...shuffle(orders.filter(x => x.who !== cur.who)).slice(0, 2).map(x => x.treat)]);
+      const clip = `fam-fst-${cur.who}`;
+      const decoys = shuffle(orders.filter(x => x.who !== cur.who)).slice(0, 2);
+      const opts = shuffle([cur, ...decoys]);
       stage.innerHTML = `<div class="xstem-wrap">
-        <div class="xstem-banner">Sunday Feast (${oIdx + 1}/${orders.length}): Serve <strong>${cur.name}</strong>'s favorite treat (<strong>${cur.treat}</strong>)!</div>
-        <div style="width:94px;height:94px;">${crewArt(cur.who)}</div>
-        <div class="xstem-controls">
-          ${opts.map(t => `<button type="button" class="xstem-btn" data-treat="${t}">${t}</button>`).join("")}
+        ${famBanner(`Sunday Table (${oIdx + 1}/${orders.length}): Serve <strong>${cur.name}</strong>'s favorite dish (<strong>${cur.treat}</strong>)!`, clip)}
+        <div class="fam-scene-card" style="flex-direction:row;justify-content:center;gap:14px;padding:10px 14px;">
+          <div style="width:74px;height:74px;">${crewArt(cur.who)}</div>
+          <div style="background:#fff;border-radius:18px;padding:8px 14px;color:var(--ink);font-weight:900;font-size:.9rem;border:3px solid #fde047;">
+            ${cur.name} would love:<br><span style="color:#b45309;">${cur.treat}</span>
+          </div>
+        </div>
+        <div class="fam-choice-grid">
+          ${opts.map(item => `<button type="button" class="fam-card-btn" data-treat="${item.who}">${famFoodSvg(item.food)}<span>${item.treat}</span></button>`).join("")}
         </div>
       </div>`;
+      famBindSpeak(stage);
+      famSayStep(clip, isInitial);
+
       $$("[data-treat]", stage).forEach(b => b.addEventListener("click", () => {
         if (!alive) return;
-        if (b.dataset.treat !== cur.treat){
+        if (b.dataset.treat !== cur.who){
           xWiggle(b); sfxGentle();
-          feedback(`${cur.name} would love ${cur.treat}!`);
+          famSayStep(clip);
+          feedback(`${cur.name} is smiling for ${cur.treat}!`);
           return;
         }
         oIdx++; setDots(oIdx, totalDots); sfxPop(oIdx % 5);
         if (oIdx >= orders.length){
           phase = "bed"; sfxGood();
+          famSayStep("fam-fst-bed");
           feedback("Delicious dinner! Now finish Avyan's calm bedtime habits!");
+          render(false);
+          return;
         }
-        render();
+        render(false);
       }));
-    } else if (phase === "bed"){
+      return;
+    }
+
+    if (phase === "bed"){
       const needBed = bedSteps[bIdx];
       stage.innerHTML = `<div class="xstem-wrap">
-        <div class="xstem-banner">Calm Bedtime (${bIdx + 1}/${bedSteps.length}): Tap <strong>${needBed}</strong>!</div>
-        <div style="width:86px;height:86px;">${crewArt("dada")}</div>
-        <div class="xstem-controls">
-          ${shuffle([...bedSteps]).map(step => {
-            const done = bedSteps.indexOf(step) < bIdx;
-            return `<button type="button" class="xstem-btn ${done ? "is-done" : ""}" data-bed="${step}" ${done ? "disabled" : ""}>${step}</button>`;
-          }).join("")}
+        ${famBanner(`Calm Bedtime (${bIdx + 1}/${bedSteps.length}): Tap <strong>${needBed.lbl}</strong>!`, "fam-fst-bed")}
+        <div class="fam-scene-card" style="background:linear-gradient(180deg,rgba(15,23,42,.55),rgba(49,46,129,.75));">
+          <div style="display:flex;align-items:center;gap:10px;color:#fef08a;font-weight:900;">
+            <div style="width:66px;height:66px;">${crewArt("dada")}</div>
+            <span>🌙 Stars out · Rest time with Dada</span>
+          </div>
+          <div class="fam-choice-grid">
+            ${bedSteps.map((step, i) => {
+              const done = i < bIdx;
+              return `<button type="button" class="fam-card-btn ${done ? "is-done" : ""}" data-bed="${step.id}" ${done ? "disabled" : ""}>${famPropSvg(step.id)}<span>${done ? "✓ Done" : step.lbl}</span></button>`;
+            }).join("")}
+          </div>
         </div>
       </div>`;
+      famBindSpeak(stage);
       $$("[data-bed]", stage).forEach(b => b.addEventListener("click", () => {
         if (!alive) return;
-        if (b.dataset.bed !== needBed){
+        if (b.dataset.bed !== needBed.id){
           xWiggle(b); sfxGentle();
-          feedback(`Next bedtime habit: ${needBed}!`);
+          feedback(`Next calm bedtime habit: ${needBed.lbl}!`);
           return;
         }
         bIdx++; setDots(orders.length + bIdx, totalDots); sfxBell(540 + bIdx * 70);
-        if (bIdx >= bedSteps.length) phase = "photo";
-        render();
+        if (bIdx >= bedSteps.length){
+          phase = "photo";
+          famSayStep("fam-fst-photo");
+        }
+        render(false);
       }));
-    } else {
-      stage.innerHTML = `<div class="xstem-wrap">
-        <div class="xstem-banner">Say Namaste &amp; Cheese! Snap Avyan's Family Portrait!</div>
-        <div style="width:144px;height:112px;">${creature("familyframe")}</div>
-        <button type="button" class="big-btn primary" data-snapfam="1" style="background:#d97706;box-shadow:0 6px 0 #92400e;">Snap Family Portrait!</button>
-      </div>`;
-      $("[data-snapfam]", stage)?.addEventListener("click", () => {
-        if (!alive) return;
-        alive = false; setDots(totalDots, totalDots);
-        sfxGood();
-        const r = stage.getBoundingClientRect();
-        burst(stage, r.width / 2, r.height * .4);
-        feedback("Warm hugs & sweet dreams! Best family ever!");
-        gameTimeout(finish, 800);
-      });
+      return;
     }
+
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner("Say Namaste &amp; Cheese! Snap Avyan's London Family Portrait!", "fam-fst-photo")}
+      <div class="fam-polaroid">
+        <div class="fam-polaroid-grid">
+          ${allFam.map(id => `<div class="fam-polaroid-item">${crewArt(id)}<span>${id === "ishumama" ? "Mama" : id === "alpumami" ? "Mami" : id.charAt(0).toUpperCase() + id.slice(1)}</span></div>`).join("")}
+        </div>
+        <div style="font-weight:900;font-size:.88rem;color:#78350f;margin-top:8px;">Avyan's Family · London ♥ India</div>
+      </div>
+      <button type="button" class="big-btn primary" data-snapfam="1" style="background:#d97706;box-shadow:0 6px 0 #92400e;">
+        <span style="width:28px;height:28px;display:inline-grid;">${famPropSvg("camera")}</span>Snap Family Photo!
+      </button>
+    </div>`;
+    famBindSpeak(stage);
+    $("[data-snapfam]", stage)?.addEventListener("click", () => {
+      if (!alive) return;
+      alive = false; setDots(totalDots, totalDots);
+      sfxGood();
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .4);
+      feedback("Click! Warm hugs & sweet dreams! Best London family ever!");
+      gameTimeout(finish, 800);
+    });
   }
-  render();
-  feedback("Celebrate together with Nancy, Abhi, Ishu Mama, Alpu Mami, Nani, Nana & Dada!");
+
+  render(true);
+  feedback("Celebrate Sunday together with cultural dishes, bedtime calm & a family photo!");
   onCleanup(() => { alive = false; });
 }
 
