@@ -3779,30 +3779,24 @@ function startXrobot(stage, { finish }){
 function startXtrain(stage, { finish }){
   const big = level() === "big";
   const rounds = TUNING.xtrainRounds[level()];
-  // dirs: 0=N, 1=E, 2=S, 3=W. S(0)=[1,3], S(1)=[0,2], C(0)=[0,1], C(1)=[1,2], C(2)=[2,3], C(3)=[3,0]
+  // dirs: 0=N, 1=E, 2=S, 3=W. S(0)=[1,3], S(1)=[0,2], C(0)=[0,1], C(1)=[1,2], C(2)=[2,3], C(3)=[3,0], T=Snowy Pine Obstacle
   const puzzles = [
-    { n: 3, grid: [
-      { k:"S", sol:0 }, { k:"C", sol:2 }, { k:"C", sol:1 },
-      { k:"C", sol:0 }, { k:"C", sol:3 }, { k:"S", sol:1 },
-      { k:"S", sol:0 }, { k:"S", sol:0 }, { k:"C", sol:0 },
-    ], path: [
-      { x:0, y:0, k:"S", sol:0 }, { x:1, y:0, k:"C", sol:2 }, { x:1, y:1, k:"C", sol:0 },
-      { x:2, y:1, k:"C", sol:2 }, { x:2, y:2, k:"C", sol:0 },
+    { n: 3, cells: [
+      { k:"S", sol:0, fixed:true }, { k:"C", sol:2 }, { k:"T", sol:0 },
+      { k:"T", sol:0 },              { k:"C", sol:0 }, { k:"C", sol:2 },
+      { k:"T", sol:0 },              { k:"T", sol:0 }, { k:"C", sol:0 },
     ] },
-    { n: 4, grid: [
-      { k:"S", sol:0 }, { k:"S", sol:0 }, { k:"C", sol:2 }, { k:"C", sol:1 },
-      { k:"C", sol:1 }, { k:"C", sol:0 }, { k:"C", sol:3 }, { k:"S", sol:1 },
-      { k:"S", sol:1 }, { k:"C", sol:0 }, { k:"S", sol:0 }, { k:"C", sol:2 },
-      { k:"C", sol:0 }, { k:"C", sol:3 }, { k:"S", sol:0 }, { k:"S", sol:0 },
-    ], path: [
-      { x:0, y:0, k:"S", sol:0 }, { x:1, y:0, k:"S", sol:0 }, { x:2, y:0, k:"C", sol:2 },
-      { x:2, y:1, k:"C", sol:0 }, { x:3, y:1, k:"C", sol:2 }, { x:3, y:2, k:"S", sol:1 },
-      { x:3, y:3, k:"C", sol:0 },
+    { n: 4, cells: [
+      { k:"S", sol:0, fixed:true }, { k:"S", sol:0 }, { k:"C", sol:2 }, { k:"T", sol:0 },
+      { k:"T", sol:0 },              { k:"T", sol:0 }, { k:"C", sol:0 }, { k:"C", sol:2 },
+      { k:"T", sol:0 },              { k:"T", sol:0 }, { k:"T", sol:0 }, { k:"S", sol:1 },
+      { k:"T", sol:0 },              { k:"T", sol:0 }, { k:"T", sol:0 }, { k:"C", sol:0 },
     ] },
   ];
 
   let round = 0, alive = true, tiles = [], n = 3;
   function tileOpenings(t){
+    if (t.k === "T") return [];
     const r = t.rot % 4;
     if (t.k === "S") return (r % 2 === 0) ? [1, 3] : [0, 2];
     return [r, (r + 1) % 4];
@@ -3810,17 +3804,13 @@ function startXtrain(stage, { finish }){
   function loadRound(){
     const p = puzzles[round % puzzles.length];
     n = p.n;
-    const pathMap = new Map(p.path.map(cell => [`${cell.x},${cell.y}`, cell]));
-    tiles = [];
-    for (let y = 0; y < n; y++){
-      for (let x = 0; x < n; x++){
-        const onPath = pathMap.get(`${x},${y}`);
-        const base = onPath ? { k: onPath.k, sol: onPath.sol } : p.grid[y * n + x];
-        const offset = onPath ? randInt(1, base.k === "S" ? 1 : 3) : randInt(0, 3);
-        tiles.push({ x, y, k: base.k, rot: (base.sol + offset) % 4, lit: false });
-      }
-    }
-    if (tracePath().solved){ tiles[1].rot = (tiles[1].rot + 1) % 4; }
+    tiles = p.cells.map((base, idx) => {
+      const x = idx % n, y = Math.floor(idx / n);
+      if (base.k === "T") return { x, y, k: "T", rot: 0, fixed: true, lit: false };
+      if (base.fixed) return { x, y, k: base.k, rot: base.sol, fixed: true, lit: false };
+      const offset = base.k === "S" ? 1 : randInt(1, 3);
+      return { x, y, k: base.k, rot: (base.sol + offset) % 4, fixed: false, lit: false };
+    });
   }
 
   function tracePath(){
@@ -3852,11 +3842,14 @@ function startXtrain(stage, { finish }){
   }
 
   function railSvg(t){
+    if (t.k === "T"){
+      return svgWrap(`<polygon points="50,14 78,56 64,56 82,82 18,82 36,56 22,56" fill="#22c55e" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><rect x="44" y="82" width="12" height="10" rx="2" fill="#92400e"/>`, "0 0 100 100");
+    }
     const inner = t.k === "S"
-      ? `<line x1="0" y1="50" x2="100" y2="50" stroke="${t.lit ? "#fde047" : "#cbd5e1"}" stroke-width="14" stroke-linecap="round"/>
-         <line x1="15" y1="36" x2="15" y2="64" stroke="${INK}" stroke-width="5"/><line x1="50" y1="36" x2="50" y2="64" stroke="${INK}" stroke-width="5"/><line x1="85" y1="36" x2="85" y2="64" stroke="${INK}" stroke-width="5"/>`
-      : `<path d="M50 0 Q50 50 100 50" fill="none" stroke="${t.lit ? "#fde047" : "#cbd5e1"}" stroke-width="14" stroke-linecap="round"/>
-         <path d="M40 16 L60 16 M64 42 L56 62 M84 40 L84 60" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>`;
+      ? `<line x1="0" y1="50" x2="100" y2="50" stroke="${t.lit ? "#fde047" : "#cbd5e1"}" stroke-width="16" stroke-linecap="round"/>
+         <line x1="16" y1="34" x2="16" y2="66" stroke="${INK}" stroke-width="5"/><line x1="50" y1="34" x2="50" y2="66" stroke="${INK}" stroke-width="5"/><line x1="84" y1="34" x2="84" y2="66" stroke="${INK}" stroke-width="5"/>`
+      : `<path d="M50 0 Q50 50 100 50" fill="none" stroke="${t.lit ? "#fde047" : "#cbd5e1"}" stroke-width="16" stroke-linecap="round"/>
+         <path d="M38 16 L62 16 M64 42 L56 62 M84 38 L84 62" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
     return `<svg viewBox="0 0 100 100" style="transform:rotate(${t.rot * 90}deg)">${inner}</svg>`;
   }
 
@@ -3864,20 +3857,23 @@ function startXtrain(stage, { finish }){
     if (!alive) return;
     const { solved } = tracePath();
     stage.innerHTML = `<div class="xstem-wrap">
-      <div class="xstem-banner">Train enters Top-Left &rarr; Connect golden track to Bottom-Right Tunnel! (Round ${round + 1}/${rounds})</div>
-      <div class="xstem-controls" style="gap:10px;align-items:center;">
-        <span class="xstem-chip" style="background:#dc2626;color:#fff;">Depot Start &rarr;</span>
+      <div class="xstem-banner">Tap glowing tracks around the pine trees to link Start &rarr; Tunnel! (${round + 1}/${rounds})</div>
+      <div class="xtrain-board">
+        <div class="xtrain-port"><span class="xstem-chip" style="background:#dc2626;color:#fff;">Start &rarr;</span></div>
         <div class="xstem-grid" style="grid-template-columns:repeat(${n},1fr);">
-          ${tiles.map((t, i) => `<button type="button" class="xrail-tile ${t.lit ? "lit" : ""}" data-tile="${i}" aria-label="Track piece ${i + 1}">${railSvg(t)}</button>`).join("")}
+          ${tiles.map((t, i) => t.k === "T"
+            ? `<div class="xrail-tile is-tree" aria-hidden="true">${railSvg(t)}</div>`
+            : `<button type="button" class="xrail-tile ${t.lit ? "lit" : ""} ${t.fixed ? "fixed" : ""}" data-tile="${i}" aria-label="${t.fixed ? "Start rail" : "Rotate track " + (i + 1)}">${railSvg(t)}</button>`).join("")}
         </div>
-        <span class="xstem-chip" style="background:${solved ? "#22c55e" : "#1e293b"};color:#fff;">&rarr; Tunnel</span>
+        <div class="xtrain-port is-end"><span class="xstem-chip" style="background:${solved ? "#22c55e" : "#1e293b"};color:#fff;">&rarr; Exit</span></div>
       </div>
-      ${solved ? `<button type="button" class="big-btn primary" data-go="1" style="background:#22c55e;box-shadow:0 6px 0 #15803d;">All Aboard! Launch Train!</button>` : ""}
+      ${solved ? `<button type="button" class="big-btn primary" data-go="1" style="background:#22c55e;box-shadow:0 6px 0 #15803d;">All Aboard! Launch Train!</button>` : `<span class="xstem-chip">Follow the golden lit rail and rotate the next piece!</span>`}
     </div>`;
 
     $$("[data-tile]", stage).forEach(btn => btn.addEventListener("click", () => {
       if (!alive) return;
       const t = tiles[Number(btn.dataset.tile)];
+      if (t.fixed) return;
       t.rot = (t.rot + 1) % 4;
       sfxPop(2);
       render();
@@ -3901,7 +3897,7 @@ function startXtrain(stage, { finish }){
   setDots(0, rounds);
   loadRound();
   render();
-  feedback(big ? "Rotate curved and straight rails to link all 4 rows!" : "Tap track tiles to rotate them into a full path!");
+  feedback(big ? "Rotate curved and straight rails to link all 4 rows!" : "Follow the golden rail from Start and rotate each curve to the Exit!");
   onCleanup(() => { alive = false; });
 }
 
@@ -4607,77 +4603,89 @@ function startXgups(stage, { finish }){
   const big = level() === "big";
   const rounds = TUNING.xgupsRounds[level()];
   const scenarios = [
-    { terrain: "Deep Frozen Ocean Tunnel", needMode: "sub", targetTemp: 24, tol: big ? 1 : 2 },
-    { terrain: "Slippery Mountain Snow Ridge", needMode: "ski", targetTemp: 28, tol: big ? 1 : 2 },
-    { terrain: "Thick Polar Glacier Wall", needMode: "drill", targetTemp: 36, tol: big ? 1 : 2 },
-    { terrain: "Sub-Zero Ice Cavern", needMode: "drill", targetTemp: 32, tol: big ? 1 : 2 },
+    { terrain: "Open Polar Ocean Water — Dive deep underwater!", needMode: "sub", targetTemp: 24, tol: big ? 1 : 2 },
+    { terrain: "Deep Mountain Powder Snow — Glide across snow!", needMode: "ski", targetTemp: 28, tol: big ? 1 : 2 },
+    { terrain: "Solid Thick Glacier Wall — Break & melt ice!", needMode: "drill", targetTemp: 36, tol: big ? 1 : 2 },
+    { terrain: "Freezing Sea Under Icebergs — Cruise underwater!", needMode: "sub", targetTemp: 32, tol: big ? 1 : 2 },
   ];
   const modes = [
     { key: "sub", label: "Sub Shuttle" },
-    { key: "ski", label: "Polar Snow-Skis" },
-    { key: "drill", label: "Heated Horn Drill" },
+    { key: "ski", label: "Polar Sled Skis" },
+    { key: "drill", label: "Ice Drill" },
   ];
-  let round = 0, mode = "sub", temp = 10, alive = true;
+  let round = 0, mode = "", temp = 10, alertMsg = "", alive = true;
 
   function render(){
     if (!alive) return;
     const sc = scenarios[round];
-    const inZone = Math.abs(temp - sc.targetTemp) <= sc.tol;
+    const lo = sc.targetTemp - sc.tol, hi = sc.targetTemp + sc.tol;
+    const inZone = temp >= lo && temp <= hi;
     const modeOk = mode === sc.needMode;
     stage.innerHTML = `<div class="xstem-wrap">
-      <div class="xstem-banner">Arctic Stage ${round + 1}/${rounds}: <strong>${sc.terrain}</strong></div>
-      <div style="width:128px;height:96px;">${creature("gups")}</div>
+      <div class="xstem-banner">Stage ${round + 1}/${rounds}: <strong>${sc.terrain}</strong></div>
+      <div style="width:104px;height:78px;">${creature("gups")}</div>
       <div class="xstem-controls">
         ${modes.map(m => `<button type="button" class="xstem-btn ${mode === m.key ? "is-active" : ""}" data-gmode="${m.key}">${m.label}</button>`).join("")}
       </div>
       <div class="xstem-banner" style="background:${inZone ? "#15803d" : "#1e293b"};">
-        Thermal Heater: <strong>${temp}&deg;C</strong> (Target: ${sc.targetTemp - sc.tol}&ndash;${sc.targetTemp + sc.tol}&deg;C)
+        Thermal Dial: <strong>${temp}&deg;C</strong> (Green Zone: ${lo}&ndash;${hi}&deg;C)
+      </div>
+      <div class="xtemp-track">
+        <div class="xtemp-zone" style="left:${(lo / 50) * 100}%;width:${((hi - lo) / 50) * 100}%;"></div>
+        <div class="xtemp-marker" style="left:${(temp / 50) * 100}%;"></div>
       </div>
       <div class="xstem-controls">
-        ${[-10, -2, 2, 10].map(d => `<button type="button" class="xstem-btn" data-dtemp="${d}">${d > 0 ? "+" + d : d}&deg;</button>`).join("")}
+        ${[-10, -5, -1, 1, 5, 10].map(d => `<button type="button" class="xstem-btn" data-dtemp="${d}">${d > 0 ? "+" + d : d}&deg;</button>`).join("")}
       </div>
-      <button type="button" class="big-btn primary" data-launch="1" style="background:${modeOk && inZone ? "#22c55e" : "#dc2626"};min-height:56px;">Launch Gup-S!</button>
+      ${alertMsg ? `<div class="xstem-chip" style="background:#fef08a;color:#7f1d1d;">${alertMsg}</div>` : ""}
+      <button type="button" class="big-btn primary" data-launch="1" style="background:${modeOk && inZone ? "#22c55e" : "#dc2626"};box-shadow:0 6px 0 ${modeOk && inZone ? "#15803d" : "#991b1b"};min-height:54px;">Launch Gup-S!</button>
     </div>`;
 
     $$("[data-gmode]", stage).forEach(b => b.addEventListener("click", () => {
       if (!alive) return;
-      mode = b.dataset.gmode; sfxPop(1); render();
+      mode = b.dataset.gmode; alertMsg = ""; sfxPop(1); render();
     }));
     $$("[data-dtemp]", stage).forEach(b => b.addEventListener("click", () => {
       if (!alive) return;
       temp = Math.max(0, Math.min(50, temp + Number(b.dataset.dtemp)));
-      sfxPop(2); render();
+      alertMsg = ""; sfxPop(2); render();
     }));
     $("[data-launch]", stage)?.addEventListener("click", () => {
       if (!alive) return;
       if (!modeOk){
         sfxGentle();
-        feedback(`Wrong Gup-S split mode for ${sc.terrain}! Pick ${modes.find(m => m.key === sc.needMode).label}.`);
+        const needLbl = modes.find(m => m.key === sc.needMode).label;
+        alertMsg = `Pick "${needLbl}" for this terrain!`;
+        feedback(alertMsg);
+        render();
         return;
       }
       if (!inZone){
         sfxGentle();
-        feedback(`Adjust thermal dial closer to ${sc.targetTemp}°C before launching!`);
+        alertMsg = `Move Thermal Dial (${temp}°C) into the green ${lo}–${hi}°C zone!`;
+        feedback(alertMsg);
+        render();
         return;
       }
+      alertMsg = "";
       round++; setDots(round, rounds);
       const r = stage.getBoundingClientRect();
       burst(stage, r.width / 2, r.height * .4);
       sfxSleigh();
       if (round >= rounds){
         alive = false;
-        feedback("Polar Gup-S conquered ocean, ice ridge, and glacier!");
+        feedback("Polar Gup-S conquered ocean, snow ridge, and ice wall!");
         gameTimeout(finish, 800);
         return;
       }
-      temp = 12; render();
-      feedback("Terrain cleared! Calibrate Gup-S for next ice zone!");
+      mode = ""; temp = 12; render();
+      feedback("Stage cleared! Match the next mode & green zone!");
     });
   }
 
   setDots(0, rounds);
   render();
-  feedback("Pick the right Gup-S split mode and warm the thermal dial into the green zone!");
+  feedback("Pick the matching Gup-S split mode and warm the dial into the green zone!");
   onCleanup(() => { alive = false; });
 }
 
