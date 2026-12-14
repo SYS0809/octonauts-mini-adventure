@@ -339,6 +339,112 @@ const CREATURE_ART = {
     <path d="M52 102 Q72 28 134 38 Q154 42 154 78 L138 102 Z" fill="#dc2626" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
     <circle cx="154" cy="78" r="16" fill="#fff" stroke="${INK}" stroke-width="4.5"/>
     <rect x="42" y="96" width="112" height="30" rx="15" fill="#fff" stroke="${INK}" stroke-width="5"/>`),
+
+  seal: () => svgWrap(`
+    <path d="M148 104 Q182 94 186 120 Q168 128 148 120Z" fill="#64748b" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="100" cy="100" rx="64" ry="38" fill="#94a3b8" stroke="${INK}" stroke-width="5"/>
+    <ellipse cx="52" cy="122" rx="22" ry="11" fill="#64748b" stroke="${INK}" stroke-width="4.5" transform="rotate(-18 52 122)"/>
+    <circle cx="68" cy="72" r="34" fill="#cbd5e1" stroke="${INK}" stroke-width="5"/>
+    <circle cx="120" cy="88" r="6" fill="#64748b"/><circle cx="138" cy="102" r="5" fill="#64748b"/>
+    <path d="M36 78 L54 80 M36 88 L54 86 M84 78 L102 80 M84 88 L102 86" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
+    ${face(68, 66, 6.5)}`),
+
+  beluga: () => svgWrap(`
+    <path d="M156 84 Q188 64 182 92 Q188 118 154 104Z" fill="#bae6fd" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M22 92 Q26 42 86 42 Q146 44 162 88 Q150 126 92 126 Q32 126 22 92Z" fill="#f8fafc" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M40 60 Q58 46 82 52" fill="none" stroke="#bae6fd" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="92" cy="122" rx="18" ry="10" fill="#e0f2fe" stroke="${INK}" stroke-width="4.5" transform="rotate(14 92 122)"/>
+    ${face(66, 82, 7)}`),
+
+  orca: () => svgWrap(`
+    <path d="M158 84 Q190 62 184 94 Q190 116 154 104Z" fill="#1e293b" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M90 48 L110 14 L120 50Z" fill="#1e293b" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="98" cy="88" rx="68" ry="42" fill="#1e293b" stroke="${INK}" stroke-width="5"/>
+    <ellipse cx="94" cy="110" rx="44" ry="18" fill="#fff"/>
+    <ellipse cx="86" cy="70" rx="13" ry="8" fill="#fff" transform="rotate(-15 86 70)"/>
+    <circle cx="52" cy="80" r="6" fill="#fff"/><circle cx="78" cy="80" r="6" fill="#fff"/>
+    <circle cx="52" cy="81" r="2.8" fill="${INK}"/><circle cx="78" cy="81" r="2.8" fill="${INK}"/>
+    <path d="M54 96 Q66 105 78 96" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`),
+
+  puffer: () => svgWrap(`
+    <polygon points="100,14 110,32 132,20 130,42 156,38 144,58 170,66 150,82 172,100 148,108 156,132 132,126 122,148 100,134 78,148 68,126 44,132 52,108 28,100 50,82 30,66 56,58 44,38 70,42 68,20 90,32" fill="#facc15" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="100" cy="82" r="46" fill="#fde047" stroke="${INK}" stroke-width="5"/>
+    <ellipse cx="100" cy="100" rx="28" ry="18" fill="#fef9c3"/>
+    ${face(100, 74, 7)}`),
+
+  lobster: () => svgWrap(`
+    <path d="M84 38 Q56 16 38 30 M116 38 Q144 16 162 30" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M54 54 C30 22 10 38 22 66 C18 82 40 84 54 66Z" fill="#ef4444" stroke="${INK}" stroke-width="4.5"/>
+    <path d="M146 54 C170 22 190 38 178 66 C182 82 160 84 146 66Z" fill="#ef4444" stroke="${INK}" stroke-width="4.5"/>
+    <ellipse cx="100" cy="86" rx="34" ry="48" fill="#ef4444" stroke="${INK}" stroke-width="5"/>
+    <path d="M72 100 Q100 108 128 100 M74 118 Q100 126 126 118" fill="none" stroke="#b91c1c" stroke-width="4.5"/>
+    <path d="M76 132 L124 132 L134 150 L66 150Z" fill="#f87171" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    ${face(100, 66, 6.5)}`),
+
+  walrus: () => svgWrap(`
+    <ellipse cx="100" cy="102" rx="64" ry="44" fill="#a16207" stroke="${INK}" stroke-width="5"/>
+    <circle cx="100" cy="64" r="40" fill="#ca8a04" stroke="${INK}" stroke-width="5"/>
+    <polygon points="78,86 72,126 88,88" fill="#fefce8" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="122,86 128,126 112,88" fill="#fefce8" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="84" cy="78" rx="18" ry="13" fill="#fde68a" stroke="${INK}" stroke-width="4"/>
+    <ellipse cx="116" cy="78" rx="18" ry="13" fill="#fde68a" stroke="${INK}" stroke-width="4"/>
+    <ellipse cx="100" cy="68" rx="8" ry="6" fill="${INK}"/>
+    <circle cx="82" cy="54" r="6.5" fill="#fff" stroke="${INK}" stroke-width="3.5"/><circle cx="118" cy="54" r="6.5" fill="#fff" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="83" cy="55" r="3" fill="${INK}"/><circle cx="117" cy="55" r="3" fill="${INK}"/>`),
+
+  angelfish: () => svgWrap(`
+    <path d="M148 80 L182 54 Q174 80 182 106Z" fill="#facc15" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="100,14 146,80 100,146 34,80" fill="#fde047" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M74 44 L74 116 M106 24 L106 136 M128 52 L128 108" stroke="#0284c7" stroke-width="11" stroke-linecap="round"/>
+    ${face(72, 74, 6.5)}`),
+
+  stingray: () => svgWrap(`
+    <path d="M100 116 Q106 144 96 154" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M100 26 Q142 42 184 80 Q152 118 100 124 Q48 118 16 80 Q58 42 100 26Z" fill="#0d9488" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="52" cy="78" r="6" fill="#99f6e4"/><circle cx="148" cy="78" r="6" fill="#99f6e4"/>
+    <circle cx="70" cy="96" r="5" fill="#99f6e4"/><circle cx="130" cy="96" r="5" fill="#99f6e4"/>
+    ${face(100, 68, 7)}`),
+
+  manatee: () => svgWrap(`
+    <ellipse cx="164" cy="92" rx="22" ry="26" fill="#94a3b8" stroke="${INK}" stroke-width="5"/>
+    <ellipse cx="98" cy="86" rx="68" ry="42" fill="#cbd5e1" stroke="${INK}" stroke-width="5"/>
+    <ellipse cx="90" cy="118" rx="18" ry="10" fill="#94a3b8" stroke="${INK}" stroke-width="4.5"/>
+    <ellipse cx="52" cy="90" rx="22" ry="18" fill="#e2e8f0" stroke="${INK}" stroke-width="4"/>
+    <circle cx="44" cy="72" r="5.5" fill="#fff" stroke="${INK}" stroke-width="3.5"/><circle cx="72" cy="72" r="5.5" fill="#fff" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="44" cy="73" r="2.6" fill="${INK}"/><circle cx="72" cy="73" r="2.6" fill="${INK}"/>
+    <path d="M44 94 Q54 102 64 94" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`),
+
+  hermit: () => svgWrap(`
+    <path d="M72 58 Q112 18 152 46 Q178 72 162 114 Q134 134 90 124 Q58 106 72 58Z" fill="#fb923c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M104 42 Q130 60 122 106 M132 46 Q152 68 142 108" fill="none" stroke="#fde047" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="68" cy="108" r="26" fill="#ef4444" stroke="${INK}" stroke-width="5"/>
+    <circle cx="42" cy="126" r="12" fill="#dc2626" stroke="${INK}" stroke-width="4"/>
+    ${face(64, 102, 6)}`),
+
+  mummy: () => svgWrap(`
+    <path d="M26 30 C26 20 38 20 40 28 C42 20 54 20 54 30 C54 40 40 48 40 48 C40 48 26 40 26 30Z" fill="#f472b6" stroke="${INK}" stroke-width="3.5"/>
+    <path d="M148 34 C148 25 158 25 160 32 C162 25 172 25 172 34 C172 42 160 49 160 49 C160 49 148 42 148 34Z" fill="#fde047" stroke="${INK}" stroke-width="3.5"/>
+    <path d="M62 110 C62 88 138 88 138 110 L146 146 L54 146Z" fill="#dc2626" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M68 116 Q100 130 132 116" fill="none" stroke="#22c55e" stroke-width="11" stroke-linecap="round"/>
+    <path d="M56 80 Q54 34 100 34 Q146 34 144 80 L148 112 Q100 118 52 112Z" fill="#78350f" stroke="${INK}" stroke-width="4.5"/>
+    <circle cx="100" cy="76" r="34" fill="#fed7aa" stroke="${INK}" stroke-width="5"/>
+    <path d="M64 60 Q98 18 138 30 L144 54 L64 60Z" fill="#dc2626" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="144" cy="40" r="10" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <rect x="64" y="48" width="72" height="14" rx="7" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <circle cx="122" cy="52" r="6" fill="#22c55e"/><circle cx="126" cy="56" r="4" fill="#ef4444"/>
+    ${face(100, 74, 6)}`),
+
+  daddy: () => svgWrap(`
+    <polygon points="36,34 40,44 50,45 43,52 45,62 36,57 27,62 29,52 22,45 32,44" fill="#fde047" stroke="${INK}" stroke-width="3.5"/>
+    <polygon points="164,34 168,44 178,45 171,52 173,62 164,57 155,62 157,52 150,45 160,44" fill="#fde047" stroke="${INK}" stroke-width="3.5"/>
+    <path d="M58 110 C58 88 142 88 142 110 L148 146 L52 146Z" fill="#15803d" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M70 116 Q100 128 130 116" fill="none" stroke="#ef4444" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="100" cy="76" r="35" fill="#fed7aa" stroke="${INK}" stroke-width="5"/>
+    <path d="M66 58 Q98 14 140 28 L146 52 L66 58Z" fill="#dc2626" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="146" cy="38" r="10" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <rect x="64" y="48" width="74" height="14" rx="7" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <path d="M74 96 Q100 112 126 96" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+    ${face(100, 72, 6)}`),
 };
 function creature(id, cls = ""){ const f = CREATURE_ART[id]; return f ? f() : CREATURE_ART.fish(); }
 function silhouette(id){ return `<span class="silhouette-svg" style="display:block">${creature(id)}</span>`; }
@@ -440,6 +546,16 @@ const SEA_FRIENDS = [
   { id: "dolphin",   name: "Dolphin",      fact: "Swims in playful pods and talks with clicks and whistles!", hint: "Play Level 13: Snap the Sea Friend!" },
   { id: "manta",     name: "Manta Ray",    fact: "Glides gracefully through the ocean like an underwater bird!", hint: "Play Level 14: Spot the Different One!" },
   { id: "otter",     name: "Sea Otter",    fact: "Holds hands with a friend while floating so they stay together!", hint: "Play Level 15: Catch the Pearls!" },
+  { id: "seal",      name: "Harbor Seal",  fact: "Bounces playfully on waves and claps its flippers when happy!", hint: "Play Level 16: Sea Friend Riddles!" },
+  { id: "beluga",    name: "Beluga Whale", fact: "Known as the sea canary because it loves to sing and whistle!", hint: "Play Level 17: Colour Lab!" },
+  { id: "orca",      name: "Orca Whale",   fact: "Swims together in loving family pods across the ocean!", hint: "Play Level 18: Bubble Addition!" },
+  { id: "puffer",    name: "Pufferfish",   fact: "Puffs up like a bouncy spiky balloon when surprised!", hint: "Play Level 19: Shape Detective!" },
+  { id: "lobster",   name: "Spiny Lobster",fact: "Uses long feelers to explore rocky caves at night!", hint: "Play Level 20: Find My Twin!" },
+  { id: "walrus",    name: "Arctic Walrus",fact: "Has long white tusks and whiskers for finding shells!", hint: "Play Level 21: Size Challenge!" },
+  { id: "angelfish", name: "Angelfish",    fact: "Glides gracefully through coral gardens with bright stripes!", hint: "Play Level 22: Pattern Puzzle!" },
+  { id: "stingray",  name: "Spotted Ray",  fact: "Flaps wide wings as it dances softly over sandy seabeds!", hint: "Play Level 23: Shadow Rescue!" },
+  { id: "manatee",   name: "Gentle Manatee",fact: "Munches peaceful sea grass while taking cozy naps in warm water!", hint: "Play Level 24: Bubble Comparison!" },
+  { id: "hermit",    name: "Hermit Crab",  fact: "Carries a cozy spiraled shell home right on its back!", gold: true, hint: "Play Level 25: Skip-counting Trail!" },
 ];
 const friendById = id => SEA_FRIENDS.find(f => f.id === id);
 
@@ -462,8 +578,8 @@ const XMAS_KEEPSAKES = [
   { id: "snowman",     name: "Frosty Snowman",    fact: "Rolled from three snowy balls with a carrot nose and scarf!", hint: "Play Christmas Level 6: Build the Snowman!" },
   { id: "xmaslights",  name: "Fairy Lights",      fact: "Twinkling rainbow bulbs warm every roof in the village!", hint: "Play Christmas Level 7: Light Up the Village!" },
   { id: "stocking",    name: "Holiday Stocking",  fact: "Filled to the brim with sweet candy canes and surprises!", hint: "Play Christmas Level 8: Catch the Presents!" },
-  { id: "sleigh",      name: "Magic Sleigh",      fact: "Loaded high with red, gold, and blue sacks for Christmas Eve!", hint: "Play Christmas Level 9: Pack Santa's Sleigh!" },
-  { id: "santahat",    name: "Santa's Hat",       fact: "Helped Santa deliver every present across the starry night!", gold: true, hint: "Play Christmas Level 10: Santa's Starry Sleigh Ride!" },
+  { id: "mummy",       name: "Mummy",             fact: "Mummy's warm Christmas hug makes every winter night shine!", gold: true, hint: "Play Christmas Level 9: Mummy's Surprise!" },
+  { id: "daddy",       name: "Daddy",             fact: "Daddy helped Santa guide the sleigh across the starry sky!", gold: true, hint: "Play Christmas Level 10: Santa & Daddy's Flight!" },
 ];
 const keepsakeById = id => XMAS_KEEPSAKES.find(k => k.id === id);
 
@@ -515,16 +631,16 @@ const GAMES = [
   { id: "catch",      title: "Catch the Pearls!",   skill: "Drag & catch", host: "tweak", hostName: "Tweak",
     sticker: "otter", time: "2 min", thumb: "thumb-catch",
     say: "Drag the basket left and right to catch the falling ocean pearls!" },
-  { id: "hello", title: "Sea Friend Riddles", skill: "Ocean knowledge", host: "barnacles", hostName: "Captain Barnacles", art: "whale", time: "3 min", thumb: "thumb-dive", say: "Listen to the clue and find the sea friend it describes." },
-  { id: "colors", title: "Colour Lab", skill: "Mixing colours", host: "dashi", hostName: "Dashi", art: "starfish", time: "3 min", thumb: "thumb-count", say: "Which colour do the two paints make together?" },
-  { id: "bubblesort", title: "Bubble Addition", skill: "Adding groups", host: "peso", hostName: "Peso", art: "turtle", time: "3 min", thumb: "thumb-bubbles", say: "Count both groups of bubbles and add them together." },
-  { id: "shapes", title: "Shape Detective", skill: "Shape properties", host: "tweak", hostName: "Tweak", art: "crab", time: "3 min", thumb: "thumb-cables", say: "Use the clue about sides and corners to identify the shape." },
-  { id: "matching", title: "Find My Twin", skill: "Careful matching", host: "inkling", hostName: "Professor Inkling", art: "octopus", time: "3 min", thumb: "thumb-silhouette", say: "Look carefully at the sea friend and find its match among four choices." },
-  { id: "bigsmall", title: "Size Challenge", skill: "Comparing sizes", host: "barnacles", hostName: "Captain Barnacles", art: "whale", time: "3 min", thumb: "thumb-sizes", say: "Choose the smallest, biggest, or middle-sized sea friend." },
-  { id: "patterns", title: "Pattern Puzzle", skill: "Three-part patterns", host: "dashi", hostName: "Dashi", art: "clownfish", time: "3 min", thumb: "thumb-memory", say: "Look carefully at the three-shape pattern. What comes next?" },
-  { id: "rescue", title: "Shadow Rescue", skill: "Silhouette matching", host: "kwazii", hostName: "Kwazii", art: "seahorse", time: "3 min", thumb: "thumb-hide", say: "A friend is hiding in the shadows! Match the outline to the right creature." },
-  { id: "moreless", title: "Bubble Comparison", skill: "Comparing groups", host: "peso", hostName: "Peso", art: "penguin", time: "3 min", thumb: "thumb-photo", say: "Count carefully and pick the group with more or fewer bubbles." },
-  { id: "sequence", title: "Skip-counting Trail", skill: "Number patterns", host: "inkling", hostName: "Professor Inkling", art: "dolphin", time: "3 min", thumb: "thumb-treasure", say: "Follow the number pattern and work out which number comes next." },
+  { id: "hello", title: "Sea Friend Riddles", skill: "Ocean knowledge", host: "barnacles", hostName: "Captain Barnacles", sticker: "seal", time: "3 min", thumb: "thumb-dive", say: "Listen to the clue and find the sea friend it describes." },
+  { id: "colors", title: "Colour Lab", skill: "Mixing colours", host: "dashi", hostName: "Dashi", sticker: "beluga", time: "3 min", thumb: "thumb-count", say: "Which colour do the two paints make together?" },
+  { id: "bubblesort", title: "Bubble Addition", skill: "Adding groups", host: "peso", hostName: "Peso", sticker: "orca", time: "3 min", thumb: "thumb-bubbles", say: "Count both groups of bubbles and add them together." },
+  { id: "shapes", title: "Shape Detective", skill: "Shape properties", host: "tweak", hostName: "Tweak", sticker: "puffer", time: "3 min", thumb: "thumb-cables", say: "Use the clue about sides and corners to identify the shape." },
+  { id: "matching", title: "Find My Twin", skill: "Careful matching", host: "inkling", hostName: "Professor Inkling", sticker: "lobster", time: "3 min", thumb: "thumb-silhouette", say: "Look carefully at the sea friend and find its match among four choices." },
+  { id: "bigsmall", title: "Size Challenge", skill: "Comparing sizes", host: "barnacles", hostName: "Captain Barnacles", sticker: "walrus", time: "3 min", thumb: "thumb-sizes", say: "Choose the smallest, biggest, or middle-sized sea friend." },
+  { id: "patterns", title: "Pattern Puzzle", skill: "Three-part patterns", host: "dashi", hostName: "Dashi", sticker: "angelfish", time: "3 min", thumb: "thumb-memory", say: "Look carefully at the three-shape pattern. What comes next?" },
+  { id: "rescue", title: "Shadow Rescue", skill: "Silhouette matching", host: "kwazii", hostName: "Kwazii", sticker: "stingray", time: "3 min", thumb: "thumb-hide", say: "A friend is hiding in the shadows! Match the outline to the right creature." },
+  { id: "moreless", title: "Bubble Comparison", skill: "Comparing groups", host: "peso", hostName: "Peso", sticker: "manatee", time: "3 min", thumb: "thumb-photo", say: "Count carefully and pick the group with more or fewer bubbles." },
+  { id: "sequence", title: "Skip-counting Trail", skill: "Number patterns", host: "inkling", hostName: "Professor Inkling", sticker: "hermit", time: "3 min", thumb: "thumb-treasure", say: "Follow the number pattern and work out which number comes next." },
   // --- Christmas Surprise (10 festive levels) ---
   { id: "xtree",     tab: "xmas", title: "Decorate the Tree!",   skill: "Tree making",    host: "tweak",   hostName: "Tweak",
     art: "xmastree",    keepsake: "xmastree",    time: "2 min", thumb: "thumb-xtree",
@@ -550,12 +666,12 @@ const GAMES = [
   { id: "xstocking", tab: "xmas", title: "Catch the Presents!",  skill: "Slide & catch",  host: "kwazii",  hostName: "Kwazii",
     art: "stocking",    keepsake: "stocking",    time: "2 min", thumb: "thumb-xstocking",
     say: "Slide the stocking left and right to catch all the falling Christmas gifts and candy canes!" },
-  { id: "xsleigh",   tab: "xmas", title: "Pack Santa's Sleigh",  skill: "Sorting sacks",  host: "santa",   hostName: "Santa Claus",
-    art: "sleigh",      keepsake: "sleigh",      time: "2 min", thumb: "thumb-xsleigh",
-    say: "Help Santa load the sleigh! Tap the matching sleigh bag for each Christmas present!" },
-  { id: "xchimney",  tab: "xmas", title: "Santa's Sleigh Ride!", skill: "Fly & deliver",  host: "santa",   hostName: "Santa Claus",
-    art: "santahat",    keepsake: "santahat",    time: "3 min", thumb: "thumb-xchimney",
-    say: "Fly Santa's sleigh through the starry sky! Glide over each glowing chimney to drop a Christmas gift!" },
+  { id: "xsleigh",   tab: "xmas", title: "Mummy's Surprise!",     skill: "Mummy's sleigh",  host: "santa",   hostName: "Santa Claus",
+    art: "mummy",       keepsake: "mummy",       time: "2 min", thumb: "thumb-xsleigh",
+    say: "Help Santa pack special Christmas surprises for Mummy! Put each gift into its matching sleigh sack!" },
+  { id: "xchimney",  tab: "xmas", title: "Santa & Daddy's Flight!",skill: "Daddy finale",   host: "santa",   hostName: "Santa Claus",
+    art: "daddy",       keepsake: "daddy",       time: "3 min", thumb: "thumb-xchimney",
+    say: "Fly Santa and Daddy's sleigh across the starry sky! Drop presents down every glowing chimney!" },
 ];
 const _tabCounts = { ocean: 0, xmas: 0 };
 GAMES.forEach(g => {
@@ -575,7 +691,7 @@ const gameById = id => GAMES.find(g => g.id === id);
    ============================================================ */
 const SAVE_KEY = "octonauts-mini-adventure-v1";            // legacy single-profile save (migrated once)
 const PROFILE_KEY = "octonauts-mini-profiles-v2";
-let state = { stickers: [], xmas: [], done: {}, muted: false, level: "little", sequential: false, tab: "ocean" };
+let state = { stickers: [], xmas: [], done: {}, muted: false, level: "little", sequential: false, tab: "ocean", albumTab: "ocean" };
 let profiles = {}, currentProfile = "explorer", prefs = { muted: false, level: "little", sequential: false, tab: "ocean" };
 
 function sanitizeProfileName(name){
@@ -618,7 +734,9 @@ function applyProfile(name, imported){
     stickers: [...(profiles[name].stickers || [])],
     xmas: [...(profiles[name].xmas || [])],
     done: { ...(profiles[name].done || {}) },
-    muted: prefs.muted, level: prefs.level, sequential: !!prefs.sequential, tab: prefs.tab === "xmas" ? "xmas" : "ocean",
+    muted: prefs.muted, level: prefs.level, sequential: !!prefs.sequential,
+    tab: prefs.tab === "xmas" ? "xmas" : "ocean",
+    albumTab: prefs.tab === "xmas" ? "xmas" : "ocean",
   };
   save();
 }
@@ -764,6 +882,26 @@ const VOICE_CLIPS = {
   "sticker-dolphin": "audio/sticker-dolphin.mp3",
   "sticker-manta": "audio/sticker-manta.mp3",
   "sticker-otter": "audio/sticker-otter.mp3",
+  "friend-seal": "audio/friend-seal.mp3",
+  "friend-beluga": "audio/friend-beluga.mp3",
+  "friend-orca": "audio/friend-orca.mp3",
+  "friend-puffer": "audio/friend-puffer.mp3",
+  "friend-lobster": "audio/friend-lobster.mp3",
+  "friend-walrus": "audio/friend-walrus.mp3",
+  "friend-angelfish": "audio/friend-angelfish.mp3",
+  "friend-stingray": "audio/friend-stingray.mp3",
+  "friend-manatee": "audio/friend-manatee.mp3",
+  "friend-hermit": "audio/friend-hermit.mp3",
+  "sticker-seal": "audio/sticker-seal.mp3",
+  "sticker-beluga": "audio/sticker-beluga.mp3",
+  "sticker-orca": "audio/sticker-orca.mp3",
+  "sticker-puffer": "audio/sticker-puffer.mp3",
+  "sticker-lobster": "audio/sticker-lobster.mp3",
+  "sticker-walrus": "audio/sticker-walrus.mp3",
+  "sticker-angelfish": "audio/sticker-angelfish.mp3",
+  "sticker-stingray": "audio/sticker-stingray.mp3",
+  "sticker-manatee": "audio/sticker-manatee.mp3",
+  "sticker-hermit": "audio/sticker-hermit.mp3",
   "crew-santa": "audio/crew-santa.mp3",
   "inst-xtree": "audio/inst-xtree.mp3",
   "inst-xgift": "audio/inst-xgift.mp3",
@@ -906,14 +1044,14 @@ function renderHub(){
     </span>`).join("");
   $("#missionStatus").textContent = isXmas
     ? (doneCount >= list.length
-        ? "Merry Christmas! All 10 holiday levels cleared and every keepsake collected!"
+        ? "Merry Christmas! All 10 holiday levels cleared and every Christmas sticker collected!"
         : doneCount === 0
-        ? "10 festive Santa & tree adventures await — pick a game and celebrate!"
-        : `${doneCount} of ${list.length} Christmas levels cleared · ${keepsakeCount} of ${XMAS_KEEPSAKES.length} keepsakes found!`)
+        ? "10 festive Santa, Mummy & Daddy adventures await — pick a game and celebrate!"
+        : `${doneCount} of ${list.length} Christmas levels cleared · ${keepsakeCount} of ${XMAS_KEEPSAKES.length} Christmas stickers found!`)
     : (doneCount >= list.length && state.stickers.length >= SEA_FRIENDS.length
-        ? "Mission complete! All 25 levels cleared and every sea friend collected!"
+        ? "Mission complete! All 25 levels cleared and every sea friend sticker collected!"
         : doneCount === 0
-        ? "25 ocean adventures await — pick a game and dive in!"
+        ? "25 ocean adventures await — pick a game and collect all 25 stickers!"
         : `${doneCount} of ${list.length} levels cleared · ${state.stickers.length} of ${SEA_FRIENDS.length} stickers found!`);
 
   const nextPill = $("#missionNextBtn");
@@ -955,10 +1093,20 @@ function renderHub(){
       sfxBloop(); openGame(btn.dataset.game, btn);
     }));
 
-  // sticker / Christmas keepsake album
-  if (isXmas){
-    if ($("#albumTitle")) $("#albumTitle").textContent = "My Christmas keepsakes";
-    $("#albumHint").textContent = `${keepsakeCount} of ${XMAS_KEEPSAKES.length} keepsakes found`;
+  // sticker album tabs (General 25 + Christmas 10)
+  const albumTab = state.albumTab === "xmas" ? "xmas" : "ocean";
+  const showXmasAlbum = albumTab === "xmas";
+  if ($("#albumTabOceanCount")) $("#albumTabOceanCount").textContent = `${state.stickers.length}/${SEA_FRIENDS.length}`;
+  if ($("#albumTabXmasCount")) $("#albumTabXmasCount").textContent = `${keepsakeCount}/${XMAS_KEEPSAKES.length}`;
+  $$(".album-tab").forEach(b => {
+    const on = b.dataset.album === albumTab;
+    b.classList.toggle("is-active", on);
+    b.setAttribute("aria-selected", String(on));
+  });
+
+  if (showXmasAlbum){
+    if ($("#albumTitle")) $("#albumTitle").textContent = "My sticker album";
+    $("#albumHint").textContent = `${keepsakeCount} of ${XMAS_KEEPSAKES.length} Christmas stickers found`;
     $("#albumGrid").innerHTML = XMAS_KEEPSAKES.map(k => {
       const owned = (state.xmas || []).includes(k.id);
       if (owned){
@@ -1000,7 +1148,7 @@ function renderHub(){
       sfxBloop();
       openBuddy({ creatureId: btn.dataset.friend });
     }));
-    $("#albumHint").textContent = `${state.stickers.length} of ${SEA_FRIENDS.length} stickers found`;
+    $("#albumHint").textContent = `${state.stickers.length} of ${SEA_FRIENDS.length} General stickers found`;
   }
 
   // crew strip (Santa leads in Christmas mode; Octonauts crew in Ocean mode)
@@ -1106,7 +1254,7 @@ function finishGame(){
     $("#winSticker").innerHTML = creature(ksId || g.art);
     $("#winTitle").textContent = isNew ? "Merry Christmas, explorer!" : "Festive job again!";
     $("#winText").textContent = ks
-      ? (isNew ? `Christmas Keepsake unlocked: ${ks.name}! ${ks.fact}` : `You already have ${ks.name}. Ready for more Christmas magic!`)
+      ? (isNew ? `Christmas Sticker unlocked: ${ks.name}! ${ks.fact}` : `You already have the ${ks.name} Christmas sticker. Play another!`)
       : "Christmas Surprise level complete!";
     $("#winPanel").hidden = false;
     $("#nextBtn").textContent = g.level < list.length ? `Next: Level ${g.level + 1}` : "Replay Level 1";
@@ -2901,25 +3049,26 @@ function startXstocking(stage, { finish }){
   onCleanup(() => { alive = false; cancelAnimationFrame(raf); clearTimeout(spawnTimer); });
 }
 
-/* ---- Xmas 9: Pack Santa's Sleigh! (Sorting Sacks with Santa) ---- */
+/* ---- Xmas 9: Mummy's Surprise! (Pack Mummy's Sleigh with Santa) ---- */
 function startXsleigh(stage, { finish }){
   const need = TUNING.xsleighNeed[level()];
   const sackCount = TUNING.xsleighSacks[level()];
   const defs = [
-    { id: "red",   label: "Red Toy Sack",   color: "#ef4444", kind: "bear" },
-    { id: "gold",  label: "Gold Star Sack", color: "#eab308", kind: "drum" },
-    { id: "blue",  label: "Blue Train Sack",color: "#0284c7", kind: "train" },
-    { id: "green", label: "Green Rocket Sack",color:"#16a34a",kind: "rocket" },
+    { id: "red",   label: "Red Love Sack",   color: "#ef4444", kind: "bear",   giftName: "Mummy's Bear" },
+    { id: "gold",  label: "Gold Star Sack",  color: "#eab308", kind: "drum",   giftName: "Mummy's Music" },
+    { id: "blue",  label: "Blue Cozy Sack",  color: "#0284c7", kind: "train",  giftName: "Mummy's Express" },
+    { id: "green", label: "Green Wish Sack", color: "#16a34a", kind: "rocket", giftName: "Mummy's Star" },
   ];
   const sacks = defs.slice(0, sackCount);
-  let sorted = 0, alive = true, current = pick(sacks);
+  let sorted = 0, alive = true, current = pick(sacks), hugged = false;
 
   stage.innerHTML = `<div class="xsleigh-stage">
     <div class="xsleigh-hero">
       <div class="xgift-santa" aria-hidden="true">${crewArt("santa")}</div>
       <div class="xsleigh-present" id="xsleighPresent"></div>
+      <div class="xgift-santa" style="border-color:#f472b6;" aria-hidden="true">${creature("mummy")}</div>
     </div>
-    <div class="xsleigh-sacks" role="group" aria-label="Santa's sleigh sacks">
+    <div class="xsleigh-sacks" id="xsleighSacks" role="group" aria-label="Santa's sleigh sacks for Mummy">
       ${sacks.map(s => `<button type="button" class="xsleigh-sack" data-sack="${s.id}" style="border-color:${s.color}">
         ${svgWrap(`<path d="M22 40 Q20 88 50 88 Q80 88 78 40 Q68 26 50 28 Q32 26 22 40Z" fill="${s.color}" stroke="${INK}" stroke-width="5"/><path d="M36 28 L30 14 L50 22 L70 14 L64 28Z" fill="${s.color}" stroke="${INK}" stroke-width="4.5"/><rect x="30" y="26" width="40" height="8" rx="4" fill="#fde047" stroke="${INK}" stroke-width="3.5"/>`, "0 0 100 100")}
         <span>${s.label}</span>
@@ -2927,70 +3076,85 @@ function startXsleigh(stage, { finish }){
     </div>
   </div>`;
 
-  const card = $("#xsleighPresent", stage);
-  setDots(0, need);
+  const card = $("#xsleighPresent", stage), sacksWrap = $("#xsleighSacks", stage);
+  setDots(0, need + 1);
   function showGift(){
     current = pick(sacks);
-    card.innerHTML = `${xToySvg(current.kind, current.color)}<span style="color:${current.color}">${current.label.replace(" Sack", "")}</span>`;
+    card.innerHTML = `${xToySvg(current.kind, current.color)}<span style="color:${current.color}">${current.giftName}</span>`;
     card.animate?.([{ transform: "scale(.82)" }, { transform: "scale(1)" }], { duration: 240 });
-    feedback(`Put this toy into Santa's ${current.label}!`);
+    feedback(`Pack ${current.giftName} into ${current.label}!`);
   }
   showGift();
 
   $$(".xsleigh-sack", stage).forEach(btn => btn.addEventListener("click", () => {
-    if (!alive) return;
+    if (!alive || sorted >= need) return;
     if (btn.dataset.sack !== current.id){
       btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
       sfxGentle(); feedback(`Check the color! Try the ${current.label}!`);
       return;
     }
-    sorted++; setDots(sorted, need);
+    sorted++; setDots(sorted, need + 1);
     sfxBell(600 + sorted * 55);
     btn.animate?.([{ transform: "scale(1)" }, { transform: "scale(1.1)" }, { transform: "scale(1)" }], { duration: 240 });
     const r = stage.getBoundingClientRect();
     burst(stage, r.width / 2, r.height * .32);
     if (sorted >= need){
-      alive = false; sfxSleigh();
-      feedback("Ho ho ho! Santa's sleigh is packed and ready to fly!");
-      gameTimeout(finish, 750);
+      card.innerHTML = `${creature("mummy")}<span style="color:#db2777;">Ready for Mummy!</span>`;
+      sacksWrap.innerHTML = `<button type="button" id="xmummyHugBtn" class="big-btn primary" style="background:#db2777;box-shadow:0 6px 0 #9d174d;min-height:84px;">
+        Send Mummy's Christmas Surprise!
+      </button>`;
+      feedback("All gifts packed! Tap to send Mummy her Christmas surprise!");
+      $("#xmummyHugBtn", stage).addEventListener("click", () => {
+        if (!alive || hugged) return;
+        hugged = true; alive = false;
+        setDots(need + 1, need + 1);
+        sfxSleigh();
+        burst(stage, r.width / 2, r.height * .4);
+        feedback("Ho ho ho! Merry Christmas, Mummy!");
+        gameTimeout(finish, 750);
+      });
     } else showGift();
   }));
   onCleanup(() => { alive = false; });
 }
 
-/* ---- Xmas 10: Santa's Starry Sleigh Ride! (Grand Finale with Santa & Rudolph) ---- */
+/* ---- Xmas 10: Santa & Daddy's Flight! (Grand Finale with Santa, Daddy & Rudolph) ---- */
 function startXchimney(stage, { finish }){
   const need = TUNING.xchimneyNeed[level()];
   let delivered = 0, alive = true, activeIdx = randInt(0, 2), lastDropAt = 0, raf = 0;
   let sx = 50, sy = 26, tx = 50, ty = 26;
   setDots(0, need);
 
-  function houseSvg(roofColor, wallColor){
+  function houseSvg(roofColor, wallColor, isDaddy){
     return svgWrap(`
       <rect x="26" y="42" width="56" height="46" rx="5" fill="${wallColor}" stroke="${INK}" stroke-width="4.5"/>
       <rect x="64" y="14" width="16" height="28" rx="3" fill="#9a3412" stroke="${INK}" stroke-width="4"/>
       <polygon points="18,46 54,18 90,46" fill="${roofColor}" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
-      <rect x="44" y="58" width="18" height="22" rx="4" fill="#fef08a" stroke="${INK}" stroke-width="3.5"/>`, "0 0 108 100");
+      <rect x="44" y="58" width="18" height="22" rx="4" fill="#fef08a" stroke="${INK}" stroke-width="3.5"/>
+      ${isDaddy ? `<polygon points="54,2 57,9 65,10 59,15 61,22 54,18 47,22 49,15 43,10 51,9" fill="#fde047" stroke="${INK}" stroke-width="2.5"/>` : ""}`, "0 0 108 100");
   }
   const flyingSleighSvg = () => svgWrap(`
     <path d="M12 68 L84 68 Q98 68 100 54" fill="none" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>
     <path d="M18 32 Q26 60 54 60 L82 60 Q92 42 78 34 Q68 46 50 42 Z" fill="#dc2626" stroke="${INK}" stroke-width="4"/>
-    <circle cx="48" cy="26" r="14" fill="#fed7aa" stroke="${INK}" stroke-width="4"/>
-    <path d="M36 24 Q48 8 62 18" fill="#dc2626" stroke="${INK}" stroke-width="4"/>
+    <circle cx="38" cy="26" r="12" fill="#fed7aa" stroke="${INK}" stroke-width="4"/>
+    <path d="M27 24 Q38 9 49 18" fill="#15803d" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="58" cy="25" r="13" fill="#fed7aa" stroke="${INK}" stroke-width="4"/>
+    <path d="M46 23 Q58 7 70 17" fill="#dc2626" stroke="${INK}" stroke-width="3.5"/>
     <path d="M88 44 Q108 42 122 36" fill="none" stroke="#fde047" stroke-width="3.5" stroke-dasharray="5 5"/>
     <ellipse cx="134" cy="38" rx="18" ry="14" fill="#b45309" stroke="${INK}" stroke-width="4"/>
     <circle cx="152" cy="36" r="6" fill="#ef4444" stroke="${INK}" stroke-width="3"/>`, "0 0 165 82");
 
-  const houseColors = [["#b91c1c", "#fef2f2"], ["#15803d", "#fef9c3"], ["#1d4ed8", "#f1f5f9"]];
+  const houseColors = [["#b91c1c", "#fef2f2", false], ["#eab308", "#fef9c3", true], ["#1d4ed8", "#f1f5f9", false]];
   stage.innerHTML = `<div class="xchimney-stage" id="xchimneyStage">
     <div class="xchimney-sleigh" id="xchimneySleigh">${flyingSleighSvg()}</div>
+    <div style="position:absolute;top:10px;right:12px;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);border:3px solid #fde047;padding:4px;z-index:4;" aria-hidden="true">${creature("daddy")}</div>
     <div class="xchimney-houses" id="xchimneyHouses">
-      ${houseColors.map(([roof, wall], i) => `<button type="button" class="xchimney-house" data-house="${i}" aria-label="Deliver gift to house ${i + 1}">
-        <span class="xchimney-target" hidden>Drop Gift!</span>
-        ${houseSvg(roof, wall)}
+      ${houseColors.map(([roof, wall, isDaddy], i) => `<button type="button" class="xchimney-house" data-house="${i}" aria-label="Deliver gift to ${isDaddy ? "Daddy's Star Home" : "house " + (i + 1)}">
+        <span class="xchimney-target" hidden>${isDaddy ? "Daddy's Home!" : "Drop Gift!"}</span>
+        ${houseSvg(roof, wall, isDaddy)}
       </button>`).join("")}
     </div>
-    <div class="dive-hint" style="top:10px;bottom:auto;">Drag Santa's sleigh over the glowing chimney (or tap it)!</div>
+    <div class="dive-hint" style="top:10px;bottom:auto;padding-right:66px;">Fly Santa &amp; Daddy's sleigh over the glowing chimney!</div>
   </div>`;
 
   const field = $("#xchimneyStage", stage), sleighEl = $("#xchimneySleigh", stage);
@@ -2999,7 +3163,7 @@ function startXchimney(stage, { finish }){
   for (let i = 0; i < 4; i++){
     const st = document.createElement("div");
     st.className = "xchimney-star";
-    st.style.left = `${14 + i * 22}%`; st.style.top = `${14 + (i % 2) * 16}%`;
+    st.style.left = `${14 + i * 20}%`; st.style.top = `${16 + (i % 2) * 16}%`;
     st.innerHTML = xOrnamentSvg("star", "#fde047");
     field.appendChild(st);
   }
@@ -3008,7 +3172,7 @@ function startXchimney(stage, { finish }){
     houseEls.forEach((h, i) => { $(".xchimney-target", h).hidden = i !== activeIdx; });
   }
   updateTargets();
-  feedback(`Fly Santa to deliver ${need} Christmas presents!`);
+  feedback(`Fly with Santa & Daddy to deliver ${need} Christmas gifts!`);
 
   function deliverToHouse(idx){
     const now = performance.now();
@@ -3027,13 +3191,13 @@ function startXchimney(stage, { finish }){
     if (drop.animate) drop.animate([{ transform: "translateY(0) scale(1)" }, { transform: "translateY(42px) scale(.55)", opacity: .2 }], { duration: 420, easing: "ease-in" }).onfinish = () => drop.remove();
     else drop.remove();
     burst(field, cx, cy);
-    feedback(delivered < need ? `Ho ho! Gift ${delivered} of ${need} delivered down the chimney!` : "Merry Christmas to all! Every gift delivered!");
+    feedback(delivered < need ? `Ho ho! Gift ${delivered} of ${need} delivered!` : "Merry Christmas, Daddy! Every gift is home!");
     if (delivered >= need){
       alive = false;
       gameTimeout(finish, 850);
       return;
     }
-    activeIdx = (activeIdx + randInt(1, 2)) % 3;
+    activeIdx = delivered === need - 1 ? 1 : (activeIdx + randInt(1, 2)) % 3;
     updateTargets();
   }
 
@@ -3111,9 +3275,14 @@ $("#missionNextBtn")?.addEventListener("click", () => {
 $$(".mode-btn").forEach(b => b.addEventListener("click", () => {
   const nextTab = b.dataset.tab === "xmas" ? "xmas" : "ocean";
   if (state.tab === nextTab) return;
-  state.tab = nextTab; save(); renderHub();
+  state.tab = nextTab; state.albumTab = nextTab; save(); renderHub();
   if (nextTab === "xmas"){ sfxSleigh(); toast("Christmas Surprise! 10 holiday games with Santa!"); }
   else { sfxPop(2); toast("Ocean Adventures! Levels 1–25"); }
+}));
+$$(".album-tab").forEach(b => b.addEventListener("click", () => {
+  state.albumTab = b.dataset.album === "xmas" ? "xmas" : "ocean";
+  renderHub();
+  sfxPop(state.albumTab === "xmas" ? 3 : 1);
 }));
 $("#seqBtn")?.addEventListener("click", () => {
   state.sequential = !state.sequential; save(); renderHub();
@@ -3444,7 +3613,7 @@ function renderProfileSheet(){
   const disp = displayName(currentProfile);
   $("#profileSheetName").textContent = disp;
   $("#profileSheetAvatar").textContent = disp.charAt(0) || "E";
-  $("#profileSheetCount").textContent = `${state.stickers.length} of ${SEA_FRIENDS.length} stickers · ${(state.xmas || []).length} of ${XMAS_KEEPSAKES.length} Christmas keepsakes`;
+  $("#profileSheetCount").textContent = `${state.stickers.length} of ${SEA_FRIENDS.length} General · ${(state.xmas || []).length} of ${XMAS_KEEPSAKES.length} Christmas stickers`;
   $("#profileInput").value = "";
   const list = $("#profileList");
   list.innerHTML = Object.keys(profiles).sort().map(n =>
@@ -3509,7 +3678,6 @@ document.addEventListener("keydown", e => {
 document.addEventListener("pointerdown", () => audioCtx(), { passive: true });
 
 renderHub();
-$("#albumHint").textContent = `${state.stickers.length} of ${SEA_FRIENDS.length} stickers found`;
 
 // Cache the game for home-screen and offline use on secure origins.
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
