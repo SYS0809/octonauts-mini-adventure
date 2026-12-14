@@ -423,6 +423,125 @@ body.is-family .mission-next-btn.primary{background:#d97706; box-shadow:0 6px 0 
   .xradar-cell{width:40px; height:40px; min-width:38px; min-height:38px; font-size:.76rem;}
 }
 
+/* --- Avyan's Family Interactive Worlds --- */
+.fam-banner{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; max-width:580px;
+  background:rgba(255,255,255,.16); border:2px solid rgba(253,224,71,.5); border-radius:20px; padding:10px 14px; color:#fff;
+  font-weight:900; font-size:1rem; text-align:left; box-sizing:border-box;}
+.fam-banner-text{flex:1; min-width:0; line-height:1.3;}
+.fam-speak-btn{flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; min-height:42px; padding:6px 12px;
+  border-radius:999px; border:2px solid #fff; background:#f59e0b; color:#1e1b4b; font-weight:900; font-size:.86rem;
+  box-shadow:0 3px 0 #b45309;}
+.fam-speak-btn svg{width:18px; height:18px;}
+.fam-speak-btn:active{transform:translateY(2px); box-shadow:0 1px 0 #b45309;}
+
+.fam-scene-card{position:relative; width:min(460px,100%); background:rgba(255,255,255,.12); border:3px solid rgba(255,255,255,.32);
+  border-radius:24px; padding:12px; display:flex; flex-direction:column; align-items:center; gap:8px; box-sizing:border-box;}
+.fam-scrub-area{position:relative; width:min(300px,84vw); height:200px; touch-action:none; display:grid; place-items:center;}
+.fam-scrub-area > svg{width:100%; height:100%; pointer-events:none;}
+.fam-germ-spot{position:absolute; width:36px; height:36px; margin:-18px 0 0 -18px; border-radius:50%; border:2.5px solid #fff;
+  background:radial-gradient(circle at 35% 30%,#fde047,#eab308); color:#78350f; font-weight:900; font-size:.72rem;
+  box-shadow:0 3px 0 rgba(0,0,0,.28); display:grid; place-items:center; animation:pulseSpot 1s ease-in-out infinite;}
+.fam-soap-bubble{position:relative; width:74px; height:74px; border-radius:50%; border:3px solid #fff;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(125,211,252,.55)); color:#0c4a6e;
+  font-weight:900; font-size:.84rem; display:grid; place-items:center; box-shadow:0 4px 10px rgba(0,0,0,.22);}
+.fam-brush-cursor{position:absolute; width:74px; height:58px; pointer-events:none; transform:translate(-15%,-60%) rotate(-12deg);
+  z-index:5; transition:left .06s linear, top .06s linear;}
+.fam-choice-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(98px,1fr)); gap:8px; width:100%; max-width:560px;}
+.fam-card-btn{min-height:108px; border-radius:22px; border:3px solid #fff; background:#fff; color:var(--ink);
+  padding:10px 8px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  font-weight:900; font-size:.9rem; line-height:1.18; box-shadow:var(--shadow-sm); text-align:center;}
+.fam-card-btn svg{width:54px; height:54px; flex:0 0 auto; pointer-events:none;}
+.fam-card-btn.is-active{background:#fef08a; border-color:#ca8a04; transform:scale(1.03);}
+.fam-card-btn.is-done{opacity:.42; transform:scale(.95);}
+.fam-card-btn.wrong{animation:wiggle .45s ease;}
+
+/* London Red Bus Crossing + Driving */
+.fam-cross-road{position:relative; width:min(500px,100%); height:136px; border-radius:20px; overflow:hidden;
+  background:linear-gradient(180deg,#60a5fa 0%,#93c5fd 36%,#334155 36%,#1e293b 100%); border:3px solid #fff; box-sizing:border-box;}
+.fam-zebra-stripes{position:absolute; left:50%; top:42%; bottom:6%; width:72px; transform:translateX(-50%);
+  background:repeating-linear-gradient(180deg,#fff 0 11px,transparent 11px 20px); opacity:.92;}
+.fam-pass-car{position:absolute; top:56%; width:68px; height:38px; transition:left .08s linear;}
+.fam-bus-road{position:relative; width:min(520px,100%); height:158px; border-radius:22px; overflow:hidden;
+  background:linear-gradient(180deg,#334155 0%,#1e293b 100%); border:3px solid #fde047; touch-action:none; box-sizing:border-box;}
+.fam-bus-lane{position:absolute; left:0; right:0; height:50%; border-bottom:3px dashed rgba(255,255,255,.35);}
+.fam-bus-lane:nth-child(2){top:50%; border-bottom:0;}
+.fam-bus-hero{position:absolute; left:14px; width:96px; height:64px; z-index:4; transition:top .16s ease; pointer-events:none;}
+.fam-bus-hero svg{width:100%; height:100%;}
+.fam-bus-obs{position:absolute; width:46px; height:46px; margin:-23px 0 0 -23px; z-index:3; pointer-events:none;}
+.fam-bus-goal{position:absolute; right:8px; top:50%; transform:translateY(-50%); width:74px; height:84px; z-index:2;
+  background:rgba(255,255,255,.92); border-radius:16px; padding:4px; border:3px solid #22c55e; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; font-size:.66rem; font-weight:900; color:var(--ink);}
+.fam-bus-goal svg{width:46px; height:46px;}
+
+/* Steel Tiffin Box Slots */
+.fam-tiffin-tray{display:flex; gap:10px; justify-content:center; align-items:center; width:min(420px,100%);
+  background:linear-gradient(180deg,#e2e8f0,#cbd5e1); border:4px solid #64748b; border-radius:26px; padding:10px 14px;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.8), var(--shadow-sm); box-sizing:border-box;}
+.fam-tiffin-slot{flex:1; min-height:72px; border-radius:18px; border:3px dashed #64748b; background:rgba(255,255,255,.65);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4px; font-size:.72rem; font-weight:900; color:#475569;}
+.fam-tiffin-slot.filled{border-style:solid; border-color:#16a34a; background:#fff; color:var(--ink); animation:winpop .38s cubic-bezier(.34,1.56,.64,1);}
+.fam-tiffin-slot svg{width:44px; height:44px;}
+
+/* Visual 3-Generation Family Tree Map */
+.ftree-map{width:min(560px,100%); background:rgba(15,23,42,.38); border:2px solid rgba(253,224,71,.42); border-radius:24px;
+  padding:10px; display:flex; flex-direction:column; gap:2px; box-sizing:border-box;}
+.ftree-sides{display:grid; grid-template-columns:2fr 1fr; gap:8px; margin-bottom:4px;}
+.ftree-side-pill{padding:4px 8px; border-radius:999px; font-size:.74rem; font-weight:900; text-align:center;}
+.ftree-side-pill.is-mum{background:rgba(251,191,36,.24); color:#fef3c7; border:1px solid rgba(251,191,36,.5);}
+.ftree-side-pill.is-dad{background:rgba(56,189,248,.24); color:#e0f2fe; border:1px solid rgba(56,189,248,.5);}
+.ftree-tier{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; align-items:center;}
+.ftree-node{position:relative; min-height:78px; border-radius:18px; border:3px solid #fff; background:#fff; color:var(--ink);
+  padding:6px 4px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  font-weight:900; font-size:.78rem; line-height:1.1; box-shadow:0 4px 0 rgba(2,32,54,.28);}
+.ftree-node svg{width:42px; height:42px; pointer-events:none;}
+.ftree-node.is-avyan{grid-column:3 / 5; min-height:76px; flex-direction:row; gap:10px; background:linear-gradient(135deg,#fff,#fef9c3); border-color:#facc15;}
+.ftree-node.is-hit{background:#fde047; border-color:#b45309; animation:winpop .4s ease;}
+.ftree-node.wrong{animation:wiggle .45s ease;}
+.ftree-root-tag{text-align:center; color:#fde68a; font-size:.7rem; font-weight:900; line-height:1.2; padding:4px;}
+.ftree-wires{width:100%; height:24px; display:block; overflow:visible;}
+
+/* Cricket Pitch & Masala Chai Pour */
+.fam-pitch{position:relative; width:min(480px,100%); height:136px; border-radius:22px; overflow:hidden;
+  background:radial-gradient(ellipse at center,#22c55e 0%,#15803d 100%); border:3px solid #fff; box-sizing:border-box;}
+.fam-pitch svg{width:100%; height:100%; display:block;}
+.fam-pitch-ball{position:absolute; top:50%; width:18px; height:18px; margin:-9px 0 0 -9px; border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#fca5a5,#dc2626); border:2px solid #7f1d1d; box-shadow:0 2px 6px rgba(0,0,0,.35);}
+.fam-shot-pop{position:absolute; left:50%; top:14%; transform:translateX(-50%); background:#fde047; color:#7f1d1d;
+  font-family:"Fredoka"; font-weight:700; font-size:1.15rem; padding:4px 14px; border-radius:999px; border:2px solid #fff;
+  animation:winpop .38s ease; z-index:4;}
+.fam-chai-bar{display:flex; gap:14px; justify-content:center; align-items:flex-end; width:100%; max-width:380px;}
+.fam-chai-cup{display:flex; flex-direction:column; align-items:center; gap:4px; background:#fff; padding:8px 12px;
+  border-radius:20px; border:3px solid #fde047; color:var(--ink); font-weight:900; font-size:.82rem;}
+.fam-mug-fill-box{position:relative; width:50px; height:52px; border:3px solid #78350f; border-radius:0 0 14px 14px;
+  background:#f8fafc; overflow:hidden;}
+.fam-mug-tea{position:absolute; left:0; right:0; bottom:0; background:linear-gradient(180deg,#d97706,#92400e); transition:height .25s ease;}
+
+/* Rain Dress Up & Polaroid Camera */
+.fam-room-floor{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; width:min(520px,100%);
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(254,243,199,.18)); border:3px dashed rgba(253,224,71,.5);
+  border-radius:22px; padding:12px; box-sizing:border-box;}
+.fam-skyline-box{width:min(520px,100%); border-radius:22px; overflow:hidden; border:3px solid rgba(253,224,71,.5);
+  background:#1e1b4b; box-sizing:border-box;}
+.fam-skyline-box svg{width:100%; height:auto; display:block;}
+.fam-polaroid{position:relative; width:min(460px,100%); background:#fff; border-radius:16px; padding:12px 12px 18px;
+  border:4px solid #fde047; box-shadow:var(--shadow); color:var(--ink);}
+.fam-polaroid-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; background:linear-gradient(180deg,#eef2ff,#fef3c7);
+  border-radius:12px; padding:10px;}
+.fam-polaroid-item{display:flex; flex-direction:column; align-items:center; gap:2px; font-weight:900; font-size:.72rem;}
+.fam-polaroid-item svg{width:46px; height:46px;}
+
+@media (max-width:420px){
+  .fam-banner{padding:8px 10px; font-size:.86rem; gap:7px;}
+  .fam-speak-btn{min-height:36px; padding:5px 9px; font-size:.78rem;}
+  .fam-card-btn{min-height:92px; padding:7px 5px; font-size:.8rem;}
+  .fam-card-btn svg{width:44px; height:44px;}
+  .ftree-map{padding:7px;}
+  .ftree-tier{gap:4px;}
+  .ftree-node{min-height:70px; font-size:.7rem; padding:4px 2px;}
+  .ftree-node svg{width:36px; height:36px;}
+  .fam-polaroid-item svg{width:38px; height:38px;}
+}
+
 /* album */
 .album-tabs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:14px;
   background:rgba(4,37,61,.55); padding:6px; border-radius:22px; box-shadow:var(--shadow-sm);}
