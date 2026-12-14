@@ -936,6 +936,202 @@
       "text": "Ho ho ho! Merry Christmas, Octo-Engineer! You saved the sky and earned the Golden Mega Gup-Z trophy sticker!"
     },
     {
+      "id": "crew-avyan",
+      "file": "audio/crew-avyan.mp3",
+      "durationSec": 8.195,
+      "bytes": 33141,
+      "text": "Avyan is a cheerful five year old boy living in London! He loves buses, cricket, and helping his family!"
+    },
+    {
+      "id": "crew-nancy",
+      "file": "audio/crew-nancy.mp3",
+      "durationSec": 7.471,
+      "bytes": 30320,
+      "text": "Nancy is Avyan's loving Mummy in London! She packs yummy meals and teaches kind habits every day!"
+    },
+    {
+      "id": "crew-abhi",
+      "file": "audio/crew-abhi.mp3",
+      "durationSec": 7.071,
+      "bytes": 28648,
+      "text": "Abhi is Avyan's caring Daddy in London! They ride big red buses and explore parks together!"
+    },
+    {
+      "id": "crew-ishumama",
+      "file": "audio/crew-ishumama.mp3",
+      "durationSec": 7.197,
+      "bytes": 29171,
+      "text": "Ishu Mama is Mummy Nancy's fun brother! He plays cricket with Avyan and shares warm smiles!"
+    },
+    {
+      "id": "crew-alpumami",
+      "file": "audio/crew-alpumami.mp3",
+      "durationSec": 7.884,
+      "bytes": 31887,
+      "text": "Alpu Mami is Ishu Mama's kind wife! She makes colorful Rangoli art and lovely festival sweets!"
+    },
+    {
+      "id": "crew-nani",
+      "file": "audio/crew-nani.mp3",
+      "durationSec": 7.304,
+      "bytes": 29589,
+      "text": "Nani is Mummy Nancy's sweet mum! She tells wonderful stories and makes delicious dal and roti!"
+    },
+    {
+      "id": "crew-nana",
+      "file": "audio/crew-nana.mp3",
+      "durationSec": 6.849,
+      "bytes": 27812,
+      "text": "Nana is Mummy Nancy's wise dad! He takes Avyan on gentle walks and teaches kindness!"
+    },
+    {
+      "id": "crew-dada",
+      "file": "audio/crew-dada.mp3",
+      "durationSec": 7.287,
+      "bytes": 29589,
+      "text": "Dada is Daddy Abhi's loving dad! He teaches tidy habits and reads cozy bedtime stories!"
+    },
+    {
+      "id": "inst-fmorning",
+      "file": "audio/inst-fmorning.mp3",
+      "durationSec": 9.283,
+      "bytes": 37530,
+      "text": "Good morning, Avyan! Follow healthy habits in order: brush teeth, wash hands, wear your jumper, and eat breakfast!"
+    },
+    {
+      "id": "inst-fbus",
+      "file": "audio/inst-fbus.mp3",
+      "durationSec": 10.472,
+      "bytes": 42232,
+      "text": "Help Avyan and Daddy Abhi catch the red London bus! Wait for the green man to cross safely, tap your Oyster card, and stop at your station!"
+    },
+    {
+      "id": "inst-fkitchen",
+      "file": "audio/inst-fkitchen.mp3",
+      "durationSec": 6.511,
+      "bytes": 26454,
+      "text": "Wash your hands clean, then help Mummy Nancy pack a healthy Indian lunch box for school!"
+    },
+    {
+      "id": "inst-ftree",
+      "file": "audio/inst-ftree.mp3",
+      "durationSec": 6.733,
+      "bytes": 27290,
+      "text": "Explore Avyan's family tree! Tap the right family member to answer each relation puzzle!"
+    },
+    {
+      "id": "inst-fnamaste",
+      "file": "audio/inst-fnamaste.mp3",
+      "durationSec": 8.459,
+      "bytes": 34186,
+      "text": "Choose kind manners and Indian greetings like Namaste when greeting Nani, Nana, Dada, Mama, and Mami!"
+    },
+    {
+      "id": "inst-ftidy",
+      "file": "audio/inst-ftidy.mp3",
+      "durationSec": 6.323,
+      "bytes": 25723,
+      "text": "Help Dada and Avyan tidy the bedroom, then dress Avyan right for rainy London weather!"
+    },
+    {
+      "id": "inst-fmama",
+      "file": "audio/inst-fmama.mp3",
+      "durationSec": 7.206,
+      "bytes": 29171,
+      "text": "Play cricket with Ishu Mama! Tap Swing when the ball enters the green zone, then pour warm chai!"
+    },
+    {
+      "id": "inst-frangoli",
+      "file": "audio/inst-frangoli.mp3",
+      "durationSec": 7.722,
+      "bytes": 31260,
+      "text": "Help Alpu Mami finish the festival Rangoli pattern! Match the symmetrical colors and marigold flowers!"
+    },
+    {
+      "id": "inst-fdiwali",
+      "file": "audio/inst-fdiwali.mp3",
+      "durationSec": 7.772,
+      "bytes": 31469,
+      "text": "Light up the London home for Diwali with Nani and Nana! Follow the number clues safely to glow every clay diya!"
+    },
+    {
+      "id": "inst-ffeast",
+      "file": "audio/inst-ffeast.mp3",
+      "durationSec": 9.924,
+      "bytes": 40038,
+      "text": "Sunday family celebration! Serve each family member's favorite cultural treat, then finish bedtime and snap a happy family photo!"
+    },
+    {
+      "id": "fwin-fmorning",
+      "file": "audio/fwin-fmorning.mp3",
+      "durationSec": 5.674,
+      "bytes": 23110,
+      "text": "Sparkling smile and ready for London school! You earned Avyan's Hero sticker!"
+    },
+    {
+      "id": "fwin-fbus",
+      "file": "audio/fwin-fbus.mp3",
+      "durationSec": 6.323,
+      "bytes": 25723,
+      "text": "Ding ding! Safe red bus ride across London! You earned Daddy Abhi's sticker!"
+    },
+    {
+      "id": "fwin-fkitchen",
+      "file": "audio/fwin-fkitchen.mp3",
+      "durationSec": 6.489,
+      "bytes": 26349,
+      "text": "Delicious and healthy! Clean hands and full tiffin! You earned Mummy Nancy's sticker!"
+    },
+    {
+      "id": "fwin-ftree",
+      "file": "audio/fwin-ftree.mp3",
+      "durationSec": 5.975,
+      "bytes": 24260,
+      "text": "Wonderful! You know Mummy's side and Daddy's side! You earned Nana's sticker!"
+    },
+    {
+      "id": "fwin-fnamaste",
+      "file": "audio/fwin-fnamaste.mp3",
+      "durationSec": 5.819,
+      "bytes": 23633,
+      "text": "Namaste! Such respectful and kind manners! You earned Nani's sticker!"
+    },
+    {
+      "id": "fwin-ftidy",
+      "file": "audio/fwin-ftidy.mp3",
+      "durationSec": 5.103,
+      "bytes": 20811,
+      "text": "Spotless room and ready for London rain! You earned Dada's sticker!"
+    },
+    {
+      "id": "fwin-fmama",
+      "file": "audio/fwin-fmama.mp3",
+      "durationSec": 5.747,
+      "bytes": 23424,
+      "text": "Howzat! Super cricket and warm chai! You earned Ishu Mama's sticker!"
+    },
+    {
+      "id": "fwin-frangoli",
+      "file": "audio/fwin-frangoli.mp3",
+      "durationSec": 5.133,
+      "bytes": 20916,
+      "text": "Gorgeous festival Rangoli art! You earned Alpu Mami's sticker!"
+    },
+    {
+      "id": "fwin-fdiwali",
+      "file": "audio/fwin-fdiwali.mp3",
+      "durationSec": 6.699,
+      "bytes": 27185,
+      "text": "Shubh Diwali! Every glowing diya shines bright in London! You earned the Golden Diya sticker!"
+    },
+    {
+      "id": "fwin-ffeast",
+      "file": "audio/fwin-ffeast.mp3",
+      "durationSec": 7.441,
+      "bytes": 30111,
+      "text": "What a loving family! Namaste and smiles all around! You earned the Golden Family Frame sticker!"
+    },
+    {
       "id": "win-hello",
       "file": "audio/win-hello.mp3",
       "durationSec": 5.962,
@@ -1335,5 +1531,5 @@
       "text": "Jingle bells festive holiday chime melody"
     }
   ],
-  "totalBytes": 3765538
+  "totalBytes": 4576570
 }

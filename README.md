@@ -1,6 +1,6 @@
 # Octonauts Mini Adventure
 
-A mobile-friendly collection of mini-games for young children ages 4–8. Switch between 25 **Christmas Surprise** (holiday, STEM & A–Z / Terra-Gup) levels with Santa and 25 **Ocean Adventures** with the Octonauts crew!
+A mobile-friendly collection of mini-games for young children ages 4–8. Switch between 25 **Christmas Surprise** (holiday, STEM & A–Z / Terra-Gup) levels with Santa, 25 **Ocean Adventures** with the Octonauts crew, and 10 **Avyan's Family** levels (good habits, family relations, London life & Indian culture)!
 
 **[Play the game](https://octonauts-mini-adventure.vercel.app/)**
 
@@ -8,11 +8,11 @@ This is an unofficial fan project inspired by Octonauts. It is not affiliated wi
 
 ## Features
 
-- Opens on **Christmas Surprise** (Levels 1–25: holiday classics 1–10, medium-to-hard STEM & boy-focused engineering games 11–19, and A–Z / Alpha-Beta / Terra-Gup missions 20–25 + reusable Jingle Bells & *"Ha ha ha, ho ho ho!"* landing audio) and **Christmas Stickers (`0/25`)** by default, with a top switcher for all 25 **Ocean Adventures** (`0/25` General stickers) with matching `en-IN-NeerjaNeural` spoken voice clips.
-- Optional **Order** sequential unlock toggle (**Order 1–25** on both worlds) alongside open-play mode.
-- Two age settings (`Ages 4–5` and `Ages 6–8`), matching `en-IN-NeerjaNeural` spoken instructions and celebrations across all 50 levels, plus an audio mute control.
+- Opens on **Christmas Surprise** (`25` holiday, STEM & Gup levels) by default alongside **Ocean Adventures** (`25` levels) and **Avyan's Family** (`10` levels featuring **Avyan, Nancy, Abhi, Ishu Mama, Alpu Mami, Nani, Nana & Dada** focused on good habits, family relations, daily routines, London life & Indian culture).
+- Optional **Order** sequential unlock toggle (**Order 1–25** on Ocean & Christmas, **Order 1–10** on Avyan's Family) alongside open-play mode.
+- Two age settings (`Ages 4–5` and `Ages 6–8`), matching `en-IN-NeerjaNeural` spoken instructions and celebrations across all **60 levels**, plus an audio mute control.
 - **Ask the Crew!** AI buddy & ocean riddles powered by Groq free tier (`openai/gpt-oss-20b` with automatic model fallback) via `api/crew-buddy.js`, with browser voice and automatic offline fallback.
-- 25 collectible General sea-friend stickers and 25 **Christmas Stickers** (including **Mummy** at L9, **Daddy** at L10, STEM inventions 11–19, and **Gup A–Z / Terra-Gup / Mega Gup-Z** 20–25), plus locally saved player profiles with shareable links.
+- Three sticker albums (**25 General**, **25 Christmas**, and **10 Family** stickers), plus locally saved player profiles with shareable links.
 - Responsive layout, keyboard-accessible controls, and reduced-motion support.
 
 ## Levels 1–25
@@ -76,6 +76,21 @@ All 25 ocean levels award their own collectible General sea-friend sticker; exis
 | 23 | Terra-Gup Rescue | Captain Barnacles | TG-1/2/3 dispatch & launch angle | Terra-Gup 1 |
 | 24 | Alpha & Beta Overdrive | Tweak | Even/Odd bay sort & launch code | Armored Gup-X |
 | 25 | Mega Gup-Z Finale | Santa Claus | 5-Gup combine & meteor shield | Mega Gup-Z |
+
+## Avyan's Family Levels 1–10
+
+| Level | Game | Character | Focus | Sticker |
+|---|---|---|---|---|
+| 1 | Avyan's Morning Routine | Avyan | Morning good habits | Avyan |
+| 2 | London Red Bus Ride | Abhi | Road safety & London bus | Abhi (Daddy) |
+| 3 | Nancy's Tiffin & Hands | Nancy | Hygiene & balanced tiffin | Nancy (Mummy) |
+| 4 | Avyan's Family Tree | Nana | Mummy & Daddy family relations | Nana |
+| 5 | Namaste & Kind Manners | Nani | Respect, greetings & sharing | Nani |
+| 6 | Tidy Room & Rain Gear | Dada | Chores & London rain clothes | Dada |
+| 7 | Cricket & Chai Time | Ishu Mama | Backyard cricket & chai | Ishu Mama |
+| 8 | Alpu Mami's Rangoli | Alpu Mami | Festival Rangoli symmetry | Alpu Mami |
+| 9 | Diwali in London | Nani | Safe diya light patterns | Golden Diya |
+| 10 | Sunday Family Feast! | Avyan | Cultural meal, sleep & family photo | Avyan's Family |
 
 ## Run locally
 

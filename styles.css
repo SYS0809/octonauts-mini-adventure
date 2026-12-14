@@ -66,6 +66,11 @@ body.is-xmas .snow{display:block;}
 body.is-xmas .section-head p{color:#bbf7d0;}
 body.is-xmas .game-stage{background:linear-gradient(180deg,#0f3d2e,#071e26);}
 body.is-xmas .game-stage::after{opacity:.18;}
+body.is-family{background:linear-gradient(180deg,#4338ca 0%, #312e81 36%, #7c2d12 76%, #451a03 100%);}
+body.is-family .bubble, body.is-family .seaweed, body.is-family .snow{display:none;}
+body.is-family .section-head p{color:#fde68a;}
+body.is-family .game-stage{background:linear-gradient(180deg,#312e81,#1e1b4b);}
+body.is-family .game-stage::after{opacity:.16;}
 
 .screen{position:relative; z-index:1; max-width:1060px; margin:0 auto; overflow-x:clip;
   padding:calc(14px + var(--safe-t)) calc(16px + var(--safe-r)) calc(28px + var(--safe-b)) calc(16px + var(--safe-l));}
@@ -86,25 +91,33 @@ body.is-xmas .game-stage::after{opacity:.18;}
 .chip-btn.icon-only{width:56px; padding:0; justify-content:center; color:var(--sea-800);}
 
 /* top world switcher */
-.mode-switch{margin-top:14px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px;
+.mode-switch{margin-top:14px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;
   background:rgba(4,37,61,.55); padding:6px; border-radius:26px; box-shadow:var(--shadow-sm);}
 body.is-xmas .mode-switch{background:rgba(7,30,38,.72);}
-.mode-btn{border:2px solid transparent; border-radius:20px; min-width:0; min-height:64px; padding:8px 12px;
-  background:transparent; color:#dbeafe; display:flex; align-items:center; justify-content:center; gap:10px; text-align:left; overflow:hidden;
+body.is-family .mode-switch{background:rgba(30,27,75,.78);}
+.mode-btn{border:2px solid transparent; border-radius:20px; min-width:0; min-height:64px; padding:8px 10px;
+  background:transparent; color:#dbeafe; display:flex; align-items:center; justify-content:center; gap:9px; text-align:left; overflow:hidden;
   transition:transform .12s ease, background .15s ease;}
 .mode-btn:active{transform:scale(.98);}
-.mode-ico{width:38px; height:38px; flex:0 0 auto;}
+.mode-ico{width:36px; height:36px; flex:0 0 auto;}
 .mode-copy{display:flex; flex-direction:column; min-width:0; line-height:1.15;}
-.mode-title{font-size:1.08rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-.mode-btn small{font-size:.78rem; font-weight:800; opacity:.88; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.mode-title{font-size:1.02rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.mode-btn small{font-size:.76rem; font-weight:800; opacity:.88; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .mode-btn.is-xmas-tab:not(.is-active){background:rgba(220,38,38,.28); border-color:rgba(253,224,71,.55); color:#fff7ed;}
+.mode-btn.is-family-tab:not(.is-active){background:rgba(245,158,11,.24); border-color:rgba(253,224,71,.48); color:#fef3c7;}
 .mode-btn.is-active{background:#fff; color:var(--ink); box-shadow:0 4px 0 rgba(2,32,54,.35);}
 .mode-btn.is-xmas-tab.is-active{background:linear-gradient(180deg,#fff,#fef2f2); color:#7f1d1d; border-color:#facc15; box-shadow:0 4px 0 #991b1b;}
+.mode-btn.is-family-tab.is-active{background:linear-gradient(180deg,#fffbeb,#fef3c7); color:#78350f; border-color:#f59e0b; box-shadow:0 4px 0 #b45309;}
 body.is-xmas .mission-scene{background:#133d38;}
 body.is-xmas .scene-label{background:rgba(153,27,27,.9);}
 body.is-xmas .eyebrow{color:#b91c1c;}
 body.is-xmas .game-title-wrap .eyebrow{color:var(--sun);}
 body.is-xmas .mission-next-btn.primary{background:#dc2626; box-shadow:0 6px 0 #991b1b;}
+body.is-family .mission-scene{background:#312e81;}
+body.is-family .scene-label{background:rgba(180,83,9,.92);}
+body.is-family .eyebrow{color:#b45309;}
+body.is-family .game-title-wrap .eyebrow{color:var(--sun);}
+body.is-family .mission-next-btn.primary{background:#d97706; box-shadow:0 6px 0 #92400e;}
 
 /* mission */
 .mission-card{margin-top:18px; background:linear-gradient(120deg,#ffffff 55%, #fff3cf); border-radius:var(--radius);
@@ -216,6 +229,16 @@ body.is-xmas .mission-next-btn.primary{background:#dc2626; box-shadow:0 6px 0 #9
 .thumb-xterragup{background:linear-gradient(160deg,#fdba74,#15803d);}
 .thumb-xgupx{background:linear-gradient(160deg,#fca5a5,#334155);}
 .thumb-xgupz{background:linear-gradient(160deg,#fef08a,#dc2626);}
+.thumb-fmorning{background:linear-gradient(160deg,#bae6fd,#0284c7);}
+.thumb-fbus{background:linear-gradient(160deg,#fecaca,#dc2626);}
+.thumb-fkitchen{background:linear-gradient(160deg,#fde68a,#d97706);}
+.thumb-ftree{background:linear-gradient(160deg,#bbf7d0,#15803d);}
+.thumb-fnamaste{background:linear-gradient(160deg,#fed7aa,#ea580c);}
+.thumb-ftidy{background:linear-gradient(160deg,#ddd6fe,#6d28d9);}
+.thumb-fmama{background:linear-gradient(160deg,#86efac,#047857);}
+.thumb-frangoli{background:linear-gradient(160deg,#fbcfe8,#be185d);}
+.thumb-fdiwali{background:linear-gradient(160deg,#fef08a,#b45309);}
+.thumb-ffeast{background:linear-gradient(160deg,#fde047,#991b1b);}
 
 /* --- Christmas Surprise mini-games --- */
 .xmas-panel{display:flex; flex-direction:column; align-items:center; gap:14px; position:relative; z-index:1; text-align:center;}
@@ -401,19 +424,23 @@ body.is-xmas .mission-next-btn.primary{background:#dc2626; box-shadow:0 6px 0 #9
 }
 
 /* album */
-.album-tabs{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; margin-bottom:14px;
+.album-tabs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:14px;
   background:rgba(4,37,61,.55); padding:6px; border-radius:22px; box-shadow:var(--shadow-sm);}
 body.is-xmas .album-tabs{background:rgba(7,30,38,.72);}
+body.is-family .album-tabs{background:rgba(30,27,75,.78);}
 .album-tab{border:2px solid transparent; border-radius:16px; min-height:54px; padding:8px 10px; background:transparent;
-  color:#dbeafe; font-family:"Fredoka","Nunito",system-ui,sans-serif; font-weight:700; font-size:1rem;
-  display:flex; align-items:center; justify-content:center; gap:8px; min-width:0; transition:transform .12s ease, background .15s ease;}
+  color:#dbeafe; font-family:"Fredoka","Nunito",system-ui,sans-serif; font-weight:700; font-size:.96rem;
+  display:flex; align-items:center; justify-content:center; gap:6px; min-width:0; transition:transform .12s ease, background .15s ease;}
 .album-tab:active{transform:scale(.98);}
 .album-tab.is-active{background:#fff; color:var(--ink); box-shadow:0 4px 0 rgba(2,32,54,.35);}
 .album-tab.is-xmas-album:not(.is-active){background:rgba(220,38,38,.25); border-color:rgba(253,224,71,.45); color:#fff7ed;}
 .album-tab.is-xmas-album.is-active{background:linear-gradient(180deg,#fff,#fef2f2); color:#7f1d1d; border-color:#facc15; box-shadow:0 4px 0 #991b1b;}
+.album-tab.is-family-album:not(.is-active){background:rgba(245,158,11,.22); border-color:rgba(253,224,71,.42); color:#fef3c7;}
+.album-tab.is-family-album.is-active{background:linear-gradient(180deg,#fffbeb,#fef3c7); color:#78350f; border-color:#f59e0b; box-shadow:0 4px 0 #b45309;}
 .album-count{padding:3px 9px; border-radius:999px; background:rgba(4,37,61,.2); font-size:.82rem; font-weight:900;}
 .album-tab.is-active .album-count{background:var(--sun); color:var(--ink);}
 .album-tab.is-xmas-album.is-active .album-count{background:#dc2626; color:#fff;}
+.album-tab.is-family-album.is-active .album-count{background:#d97706; color:#fff;}
 .album-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(124px,1fr)); gap:12px;}
 .sticker{border-radius:22px; border:3px dashed rgba(255,255,255,.55); background:rgba(255,255,255,.12); color:#dcefff;
   padding:12px 8px 10px; text-align:center; min-height:138px; display:flex; flex-direction:column; align-items:center; gap:6px;}
@@ -760,17 +787,19 @@ button.sticker.owned:active{transform:scale(.96);}
   .game-card .thumb{min-height:96px;}
   .game-card .thumb svg{height:84px;}
 }
+@media (max-width:560px){
+  .mode-btn{flex-direction:column; text-align:center; padding:7px 4px; gap:4px; min-height:66px;}
+  .mode-ico{width:28px; height:28px;}
+  .mode-title{font-size:.82rem; white-space:normal; line-height:1.08;}
+  .mode-btn small{display:none;}
+  .album-tab{flex-direction:column; font-size:.82rem; gap:3px; padding:6px 4px; text-align:center;}
+  .album-count{font-size:.72rem; padding:2px 7px;}
+}
 @media (max-width:420px){
   .game-grid{gap:12px;}
   .game-card{padding:11px; min-height:188px;}
   .game-card h3{font-size:1.02rem;}
   .play-pill{padding:11px 16px;}
-  .mode-btn{padding:6px 8px; gap:6px; min-height:58px;}
-  .mode-ico{width:26px; height:26px;}
-  .mode-title{font-size:.86rem; white-space:normal; line-height:1.08;}
-  .mode-btn small{font-size:.66rem; white-space:normal; line-height:1.1;}
-  .album-tab{font-size:.88rem; gap:5px; padding:6px 6px;}
-  .album-count{font-size:.74rem; padding:2px 7px;}
   .xbell-grid{gap:10px;}
   .xbell-btn{min-height:102px;}
   .xchimney-house{width:88px; height:96px;}

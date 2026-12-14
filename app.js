@@ -64,6 +64,14 @@ const TUNING = {
   xterragupRounds:{ little: 2, big: 3 },
   xgupxRounds:    { little: 2, big: 3 },
   xgupzTargets:   { little: 5, big: 8 },
+  // Avyan's Family Levels 1-10 (Habits, London & Indian Culture)
+  fbusTrips:      { little: 2, big: 3 },
+  fkitchenRounds: { little: 1, big: 2 },
+  ftreeQuestions: { little: 4, big: 6 },
+  fnamasteRounds: { little: 4, big: 5 },
+  fmamaRuns:      { little: 12, big: 24 },
+  frangoliRounds: { little: 2, big: 3 },
+  fdiwaliRounds:  { little: 2, big: 3 },
 };
 
 /* ---------- tiny utils ---------- */
@@ -605,7 +613,51 @@ const CREATURE_ART = {
     <rect x="66" y="54" width="68" height="26" rx="10" fill="#38bdf8" stroke="${INK}" stroke-width="4.5"/>
     <circle cx="100" cy="100" r="18" fill="#dc2626" stroke="${INK}" stroke-width="4.5"/>
     <text x="100" y="106" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#fde047">Z</text>`),
+
+  avyan: () => svgWrap(familyFaceSvg({ skin: "#e6b488", hair: "#1e293b", style: "boy", shirt: "#dc2626", trim: "#fde047" })),
+  nancy: () => svgWrap(familyFaceSvg({ skin: "#ebb88e", hair: "#1e293b", style: "woman", shirt: "#0d9488", trim: "#fde047", bindi: "#ef4444" })),
+  abhi: () => svgWrap(familyFaceSvg({ skin: "#dfa878", hair: "#1e293b", style: "man", shirt: "#2563eb", trim: "#fde047", glasses: true })),
+  ishumama: () => svgWrap(familyFaceSvg({ skin: "#e6b488", hair: "#0f172a", style: "sport", shirt: "#16a34a", trim: "#facc15" })),
+  alpumami: () => svgWrap(familyFaceSvg({ skin: "#ebb88e", hair: "#1e293b", style: "woman", shirt: "#db2777", trim: "#fde047", bindi: "#f43f5e", flower: true })),
+  nani: () => svgWrap(familyFaceSvg({ skin: "#ebb88e", hair: "#94a3b8", style: "bun", shirt: "#f59e0b", trim: "#dc2626", glasses: true, bindi: "#dc2626" })),
+  nana: () => svgWrap(familyFaceSvg({ skin: "#dfa878", hair: "#cbd5e1", style: "man", shirt: "#ea580c", trim: "#fde047", glasses: true, mustache: "#e2e8f0" })),
+  dada: () => svgWrap(familyFaceSvg({ skin: "#dfa878", hair: "#cbd5e1", style: "elder", shirt: "#991b1b", trim: "#fde047", glasses: true, mustache: "#f1f5f9", beard: true })),
+  diyalamp: () => svgWrap(`
+    <path d="M100 22 Q122 50 100 72 Q78 50 100 22 Z" fill="#f97316" stroke="${INK}" stroke-width="4.5"/>
+    <path d="M100 34 Q112 50 100 66 Q88 50 100 34 Z" fill="#fde047"/>
+    <path d="M36 88 Q100 74 164 88 L142 126 Q100 136 58 126 Z" fill="#b45309" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="80" cy="106" r="5" fill="#fde047"/><circle cx="100" cy="110" r="6" fill="#22c55e"/><circle cx="120" cy="106" r="5" fill="#fde047"/>`),
+  familyframe: () => svgWrap(`
+    <rect x="24" y="20" width="152" height="120" rx="18" fill="#fef3c7" stroke="#f59e0b" stroke-width="8"/>
+    <rect x="30" y="26" width="140" height="108" rx="12" fill="#dbeafe" stroke="${INK}" stroke-width="4"/>
+    <circle cx="62" cy="72" r="18" fill="#ebb88e" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="138" cy="72" r="18" fill="#dfa878" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="100" cy="84" r="16" fill="#e6b488" stroke="${INK}" stroke-width="3.5"/>
+    <path d="M46 122 Q62 96 78 122 M122 122 Q138 96 154 122 M84 126 Q100 104 116 126" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M90 42 C90 34 99 34 100 40 C101 34 110 34 110 42 C110 50 100 57 100 57 C100 57 90 50 90 42Z" fill="#ef4444" stroke="${INK}" stroke-width="3"/>`),
 };
+function familyFaceSvg({ skin, hair, style, shirt, trim, glasses, bindi, mustache, beard, flower }){
+  const hairBack = style === "woman"
+    ? `<path d="M52 72 Q46 30 100 28 Q154 30 148 72 L154 116 Q100 124 46 116 Z" fill="${hair}" stroke="${INK}" stroke-width="4.5"/>`
+    : style === "bun"
+    ? `<circle cx="100" cy="24" r="18" fill="${hair}" stroke="${INK}" stroke-width="4.5"/>` : "";
+  const hairTop = style === "boy" || style === "sport"
+    ? `<path d="M62 60 Q68 24 98 30 L108 18 L116 32 Q138 28 138 60 Q100 48 62 60Z" fill="${hair}" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>`
+    : `<path d="M60 62 Q64 26 100 26 Q136 26 140 62 Q122 46 100 46 Q78 46 60 62Z" fill="${hair}" stroke="${INK}" stroke-width="4.5"/>`;
+  return `
+    ${hairBack}
+    <path d="M58 112 C58 88 142 88 142 112 L148 146 H52 Z" fill="${shirt}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M76 112 Q100 124 124 112" fill="none" stroke="${trim}" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="100" cy="72" r="36" fill="${skin}" stroke="${INK}" stroke-width="5"/>
+    ${beard ? `<path d="M68 78 Q100 120 132 78 Q128 110 100 112 Q72 110 68 78Z" fill="${hair}" stroke="${INK}" stroke-width="4"/>` : ""}
+    ${hairTop}
+    ${flower ? `<circle cx="134" cy="40" r="8" fill="#facc15" stroke="${INK}" stroke-width="3"/>` : ""}
+    ${bindi ? `<circle cx="100" cy="54" r="4" fill="${bindi}"/>` : ""}
+    <circle cx="85" cy="70" r="5" fill="${INK}"/><circle cx="115" cy="70" r="5" fill="${INK}"/>
+    ${glasses ? `<rect x="72" y="61" width="24" height="17" rx="6" fill="none" stroke="${INK}" stroke-width="3.5"/><rect x="104" y="61" width="24" height="17" rx="6" fill="none" stroke="${INK}" stroke-width="3.5"/><line x1="96" y1="69" x2="104" y2="69" stroke="${INK}" stroke-width="3.5"/>` : ""}
+    ${mustache ? `<path d="M84 84 Q92 78 100 84 Q108 78 116 84" fill="none" stroke="${mustache}" stroke-width="6" stroke-linecap="round"/>` : ""}
+    <path d="M88 90 Q100 100 112 90" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+}
 function creature(id, cls = ""){ const f = CREATURE_ART[id]; return f ? f() : CREATURE_ART.fish(); }
 function silhouette(id){ return `<span class="silhouette-svg" style="display:block">${creature(id)}</span>`; }
 
@@ -668,6 +720,14 @@ const CREW_ART = {
     <rect x="24" y="42" width="76" height="16" rx="8" fill="#fff" stroke="${INK}" stroke-width="4.5"/>
     <circle cx="48" cy="64" r="5" fill="${INK}"/><circle cx="76" cy="64" r="5" fill="${INK}"/>
     <circle cx="62" cy="72" r="7" fill="#f87171" stroke="${INK}" stroke-width="3"/>`, "0 0 124 124"),
+  avyan: () => `<svg viewBox="30 14 140 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${familyFaceSvg({ skin: "#e6b488", hair: "#1e293b", style: "boy", shirt: "#dc2626", trim: "#fde047" })}</svg>`,
+  nancy: () => `<svg viewBox="30 14 140 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${familyFaceSvg({ skin: "#ebb88e", hair: "#1e293b", style: "woman", shirt: "#0d9488", trim: "#fde047", bindi: "#ef4444" })}</svg>`,
+  abhi: () => `<svg viewBox="30 14 140 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${familyFaceSvg({ skin: "#dfa878", hair: "#1e293b", style: "man", shirt: "#2563eb", trim: "#fde047", glasses: true })}</svg>`,
+  ishumama: () => `<svg viewBox="30 14 140 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${familyFaceSvg({ skin: "#e6b488", hair: "#0f172a", style: "sport", shirt: "#16a34a", trim: "#facc15" })}</svg>`,
+  alpumami: () => `<svg viewBox="30 14 140 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${familyFaceSvg({ skin: "#ebb88e", hair: "#1e293b", style: "woman", shirt: "#db2777", trim: "#fde047", bindi: "#f43f5e", flower: true })}</svg>`,
+  nani: () => `<svg viewBox="30 14 140 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${familyFaceSvg({ skin: "#ebb88e", hair: "#94a3b8", style: "bun", shirt: "#f59e0b", trim: "#dc2626", glasses: true, bindi: "#dc2626" })}</svg>`,
+  nana: () => `<svg viewBox="30 14 140 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${familyFaceSvg({ skin: "#dfa878", hair: "#cbd5e1", style: "man", shirt: "#ea580c", trim: "#fde047", glasses: true, mustache: "#e2e8f0" })}</svg>`,
+  dada: () => `<svg viewBox="30 14 140 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${familyFaceSvg({ skin: "#dfa878", hair: "#cbd5e1", style: "elder", shirt: "#991b1b", trim: "#fde047", glasses: true, mustache: "#f1f5f9", beard: true })}</svg>`,
 };
 const crewArt = id => (CREW_ART[id] || CREW_ART.barnacles)();
 
@@ -727,6 +787,14 @@ const CREW = [
   { id: "tweak",     name: "Tweak",             job: "Tweak the rabbit is the engineer. She fixes everything with gadgets!" },
   { id: "dashi",     name: "Dashi",             job: "Dashi the dog works the computers and takes pictures of creatures." },
   { id: "santa",     name: "Santa Claus",       job: "Santa Claus rides his sleigh with Rudolph to bring Christmas gifts, music, and cheer!", xmas: true },
+  { id: "avyan",     name: "Avyan",             job: "Avyan is a cheerful 5-year-old boy living in London with Indian-origin parents!", family: true },
+  { id: "nancy",     name: "Nancy",             job: "Nancy is Avyan's loving Mummy in London who cooks warm tiffins and teaches kind habits!", family: true },
+  { id: "abhi",      name: "Abhi",              job: "Abhi is Avyan's caring Daddy in London who rides the red bus with him!", family: true },
+  { id: "ishumama",  name: "Ishu Mama",         job: "Ishu Mama is Mummy Nancy's fun brother who loves cricket and warm chai!", family: true },
+  { id: "alpumami",  name: "Alpu Mami",         job: "Alpu Mami is Ishu Mama's kind wife who makes colorful Rangoli patterns!", family: true },
+  { id: "nani",      name: "Nani",              job: "Nani is Mummy Nancy's sweet mum who tells stories and makes delicious roti!", family: true },
+  { id: "nana",      name: "Nana",              job: "Nana is Mummy Nancy's wise dad who teaches good values and family love!", family: true },
+  { id: "dada",      name: "Dada",              job: "Dada is Daddy Abhi's loving dad who teaches tidy habits and reads bedtime stories!", family: true },
 ];
 
 const XMAS_KEEPSAKES = [
@@ -757,6 +825,20 @@ const XMAS_KEEPSAKES = [
   { id: "gupz",        name: "Mega Gup-Z",        fact: "Five Gups combined into the ultimate Christmas Sky Champion!", gold: true, hint: "Play Christmas Level 25: Mega Gup-Z Finale!" },
 ];
 const keepsakeById = id => XMAS_KEEPSAKES.find(k => k.id === id);
+
+const FAMILY_KEEPSAKES = [
+  { id: "avyan",       name: "Avyan",        fact: "5-year-old London explorer with big dreams and bright morning habits!", gold: true, hint: "Play Family Level 1: Avyan's Morning Routine!" },
+  { id: "abhi",        name: "Abhi (Daddy)", fact: "Always checks both ways at London zebra crossings with Avyan!", hint: "Play Family Level 2: London Red Bus Ride!" },
+  { id: "nancy",       name: "Nancy (Mummy)",fact: "Washed hands cleanly and packed a healthy warm Indian tiffin box!", hint: "Play Family Level 3: Nancy's Tiffin & Clean Hands!" },
+  { id: "nana",        name: "Nana",         fact: "Mummy Nancy's wise dad who teaches family roots and gentle kindness!", hint: "Play Family Level 4: Avyan's Family Tree!" },
+  { id: "nani",        name: "Nani",         fact: "Welcomes everyone with a warm Namaste smile and respectful manners!", hint: "Play Family Level 5: Namaste & Kind Manners!" },
+  { id: "dada",        name: "Dada",         fact: "Daddy Abhi's dad who helps Avyan keep his London room spotless!", hint: "Play Family Level 6: Tidy Room & Puddle Safety!" },
+  { id: "ishumama",    name: "Ishu Mama",    fact: "Mummy's brother who bowls crisp backyard cricket and sips warm masala chai!", hint: "Play Family Level 7: Cricket & Chai with Ishu Mama!" },
+  { id: "alpumami",    name: "Alpu Mami",    fact: "Ishu Mama's wife who weaves symmetrical festival Rangoli colors!", hint: "Play Family Level 8: Alpu Mami's Diwali Rangoli!" },
+  { id: "diyalamp",    name: "Golden Diya",  fact: "Warm Indian clay lights glowing bright in Avyan's London window!", gold: true, hint: "Play Family Level 9: Light Up Diwali in London!" },
+  { id: "familyframe", name: "Avyan's Family",fact: "Avyan, Nancy, Abhi, Ishu Mama, Alpu Mami, Nani, Nana & Dada forever!", gold: true, hint: "Play Family Level 10: Sunday Family Celebration!" },
+];
+const familyById = id => FAMILY_KEEPSAKES.find(f => f.id === id);
 
 const GAMES = [
   { id: "dive",       title: "Deep Dive Rescue",    skill: "Driving & steering", host: "barnacles", hostName: "Captain Barnacles",
@@ -894,14 +976,46 @@ const GAMES = [
   { id: "xgupz",     tab: "xmas", title: "Mega Gup-Z Finale",     skill: "Combine & save!",host: "santa",    hostName: "Santa Claus",
     art: "gupz",        keepsake: "gupz",        time: "4 min", thumb: "thumb-xgupz",
     say: "Final mission! Combine five Gup units into Mega Gup-Z, then zap the ice meteors to save Christmas!" },
+  // --- Avyan's Family Levels 1-10 (Habits, Daily Routine, Relations, London & Culture) ---
+  { id: "fmorning",  tab: "family", title: "Avyan's Morning Routine", skill: "Good habits",   host: "avyan",    hostName: "Avyan",
+    art: "avyan",       keepsake: "avyan",       time: "2 min", thumb: "thumb-fmorning",
+    say: "Good morning, Avyan! Follow healthy habits in order: brush teeth, wash hands, wear your jumper, and eat breakfast!" },
+  { id: "fbus",      tab: "family", title: "London Red Bus Ride",     skill: "Road & London", host: "abhi",     hostName: "Abhi",
+    art: "abhi",        keepsake: "abhi",        time: "2 min", thumb: "thumb-fbus",
+    say: "Help Avyan and Daddy Abhi catch the red London bus! Wait for the green man to cross safely, tap your Oyster card, and stop at your station!" },
+  { id: "fkitchen",  tab: "family", title: "Nancy's Tiffin & Hands",  skill: "Healthy food",  host: "nancy",    hostName: "Nancy",
+    art: "nancy",       keepsake: "nancy",       time: "2 min", thumb: "thumb-fkitchen",
+    say: "Wash your hands clean, then help Mummy Nancy pack a healthy Indian lunch box for school!" },
+  { id: "ftree",     tab: "family", title: "Avyan's Family Tree",     skill: "Family relations",host: "nana",   hostName: "Nana",
+    art: "nana",        keepsake: "nana",        time: "2 min", thumb: "thumb-ftree",
+    say: "Explore Avyan's family tree! Tap the right family member to answer each relation puzzle!" },
+  { id: "fnamaste",  tab: "family", title: "Namaste & Kind Manners",  skill: "Respect & culture",host: "nani", hostName: "Nani",
+    art: "nani",        keepsake: "nani",        time: "2 min", thumb: "thumb-fnamaste",
+    say: "Choose kind manners and Indian greetings like Namaste when greeting Nani, Nana, Dada, Mama, and Mami!" },
+  { id: "ftidy",     tab: "family", title: "Tidy Room & Rain Gear", skill: "Responsibility",host: "dada",     hostName: "Dada",
+    art: "dada",        keepsake: "dada",        time: "2 min", thumb: "thumb-ftidy",
+    say: "Help Dada and Avyan tidy the bedroom, then dress Avyan right for rainy London weather!" },
+  { id: "fmama",     tab: "family", title: "Cricket & Chai Time",     skill: "Timing & bond", host: "ishumama", hostName: "Ishu Mama",
+    art: "ishumama",    keepsake: "ishumama",    time: "3 min", thumb: "thumb-fmama",
+    say: "Play cricket with Ishu Mama! Tap Swing when the ball enters the green zone, then pour warm chai!" },
+  { id: "frangoli",  tab: "family", title: "Alpu Mami's Rangoli",     skill: "Art symmetry",  host: "alpumami", hostName: "Alpu Mami",
+    art: "alpumami",    keepsake: "alpumami",    time: "3 min", thumb: "thumb-frangoli",
+    say: "Help Alpu Mami finish the festival Rangoli pattern! Match the symmetrical colors and marigold flowers!" },
+  { id: "fdiwali",   tab: "family", title: "Diwali in London",        skill: "Diwali patterns",host: "nani",    hostName: "Nani",
+    art: "diyalamp",    keepsake: "diyalamp",    time: "3 min", thumb: "thumb-fdiwali",
+    say: "Light up the London home for Diwali with Nani and Nana! Follow the number clues safely to glow every clay diya!" },
+  { id: "ffeast",    tab: "family", title: "Sunday Family Feast!",    skill: "Tradition & sleep",host: "avyan", hostName: "Avyan",
+    art: "familyframe", keepsake: "familyframe", time: "3 min", thumb: "thumb-ffeast",
+    say: "Sunday family celebration! Serve each family member's favorite cultural treat, then finish bedtime and snap a happy family photo!" },
 ];
-const _tabCounts = { ocean: 0, xmas: 0 };
+const _tabCounts = { ocean: 0, xmas: 0, family: 0 };
+const normalizeTab = t => (t === "xmas" || t === "family" || t === "ocean") ? t : "xmas";
 GAMES.forEach(g => {
-  g.tab = g.tab === "xmas" ? "xmas" : "ocean";
+  g.tab = normalizeTab(g.tab || "ocean");
   _tabCounts[g.tab] += 1;
   g.level = _tabCounts[g.tab];
 });
-const gamesForTab = (tab = state.tab) => GAMES.filter(g => g.tab === (tab === "xmas" ? "xmas" : "ocean"));
+const gamesForTab = (tab = state.tab) => GAMES.filter(g => g.tab === normalizeTab(tab));
 const gameById = id => GAMES.find(g => g.id === id);
 
 /* ============================================================
@@ -913,7 +1027,7 @@ const gameById = id => GAMES.find(g => g.id === id);
    ============================================================ */
 const SAVE_KEY = "octonauts-mini-adventure-v1";            // legacy single-profile save (migrated once)
 const PROFILE_KEY = "octonauts-mini-profiles-v2";
-let state = { stickers: [], xmas: [], done: {}, muted: false, level: "little", sequential: false, tab: "ocean", albumTab: "ocean" };
+let state = { stickers: [], xmas: [], family: [], done: {}, muted: false, level: "little", sequential: false, tab: "xmas", albumTab: "xmas" };
 let profiles = {}, currentProfile = "explorer", prefs = { muted: false, level: "little", sequential: false, tab: "xmas", homeVersion: "xmas-default-v1" };
 
 function sanitizeProfileName(name){
@@ -922,11 +1036,12 @@ function sanitizeProfileName(name){
 }
 function displayName(name){ return name ? name.charAt(0).toUpperCase() + name.slice(1) : "Explorer"; }
 function encodeState(s){
-  const json = JSON.stringify({ stickers: s.stickers, xmas: s.xmas || [], done: s.done });
+  const json = JSON.stringify({ stickers: s.stickers, xmas: s.xmas || [], family: s.family || [], done: s.done });
   return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 const validStickerSet = () => new Set(SEA_FRIENDS.map(f => f.id));
 const validXmasSet = () => new Set(XMAS_KEEPSAKES.map(k => k.id));
+const validFamilySet = () => new Set(FAMILY_KEEPSAKES.map(f => f.id));
 function decodeState(str){
   try {
     const b64 = str.replace(/-/g, "+").replace(/_/g, "/");
@@ -934,10 +1049,12 @@ function decodeState(str){
     const obj = JSON.parse(json);
     const validStickers = validStickerSet();
     const validXmas = validXmasSet();
+    const validFamily = validFamilySet();
     const validGames = new Set(GAMES.map(g => g.id));
     return {
       stickers: (obj.stickers || []).filter(id => validStickers.has(id)),
       xmas: (obj.xmas || []).filter(id => validXmas.has(id)),
+      family: (obj.family || []).filter(id => validFamily.has(id)),
       done: Object.fromEntries(Object.entries(obj.done || {}).filter(([k, v]) => validGames.has(k) && v)),
     };
   } catch (e) { return null; }
@@ -946,19 +1063,20 @@ function persistAll(){
   try { localStorage.setItem(PROFILE_KEY, JSON.stringify({ current: currentProfile, profiles, prefs })); } catch (e) {}
 }
 function save(){
-  profiles[currentProfile] = { stickers: state.stickers, xmas: state.xmas, done: state.done };
-  prefs = { muted: state.muted, level: state.level, sequential: !!state.sequential, tab: state.tab === "xmas" ? "xmas" : "ocean", homeVersion: prefs.homeVersion || "xmas-default-v1" };
+  profiles[currentProfile] = { stickers: state.stickers, xmas: state.xmas, family: state.family, done: state.done };
+  prefs = { muted: state.muted, level: state.level, sequential: !!state.sequential, tab: normalizeTab(state.tab), homeVersion: prefs.homeVersion || "xmas-default-v1" };
   persistAll();
 }
 function applyProfile(name, imported){
   currentProfile = name;
-  if (imported) profiles[name] = { stickers: imported.stickers, xmas: imported.xmas || [], done: imported.done };
-  else if (!profiles[name]) profiles[name] = { stickers: [], xmas: [], done: {} };
-  const validStickers = validStickerSet(), validXmas = validXmasSet();
-  const defaultTab = prefs.tab === "ocean" ? "ocean" : "xmas";
+  if (imported) profiles[name] = { stickers: imported.stickers, xmas: imported.xmas || [], family: imported.family || [], done: imported.done };
+  else if (!profiles[name]) profiles[name] = { stickers: [], xmas: [], family: [], done: {} };
+  const validStickers = validStickerSet(), validXmas = validXmasSet(), validFamily = validFamilySet();
+  const defaultTab = normalizeTab(prefs.tab);
   state = {
     stickers: [...new Set((profiles[name].stickers || []).filter(id => validStickers.has(id)))],
     xmas: [...new Set((profiles[name].xmas || []).filter(id => validXmas.has(id)))],
+    family: [...new Set((profiles[name].family || []).filter(id => validFamily.has(id)))],
     done: { ...(profiles[name].done || {}) },
     muted: prefs.muted, level: prefs.level, sequential: !!prefs.sequential,
     tab: defaultTab,
@@ -983,14 +1101,14 @@ function loadProfiles(){
       const legacy = localStorage.getItem(SAVE_KEY);
       if (legacy){
         const old = JSON.parse(legacy);
-        profiles.explorer = { stickers: old.stickers || [], xmas: [], done: old.done || {} };
+        profiles.explorer = { stickers: old.stickers || [], xmas: [], family: [], done: old.done || {} };
         prefs = { muted: !!old.muted, level: old.level === "big" ? "big" : "little", tab: "xmas", homeVersion: "xmas-default-v1" };
       }
     }
   } catch (e) { /* private mode: play unsaved */ }
   const params = new URLSearchParams(location.search);
   const urlTab = params.get("tab");
-  if (urlTab === "xmas" || urlTab === "ocean") prefs.tab = urlTab;
+  if (urlTab === "xmas" || urlTab === "ocean" || urlTab === "family") prefs.tab = urlTab;
   const urlProfile = sanitizeProfileName(params.get("profile"));
   const imported = params.get("s") ? decodeState(params.get("s")) : null;
   applyProfile(urlProfile || sanitizeProfileName(currentProfile) || "explorer", imported);
@@ -1007,7 +1125,7 @@ loadProfiles();
 function profileShareUrl(){
   const u = new URL(location.href);
   u.searchParams.set("profile", currentProfile);
-  u.searchParams.set("s", encodeState({ stickers: state.stickers, xmas: state.xmas, done: state.done }));
+  u.searchParams.set("s", encodeState({ stickers: state.stickers, xmas: state.xmas, family: state.family, done: state.done }));
   return u.toString();
 }
 function renderProfileChip(){
@@ -1245,6 +1363,34 @@ const VOICE_CLIPS = {
   "bonus-win": "audio/bonus-win.mp3",
   "xmas-hoho": "audio/xmas-hoho.mp3",
   "xmas-song": "audio/xmas-song.mp3",
+  "crew-avyan": "audio/crew-avyan.mp3",
+  "crew-nancy": "audio/crew-nancy.mp3",
+  "crew-abhi": "audio/crew-abhi.mp3",
+  "crew-ishumama": "audio/crew-ishumama.mp3",
+  "crew-alpumami": "audio/crew-alpumami.mp3",
+  "crew-nani": "audio/crew-nani.mp3",
+  "crew-nana": "audio/crew-nana.mp3",
+  "crew-dada": "audio/crew-dada.mp3",
+  "inst-fmorning": "audio/inst-fmorning.mp3",
+  "inst-fbus": "audio/inst-fbus.mp3",
+  "inst-fkitchen": "audio/inst-fkitchen.mp3",
+  "inst-ftree": "audio/inst-ftree.mp3",
+  "inst-fnamaste": "audio/inst-fnamaste.mp3",
+  "inst-ftidy": "audio/inst-ftidy.mp3",
+  "inst-fmama": "audio/inst-fmama.mp3",
+  "inst-frangoli": "audio/inst-frangoli.mp3",
+  "inst-fdiwali": "audio/inst-fdiwali.mp3",
+  "inst-ffeast": "audio/inst-ffeast.mp3",
+  "fwin-fmorning": "audio/fwin-fmorning.mp3",
+  "fwin-fbus": "audio/fwin-fbus.mp3",
+  "fwin-fkitchen": "audio/fwin-fkitchen.mp3",
+  "fwin-ftree": "audio/fwin-ftree.mp3",
+  "fwin-fnamaste": "audio/fwin-fnamaste.mp3",
+  "fwin-ftidy": "audio/fwin-ftidy.mp3",
+  "fwin-fmama": "audio/fwin-fmama.mp3",
+  "fwin-frangoli": "audio/fwin-frangoli.mp3",
+  "fwin-fdiwali": "audio/fwin-fdiwali.mp3",
+  "fwin-ffeast": "audio/fwin-ffeast.mp3",
 };
 const voiceEl = new Audio();
 voiceEl.preload = "auto";
@@ -1382,30 +1528,36 @@ function renderSequentialBtn(){
 
 let activeCrewId = "inkling";
 function renderHub(){
-  const isXmas = state.tab === "xmas";
+  const tab = normalizeTab(state.tab);
+  const isXmas = tab === "xmas", isFamily = tab === "family";
   document.body.classList.toggle("is-xmas", isXmas);
+  document.body.classList.toggle("is-family", isFamily);
   $$(".mode-btn").forEach(b => {
-    const on = b.dataset.tab === (isXmas ? "xmas" : "ocean");
+    const on = b.dataset.tab === tab;
     b.classList.toggle("is-active", on);
     b.setAttribute("aria-selected", String(on));
   });
 
-  const list = gamesForTab(state.tab);
+  const list = gamesForTab(tab);
   const doneCount = list.filter(g => state.done[g.id]).length;
-  const nextGame = nextUnplayedGame(state.tab);
+  const nextGame = nextUnplayedGame(tab);
   const keepsakeCount = XMAS_KEEPSAKES.filter(k => (state.xmas || []).includes(k.id)).length;
+  const familyCount = FAMILY_KEEPSAKES.filter(k => (state.family || []).includes(k.id)).length;
 
-  $("#stickerCount").textContent = isXmas ? keepsakeCount : state.stickers.length;
-  $("#stickerCountBtn")?.setAttribute("aria-label", isXmas ? "Open Christmas sticker album" : "Open sticker album");
-  $("#brandBadge").innerHTML = isXmas ? crewArt("santa") : crewArt("inkling");
-  $("#missionArt").innerHTML = isXmas ? crewArt("santa") : missionArt();
-  const scOcean = $("#sceneOcean"), scXmas = $("#sceneXmas");
-  if (scOcean) scOcean.toggleAttribute("hidden", isXmas);
+  $("#stickerCount").textContent = isFamily ? familyCount : isXmas ? keepsakeCount : state.stickers.length;
+  $("#stickerCountBtn")?.setAttribute("aria-label", isFamily ? "Open Family sticker album" : isXmas ? "Open Christmas sticker album" : "Open sticker album");
+  $("#brandBadge").innerHTML = isFamily ? crewArt("avyan") : isXmas ? crewArt("santa") : crewArt("inkling");
+  $("#missionArt").innerHTML = isFamily ? crewArt("avyan") : isXmas ? crewArt("santa") : missionArt();
+  const scOcean = $("#sceneOcean"), scXmas = $("#sceneXmas"), scFamily = $("#sceneFamily");
+  if (scOcean) scOcean.toggleAttribute("hidden", tab !== "ocean");
   if (scXmas) scXmas.toggleAttribute("hidden", !isXmas);
-  if ($("#missionSceneLabel")) $("#missionSceneLabel").textContent = isXmas ? "CHRISTMAS SURPRISE" : "OCEAN ADVENTURE";
-  if ($("#missionEyebrow")) $("#missionEyebrow").textContent = isXmas ? "Holiday mission" : "Today's mission";
-  if ($("#missionTitle")) $("#missionTitle").textContent = isXmas ? "Help Santa's Christmas Surprise!" : "Find Irving the Giant Squid!";
-  if ($("#missionSubtitle")) $("#missionSubtitle").textContent = isXmas
+  if (scFamily) scFamily.toggleAttribute("hidden", !isFamily);
+  if ($("#missionSceneLabel")) $("#missionSceneLabel").textContent = isFamily ? "LONDON & INDIA HOME" : isXmas ? "CHRISTMAS SURPRISE" : "OCEAN ADVENTURE";
+  if ($("#missionEyebrow")) $("#missionEyebrow").textContent = isFamily ? "Avyan's Family Life" : isXmas ? "Holiday mission" : "Today's mission";
+  if ($("#missionTitle")) $("#missionTitle").textContent = isFamily ? "Avyan's Family, Habits & Culture!" : isXmas ? "Help Santa's Christmas Surprise!" : "Find Irving the Giant Squid!";
+  if ($("#missionSubtitle")) $("#missionSubtitle").textContent = isFamily
+    ? "Play with Avyan (5, London), Nancy, Abhi, Ishu Mama, Alpu Mami, Nani, Nana & Dada!"
+    : isXmas
     ? "Decorate the tree, build STEM bots & rockets, and command A–Z & Terra-Gups!"
     : "Explore the ocean, meet sea friends and help Irving find his way home!";
 
@@ -1415,7 +1567,13 @@ function renderHub(){
         ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
         : `<span class="dot-num">${g.level}</span>`}
     </span>`).join("");
-  $("#missionStatus").textContent = isXmas
+  $("#missionStatus").textContent = isFamily
+    ? (doneCount >= list.length
+        ? "Namaste, Avyan! All 10 Family levels cleared and all 10 Family stickers unlocked!"
+        : doneCount === 0
+        ? "10 London home, Indian culture, good habits & family relation games await!"
+        : `${doneCount} of ${list.length} Family levels cleared · ${familyCount} of ${FAMILY_KEEPSAKES.length} Family stickers found!`)
+    : isXmas
     ? (doneCount >= list.length
         ? "Merry Christmas! All 25 holiday levels cleared and every Christmas sticker collected!"
         : doneCount === 0
@@ -1432,8 +1590,8 @@ function renderHub(){
     nextPill.textContent = doneCount >= list.length ? "Play Level 1 again" : `Play Level ${nextGame.level}: ${nextGame.title}`;
     nextPill.dataset.game = nextGame.id;
   }
-  if ($("#gamesTitle")) $("#gamesTitle").textContent = isXmas ? "Christmas Surprise adventures" : "Choose an adventure";
-  if ($("#gamesHint")) $("#gamesHint").textContent = isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
+  if ($("#gamesTitle")) $("#gamesTitle").textContent = isFamily ? "Avyan's Family adventures" : isXmas ? "Christmas Surprise adventures" : "Choose an adventure";
+  if ($("#gamesHint")) $("#gamesHint").textContent = isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
 
   // game cards for active tab
   $("#gameGrid").innerHTML = list.map(g => {
@@ -1466,24 +1624,47 @@ function renderHub(){
       sfxBloop(); openGame(btn.dataset.game, btn);
     }));
 
-  // sticker album tabs (General 25 + Christmas 10)
-  const albumTab = state.albumTab === "xmas" ? "xmas" : "ocean";
-  const showXmasAlbum = albumTab === "xmas";
+  // sticker album tabs (General 25 + Christmas 25 + Family 10)
+  const albumTab = normalizeTab(state.albumTab || "xmas");
   if ($("#albumTabOceanCount")) $("#albumTabOceanCount").textContent = `${state.stickers.length}/${SEA_FRIENDS.length}`;
   if ($("#albumTabXmasCount")) $("#albumTabXmasCount").textContent = `${keepsakeCount}/${XMAS_KEEPSAKES.length}`;
+  if ($("#albumTabFamilyCount")) $("#albumTabFamilyCount").textContent = `${familyCount}/${FAMILY_KEEPSAKES.length}`;
   $$(".album-tab").forEach(b => {
     const on = b.dataset.album === albumTab;
     b.classList.toggle("is-active", on);
     b.setAttribute("aria-selected", String(on));
   });
 
-  if (showXmasAlbum){
+  if (albumTab === "family"){
+    if ($("#albumTitle")) $("#albumTitle").textContent = "My sticker album";
+    $("#albumHint").textContent = `${familyCount} of ${FAMILY_KEEPSAKES.length} Family stickers found`;
+    $("#albumGrid").innerHTML = FAMILY_KEEPSAKES.map(k => {
+      const owned = (state.family || []).includes(k.id);
+      if (owned){
+        const gid = (GAMES.find(g => g.keepsake === k.id && g.tab === "family") || {}).id;
+        return `<button type="button" class="sticker owned ${k.gold ? "gold" : ""}" data-fwin="${gid || ""}" aria-label="Celebrate ${k.name}">
+          ${creature(k.id)}
+          <span class="s-name">${k.name}</span>
+          <span class="s-fact">${k.fact}</span>
+        </button>`;
+      }
+      return `<div class="sticker locked">
+        ${creature(k.id)}
+        <span class="s-name">???</span>
+        <span class="s-fact">${k.hint}</span>
+      </div>`;
+    }).join("");
+    $$("#albumGrid button.sticker.owned").forEach(btn => btn.addEventListener("click", () => {
+      sfxBell(784);
+      if (btn.dataset.fwin) speak("", "fwin-" + btn.dataset.fwin);
+    }));
+  } else if (albumTab === "xmas"){
     if ($("#albumTitle")) $("#albumTitle").textContent = "My sticker album";
     $("#albumHint").textContent = `${keepsakeCount} of ${XMAS_KEEPSAKES.length} Christmas stickers found`;
     $("#albumGrid").innerHTML = XMAS_KEEPSAKES.map(k => {
       const owned = (state.xmas || []).includes(k.id);
       if (owned){
-        const gid = (GAMES.find(g => g.keepsake === k.id) || {}).id;
+        const gid = (GAMES.find(g => g.keepsake === k.id && g.tab === "xmas") || {}).id;
         return `<button type="button" class="sticker owned ${k.gold ? "gold" : ""}" data-xwin="${gid || ""}" aria-label="Celebrate ${k.name}">
           ${creature(k.id)}
           <span class="s-name">${k.name}</span>
@@ -1524,19 +1705,26 @@ function renderHub(){
     $("#albumHint").textContent = `${state.stickers.length} of ${SEA_FRIENDS.length} General stickers found`;
   }
 
-  // crew strip (Santa leads in Christmas mode; Octonauts crew in Ocean mode)
-  const crewList = isXmas ? [CREW[CREW.length - 1], ...CREW.slice(0, -1)] : CREW.filter(c => !c.xmas);
+  // crew strip (Family members in Family mode; Santa + Octonauts in Xmas; Octonauts in Ocean)
+  if ($("#crewTitle")) $("#crewTitle").textContent = isFamily ? "Meet Avyan's Family" : "Meet the crew";
+  if ($("#crewHint")) $("#crewHint").textContent = isFamily ? "Tap a family member to say Namaste & hear their story!" : "Tap a friend to hear their job";
+  const crewList = isFamily
+    ? CREW.filter(c => c.family)
+    : isXmas
+    ? [CREW.find(c => c.xmas), ...CREW.filter(c => !c.xmas && !c.family)]
+    : CREW.filter(c => !c.xmas && !c.family);
+  if (isFamily && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "avyan";
   if (isXmas && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "santa";
   $("#crewRow").innerHTML = crewList.map(c => `
     <button type="button" class="crew-btn" data-crew="${c.id}" aria-label="${c.name}">
-      ${crewArt(c.id)}<span>${c.id === "santa" ? "Santa" : c.name.split(" ").pop()}</span>
+      ${crewArt(c.id)}<span>${c.id === "santa" ? "Santa" : c.family ? c.name : c.name.split(" ").pop()}</span>
     </button>`).join("");
   $$("#crewRow .crew-btn").forEach(btn => btn.addEventListener("click", () => {
     const c = CREW.find(x => x.id === btn.dataset.crew);
     activeCrewId = c.id;
     $("#crewFact").textContent = c.job;
     const cb = $("#crewBuddyBtn");
-    if (cb) cb.textContent = c.id === "santa" ? "Ask the Octonauts Crew for a Story!" : `Ask ${c.name} for a Story or Riddle!`;
+    if (cb) cb.textContent = (c.id === "santa" || c.family) ? "Ask the Octonauts Crew for a Story!" : `Ask ${c.name} for a Story or Riddle!`;
     if (c.id === "santa") sfxSleigh(); else sfxPop(randInt(0, 3));
     speak(c.job, "crew-" + c.id);
     btn.animate?.([{ transform: "scale(1)" }, { transform: "scale(.92)" }, { transform: "scale(1)" }], { duration: 250 });
@@ -1586,7 +1774,8 @@ function openGame(id, opener){
   $("#hubScreen").hidden = true;
   const gs = $("#gameScreen"); gs.hidden = false;
   $("#gameTitle").textContent = currentGame.title;
-  $("#gameSkill").textContent = `${currentGame.tab === "xmas" ? "Christmas " : ""}Level ${currentGame.level} · ${currentGame.skill}`;
+  const worldLbl = currentGame.tab === "xmas" ? "Christmas " : currentGame.tab === "family" ? "Family " : "";
+  $("#gameSkill").textContent = `${worldLbl}Level ${currentGame.level} · ${currentGame.skill}`;
   $("#winPanel").hidden = true;
   feedback("");
   setInstruction(currentGame);
@@ -1633,6 +1822,27 @@ function finishGame(){
   const g = currentGame; if (!g) return;
   const list = gamesForTab(g.tab);
   const stage = $("#gameStage"), r = stage.getBoundingClientRect();
+  if (g.tab === "family"){
+    const ksId = g.keepsake;
+    if (!state.family) state.family = [];
+    const isNew = !!ksId && !state.family.includes(ksId);
+    if (isNew) state.family.push(ksId);
+    state.done[g.id] = true; save();
+    const ks = familyById(ksId);
+    $("#winSticker").innerHTML = creature(ksId || g.art);
+    $("#winTitle").textContent = isNew ? "Shabash, Avyan!" : "Wonderful habit again!";
+    $("#winText").textContent = ks
+      ? (isNew ? `Family Sticker unlocked: ${ks.name}! ${ks.fact}` : `You already have the ${ks.name} Family sticker. Play another!`)
+      : "Family level complete!";
+    $("#winPanel").hidden = false;
+    $("#nextBtn").textContent = g.level < list.length ? `Next: Level ${g.level + 1}` : "Replay Level 1";
+    requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
+    sfxGood();
+    speak("Namaste! Wonderful job!", "fwin-" + g.id);
+    burst(stage, r.width / 2, r.height / 2.4);
+    $("#playAgainBtn").focus({ preventScroll: true });
+    return;
+  }
   if (g.tab === "xmas"){
     const ksId = g.keepsake;
     if (!state.xmas) state.xmas = [];
@@ -4982,6 +5192,731 @@ function startXgupz(stage, { finish }){
   onCleanup(() => { alive = false; cancelAnimationFrame(raf); });
 }
 
+/* ============================================================
+   AVYAN'S FAMILY LEVELS 1-10 (Habits, Routine, Relations, London & Culture)
+   ============================================================ */
+
+/* ---- Family 1: Avyan's Morning Routine (Good Habits) ---- */
+function startFmorning(stage, { finish }){
+  const big = level() === "big";
+  const steps = big
+    ? [
+        { k: "brush", lbl: "1. Brush Teeth", desc: "Brush morning teeth clean!" },
+        { k: "wash",  lbl: "2. Wash Face & Hands", desc: "Wash with warm water & soap!" },
+        { k: "dress", lbl: "3. Put On Jumper", desc: "Wear cozy London school jumper!" },
+        { k: "eat",   lbl: "4. Eat Breakfast", desc: "Warm porridge & milk!" },
+        { k: "bag",   lbl: "5. Pack School Bag", desc: "Grab water bottle & lunch!" },
+      ]
+    : [
+        { k: "brush", lbl: "1. Brush Teeth", desc: "Brush morning teeth clean!" },
+        { k: "wash",  lbl: "2. Wash Hands", desc: "Wash hands with soap!" },
+        { k: "dress", lbl: "3. Wear Jumper", desc: "Put on school uniform!" },
+        { k: "eat",   lbl: "4. Eat Breakfast", desc: "Healthy milk & breakfast!" },
+      ];
+  const decoy = big ? [{ k: "tv", lbl: "Watch Cartoons First", bad: true }] : [];
+  const shuffled = shuffle([...steps, ...decoy]);
+  let doneIdx = 0, alive = true;
+  setDots(0, steps.length);
+
+  function render(){
+    if (!alive) return;
+    const cur = steps[doneIdx];
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">Good Morning, Avyan! Tap Step <strong>${doneIdx + 1}/${steps.length}</strong>: ${cur.desc}</div>
+      <div style="width:94px;height:94px;">${crewArt("avyan")}</div>
+      <div class="xstem-controls">
+        ${shuffled.map(s => {
+          const isDone = !s.bad && steps.findIndex(x => x.k === s.k) < doneIdx;
+          return `<button type="button" class="xstem-btn ${isDone ? "is-done" : ""}" data-morn="${s.k}" ${isDone ? "disabled" : ""}>${s.lbl}</button>`;
+        }).join("")}
+      </div>
+    </div>`;
+    $$("[data-morn]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive) return;
+      const k = b.dataset.morn;
+      if (k === "tv"){
+        xWiggle(b); sfxGentle();
+        feedback("Screens wait until we finish our healthy morning habits!");
+        return;
+      }
+      if (k !== cur.k){
+        xWiggle(b); sfxGentle();
+        feedback(`Next healthy step ${doneIdx + 1}: ${cur.lbl}!`);
+        return;
+      }
+      doneIdx++; setDots(doneIdx, steps.length); sfxPop(doneIdx % 5);
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .4);
+      if (doneIdx >= steps.length){
+        alive = false; sfxGood();
+        feedback("Sparkling clean & ready for London school, Avyan!");
+        gameTimeout(finish, 800);
+        return;
+      }
+      render();
+    }));
+  }
+  render();
+  feedback("Tap Avyan's morning habits in the right healthy order!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Family 2: London Red Bus Ride (Road Safety + London Living) ---- */
+function startFbus(stage, { finish }){
+  const big = level() === "big";
+  const trips = TUNING.fbusTrips[level()];
+  const stops = [
+    { id: "school", lbl: "Reception School", clue: "Avyan & Daddy Abhi are heading to morning school!" },
+    { id: "park",   lbl: "Hyde Park Swings", clue: "Time for fresh air at green Hyde Park!" },
+    { id: "nani",   lbl: "Nani & Nana's House", clue: "Let's visit Nani & Nana for warm roti!" },
+  ];
+  let trip = 0, sub = "light", light = "red", alive = true;
+  setDots(0, trips);
+
+  function render(){
+    if (!alive) return;
+    const stop = stops[trip % stops.length];
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">London Trip ${trip + 1}/${trips}: <strong>${stop.clue}</strong></div>
+      <div style="width:88px;height:88px;">${crewArt("abhi")}</div>
+      ${sub === "light" ? `
+        <div class="xstem-banner" style="background:${light === "green" ? "#15803d" : "#991b1b"};width:auto;padding:10px 24px;">
+          Zebra Crossing: <strong>${light === "green" ? "GREEN MAN — Safe!" : "RED MAN — Wait & Look!"}</strong>
+        </div>
+        <div class="xstem-controls">
+          <button type="button" class="xstem-btn" data-look="1">Look Left &amp; Right</button>
+          <button type="button" class="xstem-btn ${light === "green" ? "is-active" : ""}" data-cross="1">Cross &amp; Beep Oyster Card</button>
+        </div>
+      ` : `
+        <div class="xstem-banner" style="background:#dc2626;">On the Red Bus! Choose our stop:</div>
+        <div class="xstem-controls">
+          ${stops.map(s => `<button type="button" class="xstem-btn" data-stop="${s.id}">${s.lbl}</button>`).join("")}
+        </div>
+      `}
+    </div>`;
+
+    $("[data-look]", stage)?.addEventListener("click", () => {
+      if (!alive || sub !== "light") return;
+      light = "green"; sfxBell(880);
+      feedback("Good habit! Cars stopped & Green Man is lit — cross safely!");
+      render();
+    });
+    $("[data-cross]", stage)?.addEventListener("click", () => {
+      if (!alive || sub !== "light") return;
+      if (light !== "green"){
+        xWiggle($("[data-cross]", stage)); sfxGentle();
+        feedback("Tap 'Look Left & Right' first to wait for the Green Man!");
+        return;
+      }
+      sub = "bus"; sfxPop(2);
+      feedback("Beep! Oyster Card scanned! Pick the right London stop!");
+      render();
+    });
+    $$("[data-stop]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || sub !== "bus") return;
+      if (b.dataset.stop !== stop.id){
+        xWiggle(b); sfxGentle();
+        feedback(`Read Daddy Abhi's clue: ${stop.clue}`);
+        return;
+      }
+      trip++; setDots(trip, trips); sfxGood();
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .4);
+      if (trip >= trips){
+        alive = false;
+        feedback("Ding ding! Safe London Double-Decker journey with Daddy Abhi!");
+        gameTimeout(finish, 800);
+        return;
+      }
+      sub = "light"; light = "red"; render();
+      feedback("Arrived safely! Ready for our next London trip!");
+    }));
+  }
+  render();
+  feedback("Look left & right for the Green Man before boarding the Red Bus!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Family 3: Nancy's Tiffin & Clean Hands (Hygiene + Indian Food) ---- */
+function startFkitchen(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.fkitchenRounds[level()];
+  const foods = [
+    { id: "roti",   lbl: "Soft Roti & Dal", healthy: true },
+    { id: "mango",  lbl: "Fresh Mango Slices", healthy: true },
+    { id: "cuke",   lbl: "Crunchy Cucumber", healthy: true },
+    { id: "paneer", lbl: "Warm Paneer & Rice", healthy: true },
+    { id: "cola",   lbl: "Sugary Fizzy Pop", healthy: false },
+    { id: "candy",  lbl: "Sticky Candy Bar", healthy: false },
+  ];
+  let round = 0, handsClean = false, soapLeft = big ? 4 : 3, packed = [], alive = true;
+  const needFood = 3;
+  setDots(0, rounds + 1);
+
+  function render(){
+    if (!alive) return;
+    if (!handsClean){
+      stage.innerHTML = `<div class="xstem-wrap">
+        <div class="xstem-banner">Good Habit First: Wash away all ${soapLeft} germs with warm soap!</div>
+        <div style="width:88px;height:88px;">${crewArt("nancy")}</div>
+        <div class="xstem-controls">
+          ${Array.from({ length: soapLeft }, (_, i) => `<button type="button" class="xstem-btn" data-soap="${i}" style="background:#bae6fd;">Soap Bubble!</button>`).join("")}
+        </div>
+      </div>`;
+      $$("[data-soap]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        soapLeft--; sfxPop(soapLeft);
+        if (soapLeft <= 0){
+          handsClean = true; setDots(1, rounds + 1); sfxGood();
+          feedback("Sparkly clean hands! Now pack 3 healthy foods with Mummy Nancy!");
+        }
+        render();
+      }));
+      return;
+    }
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">Tiffin ${round + 1}/${rounds}: Pack ${needFood} healthy foods for Avyan (${packed.length}/${needFood})!</div>
+      <div style="width:84px;height:84px;">${crewArt("nancy")}</div>
+      <div class="xstem-controls">
+        ${shuffle([...foods]).map(f => {
+          const used = packed.includes(f.id);
+          return `<button type="button" class="xstem-btn ${used ? "is-done" : ""}" data-food="${f.id}" ${used ? "disabled" : ""}>${f.lbl}</button>`;
+        }).join("")}
+      </div>
+    </div>`;
+    $$("[data-food]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive) return;
+      const f = foods.find(x => x.id === b.dataset.food);
+      if (!f.healthy){
+        xWiggle(b); sfxGentle();
+        feedback(`Too much sugar! Pick healthy homemade food with Mummy Nancy.`);
+        return;
+      }
+      packed.push(f.id); sfxPop(packed.length);
+      if (packed.length >= needFood){
+        round++; setDots(1 + round, rounds + 1);
+        const r = stage.getBoundingClientRect();
+        burst(stage, r.width / 2, r.height * .4);
+        sfxGood();
+        if (round >= rounds){
+          alive = false;
+          feedback("Delicious Indian lunch box packed with love by Mummy Nancy!");
+          gameTimeout(finish, 800);
+          return;
+        }
+        packed = [];
+        feedback("Yum! Pack one more healthy family tiffin box!");
+        gameTimeout(render, 700);
+        return;
+      }
+      render();
+    }));
+  }
+  render();
+  feedback("Always wash hands with soap before packing or eating food!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Family 4: Avyan's Family Tree (Relations: Mama, Mami, Nani, Nana, Dada) ---- */
+function startFtree(stage, { finish }){
+  const big = level() === "big";
+  const totalQ = TUNING.ftreeQuestions[level()];
+  const questions = shuffle([
+    { prompt: "Tap Avyan, the 5-year-old boy living in London!", ans: "avyan" },
+    { prompt: "Tap Mummy Nancy's brother (Avyan's Mama)!", ans: "ishumama" },
+    { prompt: "Tap Ishu Mama's wife (Avyan's Mami)!", ans: "alpumami" },
+    { prompt: "Tap Mummy Nancy's mum (Avyan's Nani)!", ans: "nani" },
+    { prompt: "Tap Mummy Nancy's dad (Avyan's Nana)!", ans: "nana" },
+    { prompt: "Tap Daddy Abhi's dad (Avyan's Dada)!", ans: "dada" },
+    { prompt: "Tap Avyan's Mummy in London!", ans: "nancy" },
+    { prompt: "Tap Avyan's Daddy in London!", ans: "abhi" },
+  ]).slice(0, totalQ);
+  const members = [
+    { id: "nana", lbl: "Nana" }, { id: "nani", lbl: "Nani" }, { id: "ishumama", lbl: "Ishu Mama" }, { id: "alpumami", lbl: "Alpu Mami" },
+    { id: "nancy", lbl: "Nancy" }, { id: "abhi", lbl: "Abhi" }, { id: "dada", lbl: "Dada" }, { id: "avyan", lbl: "Avyan" },
+  ];
+  let qIdx = 0, alive = true;
+  setDots(0, totalQ);
+
+  function render(){
+    if (!alive) return;
+    const q = questions[qIdx];
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">Question ${qIdx + 1}/${totalQ}: <strong>${q.prompt}</strong></div>
+      <div class="xstem-controls">
+        ${members.map(m => `<button type="button" class="xstem-btn" data-fam="${m.id}" style="flex-direction:column;min-width:94px;min-height:90px;">
+          <div style="width:46px;height:46px;">${crewArt(m.id)}</div><span>${m.lbl}</span>
+        </button>`).join("")}
+      </div>
+    </div>`;
+    $$("[data-fam]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive) return;
+      if (b.dataset.fam !== q.ans){
+        xWiggle(b); sfxGentle();
+        feedback(`Think about family relations! ${q.prompt}`);
+        return;
+      }
+      qIdx++; setDots(qIdx, totalQ);
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .4);
+      sfxBell(660 + qIdx * 65);
+      if (qIdx >= totalQ){
+        alive = false;
+        feedback("You know Mummy's side AND Daddy's side of the family!");
+        gameTimeout(finish, 800);
+        return;
+      }
+      render();
+    }));
+  }
+  render();
+  feedback("Meet Nani, Nana, Ishu Mama, Alpu Mami, Nancy, Abhi, Dada & Avyan!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Family 5: Namaste & Kind Manners (Greetings, Respect & Living Style) ---- */
+function startFnamaste(stage, { finish }){
+  const totalR = TUNING.fnamasteRounds[level()];
+  const cases = [
+    { ask: "Nani, Nana & Dada arrive at our London home! What do we do?", good: "Say Namaste nicely!", opts: ["Say Namaste nicely!", "Hide behind the sofa", "Shout loudly"] },
+    { ask: "Coming inside from rainy London streets with muddy boots!", good: "Put shoes on the hallway rack!", opts: ["Put shoes on the hallway rack!", "Run on the clean rug", "Throw boots everywhere"] },
+    { ask: "Mummy Nancy hands Avyan warm dal & roti!", good: "Say Thank you, Mummy!", opts: ["Say Thank you, Mummy!", "Push the plate away", "Don't say anything"] },
+    { ask: "A friend in a London park wants a turn with our cricket bat!", good: "Share kindly & take turns!", opts: ["Share kindly & take turns!", "Run away with it", "Refuse to play"] },
+    { ask: "Alpu Mami brings homemade festival sweets for everyone!", good: "Fold hands & share with elders first!", opts: ["Fold hands & share with elders first!", "Eat every single one alone", "Drop wrappers on floor"] },
+  ].slice(0, totalR);
+  let rIdx = 0, alive = true;
+  setDots(0, totalR);
+
+  function render(){
+    if (!alive) return;
+    const c = cases[rIdx];
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">Kindness ${rIdx + 1}/${totalR}: <strong>${c.ask}</strong></div>
+      <div style="width:86px;height:86px;">${crewArt("nani")}</div>
+      <div class="xstem-controls" style="flex-direction:column;width:100%;max-width:400px;">
+        ${shuffle([...c.opts]).map(opt => `<button type="button" class="xstem-btn" data-man="${opt === c.good ? "ok" : "no"}" style="width:100%;">${opt}</button>`).join("")}
+      </div>
+    </div>`;
+    $$("[data-man]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive) return;
+      if (b.dataset.man !== "ok"){
+        xWiggle(b); sfxGentle();
+        feedback("Think what shows respect, sharing & kind manners!");
+        return;
+      }
+      rIdx++; setDots(rIdx, totalR); sfxGood();
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .4);
+      if (rIdx >= totalR){
+        alive = false;
+        feedback("Namaste! What wonderful respect and kind manners!");
+        gameTimeout(finish, 800);
+        return;
+      }
+      render();
+    }));
+  }
+  render();
+  feedback("Pick the respectful Indian greeting or polite London habit!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Family 6: Tidy Room & Rain Gear (Responsibility + London Weather) ---- */
+function startFtidy(stage, { finish }){
+  const big = level() === "big";
+  const chores = [
+    { item: "Picture Storybook", need: "Bookshelf" },
+    { item: "Red Bus Toy", need: "Toy Box" },
+    { item: "School Jumper", need: "Wardrobe" },
+    { item: "Apple Core", need: "Compost Bin" },
+  ].slice(0, big ? 4 : 3);
+  const rainItems = [
+    { id: "coat", lbl: "Raincoat", need: true },
+    { id: "boots", lbl: "Rain Wellies", need: true },
+    { id: "umb", lbl: "Umbrella", need: true },
+    { id: "shades", lbl: "Beach Flip-Flops", need: false },
+  ];
+  let phase = "tidy", cIdx = 0, worn = [], alive = true;
+  const totalSteps = chores.length + 3;
+  setDots(0, totalSteps);
+
+  function render(){
+    if (!alive) return;
+    if (phase === "tidy"){
+      const cur = chores[cIdx];
+      const bins = ["Bookshelf", "Toy Box", "Wardrobe", "Compost Bin"];
+      stage.innerHTML = `<div class="xstem-wrap">
+        <div class="xstem-banner">Tidy Room with Dada (${cIdx + 1}/${chores.length}): Put away <strong>${cur.item}</strong>!</div>
+        <div style="width:84px;height:84px;">${crewArt("dada")}</div>
+        <div class="xstem-controls">
+          ${bins.map(bin => `<button type="button" class="xstem-btn" data-bin="${bin}">${bin}</button>`).join("")}
+        </div>
+      </div>`;
+      $$("[data-bin]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        if (b.dataset.bin !== cur.need){
+          xWiggle(b); sfxGentle();
+          feedback(`Where does ${cur.item} belong? Try ${cur.need}!`);
+          return;
+        }
+        cIdx++; setDots(cIdx, totalSteps); sfxPop(cIdx);
+        if (cIdx >= chores.length){
+          phase = "rain"; sfxGood();
+          feedback("Room spotless! Now dress Avyan for rainy London weather!");
+        }
+        render();
+      }));
+    } else {
+      stage.innerHTML = `<div class="xstem-wrap">
+        <div class="xstem-banner">Rainy London Morning! Put on all 3 rain items (${worn.length}/3):</div>
+        <div style="width:84px;height:84px;">${crewArt("avyan")}</div>
+        <div class="xstem-controls">
+          ${rainItems.map(it => {
+            const done = worn.includes(it.id);
+            return `<button type="button" class="xstem-btn ${done ? "is-done" : ""}" data-rain="${it.id}" ${done ? "disabled" : ""}>${it.lbl}</button>`;
+          }).join("")}
+        </div>
+      </div>`;
+      $$("[data-rain]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        const it = rainItems.find(x => x.id === b.dataset.rain);
+        if (!it.need){
+          xWiggle(b); sfxGentle();
+          feedback("It's raining in London! Pick Raincoat, Wellies, or Umbrella!");
+          return;
+        }
+        worn.push(it.id); setDots(chores.length + worn.length, totalSteps); sfxPop(worn.length);
+        if (worn.length >= 3){
+          alive = false; sfxGood();
+          const r = stage.getBoundingClientRect();
+          burst(stage, r.width / 2, r.height * .4);
+          feedback("Warm, dry & ready to splash safely with Dada!");
+          gameTimeout(finish, 800);
+          return;
+        }
+        render();
+      }));
+    }
+  }
+  render();
+  feedback("Put toys & books in their right home with Dada!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Family 7: Cricket & Chai Time with Ishu Mama ---- */
+function startFmama(stage, { finish }){
+  const big = level() === "big";
+  const needRuns = TUNING.fmamaRuns[level()];
+  let runs = 0, phase = "cricket", ballX = 12, dir = 1, alive = true, raf = 0, lastTs = 0;
+  setDots(0, needRuns + 2);
+
+  function render(){
+    if (!alive) return;
+    if (phase === "chai"){
+      stage.innerHTML = `<div class="xstem-wrap">
+        <div class="xstem-banner">What a match! Pour warm Masala Chai for Ishu Mama &amp; Daddy!</div>
+        <div style="width:94px;height:94px;">${crewArt("ishumama")}</div>
+        <button type="button" class="big-btn primary" data-chai="1" style="background:#d97706;box-shadow:0 6px 0 #92400e;">Pour Warm Chai &amp; Serve!</button>
+      </div>`;
+      $("[data-chai]", stage)?.addEventListener("click", () => {
+        if (!alive) return;
+        alive = false; setDots(needRuns + 2, needRuns + 2);
+        sfxGood();
+        const r = stage.getBoundingClientRect();
+        burst(stage, r.width / 2, r.height * .4);
+        feedback("Cheers! Cricket & warm chai time with Ishu Mama!");
+        gameTimeout(finish, 800);
+      });
+      return;
+    }
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner" id="fmamaHud">Cricket Score: <strong>${runs}/${needRuns} Runs</strong>! Tap SWING in the Green Zone!</div>
+      <div style="width:86px;height:86px;">${crewArt("ishumama")}</div>
+      <div class="xtemp-track" style="height:34px;">
+        <div class="xtemp-zone" style="left:${big ? 42 : 35}%;width:${big ? 26 : 36}%;"></div>
+        <div class="xtemp-marker" id="fmamaBall" style="left:${ballX}%;width:18px;height:18px;border-radius:50%;top:5px;background:#ef4444;"></div>
+      </div>
+      <button type="button" class="big-btn primary" data-swing="1" style="background:#16a34a;box-shadow:0 6px 0 #14532d;">SWING BAT!</button>
+    </div>`;
+
+    const ballEl = $("#fmamaBall", stage), hud = $("#fmamaHud", stage);
+    const lo = big ? 42 : 35, hi = big ? 68 : 71;
+    $("[data-swing]", stage).addEventListener("click", () => {
+      if (!alive || phase !== "cricket") return;
+      if (ballX >= lo && ballX <= hi){
+        const hit = (ballX >= lo + 6 && ballX <= hi - 6) ? 6 : 4;
+        runs = Math.min(needRuns, runs + hit);
+        setDots(runs, needRuns + 2);
+        sfxSleigh();
+        const r = stage.getBoundingClientRect();
+        burst(stage, r.width / 2, r.height * .45);
+        feedback(hit === 6 ? "SIX!! Huge boundary with Ishu Mama!" : "FOUR runs! Crisp shot!");
+        if (hud) hud.innerHTML = `Cricket Score: <strong>${runs}/${needRuns} Runs</strong>! Tap SWING in the Green Zone!`;
+        if (runs >= needRuns){
+          phase = "chai"; cancelAnimationFrame(raf);
+          gameTimeout(render, 650);
+        }
+      } else {
+        sfxGentle();
+        feedback("Wait for the red cricket ball inside the green hit zone!");
+      }
+    });
+
+    function loop(ts){
+      if (!alive || phase !== "cricket") return;
+      const dt = Math.min(0.05, lastTs ? (ts - lastTs) / 1000 : 0.016);
+      lastTs = ts;
+      ballX += dir * (big ? 92 : 66) * dt;
+      if (ballX >= 92){ ballX = 92; dir = -1; }
+      if (ballX <= 8){ ballX = 8; dir = 1; }
+      if (ballEl) ballEl.style.left = `${ballX}%`;
+      raf = requestAnimationFrame(loop);
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  render();
+  feedback("Tap SWING BAT! when Ishu Mama bowls the ball into the green zone!");
+  onCleanup(() => { alive = false; cancelAnimationFrame(raf); });
+}
+
+/* ---- Family 8: Alpu Mami's Diwali Rangoli (Mandala Mirror Symmetry) ---- */
+function startFrangoli(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.frangoliRounds[level()];
+  const colors = [
+    { key: "gold", lbl: "Marigold", hex: "#f59e0b" },
+    { key: "pink", lbl: "Lotus Pink", hex: "#ec4899" },
+    { key: "teal", lbl: "Peacock Teal", hex: "#0d9488" },
+  ];
+  const designs = [
+    ["gold", "pink", "gold", "pink", "teal", "pink", "gold", "pink", "gold"],
+    ["pink", "teal", "pink", "teal", "gold", "teal", "pink", "teal", "pink"],
+    ["teal", "gold", "teal", "gold", "pink", "gold", "teal", "gold", "teal"],
+  ];
+  let round = 0, holes = [], filled = new Map(), alive = true;
+  setDots(0, rounds);
+
+  function loadRound(){
+    holes = big ? [2, 5, 7, 8] : [2, 6, 8];
+    filled = new Map();
+  }
+
+  function render(){
+    if (!alive) return;
+    const grid = designs[round % designs.length];
+    const nextHole = holes.find(h => !filled.has(h));
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">Rangoli ${round + 1}/${rounds} with Alpu Mami: Complete the mirror symmetry!</div>
+      <div class="xstem-grid" style="grid-template-columns:repeat(3,1fr);">
+        ${grid.map((cKey, idx) => {
+          const shown = !holes.includes(idx) || filled.has(idx);
+          const hex = colors.find(c => c.key === cKey).hex;
+          const isNext = idx === nextHole;
+          return `<div class="xstem-cell" style="background:${shown ? hex : "rgba(255,255,255,.15)"};${isNext ? "border-color:#fde047;border-width:4px;" : ""}">
+            ${shown ? "✿" : "?"}
+          </div>`;
+        }).join("")}
+      </div>
+      <div class="xstem-controls">
+        ${colors.map(c => `<button type="button" class="xstem-btn" data-rcol="${c.key}" style="background:${c.hex};color:#fff;">${c.lbl}</button>`).join("")}
+      </div>
+    </div>`;
+
+    $$("[data-rcol]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || nextHole === undefined) return;
+      const want = grid[nextHole];
+      if (b.dataset.rcol !== want){
+        xWiggle(b); sfxGentle();
+        feedback(`Look at the mirror corner of the Rangoli — needs ${colors.find(c => c.key === want).lbl}!`);
+        return;
+      }
+      filled.set(nextHole, want); sfxBell(620 + filled.size * 80);
+      if (filled.size >= holes.length){
+        round++; setDots(round, rounds);
+        const r = stage.getBoundingClientRect();
+        burst(stage, r.width / 2, r.height * .4);
+        sfxSleigh();
+        if (round >= rounds){
+          alive = false;
+          feedback("Magnificent Diwali Rangoli symmetry with Alpu Mami!");
+          gameTimeout(finish, 800);
+          return;
+        }
+        loadRound();
+        feedback("Rangoli shining! Next festive mandala!");
+        gameTimeout(render, 700);
+        return;
+      }
+      render();
+    }));
+  }
+  loadRound();
+  render();
+  feedback("Tap the matching symmetrical color for the highlighted '?' Rangoli petal!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Family 9: Light Up Diwali in London (Number Sequence + Lamp Glow) ---- */
+function startFdiwali(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.fdiwaliRounds[level()];
+  let round = 0, nums = [], expectedIdx = 0, safeLit = !big, alive = true;
+  setDots(0, rounds);
+
+  function loadRound(){
+    const step = (big && round > 0) ? 2 : 1;
+    const count = big ? 6 : 5;
+    nums = Array.from({ length: count }, (_, i) => (i + 1) * step);
+    expectedIdx = 0;
+    safeLit = !big;
+  }
+
+  function render(){
+    if (!alive) return;
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">Diwali Terrace ${round + 1}/${rounds}: ${!safeLit ? "Safety First: Tap Grown-Up Spark Stick!" : `Light Diya <strong>#${nums[expectedIdx]}</strong> in number order!`}</div>
+      ${!safeLit ? `
+        <div style="width:94px;height:94px;">${crewArt("nana")}</div>
+        <button type="button" class="big-btn primary" data-safe="1" style="background:#f59e0b;color:#07304d;box-shadow:0 6px 0 #b45309;">Hold Spark Stick with Nana/Nani!</button>
+      ` : `
+        <div class="xstem-controls">
+          ${shuffle([...nums]).map(v => {
+            const lit = nums.indexOf(v) < expectedIdx;
+            return `<button type="button" class="xstem-btn ${lit ? "is-active" : ""}" data-diya="${v}" ${lit ? "disabled" : ""} style="flex-direction:column;min-width:86px;min-height:88px;">
+              <div style="width:42px;height:36px;">${creature("diyalamp")}</div><span>${lit ? "Lit ✨" : v}</span>
+            </button>`;
+          }).join("")}
+        </div>
+      `}
+    </div>`;
+
+    $("[data-safe]", stage)?.addEventListener("click", () => {
+      safeLit = true; sfxPop(2); render();
+      feedback(`Safe & bright! Now light Diya ${nums[0]} -> ${nums[nums.length - 1]} in order!`);
+    });
+    $$("[data-diya]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || !safeLit) return;
+      const v = Number(b.dataset.diya);
+      if (v !== nums[expectedIdx]){
+        xWiggle(b); sfxGentle();
+        feedback(`Next Diya in order is #${nums[expectedIdx]}!`);
+        return;
+      }
+      expectedIdx++; sfxBell(580 + expectedIdx * 75);
+      if (expectedIdx >= nums.length){
+        round++; setDots(round, rounds);
+        const r = stage.getBoundingClientRect();
+        burst(stage, r.width / 2, r.height * .4);
+        sfxSleigh();
+        if (round >= rounds){
+          alive = false;
+          feedback("Shubh Diwali! Avyan's London house glows bright!");
+          gameTimeout(finish, 800);
+          return;
+        }
+        loadRound();
+        feedback("Glowing bright! Next Diwali window sill!");
+        gameTimeout(render, 700);
+        return;
+      }
+      render();
+    }));
+  }
+  loadRound();
+  render();
+  feedback("Light every terracotta clay diya safely in number order!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Family 10: Sunday Family Celebration! (Tradition + Calm Bedtime + Family Photo) ---- */
+function startFfeast(stage, { finish }){
+  const big = level() === "big";
+  const orders = [
+    { who: "avyan",    name: "Avyan",     treat: "Mango Lassi" },
+    { who: "nancy",    name: "Nancy",     treat: "Masala Chai" },
+    { who: "abhi",     name: "Abhi",      treat: "Crispy Samosa" },
+    { who: "nani",     name: "Nani",      treat: "Warm Dal & Roti" },
+    { who: "dada",     name: "Dada",      treat: "Sweet Kheer" },
+    { who: "nana",     name: "Nana",      treat: "Fresh Mango" },
+    { who: "ishumama", name: "Ishu Mama", treat: "Gulab Jamun" },
+    { who: "alpumami", name: "Alpu Mami", treat: "Sweet Jalebi" },
+  ].slice(0, big ? 8 : 5);
+  const bedSteps = ["Night Brush Teeth", "Screens Off Before Bed", "Cozy Story with Dada"];
+  let phase = "serve", oIdx = 0, bIdx = 0, alive = true;
+  const totalDots = orders.length + bedSteps.length + 1;
+  setDots(0, totalDots);
+
+  function render(){
+    if (!alive) return;
+    if (phase === "serve"){
+      const cur = orders[oIdx];
+      const opts = shuffle([cur.treat, ...shuffle(orders.filter(x => x.who !== cur.who)).slice(0, 2).map(x => x.treat)]);
+      stage.innerHTML = `<div class="xstem-wrap">
+        <div class="xstem-banner">Sunday Feast (${oIdx + 1}/${orders.length}): Serve <strong>${cur.name}</strong>'s favorite treat (<strong>${cur.treat}</strong>)!</div>
+        <div style="width:94px;height:94px;">${crewArt(cur.who)}</div>
+        <div class="xstem-controls">
+          ${opts.map(t => `<button type="button" class="xstem-btn" data-treat="${t}">${t}</button>`).join("")}
+        </div>
+      </div>`;
+      $$("[data-treat]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        if (b.dataset.treat !== cur.treat){
+          xWiggle(b); sfxGentle();
+          feedback(`${cur.name} would love ${cur.treat}!`);
+          return;
+        }
+        oIdx++; setDots(oIdx, totalDots); sfxPop(oIdx % 5);
+        if (oIdx >= orders.length){
+          phase = "bed"; sfxGood();
+          feedback("Delicious dinner! Now finish Avyan's calm bedtime habits!");
+        }
+        render();
+      }));
+    } else if (phase === "bed"){
+      const needBed = bedSteps[bIdx];
+      stage.innerHTML = `<div class="xstem-wrap">
+        <div class="xstem-banner">Calm Bedtime (${bIdx + 1}/${bedSteps.length}): Tap <strong>${needBed}</strong>!</div>
+        <div style="width:86px;height:86px;">${crewArt("dada")}</div>
+        <div class="xstem-controls">
+          ${shuffle([...bedSteps]).map(step => {
+            const done = bedSteps.indexOf(step) < bIdx;
+            return `<button type="button" class="xstem-btn ${done ? "is-done" : ""}" data-bed="${step}" ${done ? "disabled" : ""}>${step}</button>`;
+          }).join("")}
+        </div>
+      </div>`;
+      $$("[data-bed]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        if (b.dataset.bed !== needBed){
+          xWiggle(b); sfxGentle();
+          feedback(`Next bedtime habit: ${needBed}!`);
+          return;
+        }
+        bIdx++; setDots(orders.length + bIdx, totalDots); sfxBell(540 + bIdx * 70);
+        if (bIdx >= bedSteps.length) phase = "photo";
+        render();
+      }));
+    } else {
+      stage.innerHTML = `<div class="xstem-wrap">
+        <div class="xstem-banner">Say Namaste &amp; Cheese! Snap Avyan's Family Portrait!</div>
+        <div style="width:144px;height:112px;">${creature("familyframe")}</div>
+        <button type="button" class="big-btn primary" data-snapfam="1" style="background:#d97706;box-shadow:0 6px 0 #92400e;">Snap Family Portrait!</button>
+      </div>`;
+      $("[data-snapfam]", stage)?.addEventListener("click", () => {
+        if (!alive) return;
+        alive = false; setDots(totalDots, totalDots);
+        sfxGood();
+        const r = stage.getBoundingClientRect();
+        burst(stage, r.width / 2, r.height * .4);
+        feedback("Warm hugs & sweet dreams! Best family ever!");
+        gameTimeout(finish, 800);
+      });
+    }
+  }
+  render();
+  feedback("Celebrate together with Nancy, Abhi, Ishu Mama, Alpu Mami, Nani, Nana & Dada!");
+  onCleanup(() => { alive = false; });
+}
+
 const GAME_STARTERS = {
   hello: startStarter, colors: startStarter, bubblesort: startStarter, shapes: startStarter, matching: startStarter,
   bigsmall: startStarter, patterns: startStarter, rescue: startStarter, moreless: startStarter, sequence: startStarter,
@@ -4994,6 +5929,8 @@ const GAME_STARTERS = {
   xrobot: startXrobot, xtrain: startXtrain, xrocket: startXrocket, xgears: startXgears, xbridge: startXbridge,
   xcircuit: startXcircuit, xmagnet: startXmagnet, xradar: startXradar, xdino: startXdino,
   xgupa: startXgupa, xgupb: startXgupb, xgups: startXgups, xterragup: startXterragup, xgupx: startXgupx, xgupz: startXgupz,
+  fmorning: startFmorning, fbus: startFbus, fkitchen: startFkitchen, ftree: startFtree, fnamaste: startFnamaste,
+  ftidy: startFtidy, fmama: startFmama, frangoli: startFrangoli, fdiwali: startFdiwali, ffeast: startFfeast,
 };
 
 /* ============================================================
@@ -5022,13 +5959,17 @@ $("#missionNextBtn")?.addEventListener("click", () => {
   openGame(next.id, $(`#gameGrid .game-card[data-game="${next.id}"]`));
 });
 $$(".mode-btn").forEach(b => b.addEventListener("click", () => {
-  const nextTab = b.dataset.tab === "xmas" ? "xmas" : "ocean";
+  const nextTab = normalizeTab(b.dataset.tab);
   if (state.tab === nextTab) return;
   state.tab = nextTab; state.albumTab = nextTab; save(); renderHub();
   if (nextTab === "xmas"){
     sfxSleigh();
     if (bgMusicWanted && !state.muted) startHolidayMusic({ withHoHo: true });
-    toast("Christmas Surprise! 10 holiday games with Santa!");
+    toast("Christmas Surprise! 25 holiday, STEM & Gup games!");
+  } else if (nextTab === "family"){
+    stopHolidayMusic();
+    sfxBell(784);
+    toast("Namaste! Welcome to Avyan's Family & London Life!");
   } else {
     stopHolidayMusic();
     sfxPop(2);
@@ -5054,9 +5995,9 @@ $("#missionArt")?.addEventListener("click", () => {
   speak("Ha ha ha, ho ho ho! Merry Christmas!", "xmas-hoho");
 });
 $$(".album-tab").forEach(b => b.addEventListener("click", () => {
-  state.albumTab = b.dataset.album === "xmas" ? "xmas" : "ocean";
+  state.albumTab = normalizeTab(b.dataset.album);
   renderHub();
-  sfxPop(state.albumTab === "xmas" ? 3 : 1);
+  sfxPop(state.albumTab === "xmas" ? 3 : state.albumTab === "family" ? 2 : 1);
 }));
 $("#seqBtn")?.addEventListener("click", () => {
   state.sequential = !state.sequential; save(); renderHub();
@@ -5093,7 +6034,7 @@ function bindTwoTapReset({ btn, defaultLabel, armedLabel, armToast, onConfirmed 
       return;
     }
     disarm();
-    state.stickers = []; state.xmas = []; state.done = {}; save();
+    state.stickers = []; state.xmas = []; state.family = []; state.done = {}; save();
     renderHub(); sfxGentle();
     onConfirmed();
   });
@@ -5194,7 +6135,7 @@ function renderBuddySheet(){
   if (!buddySheet) return;
   const friends = availableBuddyFriends();
   if (!friends.some(f => f.id === buddyState.creatureId)) buddyState.creatureId = friends[0].id;
-  const oceanCrew = CREW.filter(c => !c.xmas);
+  const oceanCrew = CREW.filter(c => !c.xmas && !c.family);
   if (!oceanCrew.some(c => c.id === buddyState.crewId)) buddyState.crewId = "inkling";
   const crew = oceanCrew.find(c => c.id === buddyState.crewId) || oceanCrew[0];
   $("#buddyCrewAvatar").innerHTML = crewArt(crew.id);
@@ -5211,7 +6152,7 @@ function renderBuddySheet(){
     badge.classList.remove("is-ai");
   }
 
-  $("#buddyCrewPills").innerHTML = CREW.filter(c => !c.xmas).map(c =>
+  $("#buddyCrewPills").innerHTML = CREW.filter(c => !c.xmas && !c.family).map(c =>
     `<button type="button" class="buddy-pill ${c.id === buddyState.crewId ? "is-active" : ""}" data-crew="${c.id}">
        ${crewArt(c.id)}<span>${c.name.split(" ").pop()}</span>
      </button>`).join("");
@@ -5347,8 +6288,10 @@ async function askCrewBuddy(mode){
 
 function openBuddy(opts = {}){
   if (!buddySheet) return;
+  const activeObj = CREW.find(c => c.id === activeCrewId);
+  const usableActive = activeObj && !activeObj.xmas && !activeObj.family ? activeObj.id : "inkling";
   if (opts.crewId && opts.crewId !== "santa") buddyState.crewId = opts.crewId;
-  else buddyState.crewId = activeCrewId === "santa" ? "inkling" : (activeCrewId || "inkling");
+  else buddyState.crewId = usableActive;
   if (opts.creatureId) buddyState.creatureId = opts.creatureId;
   buddyState.opener = opts.opener || null;
   backdrop.hidden = false;
@@ -5390,7 +6333,7 @@ function renderProfileSheet(){
   const disp = displayName(currentProfile);
   $("#profileSheetName").textContent = disp;
   $("#profileSheetAvatar").textContent = disp.charAt(0) || "E";
-  $("#profileSheetCount").textContent = `${state.stickers.length} of ${SEA_FRIENDS.length} General · ${(state.xmas || []).length} of ${XMAS_KEEPSAKES.length} Christmas stickers`;
+  $("#profileSheetCount").textContent = `${state.stickers.length}/${SEA_FRIENDS.length} General · ${(state.xmas || []).length}/${XMAS_KEEPSAKES.length} Christmas · ${(state.family || []).length}/${FAMILY_KEEPSAKES.length} Family`;
   $("#profileInput").value = "";
   const list = $("#profileList");
   list.innerHTML = Object.keys(profiles).sort().map(n =>
