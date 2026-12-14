@@ -1,5 +1,5 @@
 // Change this version when the cached game assets change.
-const CACHE = "octonauts-offline-v9";
+const CACHE = "octonauts-offline-v10";
 const ASSETS = [
   "./",
   "index.html",
@@ -200,6 +200,34 @@ const ASSETS = [
   "audio/xwin-xterragup.mp3",
   "audio/xwin-xgupx.mp3",
   "audio/xwin-xgupz.mp3",
+  "audio/crew-avyan.mp3",
+  "audio/crew-nancy.mp3",
+  "audio/crew-abhi.mp3",
+  "audio/crew-ishumama.mp3",
+  "audio/crew-alpumami.mp3",
+  "audio/crew-nani.mp3",
+  "audio/crew-nana.mp3",
+  "audio/crew-dada.mp3",
+  "audio/inst-fmorning.mp3",
+  "audio/inst-fbus.mp3",
+  "audio/inst-fkitchen.mp3",
+  "audio/inst-ftree.mp3",
+  "audio/inst-fnamaste.mp3",
+  "audio/inst-ftidy.mp3",
+  "audio/inst-fmama.mp3",
+  "audio/inst-frangoli.mp3",
+  "audio/inst-fdiwali.mp3",
+  "audio/inst-ffeast.mp3",
+  "audio/fwin-fmorning.mp3",
+  "audio/fwin-fbus.mp3",
+  "audio/fwin-fkitchen.mp3",
+  "audio/fwin-ftree.mp3",
+  "audio/fwin-fnamaste.mp3",
+  "audio/fwin-ftidy.mp3",
+  "audio/fwin-fmama.mp3",
+  "audio/fwin-frangoli.mp3",
+  "audio/fwin-fdiwali.mp3",
+  "audio/fwin-ffeast.mp3",
 ];
 
 self.addEventListener("install", event => {
