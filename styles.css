@@ -346,16 +346,17 @@ body.is-xmas .mission-next-btn.primary{background:#dc2626; box-shadow:0 6px 0 #9
 .xstem-btn.is-done{opacity:.4; transform:scale(.94);}
 .xstem-queue{display:flex; gap:5px; flex-wrap:wrap; justify-content:center; min-height:38px; align-items:center; max-width:520px;}
 .xstem-chip{padding:4px 9px; border-radius:999px; background:#fff; color:var(--ink); font-weight:900; font-size:.86rem; border:2px solid #bae6fd;}
-.xrail-tile{width:62px; height:62px; min-width:58px; min-height:58px; border-radius:14px; border:3px solid rgba(255,255,255,.45);
+.xrail-tile{width:64px; height:64px; min-width:58px; min-height:58px; border-radius:14px; border:3px solid rgba(255,255,255,.45);
   background:rgba(255,255,255,.12); padding:3px; display:grid; place-items:center; transition:transform .16s ease;}
 .xrail-tile.lit{border-color:#fde047; background:rgba(254,240,138,.28); box-shadow:0 0 12px rgba(253,224,71,.5);}
 .xrail-tile.fixed{border-color:#22c55e; border-style:solid; background:rgba(34,197,94,.22);}
 .xrail-tile.is-tree{border-color:rgba(186,230,253,.28); background:rgba(14,116,144,.22); cursor:default;}
 .xrail-tile svg{width:100%; height:100%; pointer-events:none; transition:transform .18s ease;}
-.xtrain-board{display:inline-flex; align-items:stretch; justify-content:center; gap:6px; max-width:100%;}
-.xtrain-port{display:flex; flex-direction:column; justify-content:flex-start; flex:0 0 auto;}
-.xtrain-port.is-end{justify-content:flex-end;}
-.xtemp-track{position:relative; width:min(360px,88vw); height:24px; border-radius:999px; background:rgba(255,255,255,.18); border:3px solid #fff; overflow:hidden;}
+.xtrain-stack{display:inline-flex; flex-direction:column; align-items:stretch; gap:6px; max-width:100%;}
+.xtrain-cap{display:flex; padding:0 4px;}
+.xtrain-cap.is-start{justify-content:flex-start;}
+.xtrain-cap.is-end{justify-content:flex-end;}
+.xtemp-track{position:relative; width:min(360px,88vw); height:22px; border-radius:999px; background:rgba(255,255,255,.18); border:3px solid #fff; overflow:hidden;}
 .xtemp-zone{position:absolute; top:0; bottom:0; background:rgba(34,197,94,.45); border-left:2px solid #86efac; border-right:2px solid #86efac;}
 .xtemp-marker{position:absolute; top:2px; bottom:2px; width:8px; margin-left:-4px; border-radius:99px; background:#fde047; border:2px solid #07304d; transition:left .2s ease;}
 .xgauge-track{width:min(360px,88vw); height:28px; border-radius:999px; background:rgba(255,255,255,.22); border:3px solid #fff; overflow:hidden; position:relative;}
@@ -388,13 +389,13 @@ body.is-xmas .mission-next-btn.primary{background:#dc2626; box-shadow:0 6px 0 #9
 .xsky-drop{position:absolute; width:56px; height:56px; margin:-28px 0 0 -28px; border:0; background:transparent; padding:0; z-index:5; display:grid; place-items:center;}
 .xsky-drop svg{width:52px; height:52px; pointer-events:none;}
 @media (max-width:420px){
-  .xstem-wrap{gap:8px;}
-  .xstem-banner{padding:6px 10px; font-size:.88rem;}
+  .xstem-wrap{gap:7px;}
+  .xstem-banner{padding:6px 10px; font-size:.86rem;}
   .xstem-cell{width:46px; height:46px; font-size:1rem;}
-  .xstem-btn{min-height:48px; padding:6px 11px; font-size:.88rem;}
-  .xrail-tile{width:50px; height:50px; min-width:46px; min-height:46px;}
-  .xtrain-board .xstem-grid{padding:6px; gap:4px;}
-  .xtrain-port .xstem-chip{padding:4px 7px; font-size:.76rem;}
+  .xstem-btn{min-height:46px; padding:6px 10px; font-size:.88rem;}
+  .xrail-tile{width:60px; height:60px; min-width:56px; min-height:56px;}
+  .xtrain-stack .xstem-grid{padding:8px; gap:5px;}
+  .xtrain-cap .xstem-chip{padding:5px 11px; font-size:.82rem;}
   .xradar-hdr{width:38px; height:24px;}
   .xradar-cell{width:40px; height:40px; min-width:38px; min-height:38px; font-size:.76rem;}
 }
