@@ -285,6 +285,76 @@
       "text": "Sea Otter! Holds hands with a friend while floating so they stay together!"
     },
     {
+      "id": "friend-seal",
+      "file": "audio/friend-seal.mp3",
+      "durationSec": 5.937,
+      "bytes": 24155,
+      "text": "Harbor Seal! Bounces playfully on waves and claps its flippers when happy!"
+    },
+    {
+      "id": "friend-beluga",
+      "file": "audio/friend-beluga.mp3",
+      "durationSec": 5.601,
+      "bytes": 22797,
+      "text": "Beluga Whale! Known as the sea canary because it loves to sing and whistle!"
+    },
+    {
+      "id": "friend-orca",
+      "file": "audio/friend-orca.mp3",
+      "durationSec": 5.605,
+      "bytes": 22797,
+      "text": "Orca Whale! Swims together in loving family pods across the ocean!"
+    },
+    {
+      "id": "friend-puffer",
+      "file": "audio/friend-puffer.mp3",
+      "durationSec": 5.011,
+      "bytes": 20394,
+      "text": "Pufferfish! Puffs up like a bouncy spiky balloon when surprised!"
+    },
+    {
+      "id": "friend-lobster",
+      "file": "audio/friend-lobster.mp3",
+      "durationSec": 5.918,
+      "bytes": 24051,
+      "text": "Spiny Lobster! Uses long feelers to explore rocky caves at night!"
+    },
+    {
+      "id": "friend-walrus",
+      "file": "audio/friend-walrus.mp3",
+      "durationSec": 5.494,
+      "bytes": 22379,
+      "text": "Arctic Walrus! Has long white tusks and whiskers for finding shells!"
+    },
+    {
+      "id": "friend-angelfish",
+      "file": "audio/friend-angelfish.mp3",
+      "durationSec": 6.099,
+      "bytes": 24782,
+      "text": "Rainbow Angelfish! Glides gracefully through coral gardens with bright stripes!"
+    },
+    {
+      "id": "friend-stingray",
+      "file": "audio/friend-stingray.mp3",
+      "durationSec": 6.077,
+      "bytes": 24678,
+      "text": "Spotted Ray! Flaps wide wings as it dances softly over sandy seabeds!"
+    },
+    {
+      "id": "friend-manatee",
+      "file": "audio/friend-manatee.mp3",
+      "durationSec": 6.53,
+      "bytes": 26558,
+      "text": "Gentle Manatee! Munches peaceful sea grass while taking cozy naps in warm water!"
+    },
+    {
+      "id": "friend-hermit",
+      "file": "audio/friend-hermit.mp3",
+      "durationSec": 5.108,
+      "bytes": 20811,
+      "text": "Hermit Crab! Carries a cozy spiraled shell home right on its back!"
+    },
+    {
       "id": "sticker-whale",
       "file": "audio/sticker-whale.mp3",
       "durationSec": 3.356,
@@ -388,6 +458,76 @@
       "durationSec": 3.436,
       "bytes": 14124,
       "text": "Great job! You earned the Sea Otter sticker!"
+    },
+    {
+      "id": "sticker-seal",
+      "file": "audio/sticker-seal.mp3",
+      "durationSec": 3.606,
+      "bytes": 14856,
+      "text": "Great job! You earned the Harbor Seal sticker!"
+    },
+    {
+      "id": "sticker-beluga",
+      "file": "audio/sticker-beluga.mp3",
+      "durationSec": 3.65,
+      "bytes": 14960,
+      "text": "Great job! You earned the Beluga Whale sticker!"
+    },
+    {
+      "id": "sticker-orca",
+      "file": "audio/sticker-orca.mp3",
+      "durationSec": 3.785,
+      "bytes": 15483,
+      "text": "Great job! You earned the Orca Whale sticker!"
+    },
+    {
+      "id": "sticker-puffer",
+      "file": "audio/sticker-puffer.mp3",
+      "durationSec": 3.46,
+      "bytes": 14229,
+      "text": "Great job! You earned the Pufferfish sticker!"
+    },
+    {
+      "id": "sticker-lobster",
+      "file": "audio/sticker-lobster.mp3",
+      "durationSec": 3.835,
+      "bytes": 15691,
+      "text": "Great job! You earned the Spiny Lobster sticker!"
+    },
+    {
+      "id": "sticker-walrus",
+      "file": "audio/sticker-walrus.mp3",
+      "durationSec": 3.866,
+      "bytes": 15900,
+      "text": "Great job! You earned the Arctic Walrus sticker!"
+    },
+    {
+      "id": "sticker-angelfish",
+      "file": "audio/sticker-angelfish.mp3",
+      "durationSec": 4.083,
+      "bytes": 16736,
+      "text": "Great job! You earned the Rainbow Angelfish sticker!"
+    },
+    {
+      "id": "sticker-stingray",
+      "file": "audio/sticker-stingray.mp3",
+      "durationSec": 3.539,
+      "bytes": 14542,
+      "text": "Great job! You earned the Spotted Ray sticker!"
+    },
+    {
+      "id": "sticker-manatee",
+      "file": "audio/sticker-manatee.mp3",
+      "durationSec": 3.814,
+      "bytes": 15691,
+      "text": "Great job! You earned the Gentle Manatee sticker!"
+    },
+    {
+      "id": "sticker-hermit",
+      "file": "audio/sticker-hermit.mp3",
+      "durationSec": 3.637,
+      "bytes": 14960,
+      "text": "Great job! You earned the Hermit Crab sticker!"
     },
     {
       "id": "crew-barnacles",
@@ -504,16 +644,16 @@
     {
       "id": "inst-xsleigh",
       "file": "audio/inst-xsleigh.mp3",
-      "durationSec": 5.858,
-      "bytes": 23842,
-      "text": "Help Santa load the sleigh! Tap the matching sleigh bag for each Christmas present!"
+      "durationSec": 6.893,
+      "bytes": 27917,
+      "text": "Help Santa pack special Christmas surprises for Mummy! Put each gift into its matching sleigh sack!"
     },
     {
       "id": "inst-xchimney",
       "file": "audio/inst-xchimney.mp3",
-      "durationSec": 7.303,
-      "bytes": 29589,
-      "text": "Fly Santa's sleigh through the starry sky! Glide over each glowing chimney to drop a Christmas gift!"
+      "durationSec": 7.416,
+      "bytes": 30007,
+      "text": "Fly Santa and Daddy's sleigh across the starry sky! Drop presents down every glowing chimney!"
     },
     {
       "id": "xwin-xtree",
@@ -574,16 +714,16 @@
     {
       "id": "xwin-xsleigh",
       "file": "audio/xwin-xsleigh.mp3",
-      "durationSec": 5.172,
-      "bytes": 21125,
-      "text": "Sleigh packed and ready for takeoff! You earned Santa's Sleigh keepsake!"
+      "durationSec": 6.493,
+      "bytes": 26349,
+      "text": "Ho ho ho! Mummy will love her Christmas surprise! You earned the Mummy Christmas sticker!"
     },
     {
       "id": "xwin-xchimney",
       "file": "audio/xwin-xchimney.mp3",
-      "durationSec": 5.443,
-      "bytes": 22170,
-      "text": "Ho ho ho! Merry Christmas to all! Every single gift is delivered!"
+      "durationSec": 6.306,
+      "bytes": 25618,
+      "text": "Ho ho ho! Merry Christmas! You helped Santa and earned the Daddy Christmas sticker!"
     },
     {
       "id": "win-hello",
@@ -971,5 +1111,5 @@
       "text": "Great job, explorer! Adventure complete!"
     }
   ],
-  "totalBytes": 2333405
+  "totalBytes": 2733020
 }

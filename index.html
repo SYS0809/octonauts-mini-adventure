@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Octo Mini">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="A friendly mobile-web Octonauts mini-game adventure for ages 4–8. Play 25 gentle ocean levels plus 10 Christmas Surprise games with Santa.">
+<meta name="description" content="A friendly mobile-web Octonauts mini-game adventure for ages 4–8. Play 25 gentle ocean levels to collect 25 sea stickers, plus 10 Christmas Surprise games with Santa, Mummy &amp; Daddy.">
 <title>Octonauts Mini Adventure — Ocean &amp; Christmas Surprise!</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -151,7 +151,17 @@
   </section>
 
   <section id="albumSection" class="album" aria-labelledby="albumTitle">
-    <div class="section-head"><h2 id="albumTitle">My sticker album</h2><p id="albumHint">Win games to discover new sea friends</p></div>
+    <div class="section-head"><h2 id="albumTitle">My sticker album</h2><p id="albumHint">Win games to collect 25 General &amp; 10 Christmas stickers</p></div>
+    <div class="album-tabs" role="tablist" aria-label="Sticker collections">
+      <button id="albumTabOcean" type="button" role="tab" data-album="ocean" class="album-tab is-active" aria-selected="true">
+        <span>General Stickers</span>
+        <span class="album-count" id="albumTabOceanCount">0/25</span>
+      </button>
+      <button id="albumTabXmas" type="button" role="tab" data-album="xmas" class="album-tab is-xmas-album" aria-selected="false">
+        <span>Christmas Stickers</span>
+        <span class="album-count" id="albumTabXmasCount">0/10</span>
+      </button>
+    </div>
     <div id="albumGrid" class="album-grid"></div>
   </section>
 
@@ -214,7 +224,7 @@
     <li><strong>Built for the web:</strong> works in a phone or tablet browser — no install, no ads, no accounts.</li>
     <li><strong>Add to your home screen:</strong> on iPhone or iPad, open this page in Safari, tap Share, then Add to Home Screen. On Android, open the browser menu and choose Install app or Add to Home screen. Open the game once online to prepare it for offline play; the Crew's online answers need a connection.</li>
     <li><strong>For ages 4–8:</strong> huge tap targets (64px+), pictures before words, no timers, no losing.</li>
-    <li><strong>2 worlds &amp; order toggle:</strong> Switch at the top between <em>Ocean Adventures</em> (25 levels + 15 sea-friend stickers) and <em>Christmas Surprise</em> (10 Santa, tree &amp; gift levels + 10 festive keepsakes). Toggle <em>Order</em> to unlock in sequence or leave open-play on.</li>
+    <li><strong>2 worlds &amp; 35 collectible stickers:</strong> Switch between <em>Ocean Adventures</em> (25 levels + 25 General Stickers) and <em>Christmas Surprise</em> (10 Santa, tree &amp; family levels + 10 Christmas Stickers finishing with Mummy &amp; Daddy!). Browse both sticker collections anytime using the sticker album tabs.</li>
     <li><strong>Ask the Crew (AI Buddy):</strong> <em>Ask the Crew!</em> uses Groq's free tier (<code>openai/gpt-oss-20b</code>) via <code>/api/crew-buddy</code> for fresh ocean facts, stories, and riddles (never storing child data), with browser voice and automatic offline fallback.</li>
     <li><strong>Two levels:</strong> Ages 4–5 uses fewer choices and shorter rounds; Ages 6–8 adds bigger numbers and longer memory strings.</li>
     <li><strong>Sound:</strong> gentle synthesized pops and chimes. Use the speaker button to mute everything.</li>

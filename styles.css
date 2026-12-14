@@ -312,6 +312,19 @@ body.is-xmas .mission-next-btn.primary{background:#dc2626; box-shadow:0 6px 0 #9
 .xchimney-star{position:absolute; width:44px; height:44px; z-index:3; pointer-events:none;}
 
 /* album */
+.album-tabs{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; margin-bottom:14px;
+  background:rgba(4,37,61,.55); padding:6px; border-radius:22px; box-shadow:var(--shadow-sm);}
+body.is-xmas .album-tabs{background:rgba(7,30,38,.72);}
+.album-tab{border:2px solid transparent; border-radius:16px; min-height:54px; padding:8px 10px; background:transparent;
+  color:#dbeafe; font-family:"Fredoka","Nunito",system-ui,sans-serif; font-weight:700; font-size:1rem;
+  display:flex; align-items:center; justify-content:center; gap:8px; min-width:0; transition:transform .12s ease, background .15s ease;}
+.album-tab:active{transform:scale(.98);}
+.album-tab.is-active{background:#fff; color:var(--ink); box-shadow:0 4px 0 rgba(2,32,54,.35);}
+.album-tab.is-xmas-album:not(.is-active){background:rgba(220,38,38,.25); border-color:rgba(253,224,71,.45); color:#fff7ed;}
+.album-tab.is-xmas-album.is-active{background:linear-gradient(180deg,#fff,#fef2f2); color:#7f1d1d; border-color:#facc15; box-shadow:0 4px 0 #991b1b;}
+.album-count{padding:3px 9px; border-radius:999px; background:rgba(4,37,61,.2); font-size:.82rem; font-weight:900;}
+.album-tab.is-active .album-count{background:var(--sun); color:var(--ink);}
+.album-tab.is-xmas-album.is-active .album-count{background:#dc2626; color:#fff;}
 .album-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(124px,1fr)); gap:12px;}
 .sticker{border-radius:22px; border:3px dashed rgba(255,255,255,.55); background:rgba(255,255,255,.12); color:#dcefff;
   padding:12px 8px 10px; text-align:center; min-height:138px; display:flex; flex-direction:column; align-items:center; gap:6px;}
@@ -663,6 +676,8 @@ button.sticker.owned:active{transform:scale(.96);}
   .mode-ico{width:26px; height:26px;}
   .mode-title{font-size:.86rem; white-space:normal; line-height:1.08;}
   .mode-btn small{font-size:.66rem; white-space:normal; line-height:1.1;}
+  .album-tab{font-size:.88rem; gap:5px; padding:6px 6px;}
+  .album-count{font-size:.74rem; padding:2px 7px;}
   .xbell-grid{gap:10px;}
   .xbell-btn{min-height:102px;}
   .xchimney-house{width:88px; height:96px;}

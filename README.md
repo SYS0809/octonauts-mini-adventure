@@ -12,7 +12,7 @@ This is an unofficial fan project inspired by Octonauts. It is not affiliated wi
 - Optional **Order** sequential unlock toggle (**Order 1–25** on Ocean Adventures, **Order 1–10** on Christmas Surprise) alongside open-play mode.
 - Two age settings (`Ages 4–5` and `Ages 6–8`), matching `en-IN-NeerjaNeural` spoken instructions and celebrations across all 35 levels, plus an audio mute control.
 - **Ask the Crew!** AI buddy & ocean riddles powered by Groq free tier (`openai/gpt-oss-20b` with automatic model fallback) via `api/crew-buddy.js`, with browser voice and automatic offline fallback.
-- 15 collectible sea-friend stickers, 10 collectible Christmas keepsakes, and locally saved player profiles with shareable links.
+- 25 collectible General sea-friend stickers (awarded across all 25 Ocean levels), a separate **Christmas Stickers** tab in the sticker album ending with **Mummy** (Level 9) and **Daddy** (Level 10), and locally saved player profiles with shareable links.
 - Responsive layout, keyboard-accessible controls, and reduced-motion support.
 
 ## Levels 1–25
@@ -34,22 +34,22 @@ This is an unofficial fan project inspired by Octonauts. It is not affiliated wi
 | 13 | Snap the Sea Friend! | Dashi | Camera timing | Dolphin |
 | 14 | Spot the Different One! | Professor Inkling | Careful looking | Manta Ray |
 | 15 | Catch the Pearls! | Tweak | Drag & catch | Sea Otter |
-| 16 | Sea Friend Riddles | Captain Barnacles | Ocean facts | — |
-| 17 | Colour Lab | Dashi | Mixing colours | — |
-| 18 | Bubble Addition | Peso | Adding groups | — |
-| 19 | Shape Detective | Tweak | Shape properties | — |
-| 20 | Find My Twin | Professor Inkling | Careful matching | — |
-| 21 | Size Challenge | Captain Barnacles | Comparing sizes | — |
-| 22 | Pattern Puzzle | Dashi | Three-part patterns | — |
-| 23 | Shadow Rescue | Kwazii | Silhouette matching | — |
-| 24 | Bubble Comparison | Peso | Comparing groups | — |
-| 25 | Skip-counting Trail | Professor Inkling | Number patterns | — |
+| 16 | Sea Friend Riddles | Captain Barnacles | Ocean facts | Harbor Seal |
+| 17 | Colour Lab | Dashi | Mixing colours | Beluga Whale |
+| 18 | Bubble Addition | Peso | Adding groups | Orca Whale |
+| 19 | Shape Detective | Tweak | Shape properties | Pufferfish |
+| 20 | Find My Twin | Professor Inkling | Careful matching | Spiny Lobster |
+| 21 | Size Challenge | Captain Barnacles | Comparing sizes | Arctic Walrus |
+| 22 | Pattern Puzzle | Dashi | Three-part patterns | Angelfish |
+| 23 | Shadow Rescue | Kwazii | Silhouette matching | Spotted Ray |
+| 24 | Bubble Comparison | Peso | Comparing groups | Gentle Manatee |
+| 25 | Skip-counting Trail | Professor Inkling | Number patterns | Hermit Crab |
 
-The original 15 levels still award their original stickers. The ten extra challenges award level completion; existing saved progress remains attached to its original game.
+All 25 ocean levels award their own collectible General sea-friend sticker; existing saved progress remains attached to its original game.
 
 ## Christmas Surprise Levels 1–10
 
-| Level | Game | Host | Skill | Keepsake |
+| Level | Game | Host | Skill | Sticker |
 |---|---|---|---|---|
 | 1 | Decorate the Tree! | Tweak | Tree making | Starry Tree |
 | 2 | Pack Santa's Gifts! | Santa Claus | Packing & bows | Wrapped Gift |
@@ -59,8 +59,8 @@ The original 15 levels still award their original stickers. The ten extra challe
 | 6 | Build a Snowman! | Peso | Size & dress | Frosty Snowman |
 | 7 | Light the Village! | Professor Inkling | Matching lights | Fairy Lights |
 | 8 | Catch the Presents! | Kwazii | Slide & catch | Holiday Stocking |
-| 9 | Pack Santa's Sleigh | Santa Claus | Sorting sacks | Magic Sleigh |
-| 10 | Santa's Sleigh Ride! | Santa Claus | Fly & deliver | Santa's Hat |
+| 9 | Mummy's Surprise! | Santa Claus | Mummy's sleigh | Mummy |
+| 10 | Santa & Daddy's Flight! | Santa Claus | Daddy finale | Daddy |
 
 ## Run locally
 

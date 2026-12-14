@@ -52,6 +52,16 @@ export const SEA_FRIEND_META = {
   dolphin: "Dolphin",
   manta: "Manta Ray",
   otter: "Sea Otter",
+  seal: "Harbor Seal",
+  beluga: "Beluga Whale",
+  orca: "Orca Whale",
+  puffer: "Pufferfish",
+  lobster: "Spiny Lobster",
+  walrus: "Arctic Walrus",
+  angelfish: "Rainbow Angelfish",
+  stingray: "Spotted Ray",
+  manatee: "Gentle Manatee",
+  hermit: "Hermit Crab",
 };
 
 const VALID_MODES = new Set(["fact", "story", "riddle"]);

@@ -1,5 +1,5 @@
 // Change this version when the cached game assets change.
-const CACHE = "octonauts-offline-v6";
+const CACHE = "octonauts-offline-v7";
 const ASSETS = [
   "./",
   "index.html",
@@ -93,6 +93,26 @@ const ASSETS = [
   "audio/xwin-xstocking.mp3",
   "audio/xwin-xsleigh.mp3",
   "audio/xwin-xchimney.mp3",
+  "audio/friend-angelfish.mp3",
+  "audio/friend-beluga.mp3",
+  "audio/friend-hermit.mp3",
+  "audio/friend-lobster.mp3",
+  "audio/friend-manatee.mp3",
+  "audio/friend-orca.mp3",
+  "audio/friend-puffer.mp3",
+  "audio/friend-seal.mp3",
+  "audio/friend-stingray.mp3",
+  "audio/friend-walrus.mp3",
+  "audio/sticker-angelfish.mp3",
+  "audio/sticker-beluga.mp3",
+  "audio/sticker-hermit.mp3",
+  "audio/sticker-lobster.mp3",
+  "audio/sticker-manatee.mp3",
+  "audio/sticker-orca.mp3",
+  "audio/sticker-puffer.mp3",
+  "audio/sticker-seal.mp3",
+  "audio/sticker-stingray.mp3",
+  "audio/sticker-walrus.mp3",
   "audio/win-hello.mp3",
   "audio/win-colors.mp3",
   "audio/win-bubblesort.mp3",
