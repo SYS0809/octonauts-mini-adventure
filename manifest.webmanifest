@@ -1,7 +1,7 @@
 {
   "name": "Octonauts Mini Adventure",
   "short_name": "Octo Mini",
-  "description": "A friendly mobile-web Octonauts mini-game adventure for ages 4-8. Play 25 gentle ocean levels and collect 15 sea-friend stickers.",
+  "description": "A friendly mobile-web Octonauts mini-game adventure for ages 4-8. Play 25 gentle ocean levels plus 10 Christmas Surprise levels with Santa.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
