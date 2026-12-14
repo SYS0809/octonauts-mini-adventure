@@ -8,7 +8,7 @@ This is an unofficial fan project inspired by Octonauts. It is not affiliated wi
 
 ## Features
 
-- Twenty-five ocean activities (the original 15 sticker adventures followed by 10 extra puzzles) plus a **Christmas Surprise** world tab on top featuring 10 Santa & Christmas-themed levels with matching `en-IN-NeerjaNeural` spoken voice clips.
+- Opens on **Christmas Surprise** (Levels 1–10 with Santa, Mummy & Daddy + reusable Jingle Bells & *"Ha ha ha, ho ho ho!"* landing audio) and **Christmas Stickers** by default, with a top switcher for all 25 **Ocean Adventures** with matching `en-IN-NeerjaNeural` spoken voice clips.
 - Optional **Order** sequential unlock toggle (**Order 1–25** on Ocean Adventures, **Order 1–10** on Christmas Surprise) alongside open-play mode.
 - Two age settings (`Ages 4–5` and `Ages 6–8`), matching `en-IN-NeerjaNeural` spoken instructions and celebrations across all 35 levels, plus an audio mute control.
 - **Ask the Crew!** AI buddy & ocean riddles powered by Groq free tier (`openai/gpt-oss-20b` with automatic model fallback) via `api/crew-buddy.js`, with browser voice and automatic offline fallback.

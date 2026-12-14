@@ -404,6 +404,10 @@ button.sticker.owned:active{transform:scale(.96);}
   display:inline-flex; align-items:center; justify-content:center; gap:10px;}
 .big-btn.primary{background:var(--coral); color:#fff; box-shadow:0 6px 0 var(--coral-dark);}
 .big-btn.secondary{background:#fff; color:var(--sea-800); box-shadow:0 6px 0 rgba(2,32,54,.35);}
+.big-btn.music-toggle-btn{background:linear-gradient(180deg,#fffbeb,#fef3c7); color:#991b1b; border:2px solid #facc15; box-shadow:0 6px 0 #d97706;}
+.big-btn.music-toggle-btn.is-playing{background:linear-gradient(180deg,#fef08a,#fde047); color:#7f1d1d; border-color:#ca8a04; box-shadow:0 6px 0 #ca8a04;}
+.big-btn.music-toggle-btn.is-playing svg{animation:jingleNote 1.4s ease-in-out infinite;}
+@keyframes jingleNote{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(10deg) scale(1.14)}}
 .big-btn:active{transform:translateY(4px); box-shadow:0 2px 0 rgba(2,32,54,.3);}
 .big-btn.full{width:100%;}
 

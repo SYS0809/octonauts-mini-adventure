@@ -9,12 +9,15 @@ Usage:
 Writes clips to ../audio/<id>.mp3 relative to this file's project root.
 """
 import argparse
+import array
 import json
+import math
 import os
 import shutil
 import subprocess
 import sys
 import time
+import wave
 
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(PROJECT, "audio")
@@ -190,7 +193,92 @@ CLIPS = [
     ("bonus-fewer", "Which group has fewer bubbles?"),
     ("bonus-sequence", "Which number comes next?"),
     ("bonus-win", "Great job, explorer! Adventure complete!"),
+    ("xmas-hoho", "Ha ha ha, ho ho ho! Merry Christmas!"),
+    ("xmas-song", "Jingle bells festive holiday chime melody"),
 ]
+
+
+def synth_jingle_bells(wav_path: str) -> None:
+    """Synthesize a warm polyphonic celesta + sleigh-bell Jingle Bells loop WAV."""
+    sr = 22050
+    beat_sec = 60.0 / 132.0  # ~132 BPM cheerful holiday tempo
+    freqs = {
+        "C3": 130.81, "D3": 146.83, "F3": 174.61, "G3": 196.00, "A3": 220.00,
+        "C4": 261.63, "D4": 293.66, "G4": 392.00,
+        "C5": 523.25, "D5": 587.33, "E5": 659.25, "F5": 698.46, "G5": 783.99,
+    }
+    # (note_name_or_None, beats, bass_root_note_or_None)
+    score = [
+        ("E5", 1.0, "C3"), ("E5", 1.0, None), ("E5", 2.0, "G3"),
+        ("E5", 1.0, "C3"), ("E5", 1.0, None), ("E5", 2.0, "G3"),
+        ("E5", 1.0, "C3"), ("G5", 1.0, None), ("C5", 1.5, "C3"), ("D5", 0.5, None),
+        ("E5", 4.0, "C3"),
+        ("F5", 1.0, "F3"), ("F5", 1.0, None), ("F5", 1.5, "F3"), ("F5", 0.5, None),
+        ("F5", 1.0, "C3"), ("E5", 1.0, None), ("E5", 1.0, "G3"), ("E5", 0.5, None), ("E5", 0.5, None),
+        ("E5", 1.0, "D3"), ("D5", 1.0, None), ("D5", 1.0, "A3"), ("E5", 1.0, None),
+        ("D5", 2.0, "G3"), ("G5", 2.0, "D4"),
+        ("E5", 1.0, "C3"), ("E5", 1.0, None), ("E5", 2.0, "G3"),
+        ("E5", 1.0, "C3"), ("E5", 1.0, None), ("E5", 2.0, "G3"),
+        ("E5", 1.0, "C3"), ("G5", 1.0, None), ("C5", 1.5, "C3"), ("D5", 0.5, None),
+        ("E5", 4.0, "C3"),
+        ("F5", 1.0, "F3"), ("F5", 1.0, None), ("F5", 1.5, "F3"), ("F5", 0.5, None),
+        ("F5", 1.0, "C3"), ("E5", 1.0, None), ("E5", 1.0, "G3"), ("E5", 0.5, None), ("E5", 0.5, None),
+        ("G5", 1.0, "G3"), ("G5", 1.0, None), ("F5", 1.0, "D3"), ("D5", 1.0, "G3"),
+        ("C5", 3.5, "C3"), (None, 0.5, None),
+    ]
+    total_beats = sum(b for _, b, _ in score)
+    total_samples = int(round(total_beats * beat_sec * sr))
+    buf = [0.0] * total_samples
+    tau = 2.0 * math.pi
+
+    def mix_tone(start_idx: int, dur_sec: float, f: float, amp: float, decay: float, bright: bool) -> None:
+        end_idx = min(total_samples, start_idx + int(dur_sec * sr))
+        attack = max(1, int(0.008 * sr))
+        for i in range(start_idx, end_idx):
+            dt = (i - start_idx) / sr
+            env = min(1.0, (i - start_idx + 1) / attack) * math.exp(-decay * dt)
+            if end_idx - i < int(0.025 * sr):
+                env *= max(0.0, (end_idx - i) / (0.025 * sr))
+            sig = math.sin(tau * f * dt) + 0.24 * math.sin(tau * f * 2.0 * dt)
+            if bright:
+                sig += 0.12 * math.exp(-10.0 * dt) * math.sin(tau * f * 3.0 * dt)
+            buf[i] += amp * env * sig
+
+    def mix_sleighbell(start_idx: int, amp: float) -> None:
+        dur_samples = min(total_samples - start_idx, int(0.11 * sr))
+        for i in range(start_idx, start_idx + dur_samples):
+            dt = (i - start_idx) / sr
+            env = min(1.0, (i - start_idx + 1) / 30.0) * math.exp(-38.0 * dt)
+            chime = (
+                math.sin(tau * 3130.0 * dt)
+                + 0.7 * math.sin(tau * 4390.0 * dt)
+                + 0.5 * math.sin(tau * 5680.0 * dt)
+            )
+            buf[i] += amp * env * chime
+
+    beat_cursor = 0.0
+    for note, beats, bass in score:
+        idx = int(round(beat_cursor * beat_sec * sr))
+        if note:
+            mix_tone(idx, max(0.32, beats * beat_sec * 1.15), freqs[note], 0.42, 3.1, True)
+        if bass:
+            mix_tone(idx, beat_sec * 2.1, freqs[bass], 0.22, 1.8, False)
+        beat_cursor += beats
+
+    # Crisp background sleigh bells on every beat & light off-beat shimmer
+    half_beats = int(round(total_beats * 2))
+    for hb in range(half_beats):
+        idx = int(round((hb * 0.5) * beat_sec * sr))
+        mix_sleighbell(idx, 0.045 if hb % 2 == 0 else 0.022)
+
+    peak = max((abs(s) for s in buf), default=1.0) or 1.0
+    scale = 27000.0 / peak
+    pcm = array.array("h", (max(-32767, min(32767, int(s * scale))) for s in buf))
+    with wave.open(wav_path, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(pcm.tobytes())
 
 
 def main():
@@ -207,31 +295,40 @@ def main():
 
     results = []
     for cid, text in CLIPS:
-        raw = os.path.join(OUT_DIR, f"{cid}_raw.mp3")
+        raw = os.path.join(OUT_DIR, f"{cid}_raw.wav" if cid == "xmas-song" else f"{cid}_raw.mp3")
         out = os.path.join(OUT_DIR, f"{cid}.mp3")
         if not (args.only_missing and os.path.exists(out)):
-            for attempt in range(3):
-                try:
-                    subprocess.run(
-                        [sys.executable, "-m", "edge_tts", "--voice", args.voice,
-                         f"--rate={args.rate}", f"--pitch={args.pitch}",
-                         "--text", text, "--write-media", raw],
-                        check=True, capture_output=True,
-                    )
-                    break
-                except subprocess.CalledProcessError:
-                    if attempt == 2:
-                        raise
-                    time.sleep(1.0 * (attempt + 1))
-            time.sleep(0.3)
-            # trim silence (generate_vo.py filter) -> loudnorm -16 LUFS (finalize_video.sh) -> small mono mp3
-            subprocess.run(
-                [ffmpeg, "-y", "-v", "error", "-i", raw,
-                 "-af", "silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.35:stop_threshold=-45dB,"
-                        "apad=pad_dur=0.12,loudnorm=I=-16:TP=-1.5:LRA=11",
-                 "-ac", "1", "-ar", "22050", "-b:a", "32k", out],
-                check=True,
-            )
+            if cid == "xmas-song":
+                synth_jingle_bells(raw)
+                subprocess.run(
+                    [ffmpeg, "-y", "-v", "error", "-i", raw,
+                     "-af", "loudnorm=I=-18:TP=-1.5:LRA=9",
+                     "-ac", "1", "-ar", "22050", "-b:a", "48k", out],
+                    check=True,
+                )
+            else:
+                for attempt in range(3):
+                    try:
+                        subprocess.run(
+                            [sys.executable, "-m", "edge_tts", "--voice", args.voice,
+                             f"--rate={args.rate}", f"--pitch={args.pitch}",
+                             "--text", text, "--write-media", raw],
+                            check=True, capture_output=True,
+                        )
+                        break
+                    except subprocess.CalledProcessError:
+                        if attempt == 2:
+                            raise
+                        time.sleep(1.0 * (attempt + 1))
+                time.sleep(0.3)
+                # trim silence (generate_vo.py filter) -> loudnorm -16 LUFS (finalize_video.sh) -> small mono mp3
+                subprocess.run(
+                    [ffmpeg, "-y", "-v", "error", "-i", raw,
+                     "-af", "silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.35:stop_threshold=-45dB,"
+                            "apad=pad_dur=0.12,loudnorm=I=-16:TP=-1.5:LRA=11",
+                     "-ac", "1", "-ar", "22050", "-b:a", "32k", out],
+                    check=True,
+                )
             os.remove(raw)
         dur = float(subprocess.check_output(
             [ffprobe, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out]

@@ -692,7 +692,7 @@ const gameById = id => GAMES.find(g => g.id === id);
 const SAVE_KEY = "octonauts-mini-adventure-v1";            // legacy single-profile save (migrated once)
 const PROFILE_KEY = "octonauts-mini-profiles-v2";
 let state = { stickers: [], xmas: [], done: {}, muted: false, level: "little", sequential: false, tab: "ocean", albumTab: "ocean" };
-let profiles = {}, currentProfile = "explorer", prefs = { muted: false, level: "little", sequential: false, tab: "ocean" };
+let profiles = {}, currentProfile = "explorer", prefs = { muted: false, level: "little", sequential: false, tab: "xmas", homeVersion: "xmas-default-v1" };
 
 function sanitizeProfileName(name){
   return String(name || "").toLowerCase().trim().replace(/\s+/g, "-")
@@ -725,7 +725,7 @@ function persistAll(){
 }
 function save(){
   profiles[currentProfile] = { stickers: state.stickers, xmas: state.xmas, done: state.done };
-  prefs = { muted: state.muted, level: state.level, sequential: !!state.sequential, tab: state.tab === "xmas" ? "xmas" : "ocean" };
+  prefs = { muted: state.muted, level: state.level, sequential: !!state.sequential, tab: state.tab === "xmas" ? "xmas" : "ocean", homeVersion: prefs.homeVersion || "xmas-default-v1" };
   persistAll();
 }
 function applyProfile(name, imported){
@@ -733,26 +733,36 @@ function applyProfile(name, imported){
   if (imported) profiles[name] = { stickers: imported.stickers, xmas: imported.xmas || [], done: imported.done };
   else if (!profiles[name]) profiles[name] = { stickers: [], xmas: [], done: {} };
   const validStickers = validStickerSet(), validXmas = validXmasSet();
+  const defaultTab = prefs.tab === "ocean" ? "ocean" : "xmas";
   state = {
     stickers: [...new Set((profiles[name].stickers || []).filter(id => validStickers.has(id)))],
     xmas: [...new Set((profiles[name].xmas || []).filter(id => validXmas.has(id)))],
     done: { ...(profiles[name].done || {}) },
     muted: prefs.muted, level: prefs.level, sequential: !!prefs.sequential,
-    tab: prefs.tab === "xmas" ? "xmas" : "ocean",
-    albumTab: prefs.tab === "xmas" ? "xmas" : "ocean",
+    tab: defaultTab,
+    albumTab: defaultTab,
   };
   save();
 }
 function loadProfiles(){
   try {
     const raw = localStorage.getItem(PROFILE_KEY);
-    if (raw){ const data = JSON.parse(raw); profiles = data.profiles || {}; prefs = data.prefs || prefs; currentProfile = data.current || currentProfile; }
+    if (raw){
+      const data = JSON.parse(raw);
+      profiles = data.profiles || {};
+      prefs = data.prefs || prefs;
+      currentProfile = data.current || currentProfile;
+      if (!prefs.homeVersion){
+        prefs.tab = "xmas";
+        prefs.homeVersion = "xmas-default-v1";
+      }
+    }
     else {
       const legacy = localStorage.getItem(SAVE_KEY);
       if (legacy){
         const old = JSON.parse(legacy);
         profiles.explorer = { stickers: old.stickers || [], xmas: [], done: old.done || {} };
-        prefs = { muted: !!old.muted, level: old.level === "big" ? "big" : "little", tab: "ocean" };
+        prefs = { muted: !!old.muted, level: old.level === "big" ? "big" : "little", tab: "xmas", homeVersion: "xmas-default-v1" };
       }
     }
   } catch (e) { /* private mode: play unsaved */ }
@@ -981,9 +991,60 @@ const VOICE_CLIPS = {
   "bonus-fewer": "audio/bonus-fewer.mp3",
   "bonus-sequence": "audio/bonus-sequence.mp3",
   "bonus-win": "audio/bonus-win.mp3",
+  "xmas-hoho": "audio/xmas-hoho.mp3",
+  "xmas-song": "audio/xmas-song.mp3",
 };
 const voiceEl = new Audio();
 voiceEl.preload = "auto";
+const bgMusicEl = new Audio();
+bgMusicEl.loop = true;
+bgMusicEl.preload = "auto";
+bgMusicEl.volume = 0.34;
+let bgMusicWanted = true;
+let bgMusicPlaying = false;
+let greetedXmas = false;
+
+function duckMusic(ducked){
+  try { bgMusicEl.volume = ducked ? 0.12 : 0.34; } catch (e) {}
+}
+voiceEl.addEventListener("ended", () => duckMusic(false));
+function renderMusicBtn(){
+  const btn = $("#musicBtn");
+  if (!btn) return;
+  btn.hidden = state.tab !== "xmas";
+  const on = bgMusicPlaying && !state.muted;
+  btn.classList.toggle("is-playing", on);
+  btn.setAttribute("aria-pressed", String(on));
+  const lbl = $("#musicBtnLabel");
+  if (lbl) lbl.textContent = on ? "Jingle Bells: On" : "Play Holiday Song";
+}
+function stopHolidayMusic(){
+  bgMusicPlaying = false;
+  try { bgMusicEl.pause(); } catch (e) {}
+  renderMusicBtn();
+}
+function startHolidayMusic({ withHoHo = false } = {}){
+  if (state.muted || !bgMusicWanted || state.tab !== "xmas" || currentGame){
+    renderMusicBtn();
+    return;
+  }
+  const songSrc = VOICE_CLIPS["xmas-song"];
+  if (!bgMusicEl.getAttribute("src")) bgMusicEl.src = songSrc;
+  bgMusicEl.loop = true;
+  duckMusic(false);
+  if (withHoHo && !greetedXmas){
+    greetedXmas = true;
+    speak("Ha ha ha, ho ho ho! Merry Christmas!", "xmas-hoho");
+  }
+  const played = bgMusicEl.play();
+  if (played && played.then){
+    played.then(() => { bgMusicPlaying = true; renderMusicBtn(); })
+          .catch(() => { bgMusicPlaying = false; renderMusicBtn(); });
+  } else {
+    bgMusicPlaying = true;
+    renderMusicBtn();
+  }
+}
 function synthSpeak(text){
   if (!("speechSynthesis" in window)) return;
   try {
@@ -999,13 +1060,15 @@ function speak(text, clipKey, dataUri){
   try { speechSynthesis.cancel(); } catch (e) {}
   const src = dataUri || (clipKey && VOICE_CLIPS[clipKey]);
   if (!src){ synthSpeak(text); return; }
+  duckMusic(true);
   voiceEl.src = src;
-  voiceEl.onerror = () => synthSpeak(text);
+  voiceEl.onerror = () => { duckMusic(false); synthSpeak(text); };
   const played = voiceEl.play();
-  if (played && played.catch) played.catch(() => synthSpeak(text));
+  if (played && played.catch) played.catch(() => { duckMusic(false); synthSpeak(text); });
 }
 function stopSpeaking(){
   voiceEl.onerror = null;
+  duckMusic(false);
   try { voiceEl.pause(); voiceEl.currentTime = 0; } catch (e) {}
   try { speechSynthesis.cancel(); } catch (e) {}
 }
@@ -1234,6 +1297,7 @@ function renderHub(){
   });
 
   renderSoundBtn();
+  renderMusicBtn();
   renderSequentialBtn();
   renderProfileChip();
 }
@@ -1264,6 +1328,7 @@ function setInstruction(game){
 }
 function openGame(id, opener){
   cleanupGame();
+  stopHolidayMusic();
   currentGame = gameById(id);
   lastCardBtn = opener || null;
   $("#hubScreen").hidden = true;
@@ -1285,6 +1350,7 @@ function closeGame(){
   $("#gameScreen").hidden = true;
   $("#hubScreen").hidden = false;
   renderHub();
+  if (state.tab === "xmas" && bgMusicWanted && !state.muted) startHolidayMusic();
   window.scrollTo({ top: 0 });
   if (lastCardBtn) lastCardBtn.focus({ preventScroll: true });
 }
@@ -3366,9 +3432,34 @@ $$(".mode-btn").forEach(b => b.addEventListener("click", () => {
   const nextTab = b.dataset.tab === "xmas" ? "xmas" : "ocean";
   if (state.tab === nextTab) return;
   state.tab = nextTab; state.albumTab = nextTab; save(); renderHub();
-  if (nextTab === "xmas"){ sfxSleigh(); toast("Christmas Surprise! 10 holiday games with Santa!"); }
-  else { sfxPop(2); toast("Ocean Adventures! Levels 1–25"); }
+  if (nextTab === "xmas"){
+    sfxSleigh();
+    if (bgMusicWanted && !state.muted) startHolidayMusic({ withHoHo: true });
+    toast("Christmas Surprise! 10 holiday games with Santa!");
+  } else {
+    stopHolidayMusic();
+    sfxPop(2);
+    toast("Ocean Adventures! Levels 1–25");
+  }
 }));
+$("#musicBtn")?.addEventListener("click", () => {
+  if (bgMusicPlaying && !state.muted){
+    bgMusicWanted = false;
+    stopHolidayMusic();
+    toast("Holiday song paused");
+  } else {
+    if (state.muted){ state.muted = false; save(); renderSoundBtn(); }
+    bgMusicWanted = true;
+    greetedXmas = false;
+    startHolidayMusic({ withHoHo: true });
+    toast("Jingle Bells! Ha ha ha, ho ho ho!");
+  }
+});
+$("#missionArt")?.addEventListener("click", () => {
+  if (state.tab !== "xmas") return;
+  sfxSleigh();
+  speak("Ha ha ha, ho ho ho! Merry Christmas!", "xmas-hoho");
+});
 $$(".album-tab").forEach(b => b.addEventListener("click", () => {
   state.albumTab = b.dataset.album === "xmas" ? "xmas" : "ocean";
   renderHub();
@@ -3382,9 +3473,12 @@ $("#seqBtn")?.addEventListener("click", () => {
 });
 $("#soundBtn").addEventListener("click", () => {
   state.muted = !state.muted; save(); renderSoundBtn();
-  if (state.muted) stopSpeaking();
+  if (state.muted){ stopSpeaking(); stopHolidayMusic(); }
   toast(state.muted ? "Sound off" : "Sound on");
-  if (!state.muted) sfxPop(2);
+  if (!state.muted){
+    sfxPop(2);
+    if (bgMusicWanted && state.tab === "xmas" && !currentGame) startHolidayMusic();
+  }
 });
 $("#stickerCountBtn").addEventListener("click", () => {
   $("#albumSection").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -3764,10 +3858,17 @@ document.addEventListener("keydown", e => {
   }
 });
 
-// unlock audio + resume after iOS Safari backgrounding/interruption
-document.addEventListener("pointerdown", () => audioCtx(), { passive: true });
+// unlock audio + resume after iOS Safari backgrounding/interruption + start Christmas jingle on first tap
+document.addEventListener("pointerdown", e => {
+  audioCtx();
+  if (state.tab === "xmas" && bgMusicWanted && !bgMusicPlaying && !currentGame && !state.muted
+      && !e.target?.closest?.("#musicBtn, #soundBtn, .mode-btn")){
+    startHolidayMusic();
+  }
+}, { passive: true });
 
 renderHub();
+if (state.tab === "xmas" && bgMusicWanted && !state.muted) startHolidayMusic();
 
 // Cache the game for home-screen and offline use on secure origins.
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {

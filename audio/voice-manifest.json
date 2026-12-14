@@ -1109,7 +1109,21 @@
       "durationSec": 4.091,
       "bytes": 16736,
       "text": "Great job, explorer! Adventure complete!"
+    },
+    {
+      "id": "xmas-hoho",
+      "file": "audio/xmas-hoho.mp3",
+      "durationSec": 3.467,
+      "bytes": 14229,
+      "text": "Ha ha ha, ho ho ho! Merry Christmas!"
+    },
+    {
+      "id": "xmas-song",
+      "file": "audio/xmas-song.mp3",
+      "durationSec": 29.115,
+      "bytes": 175143,
+      "text": "Jingle bells festive holiday chime melody"
     }
   ],
-  "totalBytes": 2733020
+  "totalBytes": 2922392
 }
