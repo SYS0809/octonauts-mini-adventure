@@ -703,13 +703,15 @@ function encodeState(s){
   const json = JSON.stringify({ stickers: s.stickers, xmas: s.xmas || [], done: s.done });
   return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
+const validStickerSet = () => new Set(SEA_FRIENDS.map(f => f.id));
+const validXmasSet = () => new Set(XMAS_KEEPSAKES.map(k => k.id));
 function decodeState(str){
   try {
     const b64 = str.replace(/-/g, "+").replace(/_/g, "/");
     const json = decodeURIComponent(escape(atob(b64)));
     const obj = JSON.parse(json);
-    const validStickers = new Set(SEA_FRIENDS.map(f => f.id));
-    const validXmas = new Set(XMAS_KEEPSAKES.map(k => k.id));
+    const validStickers = validStickerSet();
+    const validXmas = validXmasSet();
     const validGames = new Set(GAMES.map(g => g.id));
     return {
       stickers: (obj.stickers || []).filter(id => validStickers.has(id)),
@@ -730,9 +732,10 @@ function applyProfile(name, imported){
   currentProfile = name;
   if (imported) profiles[name] = { stickers: imported.stickers, xmas: imported.xmas || [], done: imported.done };
   else if (!profiles[name]) profiles[name] = { stickers: [], xmas: [], done: {} };
+  const validStickers = validStickerSet(), validXmas = validXmasSet();
   state = {
-    stickers: [...(profiles[name].stickers || [])],
-    xmas: [...(profiles[name].xmas || [])],
+    stickers: [...new Set((profiles[name].stickers || []).filter(id => validStickers.has(id)))],
+    xmas: [...new Set((profiles[name].xmas || []).filter(id => validXmas.has(id)))],
     done: { ...(profiles[name].done || {}) },
     muted: prefs.muted, level: prefs.level, sequential: !!prefs.sequential,
     tab: prefs.tab === "xmas" ? "xmas" : "ocean",
@@ -1020,10 +1023,10 @@ function renderHub(){
   const list = gamesForTab(state.tab);
   const doneCount = list.filter(g => state.done[g.id]).length;
   const nextGame = nextUnplayedGame(state.tab);
-  const keepsakeCount = (state.xmas || []).length;
+  const keepsakeCount = XMAS_KEEPSAKES.filter(k => (state.xmas || []).includes(k.id)).length;
 
   $("#stickerCount").textContent = isXmas ? keepsakeCount : state.stickers.length;
-  $("#stickerCountBtn")?.setAttribute("aria-label", isXmas ? "Open Christmas keepsakes" : "Open sticker album");
+  $("#stickerCountBtn")?.setAttribute("aria-label", isXmas ? "Open Christmas sticker album" : "Open sticker album");
   $("#brandBadge").innerHTML = isXmas ? crewArt("santa") : crewArt("inkling");
   $("#missionArt").innerHTML = isXmas ? crewArt("santa") : missionArt();
   const scOcean = $("#sceneOcean"), scXmas = $("#sceneXmas");
@@ -1033,7 +1036,7 @@ function renderHub(){
   if ($("#missionEyebrow")) $("#missionEyebrow").textContent = isXmas ? "Holiday mission" : "Today's mission";
   if ($("#missionTitle")) $("#missionTitle").textContent = isXmas ? "Help Santa's Christmas Surprise!" : "Find Irving the Giant Squid!";
   if ($("#missionSubtitle")) $("#missionSubtitle").textContent = isXmas
-    ? "Decorate the Christmas tree, pack presents, and fly Santa's sleigh!"
+    ? "Decorate the tree, pack Mummy's gifts, and fly Santa & Daddy's sleigh!"
     : "Explore the ocean, meet sea friends and help Irving find his way home!";
 
   $("#missionTrack").innerHTML = list.map(g => `
