@@ -1,5 +1,5 @@
 // Change this version when the cached game assets change.
-const CACHE = "octonauts-offline-v8";
+const CACHE = "octonauts-offline-v9";
 const ASSETS = [
   "./",
   "index.html",
@@ -170,6 +170,36 @@ const ASSETS = [
   "audio/bonus-win.mp3",
   "audio/xmas-hoho.mp3",
   "audio/xmas-song.mp3",
+  "audio/inst-xrobot.mp3",
+  "audio/inst-xtrain.mp3",
+  "audio/inst-xrocket.mp3",
+  "audio/inst-xgears.mp3",
+  "audio/inst-xbridge.mp3",
+  "audio/inst-xcircuit.mp3",
+  "audio/inst-xmagnet.mp3",
+  "audio/inst-xradar.mp3",
+  "audio/inst-xdino.mp3",
+  "audio/inst-xgupa.mp3",
+  "audio/inst-xgupb.mp3",
+  "audio/inst-xgups.mp3",
+  "audio/inst-xterragup.mp3",
+  "audio/inst-xgupx.mp3",
+  "audio/inst-xgupz.mp3",
+  "audio/xwin-xrobot.mp3",
+  "audio/xwin-xtrain.mp3",
+  "audio/xwin-xrocket.mp3",
+  "audio/xwin-xgears.mp3",
+  "audio/xwin-xbridge.mp3",
+  "audio/xwin-xcircuit.mp3",
+  "audio/xwin-xmagnet.mp3",
+  "audio/xwin-xradar.mp3",
+  "audio/xwin-xdino.mp3",
+  "audio/xwin-xgupa.mp3",
+  "audio/xwin-xgupb.mp3",
+  "audio/xwin-xgups.mp3",
+  "audio/xwin-xterragup.mp3",
+  "audio/xwin-xgupx.mp3",
+  "audio/xwin-xgupz.mp3",
 ];
 
 self.addEventListener("install", event => {

@@ -726,6 +726,216 @@
       "text": "Ho ho ho! Merry Christmas! You helped Santa and earned the Daddy Christmas sticker!"
     },
     {
+      "id": "inst-xrobot",
+      "file": "audio/inst-xrobot.mp3",
+      "durationSec": 8.041,
+      "bytes": 32514,
+      "text": "Program Santa's Helper Bot! Tap arrow buttons to steer the robot around ice blocks to the golden present!"
+    },
+    {
+      "id": "inst-xtrain",
+      "file": "audio/inst-xtrain.mp3",
+      "durationSec": 7.041,
+      "bytes": 28544,
+      "text": "Build the Christmas train track! Tap track pieces to rotate them until the rails connect to the tunnel!"
+    },
+    {
+      "id": "inst-xrocket",
+      "file": "audio/inst-xrocket.mp3",
+      "durationSec": 8.215,
+      "bytes": 33246,
+      "text": "Fuel up Santa's booster rocket! Add fuel cells until the gauge hits the exact target, then tap Ignite!"
+    },
+    {
+      "id": "inst-xgears",
+      "file": "audio/inst-xgears.mp3",
+      "durationSec": 6.465,
+      "bytes": 26245,
+      "text": "Fix the toy factory gears! Fit the right size gears on every peg to spin the machine!"
+    },
+    {
+      "id": "inst-xbridge",
+      "file": "audio/inst-xbridge.mp3",
+      "durationSec": 6.711,
+      "bytes": 27185,
+      "text": "Balance the snowy crane and finish the bridge so the heavy snow truck can roll safely across!"
+    },
+    {
+      "id": "inst-xcircuit",
+      "file": "audio/inst-xcircuit.mp3",
+      "durationSec": 7.506,
+      "bytes": 30425,
+      "text": "Power up Santa's workshop! Flip the right circuit switches to send green electricity to every light!"
+    },
+    {
+      "id": "inst-xmagnet",
+      "file": "audio/inst-xmagnet.mp3",
+      "durationSec": 6.809,
+      "bytes": 27603,
+      "text": "Aim the electromagnetic crane! Pick up only the magnetic metal parts for Santa's workshop!"
+    },
+    {
+      "id": "inst-xradar",
+      "file": "audio/inst-xradar.mp3",
+      "durationSec": 7.584,
+      "bytes": 30738,
+      "text": "Track Santa's lost gift pods on the coordinate radar! Match the letter and number clue to beam them home!"
+    },
+    {
+      "id": "inst-xdino",
+      "file": "audio/inst-xdino.mp3",
+      "durationSec": 6.799,
+      "bytes": 27603,
+      "text": "Crack the right numbered ice blocks to rescue the dinosaur bones, then build the Turbo T-Rex!"
+    },
+    {
+      "id": "inst-xgupa",
+      "file": "audio/inst-xgupa.mp3",
+      "durationSec": 8.427,
+      "bytes": 34082,
+      "text": "Welcome to the Gup Hangar! Launch the A to Z Gups in alphabetical order and send the right Gup to each rescue!"
+    },
+    {
+      "id": "inst-xgupb",
+      "file": "audio/inst-xgupb.mp3",
+      "durationSec": 8.157,
+      "bytes": 33037,
+      "text": "Drive Kwazii's speedy Gup-B! Switch ice lanes to dodge boulders and grab the glowing Alpha Energy Pods!"
+    },
+    {
+      "id": "inst-xgups",
+      "file": "audio/inst-xgups.mp3",
+      "durationSec": 8.365,
+      "bytes": 33873,
+      "text": "Switch Gup-S modes between Ice Drill, Polar Sled, and Sub Shuttle, and tune the heater dial into the green zone!"
+    },
+    {
+      "id": "inst-xterragup",
+      "file": "audio/inst-xterragup.mp3",
+      "durationSec": 8.435,
+      "bytes": 34186,
+      "text": "Dispatch Terra-Gup One, Two, and Three to mountain rescues, then aim the snow ramp angle to launch across!"
+    },
+    {
+      "id": "inst-xgupx",
+      "file": "audio/inst-xgupx.mp3",
+      "durationSec": 7.402,
+      "bytes": 30007,
+      "text": "Assemble Gup-X modules across Alpha Bay and Beta Bay, then sync the launch sequence switches!"
+    },
+    {
+      "id": "inst-xgupz",
+      "file": "audio/inst-xgupz.mp3",
+      "durationSec": 8.156,
+      "bytes": 33037,
+      "text": "Final mission! Combine five Gup units into Mega Gup-Z, then zap the ice meteors to save Christmas!"
+    },
+    {
+      "id": "xwin-xrobot",
+      "file": "audio/xwin-xrobot.mp3",
+      "durationSec": 5.436,
+      "bytes": 22170,
+      "text": "Beep boop! Great coding! Your Toy Robot rolled right to the present!"
+    },
+    {
+      "id": "xwin-xtrain",
+      "file": "audio/xwin-xtrain.mp3",
+      "durationSec": 5.512,
+      "bytes": 22483,
+      "text": "Choo choo! Awesome track engineering! You earned the Turbo Train sticker!"
+    },
+    {
+      "id": "xwin-xrocket",
+      "file": "audio/xwin-xrocket.mp3",
+      "durationSec": 5.661,
+      "bytes": 23006,
+      "text": "Three, two, one, blast off! You earned the Booster Rocket sticker!"
+    },
+    {
+      "id": "xwin-xgears",
+      "file": "audio/xwin-xgears.mp3",
+      "durationSec": 6.481,
+      "bytes": 26349,
+      "text": "Whirring and spinning! Fantastic mechanical engineering! You earned the Golden Gear sticker!"
+    },
+    {
+      "id": "xwin-xbridge",
+      "file": "audio/xwin-xbridge.mp3",
+      "durationSec": 5.606,
+      "bytes": 22797,
+      "text": "Bridge balanced and strong! Vroom vroom! You earned the Snow Truck sticker!"
+    },
+    {
+      "id": "xwin-xcircuit",
+      "file": "audio/xwin-xcircuit.mp3",
+      "durationSec": 6.108,
+      "bytes": 24782,
+      "text": "Circuit complete! Super electrical work! You earned the Power Battery sticker!"
+    },
+    {
+      "id": "xwin-xmagnet",
+      "file": "audio/xwin-xmagnet.mp3",
+      "durationSec": 7.529,
+      "bytes": 30529,
+      "text": "Magnetic snap! You sorted every metal part like a scientist! You earned the Super Magnet sticker!"
+    },
+    {
+      "id": "xwin-xradar",
+      "file": "audio/xwin-xradar.mp3",
+      "durationSec": 6.912,
+      "bytes": 28021,
+      "text": "Radar lock complete! Great coordinate navigation! You earned the Explorer Compass sticker!"
+    },
+    {
+      "id": "xwin-xdino",
+      "file": "audio/xwin-xdino.mp3",
+      "durationSec": 5.616,
+      "bytes": 22901,
+      "text": "Roar! Amazing fossil discovery! You earned the Turbo Dino sticker!"
+    },
+    {
+      "id": "xwin-xgupa",
+      "file": "audio/xwin-xgupa.mp3",
+      "durationSec": 7.026,
+      "bytes": 28544,
+      "text": "A to Z launch complete! Captain Barnacles salutes you! You earned the Gup-A Holiday sticker!"
+    },
+    {
+      "id": "xwin-xgupb",
+      "file": "audio/xwin-xgupb.mp3",
+      "durationSec": 6.497,
+      "bytes": 26349,
+      "text": "Yowzers, what speed! Alpha Pods charged! You earned the Turbo Gup-B sticker!"
+    },
+    {
+      "id": "xwin-xgups",
+      "file": "audio/xwin-xgups.mp3",
+      "durationSec": 5.171,
+      "bytes": 21125,
+      "text": "Cool driving across snow and sea! You earned the Polar Gup-S sticker!"
+    },
+    {
+      "id": "xwin-xterragup",
+      "file": "audio/xwin-xterragup.mp3",
+      "durationSec": 4.943,
+      "bytes": 20185,
+      "text": "Above and Beyond rescue success! You earned the Terra-Gup sticker!"
+    },
+    {
+      "id": "xwin-xgupx",
+      "file": "audio/xwin-xgupx.mp3",
+      "durationSec": 6.807,
+      "bytes": 27603,
+      "text": "Alpha and Beta Bays synchronized! Gup-X ready! You earned the Armored Gup-X sticker!"
+    },
+    {
+      "id": "xwin-xgupz",
+      "file": "audio/xwin-xgupz.mp3",
+      "durationSec": 8.409,
+      "bytes": 33977,
+      "text": "Ho ho ho! Merry Christmas, Octo-Engineer! You saved the sky and earned the Golden Mega Gup-Z trophy sticker!"
+    },
+    {
       "id": "win-hello",
       "file": "audio/win-hello.mp3",
       "durationSec": 5.962,
@@ -1125,5 +1335,5 @@
       "text": "Jingle bells festive holiday chime melody"
     }
   ],
-  "totalBytes": 2922392
+  "totalBytes": 3765538
 }

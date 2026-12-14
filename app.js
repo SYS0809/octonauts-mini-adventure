@@ -48,6 +48,22 @@ const TUNING = {
   xsleighNeed:    { little: 6, big: 9 },
   xsleighSacks:   { little: 3, big: 4 },
   xchimneyNeed:   { little: 4, big: 6 },
+  // Christmas Surprise Levels 11-25 (STEM + Gup A-Z / Terra-Gup Finale)
+  xrobotRounds:   { little: 2, big: 2 },
+  xtrainRounds:   { little: 1, big: 2 },
+  xrocketRounds:  { little: 2, big: 3 },
+  xgearsRounds:   { little: 2, big: 3 },
+  xbridgeRounds:  { little: 2, big: 3 },
+  xcircuitRounds: { little: 2, big: 3 },
+  xmagnetRounds:  { little: 2, big: 3 },
+  xradarRounds:   { little: 3, big: 4 },
+  xdinoRounds:    { little: 2, big: 3 },
+  xgupaRounds:    { little: 2, big: 2 },
+  xgupbNeed:      { little: 6, big: 9 },
+  xgupsRounds:    { little: 3, big: 4 },
+  xterragupRounds:{ little: 2, big: 3 },
+  xgupxRounds:    { little: 2, big: 3 },
+  xgupzTargets:   { little: 5, big: 8 },
 };
 
 /* ---------- tiny utils ---------- */
@@ -445,6 +461,150 @@ const CREATURE_ART = {
     <rect x="64" y="48" width="74" height="14" rx="7" fill="#fff" stroke="${INK}" stroke-width="4"/>
     <path d="M74 96 Q100 112 126 96" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round" opacity=".35"/>
     ${face(100, 72, 6)}`),
+
+  toyrobot: () => svgWrap(`
+    <line x1="100" y1="20" x2="100" y2="38" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="100" cy="18" r="9" fill="#fde047" stroke="${INK}" stroke-width="4"/>
+    <rect x="64" y="38" width="72" height="44" rx="14" fill="#ef4444" stroke="${INK}" stroke-width="5"/>
+    <rect x="74" y="48" width="52" height="22" rx="8" fill="#0f172a" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="88" cy="59" r="5" fill="#38bdf8"/><circle cx="112" cy="59" r="5" fill="#38bdf8"/>
+    <path d="M36 92 H60 M140 92 H164" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="32" cy="92" r="9" fill="#facc15" stroke="${INK}" stroke-width="4"/><circle cx="168" cy="92" r="9" fill="#facc15" stroke="${INK}" stroke-width="4"/>
+    <rect x="58" y="84" width="84" height="52" rx="14" fill="#dc2626" stroke="${INK}" stroke-width="5"/>
+    <circle cx="100" cy="110" r="14" fill="#fde047" stroke="${INK}" stroke-width="4"/>
+    <circle cx="100" cy="110" r="5" fill="#dc2626"/>
+    <rect x="66" y="136" width="24" height="14" rx="5" fill="#475569" stroke="${INK}" stroke-width="4"/>
+    <rect x="110" y="136" width="24" height="14" rx="5" fill="#475569" stroke="${INK}" stroke-width="4"/>`),
+
+  train: () => svgWrap(`
+    <circle cx="62" cy="24" r="10" fill="#e2e8f0" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="46" cy="18" r="7" fill="#f8fafc" stroke="${INK}" stroke-width="3"/>
+    <rect x="114" y="44" width="50" height="58" rx="8" fill="#15803d" stroke="${INK}" stroke-width="5"/>
+    <rect x="124" y="54" width="30" height="22" rx="5" fill="#fef08a" stroke="${INK}" stroke-width="4"/>
+    <rect x="108" y="34" width="62" height="12" rx="6" fill="#facc15" stroke="${INK}" stroke-width="4.5"/>
+    <rect x="44" y="64" width="72" height="44" rx="10" fill="#dc2626" stroke="${INK}" stroke-width="5"/>
+    <rect x="52" y="38" width="18" height="26" rx="4" fill="#334155" stroke="${INK}" stroke-width="4.5"/>
+    <polygon points="44,108 24,126 48,126" fill="#facc15" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="38" y="106" width="132" height="14" rx="6" fill="#b91c1c" stroke="${INK}" stroke-width="4.5"/>
+    <circle cx="64" cy="126" r="14" fill="#facc15" stroke="${INK}" stroke-width="5"/>
+    <circle cx="102" cy="126" r="14" fill="#facc15" stroke="${INK}" stroke-width="5"/>
+    <circle cx="144" cy="122" r="18" fill="#facc15" stroke="${INK}" stroke-width="5"/>
+    <circle cx="64" cy="126" r="5" fill="${INK}"/><circle cx="102" cy="126" r="5" fill="${INK}"/><circle cx="144" cy="122" r="6" fill="${INK}"/>`),
+
+  rocket: () => svgWrap(`
+    <path d="M86 122 Q100 156 114 122 Z" fill="#f97316" stroke="${INK}" stroke-width="4.5"/>
+    <path d="M92 122 Q100 144 108 122 Z" fill="#fde047"/>
+    <polygon points="66,94 42,126 70,118" fill="#dc2626" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="134,94 158,126 130,118" fill="#dc2626" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M100 16 C128 38 134 80 128 118 H72 C66 80 72 38 100 16Z" fill="#f8fafc" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M84 32 Q100 22 116 32 L120 46 H80 Z" fill="#ef4444" stroke="${INK}" stroke-width="4"/>
+    <circle cx="100" cy="74" r="17" fill="#38bdf8" stroke="${INK}" stroke-width="5"/>
+    <circle cx="95" cy="69" r="5" fill="#e0f2fe"/>
+    <rect x="74" y="102" width="52" height="12" rx="4" fill="#22c55e" stroke="${INK}" stroke-width="3.5"/>`),
+
+  gear: () => svgWrap(`
+    <g stroke="${INK}" stroke-width="4.5" stroke-linejoin="round">
+      <circle cx="76" cy="76" r="38" fill="#f59e0b" stroke-dasharray="14 9"/>
+      <circle cx="76" cy="76" r="34" fill="#fbbf24"/>
+      <circle cx="76" cy="76" r="14" fill="#fff"/>
+      <circle cx="136" cy="108" r="27" fill="#0ea5e9" stroke-dasharray="11 7"/>
+      <circle cx="136" cy="108" r="24" fill="#38bdf8"/>
+      <circle cx="136" cy="108" r="9" fill="#fff"/>
+    </g>`),
+
+  snowtruck: () => svgWrap(`
+    <rect x="84" y="26" width="24" height="12" rx="6" fill="#fde047" stroke="${INK}" stroke-width="4"/>
+    <path d="M74 38 H134 Q158 38 164 64 L168 106 H62 V54 Q62 38 74 38Z" fill="#2563eb" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="114" y="50" width="38" height="24" rx="6" fill="#bae6fd" stroke="${INK}" stroke-width="4"/>
+    <path d="M58 68 L28 96 Q20 112 36 122 L58 118 Z" fill="#facc15" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="64" y="48" width="40" height="40" rx="6" fill="#dc2626" stroke="${INK}" stroke-width="4.5"/>
+    <circle cx="84" cy="122" r="20" fill="#334155" stroke="${INK}" stroke-width="5"/>
+    <circle cx="144" cy="122" r="20" fill="#334155" stroke="${INK}" stroke-width="5"/>
+    <circle cx="84" cy="122" r="8" fill="#facc15"/><circle cx="144" cy="122" r="8" fill="#facc15"/>`),
+
+  battery: () => svgWrap(`
+    <rect x="78" y="20" width="44" height="16" rx="6" fill="#cbd5e1" stroke="${INK}" stroke-width="4.5"/>
+    <rect x="54" y="34" width="92" height="106" rx="18" fill="#0f172a" stroke="${INK}" stroke-width="5"/>
+    <rect x="66" y="46" width="68" height="82" rx="10" fill="#22c55e" stroke="${INK}" stroke-width="4"/>
+    <polygon points="108,54 82,90 100,90 90,122 122,82 103,82" fill="#fde047" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`),
+
+  magnet: () => svgWrap(`
+    <path d="M52 38 V94 C52 126 148 126 148 94 V38 H118 V92 C118 106 82 106 82 92 V38 Z" fill="#ef4444" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="52" y="34" width="30" height="22" rx="4" fill="#cbd5e1" stroke="${INK}" stroke-width="4.5"/>
+    <rect x="118" y="34" width="30" height="22" rx="4" fill="#cbd5e1" stroke="${INK}" stroke-width="4.5"/>
+    <path d="M88 22 L100 12 L104 26 L116 18" fill="none" stroke="#fde047" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`),
+
+  compass: () => svgWrap(`
+    <circle cx="100" cy="24" r="10" fill="none" stroke="#facc15" stroke-width="6"/>
+    <circle cx="100" cy="86" r="54" fill="#facc15" stroke="${INK}" stroke-width="5"/>
+    <circle cx="100" cy="86" r="42" fill="#0f172a" stroke="${INK}" stroke-width="4"/>
+    <circle cx="100" cy="86" r="28" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 4"/>
+    <polygon points="100,48 112,86 100,82 88,86" fill="#ef4444" stroke="#fff" stroke-width="2.5"/>
+    <polygon points="100,124 112,86 100,90 88,86" fill="#f8fafc" stroke="${INK}" stroke-width="2.5"/>
+    <circle cx="100" cy="86" r="6" fill="#fde047"/>`),
+
+  dino: () => svgWrap(`
+    <path d="M54 110 L26 124 L58 130 Z" fill="#16a34a" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M62 74 C52 88 52 126 76 136 H122 C136 122 134 94 116 84 L120 48 Q112 24 84 26 Q62 30 62 56 Z" fill="#22c55e" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M114 54 H150 Q156 70 140 74 H114" fill="#22c55e" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M72 34 Q96 8 128 22 L134 38 L72 40Z" fill="#dc2626" stroke="${INK}" stroke-width="4"/>
+    <circle cx="134" cy="26" r="7" fill="#fff" stroke="${INK}" stroke-width="3.5"/>
+    <rect x="70" y="34" width="52" height="10" rx="5" fill="#fff" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="106" cy="50" r="6" fill="#fff" stroke="${INK}" stroke-width="3.5"/><circle cx="108" cy="50" r="3" fill="${INK}"/>
+    <ellipse cx="98" cy="110" rx="18" ry="20" fill="#bbf7d0"/>`),
+
+  gupa: () => svgWrap(`
+    <path d="M100 32 Q126 12 152 24" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="154" cy="26" r="9" fill="#fde047" stroke="${INK}" stroke-width="4"/>
+    <polygon points="34,82 14,62 18,104" fill="#f97316" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <ellipse cx="100" cy="86" rx="68" ry="42" fill="#facc15" stroke="${INK}" stroke-width="5"/>
+    <circle cx="122" cy="80" r="24" fill="#bae6fd" stroke="${INK}" stroke-width="5"/>
+    <path d="M58 66 L70 102 M82 66 L70 102 M61 88 H79" stroke="#dc2626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44 114 Q100 132 156 114" fill="none" stroke="#ea580c" stroke-width="7" stroke-linecap="round"/>`),
+
+  gupb: () => svgWrap(`
+    <polygon points="88,42 106,14 118,44" fill="#ea580c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="34,86 12,64 16,108" fill="#fb923c" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M36 92 C40 50 132 42 178 86 C150 116 46 118 36 92Z" fill="#f97316" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M62 66 L54 96 M80 62 L72 96" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M114 62 Q144 62 156 84 H114 Z" fill="#bae6fd" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="96" cy="84" r="13" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <text x="96" y="89" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="16" fill="#dc2626">B</text>`),
+
+  gups: () => svgWrap(`
+    <polygon points="160,78 192,86 160,94" fill="#fde047" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="46" y="114" width="112" height="14" rx="7" fill="#0ea5e9" stroke="${INK}" stroke-width="4.5"/>
+    <path d="M40 94 Q48 48 110 48 Q154 48 164 86 Q154 112 104 112 H48 Z" fill="#f8fafc" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M98 58 Q138 58 148 86 H98 Z" fill="#38bdf8" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="72" cy="84" r="14" fill="#0284c7" stroke="${INK}" stroke-width="4"/>
+    <text x="72" y="90" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="16" fill="#fff">S</text>`),
+
+  terragup: () => svgWrap(`
+    <rect x="64" y="34" width="72" height="16" rx="6" fill="#facc15" stroke="${INK}" stroke-width="4"/>
+    <path d="M42 66 Q52 46 86 46 H134 Q158 46 164 74 V104 H36 V76 Z" fill="#ea580c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="106" y="54" width="44" height="24" rx="6" fill="#bae6fd" stroke="${INK}" stroke-width="4"/>
+    <circle cx="66" cy="116" r="24" fill="#1e293b" stroke="${INK}" stroke-width="5"/>
+    <circle cx="136" cy="116" r="24" fill="#1e293b" stroke="${INK}" stroke-width="5"/>
+    <circle cx="66" cy="116" r="10" fill="#22c55e"/><circle cx="136" cy="116" r="10" fill="#22c55e"/>
+    <text x="74" y="84" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="15" fill="#fff">TG1</text>`),
+
+  gupx: () => svgWrap(`
+    <rect x="92" y="20" width="16" height="18" rx="4" fill="#fde047" stroke="${INK}" stroke-width="4"/>
+    <path d="M36 96 C36 52 164 52 164 96 V112 H36 Z" fill="#dc2626" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="74" y="60" width="52" height="24" rx="8" fill="#bae6fd" stroke="${INK}" stroke-width="4.5"/>
+    <rect x="28" y="108" width="144" height="26" rx="13" fill="#334155" stroke="${INK}" stroke-width="5"/>
+    <circle cx="54" cy="121" r="7" fill="#94a3b8"/><circle cx="100" cy="121" r="7" fill="#94a3b8"/><circle cx="146" cy="121" r="7" fill="#94a3b8"/>
+    <circle cx="100" cy="94" r="12" fill="#fff" stroke="${INK}" stroke-width="3.5"/>
+    <text x="100" y="99" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="15" fill="#dc2626">X</text>`),
+
+  gupz: () => svgWrap(`
+    <polygon points="100,12 106,24 120,25 110,34 112,47 100,40 88,47 90,34 80,25 94,24" fill="#fde047" stroke="${INK}" stroke-width="3.5"/>
+    <polygon points="44,72 22,52 24,104 48,100" fill="#ef4444" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="156,72 178,52 176,104 152,100" fill="#ef4444" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="52" y="44" width="96" height="82" rx="22" fill="#facc15" stroke="${INK}" stroke-width="5"/>
+    <rect x="66" y="54" width="68" height="26" rx="10" fill="#38bdf8" stroke="${INK}" stroke-width="4.5"/>
+    <circle cx="100" cy="100" r="18" fill="#dc2626" stroke="${INK}" stroke-width="4.5"/>
+    <text x="100" y="106" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#fde047">Z</text>`),
 };
 function creature(id, cls = ""){ const f = CREATURE_ART[id]; return f ? f() : CREATURE_ART.fish(); }
 function silhouette(id){ return `<span class="silhouette-svg" style="display:block">${creature(id)}</span>`; }
@@ -580,6 +740,21 @@ const XMAS_KEEPSAKES = [
   { id: "stocking",    name: "Holiday Stocking",  fact: "Filled to the brim with sweet candy canes and surprises!", hint: "Play Christmas Level 8: Catch the Presents!" },
   { id: "mummy",       name: "Mummy",             fact: "Mummy's warm Christmas hug makes every winter night shine!", gold: true, hint: "Play Christmas Level 9: Mummy's Surprise!" },
   { id: "daddy",       name: "Daddy",             fact: "Daddy helped Santa guide the sleigh across the starry sky!", gold: true, hint: "Play Christmas Level 10: Santa & Daddy's Flight!" },
+  { id: "toyrobot",    name: "Helper Bot",        fact: "Rolls along coded workshop paths using clever step commands!", hint: "Play Christmas Level 11: Santa's Bot Lab!" },
+  { id: "train",       name: "Turbo Train",       fact: "Races through rotated holiday tunnels powered by winter steam!", hint: "Play Christmas Level 12: North Pole Express!" },
+  { id: "rocket",      name: "Booster Rocket",    fact: "Launches presents higher when fuel cells add up to exact thrust!", hint: "Play Christmas Level 13: Toy Rocket Launch!" },
+  { id: "gear",        name: "Golden Gear",       fact: "Meshes tooth-to-tooth so Santa's toy press spins cleanly!", hint: "Play Christmas Level 14: Workshop Gear Machine!" },
+  { id: "snowtruck",   name: "Snow Plough Truck", fact: "Crosses balanced bridges and clears heavy North Pole drifts!", hint: "Play Christmas Level 15: Build the Snow Bridge!" },
+  { id: "battery",     name: "Power Battery",     fact: "Sends safe green voltage across AND and OR logic gates!", hint: "Play Christmas Level 16: Santa's Power Grid!" },
+  { id: "magnet",      name: "Super Magnet",      fact: "Pulls steel gears and bolts cleanly with magnetic force!", hint: "Play Christmas Level 17: Magnetic Crane Sort!" },
+  { id: "compass",     name: "Radar Compass",     fact: "Locks onto North Pole coordinates across X and Y grid lines!", hint: "Play Christmas Level 18: North Pole Radar!" },
+  { id: "dino",        name: "Turbo T-Rex",       fact: "Ancient ice dinosaur fossil rebuilt in Santa's science lab!", gold: true, hint: "Play Christmas Level 19: Dino Fossil Excavator!" },
+  { id: "gupa",        name: "Gup-A Holiday",     fact: "Captain Barnacles' classic A-to-Z flagship leads the polar hangar!", hint: "Play Christmas Level 20: Gup A–Z Hangar!" },
+  { id: "gupb",        name: "Turbo Gup-B",       fact: "Kwazii's tiger-shark speedster powered by Alpha Energy Pods!", hint: "Play Christmas Level 21: Turbo Gup-B & Alpha Pod!" },
+  { id: "gups",        name: "Polar Gup-S",       fact: "Splits from heated drill sub into an arctic snow-ski crawler!", hint: "Play Christmas Level 22: Gup-S Arctic Split!" },
+  { id: "terragup",    name: "Terra-Gup 1",       fact: "Above & Beyond mountain rover built for steep snowy peaks!", hint: "Play Christmas Level 23: Terra-Gup Rescue!" },
+  { id: "gupx",        name: "Armored Gup-X",     fact: "Heavy-duty tank and glider launched across Alpha & Beta Bays!", hint: "Play Christmas Level 24: Alpha & Beta Bay Overdrive!" },
+  { id: "gupz",        name: "Mega Gup-Z",        fact: "Five Gups combined into the ultimate Christmas Sky Champion!", gold: true, hint: "Play Christmas Level 25: Mega Gup-Z Finale!" },
 ];
 const keepsakeById = id => XMAS_KEEPSAKES.find(k => k.id === id);
 
@@ -672,6 +847,53 @@ const GAMES = [
   { id: "xchimney",  tab: "xmas", title: "Santa & Daddy's Flight!",skill: "Daddy finale",   host: "santa",   hostName: "Santa Claus",
     art: "daddy",       keepsake: "daddy",       time: "3 min", thumb: "thumb-xchimney",
     say: "Fly Santa and Daddy's sleigh across the starry sky! Drop presents down every glowing chimney!" },
+  // --- Christmas Surprise Levels 11-19 (Medium-to-Hard STEM & Engineering) ---
+  { id: "xrobot",    tab: "xmas", title: "Santa's Bot Lab",       skill: "Coding paths",   host: "tweak",    hostName: "Tweak",
+    art: "toyrobot",    keepsake: "toyrobot",    time: "3 min", thumb: "thumb-xrobot",
+    say: "Program Santa's Helper Bot! Tap arrow buttons to steer the robot around ice blocks to the golden present!" },
+  { id: "xtrain",    tab: "xmas", title: "North Pole Express",    skill: "Track angles",   host: "barnacles",hostName: "Captain Barnacles",
+    art: "train",       keepsake: "train",       time: "3 min", thumb: "thumb-xtrain",
+    say: "Build the Christmas train track! Tap track pieces to rotate them until the rails connect to the tunnel!" },
+  { id: "xrocket",   tab: "xmas", title: "Toy Rocket Launch",     skill: "Fuel equations", host: "kwazii",   hostName: "Kwazii",
+    art: "rocket",      keepsake: "rocket",      time: "3 min", thumb: "thumb-xrocket",
+    say: "Fuel up Santa's booster rocket! Add fuel cells until the gauge hits the exact target, then tap Ignite!" },
+  { id: "xgears",    tab: "xmas", title: "Workshop Gear Machine", skill: "Gear ratios",    host: "tweak",    hostName: "Tweak",
+    art: "gear",        keepsake: "gear",        time: "3 min", thumb: "thumb-xgears",
+    say: "Fix the toy factory gears! Fit the right size gears on every peg to spin the machine!" },
+  { id: "xbridge",   tab: "xmas", title: "Build the Snow Bridge", skill: "Balance & mass", host: "barnacles",hostName: "Captain Barnacles",
+    art: "snowtruck",   keepsake: "snowtruck",   time: "3 min", thumb: "thumb-xbridge",
+    say: "Balance the snowy crane and finish the bridge so the heavy snow truck can roll safely across!" },
+  { id: "xcircuit",  tab: "xmas", title: "Santa's Power Grid",    skill: "Logic switches", host: "dashi",    hostName: "Dashi",
+    art: "battery",     keepsake: "battery",     time: "3 min", thumb: "thumb-xcircuit",
+    say: "Power up Santa's workshop! Flip the right circuit switches to send green electricity to every light!" },
+  { id: "xmagnet",   tab: "xmas", title: "Magnetic Crane Sort",   skill: "Magnet science", host: "kwazii",   hostName: "Kwazii",
+    art: "magnet",      keepsake: "magnet",      time: "3 min", thumb: "thumb-xmagnet",
+    say: "Aim the electromagnetic crane! Pick up only the magnetic metal parts for Santa's workshop!" },
+  { id: "xradar",    tab: "xmas", title: "North Pole Radar",      skill: "Grid XY coords", host: "inkling",  hostName: "Professor Inkling",
+    art: "compass",     keepsake: "compass",     time: "3 min", thumb: "thumb-xradar",
+    say: "Track Santa's lost gift pods on the coordinate radar! Match the letter and number clue to beam them home!" },
+  { id: "xdino",     tab: "xmas", title: "Dino Fossil Excavator", skill: "Number logic",   host: "peso",     hostName: "Peso",
+    art: "dino",        keepsake: "dino",        time: "3 min", thumb: "thumb-xdino",
+    say: "Crack the right numbered ice blocks to rescue the dinosaur bones, then build the Turbo T-Rex!" },
+  // --- Christmas Surprise Levels 20-25 (Gup A-Z & Alpha/Beta/Terra-Gup Finale) ---
+  { id: "xgupa",     tab: "xmas", title: "Gup A–Z Hangar",        skill: "A–Z fleet specs",host: "tweak",    hostName: "Tweak",
+    art: "gupa",        keepsake: "gupa",        time: "3 min", thumb: "thumb-xgupa",
+    say: "Welcome to the Gup Hangar! Launch the A to Z Gups in alphabetical order and send the right Gup to each rescue!" },
+  { id: "xgupb",     tab: "xmas", title: "Turbo Gup-B & Alpha Pod",skill: "Speed & lanes", host: "kwazii",   hostName: "Kwazii",
+    art: "gupb",        keepsake: "gupb",        time: "3 min", thumb: "thumb-xgupb",
+    say: "Drive Kwazii's speedy Gup-B! Switch ice lanes to dodge boulders and grab the glowing Alpha Energy Pods!" },
+  { id: "xgups",     tab: "xmas", title: "Gup-S Arctic Split",    skill: "Mode & thermal", host: "barnacles",hostName: "Captain Barnacles",
+    art: "gups",        keepsake: "gups",        time: "3 min", thumb: "thumb-xgups",
+    say: "Switch Gup-S modes between Ice Drill, Polar Sled, and Sub Shuttle, and tune the heater dial into the green zone!" },
+  { id: "xterragup", tab: "xmas", title: "Terra-Gup Rescue",      skill: "Angles & terrain",host: "barnacles",hostName: "Captain Barnacles",
+    art: "terragup",    keepsake: "terragup",    time: "3 min", thumb: "thumb-xterragup",
+    say: "Dispatch Terra-Gup One, Two, and Three to mountain rescues, then aim the snow ramp angle to launch across!" },
+  { id: "xgupx",     tab: "xmas", title: "Alpha & Beta Overdrive",skill: "Bay sequence",   host: "tweak",    hostName: "Tweak",
+    art: "gupx",        keepsake: "gupx",        time: "3 min", thumb: "thumb-xgupx",
+    say: "Assemble Gup-X modules across Alpha Bay and Beta Bay, then sync the launch sequence switches!" },
+  { id: "xgupz",     tab: "xmas", title: "Mega Gup-Z Finale",     skill: "Combine & save!",host: "santa",    hostName: "Santa Claus",
+    art: "gupz",        keepsake: "gupz",        time: "4 min", thumb: "thumb-xgupz",
+    say: "Final mission! Combine five Gup units into Mega Gup-Z, then zap the ice meteors to save Christmas!" },
 ];
 const _tabCounts = { ocean: 0, xmas: 0 };
 GAMES.forEach(g => {
@@ -926,6 +1148,21 @@ const VOICE_CLIPS = {
   "inst-xstocking": "audio/inst-xstocking.mp3",
   "inst-xsleigh": "audio/inst-xsleigh.mp3",
   "inst-xchimney": "audio/inst-xchimney.mp3",
+  "inst-xrobot": "audio/inst-xrobot.mp3",
+  "inst-xtrain": "audio/inst-xtrain.mp3",
+  "inst-xrocket": "audio/inst-xrocket.mp3",
+  "inst-xgears": "audio/inst-xgears.mp3",
+  "inst-xbridge": "audio/inst-xbridge.mp3",
+  "inst-xcircuit": "audio/inst-xcircuit.mp3",
+  "inst-xmagnet": "audio/inst-xmagnet.mp3",
+  "inst-xradar": "audio/inst-xradar.mp3",
+  "inst-xdino": "audio/inst-xdino.mp3",
+  "inst-xgupa": "audio/inst-xgupa.mp3",
+  "inst-xgupb": "audio/inst-xgupb.mp3",
+  "inst-xgups": "audio/inst-xgups.mp3",
+  "inst-xterragup": "audio/inst-xterragup.mp3",
+  "inst-xgupx": "audio/inst-xgupx.mp3",
+  "inst-xgupz": "audio/inst-xgupz.mp3",
   "xwin-xtree": "audio/xwin-xtree.mp3",
   "xwin-xgift": "audio/xwin-xgift.mp3",
   "xwin-xcookies": "audio/xwin-xcookies.mp3",
@@ -936,6 +1173,21 @@ const VOICE_CLIPS = {
   "xwin-xstocking": "audio/xwin-xstocking.mp3",
   "xwin-xsleigh": "audio/xwin-xsleigh.mp3",
   "xwin-xchimney": "audio/xwin-xchimney.mp3",
+  "xwin-xrobot": "audio/xwin-xrobot.mp3",
+  "xwin-xtrain": "audio/xwin-xtrain.mp3",
+  "xwin-xrocket": "audio/xwin-xrocket.mp3",
+  "xwin-xgears": "audio/xwin-xgears.mp3",
+  "xwin-xbridge": "audio/xwin-xbridge.mp3",
+  "xwin-xcircuit": "audio/xwin-xcircuit.mp3",
+  "xwin-xmagnet": "audio/xwin-xmagnet.mp3",
+  "xwin-xradar": "audio/xwin-xradar.mp3",
+  "xwin-xdino": "audio/xwin-xdino.mp3",
+  "xwin-xgupa": "audio/xwin-xgupa.mp3",
+  "xwin-xgupb": "audio/xwin-xgupb.mp3",
+  "xwin-xgups": "audio/xwin-xgups.mp3",
+  "xwin-xterragup": "audio/xwin-xterragup.mp3",
+  "xwin-xgupx": "audio/xwin-xgupx.mp3",
+  "xwin-xgupz": "audio/xwin-xgupz.mp3",
   "win-hello": "audio/win-hello.mp3",
   "win-colors": "audio/win-colors.mp3",
   "win-bubblesort": "audio/win-bubblesort.mp3",
@@ -1154,7 +1406,7 @@ function renderHub(){
   if ($("#missionEyebrow")) $("#missionEyebrow").textContent = isXmas ? "Holiday mission" : "Today's mission";
   if ($("#missionTitle")) $("#missionTitle").textContent = isXmas ? "Help Santa's Christmas Surprise!" : "Find Irving the Giant Squid!";
   if ($("#missionSubtitle")) $("#missionSubtitle").textContent = isXmas
-    ? "Decorate the tree, pack Mummy's gifts, and fly Santa & Daddy's sleigh!"
+    ? "Decorate the tree, build STEM bots & rockets, and command A–Z & Terra-Gups!"
     : "Explore the ocean, meet sea friends and help Irving find his way home!";
 
   $("#missionTrack").innerHTML = list.map(g => `
@@ -1165,9 +1417,9 @@ function renderHub(){
     </span>`).join("");
   $("#missionStatus").textContent = isXmas
     ? (doneCount >= list.length
-        ? "Merry Christmas! All 10 holiday levels cleared and every Christmas sticker collected!"
+        ? "Merry Christmas! All 25 holiday levels cleared and every Christmas sticker collected!"
         : doneCount === 0
-        ? "10 festive Santa, Mummy & Daddy adventures await — pick a game and celebrate!"
+        ? "25 Santa, STEM & Gup adventures await — pick a game and celebrate!"
         : `${doneCount} of ${list.length} Christmas levels cleared · ${keepsakeCount} of ${XMAS_KEEPSAKES.length} Christmas stickers found!`)
     : (doneCount >= list.length && state.stickers.length >= SEA_FRIENDS.length
         ? "Mission complete! All 25 levels cleared and every sea friend sticker collected!"
@@ -1181,7 +1433,7 @@ function renderHub(){
     nextPill.dataset.game = nextGame.id;
   }
   if ($("#gamesTitle")) $("#gamesTitle").textContent = isXmas ? "Christmas Surprise adventures" : "Choose an adventure";
-  if ($("#gamesHint")) $("#gamesHint").textContent = isXmas ? "10 festive holiday games" : "Tap a card to play";
+  if ($("#gamesHint")) $("#gamesHint").textContent = isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
 
   // game cards for active tab
   $("#gameGrid").innerHTML = list.map(g => {
@@ -3392,6 +3644,1335 @@ function startXchimney(stage, { finish }){
   onCleanup(() => { alive = false; cancelAnimationFrame(raf); });
 }
 
+/* ============================================================
+   CHRISTMAS SURPRISE LEVELS 11-25 (STEM + GUP A-Z / TERRA-GUP)
+   ============================================================ */
+function xWiggle(el){
+  if (!el) return;
+  el.classList.remove("wrong"); void el.offsetWidth; el.classList.add("wrong");
+}
+function xGearSvg(fill, teeth, label){
+  return svgWrap(`
+    <circle cx="50" cy="50" r="36" fill="${fill}" stroke="${INK}" stroke-width="10" stroke-dasharray="12 ${Math.max(6, Math.round(28 / (teeth / 12)))}"/>
+    <circle cx="50" cy="50" r="31" fill="${fill}" stroke="${INK}" stroke-width="4.5"/>
+    <circle cx="50" cy="50" r="11" fill="#fff" stroke="${INK}" stroke-width="3.5"/>
+    ${label ? `<text x="50" y="25" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="13" fill="#fff">${label}</text>` : ""}`, "0 0 100 100");
+}
+
+/* ---- Xmas 11: Santa's Bot Lab (Coding & Grid Pathfinding) ---- */
+function startXrobot(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.xrobotRounds[level()];
+  const maps = big ? [
+    { n: 5, walls: ["1,0","1,1","3,2","3,3","1,4"], cell: null, goal: [4,4] },
+    { n: 5, walls: ["0,2","1,2","3,0","3,1","2,4"], cell: [1,3], goal: [4,4] },
+  ] : [
+    { n: 4, walls: ["1,0","1,1","2,3"], cell: null, goal: [3,3] },
+    { n: 4, walls: ["0,2","2,1","2,2"], cell: [0,3], goal: [3,3] },
+  ];
+  let round = 0, alive = true, running = false, queue = [], bot = [0,0], hasCell = false;
+  const dirs = { U: [0,-1,"Up"], D: [0,1,"Down"], L: [-1,0,"Left"], R: [1,0,"Right"] };
+
+  function render(){
+    if (!alive) return;
+    const m = maps[round];
+    const walls = new Set(m.walls);
+    let cells = "";
+    for (let y = 0; y < m.n; y++){
+      for (let x = 0; x < m.n; x++){
+        const k = `${x},${y}`;
+        const isBot = bot[0] === x && bot[1] === y;
+        const isGoal = m.goal[0] === x && m.goal[1] === y;
+        const isCell = m.cell && !hasCell && m.cell[0] === x && m.cell[1] === y;
+        const isWall = walls.has(k);
+        const cls = isBot ? "is-bot" : isGoal ? "is-goal" : isWall ? "is-wall" : "";
+        const inner = isBot ? creature("toyrobot") : isCell ? creature("battery") : isGoal ? creature("giftbox") : isWall ? `<svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="7" fill="#60a5fa" stroke="${INK}" stroke-width="3"/><path d="M10 10L30 30M30 10L10 30" stroke="#e0f2fe" stroke-width="3"/></svg>` : "";
+        cells += `<div class="xstem-cell ${cls}" data-xy="${k}">${inner}</div>`;
+      }
+    }
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">Round ${round + 1} of ${rounds}: ${m.cell && !hasCell ? "Pick up the Battery first, then reach the Gift!" : "Steer Helper Bot around the ice blocks!"}</div>
+      <div class="xstem-grid" style="grid-template-columns:repeat(${m.n},1fr);">${cells}</div>
+      <div class="xstem-queue">${queue.length ? queue.map(d => `<span class="xstem-chip">${dirs[d][2]}</span>`).join("") : `<span class="xstem-chip" style="opacity:.7">Add arrow steps below!</span>`}</div>
+      <div class="xstem-controls">
+        ${["U","D","L","R"].map(k => `<button type="button" class="xstem-btn" data-dir="${k}" ${running ? "disabled" : ""}>${dirs[k][2]}</button>`).join("")}
+      </div>
+      <div class="xstem-controls">
+        <button type="button" class="xstem-btn" data-undo="1" ${running ? "disabled" : ""}>Undo</button>
+        <button type="button" class="xstem-btn" data-clear="1" ${running ? "disabled" : ""}>Clear</button>
+        <button type="button" class="big-btn primary" data-run="1" style="min-height:56px;padding:10px 24px;font-size:1.05rem;" ${running || !queue.length ? "disabled" : ""}>Run Bot!</button>
+      </div>
+    </div>`;
+
+    $$("[data-dir]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || running || queue.length >= 16) return;
+      queue.push(b.dataset.dir); sfxPop(queue.length % 4); render();
+    }));
+    $("[data-undo]", stage)?.addEventListener("click", () => {
+      if (!alive || running || !queue.length) return;
+      queue.pop(); sfxGentle(); render();
+    });
+    $("[data-clear]", stage)?.addEventListener("click", () => {
+      if (!alive || running) return;
+      queue = []; bot = [0,0]; hasCell = false; sfxGentle(); render();
+    });
+    $("[data-run]", stage)?.addEventListener("click", runBot);
+  }
+
+  function runBot(){
+    if (!alive || running || !queue.length) return;
+    running = true; bot = [0,0]; hasCell = false;
+    const m = maps[round], walls = new Set(m.walls);
+    let stepIdx = 0;
+    function tick(){
+      if (!alive) return;
+      if (stepIdx >= queue.length){
+        running = false; bot = [0,0]; hasCell = false; sfxGentle();
+        feedback("Bot stopped early! Add a few more arrows and tap Run Bot!");
+        render(); return;
+      }
+      const [dx, dy] = dirs[queue[stepIdx]];
+      const nx = bot[0] + dx, ny = bot[1] + dy;
+      if (nx < 0 || ny < 0 || nx >= m.n || ny >= m.n || walls.has(`${nx},${ny}`)){
+        running = false; bot = [0,0]; hasCell = false; sfxGentle();
+        feedback(`Bumped ice at step ${stepIdx + 1}! Fix your arrows and try again.`);
+        render(); return;
+      }
+      bot = [nx, ny]; stepIdx++; sfxPop(stepIdx % 5);
+      if (m.cell && nx === m.cell[0] && ny === m.cell[1]){ hasCell = true; sfxBell(988); }
+      render();
+      if (nx === m.goal[0] && ny === m.goal[1]){
+        if (m.cell && !hasCell){
+          running = false; bot = [0,0]; hasCell = false; sfxGentle();
+          feedback("Grab the Battery first before visiting the Gift!");
+          render(); return;
+        }
+        running = false;
+        round++; setDots(round, rounds);
+        const r = stage.getBoundingClientRect();
+        burst(stage, r.width / 2, r.height * .4);
+        sfxGood();
+        if (round >= rounds){
+          alive = false;
+          feedback("Beep boop! Helper Bot delivered every programmed gift!");
+          gameTimeout(finish, 800);
+          return;
+        }
+        queue = []; bot = [0,0]; hasCell = false;
+        feedback("Code verified! Next workshop maze!");
+        gameTimeout(render, 850);
+        return;
+      }
+      gameTimeout(tick, 180);
+    }
+    render();
+    gameTimeout(tick, 160);
+  }
+
+  setDots(0, rounds);
+  feedback("Tap arrows to code Helper Bot's route to the Gift!");
+  render();
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 12: North Pole Express (Track Angle Rotation) ---- */
+function startXtrain(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.xtrainRounds[level()];
+  // dirs: 0=N, 1=E, 2=S, 3=W. S(0)=[1,3], S(1)=[0,2], C(0)=[0,1], C(1)=[1,2], C(2)=[2,3], C(3)=[3,0]
+  const puzzles = [
+    { n: 3, grid: [
+      { k:"S", sol:0 }, { k:"C", sol:2 }, { k:"C", sol:1 },
+      { k:"C", sol:0 }, { k:"C", sol:3 }, { k:"S", sol:1 },
+      { k:"S", sol:0 }, { k:"S", sol:0 }, { k:"C", sol:0 },
+    ], path: [
+      { x:0, y:0, k:"S", sol:0 }, { x:1, y:0, k:"C", sol:2 }, { x:1, y:1, k:"C", sol:0 },
+      { x:2, y:1, k:"C", sol:2 }, { x:2, y:2, k:"C", sol:0 },
+    ] },
+    { n: 4, grid: [
+      { k:"S", sol:0 }, { k:"S", sol:0 }, { k:"C", sol:2 }, { k:"C", sol:1 },
+      { k:"C", sol:1 }, { k:"C", sol:0 }, { k:"C", sol:3 }, { k:"S", sol:1 },
+      { k:"S", sol:1 }, { k:"C", sol:0 }, { k:"S", sol:0 }, { k:"C", sol:2 },
+      { k:"C", sol:0 }, { k:"C", sol:3 }, { k:"S", sol:0 }, { k:"S", sol:0 },
+    ], path: [
+      { x:0, y:0, k:"S", sol:0 }, { x:1, y:0, k:"S", sol:0 }, { x:2, y:0, k:"C", sol:2 },
+      { x:2, y:1, k:"C", sol:0 }, { x:3, y:1, k:"C", sol:2 }, { x:3, y:2, k:"S", sol:1 },
+      { x:3, y:3, k:"C", sol:0 },
+    ] },
+  ];
+
+  let round = 0, alive = true, tiles = [], n = 3;
+  function tileOpenings(t){
+    const r = t.rot % 4;
+    if (t.k === "S") return (r % 2 === 0) ? [1, 3] : [0, 2];
+    return [r, (r + 1) % 4];
+  }
+  function loadRound(){
+    const p = puzzles[round % puzzles.length];
+    n = p.n;
+    const pathMap = new Map(p.path.map(cell => [`${cell.x},${cell.y}`, cell]));
+    tiles = [];
+    for (let y = 0; y < n; y++){
+      for (let x = 0; x < n; x++){
+        const onPath = pathMap.get(`${x},${y}`);
+        const base = onPath ? { k: onPath.k, sol: onPath.sol } : p.grid[y * n + x];
+        const offset = onPath ? randInt(1, base.k === "S" ? 1 : 3) : randInt(0, 3);
+        tiles.push({ x, y, k: base.k, rot: (base.sol + offset) % 4, lit: false });
+      }
+    }
+    if (tracePath().solved){ tiles[1].rot = (tiles[1].rot + 1) % 4; }
+  }
+
+  function tracePath(){
+    tiles.forEach(t => t.lit = false);
+    const opp = [2, 3, 0, 1], dx = [0, 1, 0, -1], dy = [-1, 0, 1, 0];
+    const start = tiles[0];
+    if (!tileOpenings(start).includes(3)) return { solved: false };
+    const vis = new Set(["0,0,3"]);
+    const q = [{ x: 0, y: 0, enterDir: 3 }];
+    let solved = false;
+    while (q.length){
+      const cur = q.shift();
+      const tile = tiles[cur.y * n + cur.x];
+      const opens = tileOpenings(tile);
+      if (!opens.includes(cur.enterDir)) continue;
+      tile.lit = true;
+      for (const out of opens){
+        if (cur.x === n - 1 && cur.y === n - 1 && out === 1) solved = true;
+        const nx = cur.x + dx[out], ny = cur.y + dy[out];
+        if (nx < 0 || ny < 0 || nx >= n || ny >= n) continue;
+        const nEnter = opp[out];
+        const key = `${nx},${ny},${nEnter}`;
+        if (!vis.has(key) && tileOpenings(tiles[ny * n + nx]).includes(nEnter)){
+          vis.add(key); q.push({ x: nx, y: ny, enterDir: nEnter });
+        }
+      }
+    }
+    return { solved };
+  }
+
+  function railSvg(t){
+    const inner = t.k === "S"
+      ? `<line x1="0" y1="50" x2="100" y2="50" stroke="${t.lit ? "#fde047" : "#cbd5e1"}" stroke-width="14" stroke-linecap="round"/>
+         <line x1="15" y1="36" x2="15" y2="64" stroke="${INK}" stroke-width="5"/><line x1="50" y1="36" x2="50" y2="64" stroke="${INK}" stroke-width="5"/><line x1="85" y1="36" x2="85" y2="64" stroke="${INK}" stroke-width="5"/>`
+      : `<path d="M50 0 Q50 50 100 50" fill="none" stroke="${t.lit ? "#fde047" : "#cbd5e1"}" stroke-width="14" stroke-linecap="round"/>
+         <path d="M40 16 L60 16 M64 42 L56 62 M84 40 L84 60" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>`;
+    return `<svg viewBox="0 0 100 100" style="transform:rotate(${t.rot * 90}deg)">${inner}</svg>`;
+  }
+
+  function render(){
+    if (!alive) return;
+    const { solved } = tracePath();
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">Train enters Top-Left &rarr; Connect golden track to Bottom-Right Tunnel! (Round ${round + 1}/${rounds})</div>
+      <div class="xstem-controls" style="gap:10px;align-items:center;">
+        <span class="xstem-chip" style="background:#dc2626;color:#fff;">Depot Start &rarr;</span>
+        <div class="xstem-grid" style="grid-template-columns:repeat(${n},1fr);">
+          ${tiles.map((t, i) => `<button type="button" class="xrail-tile ${t.lit ? "lit" : ""}" data-tile="${i}" aria-label="Track piece ${i + 1}">${railSvg(t)}</button>`).join("")}
+        </div>
+        <span class="xstem-chip" style="background:${solved ? "#22c55e" : "#1e293b"};color:#fff;">&rarr; Tunnel</span>
+      </div>
+      ${solved ? `<button type="button" class="big-btn primary" data-go="1" style="background:#22c55e;box-shadow:0 6px 0 #15803d;">All Aboard! Launch Train!</button>` : ""}
+    </div>`;
+
+    $$("[data-tile]", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (!alive) return;
+      const t = tiles[Number(btn.dataset.tile)];
+      t.rot = (t.rot + 1) % 4;
+      sfxPop(2);
+      render();
+    }));
+    $("[data-go]", stage)?.addEventListener("click", () => {
+      if (!alive) return;
+      round++; setDots(round, rounds);
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .4);
+      sfxSleigh();
+      if (round >= rounds){
+        alive = false;
+        feedback("Choo choo! North Pole Express connected every snowy rail!");
+        gameTimeout(finish, 800);
+        return;
+      }
+      loadRound(); render(); feedback("Track complete! Next bigger mountain route!");
+    });
+  }
+
+  setDots(0, rounds);
+  loadRound();
+  render();
+  feedback(big ? "Rotate curved and straight rails to link all 4 rows!" : "Tap track tiles to rotate them into a full path!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 13: Toy Rocket Launch (Fuel Equations + Ignition) ---- */
+function startXrocket(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.xrocketRounds[level()];
+  const targets = big ? [14, 23, 28] : [8, 13];
+  const cells = big ? [1, 2, 5, 10] : [1, 2, 5];
+  let round = 0, fuel = 0, parts = [], alive = true, launched = false;
+
+  function render(){
+    if (!alive) return;
+    const target = targets[round], pct = Math.min(100, Math.round((fuel / target) * 100));
+    const exact = fuel === target, over = fuel > target;
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">Launch ${round + 1}/${rounds} &mdash; Target Fuel: <strong>${target}</strong> (Now: <strong style="color:${exact ? "#86efac" : over ? "#fca5a5" : "#fde047"}">${fuel}</strong>)</div>
+      <div style="width:110px;height:96px;transition:transform .5s ease;${launched ? "transform:translateY(-80px) scale(1.1);" : ""}">${creature("rocket")}</div>
+      <div class="xgauge-track"><div class="xgauge-fill" style="width:${pct}%"></div></div>
+      <div class="xstem-queue">${parts.length ? `<span class="xstem-chip">${parts.join(" + ")} = ${fuel}</span>` : `<span class="xstem-chip">Tap fuel pods to reach ${target}!</span>`}</div>
+      <div class="xstem-controls">
+        ${cells.map(v => `<button type="button" class="xstem-btn" data-add="${v}" ${launched ? "disabled" : ""}>+${v} Fuel</button>`).join("")}
+        <button type="button" class="xstem-btn" data-vent="1" ${launched || !parts.length ? "disabled" : ""}>Undo</button>
+      </div>
+      ${exact && !launched ? `<button type="button" class="big-btn primary" data-ignite="1" style="background:#ef4444;box-shadow:0 6px 0 #991b1b;">3-2-1 IGNITE!</button>` : ""}
+    </div>`;
+
+    $$("[data-add]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || launched) return;
+      const v = Number(b.dataset.add);
+      fuel += v; parts.push(v);
+      if (fuel > target){ sfxGentle(); feedback(`Too much fuel (${fuel} > ${target})! Tap Undo to vent excess.`); }
+      else { sfxPop(parts.length % 4); feedback(fuel === target ? "Exact fuel lock! Hit 3-2-1 IGNITE!" : `${target - fuel} more fuel needed!`); }
+      render();
+    }));
+    $("[data-vent]", stage)?.addEventListener("click", () => {
+      if (!alive || launched || !parts.length) return;
+      fuel -= parts.pop(); sfxBloop(); render();
+    });
+    $("[data-ignite]", stage)?.addEventListener("click", () => {
+      if (!alive || launched || fuel !== target) return;
+      launched = true; sfxSleigh();
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .35);
+      render();
+      round++; setDots(round, rounds);
+      if (round >= rounds){
+        feedback("BLAST OFF! All boosters reached Santa's sleigh!");
+        gameTimeout(() => { if (alive) finish(); }, 850);
+      } else {
+        feedback("Liftoff! Fuel next rocket stage!");
+        gameTimeout(() => { fuel = 0; parts = []; launched = false; render(); }, 900);
+      }
+    });
+  }
+
+  setDots(0, rounds);
+  render();
+  feedback("Add fuel cells to match the exact rocket fuel number!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 14: Workshop Gear Machine (Gear Fit + Spin Direction) ---- */
+function startXgears(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.xgearsRounds[level()];
+  const catalog = [
+    { key: "S", label: "Small 16T", fill: "#38bdf8", teeth: 10 },
+    { key: "M", label: "Medium 24T", fill: "#f59e0b", teeth: 14 },
+    { key: "L", label: "Large 32T", fill: "#ef4444", teeth: 18 },
+  ];
+  const plans = big
+    ? [["S","M","L"], ["M","L"], ["L","S","M"]]
+    : [["S"], ["M","S"]];
+  let round = 0, placed = [], phase = "fit", alive = true;
+
+  function loadRound(){ placed = plans[round].map(() => null); phase = "fit"; }
+
+  function render(){
+    if (!alive) return;
+    const slots = plans[round];
+    const totalGears = slots.length + 2; // Red Drive + N placed + Green Output
+    const expectDir = (totalGears % 2 === 1) ? "cw" : "ccw";
+    const allFit = placed.every(Boolean);
+
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">${phase === "fit" ? `Machine ${round + 1}/${rounds}: Fit the matching gear sizes!` : `Gear Train (${totalGears} meshed gears): Green Drive spins CLOCKWISE &circlearrowright;. Which way does the YELLOW End Gear spin?`}</div>
+      <div class="xstem-controls" style="background:rgba(255,255,255,.12);padding:12px;border-radius:20px;border:3px solid rgba(255,255,255,.35);">
+        <div style="width:68px;height:68px;">${xGearSvg("#22c55e", 14, "IN")}</div>
+        ${slots.map((needKey, idx) => {
+          const g = placed[idx] ? catalog.find(c => c.key === placed[idx]) : null;
+          const needObj = catalog.find(c => c.key === needKey);
+          return `<button type="button" class="xstem-btn" data-slot="${idx}" style="width:74px;height:74px;padding:6px;border-radius:50%;${g ? "" : `border-style:dashed;background:rgba(255,255,255,.16);color:#fff;`}" aria-label="Gear slot ${idx + 1}: needs ${needObj.label}">
+            ${g ? xGearSvg(g.fill, g.teeth, g.key) : `<span>${needObj.key}</span>`}
+          </button>`;
+        }).join("")}
+        <div style="width:68px;height:68px;">${xGearSvg("#facc15", 14, "OUT")}</div>
+      </div>
+      ${phase === "fit" && !allFit ? `<div class="xstem-controls">
+        ${catalog.map(c => `<button type="button" class="xstem-btn" data-gear="${c.key}">${xGearSvg(c.fill, c.teeth, c.key)}<span>${c.label}</span></button>`).join("")}
+      </div>` : `<div class="xstem-controls">
+        <button type="button" class="xstem-btn" data-dirans="cw">&circlearrowright; Clockwise</button>
+        <button type="button" class="xstem-btn" data-dirans="ccw">&circlearrowleft; Counter-Clockwise</button>
+      </div>`}
+    </div>`;
+
+    $$("[data-gear]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || phase !== "fit") return;
+      const nextIdx = placed.findIndex(x => !x);
+      if (nextIdx < 0) return;
+      const key = b.dataset.gear, need = slots[nextIdx];
+      if (key !== need){
+        xWiggle(b); sfxGentle();
+        feedback(`Check the dashed peg letter (${need})! Pick the ${catalog.find(c => c.key === need).label} gear.`);
+        return;
+      }
+      placed[nextIdx] = key; sfxPop(nextIdx + 1);
+      if (placed.every(Boolean)){ phase = "spin"; feedback("Every gear meshes! Neighboring gears reverse spin direction!"); }
+      render();
+    }));
+
+    $$("[data-dirans]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || phase !== "spin") return;
+      if (b.dataset.dirans !== expectDir){
+        xWiggle(b); sfxGentle();
+        feedback(`Count alternating turns: Gear 1 CW → Gear 2 CCW... (${totalGears} gears!)`);
+        return;
+      }
+      round++; setDots(round, rounds);
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .4);
+      sfxSleigh();
+      if (round >= rounds){
+        alive = false;
+        feedback("Whirring and spinning! Master toy machine engineer!");
+        gameTimeout(finish, 800);
+        return;
+      }
+      loadRound(); render(); feedback("Gear train spinning smoothly! Next machine!");
+    }));
+  }
+
+  setDots(0, rounds);
+  loadRound();
+  render();
+  feedback("Fit each toothed gear onto its matching peg!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 15: Build the Snow Bridge (Mass Balance + Span Sum) ---- */
+function startXbridge(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.xbridgeRounds[level()];
+  const cases = big
+    ? [{ left: 9, gap: 12, fixed: 5 }, { left: 14, gap: 15, fixed: 6 }, { left: 18, gap: 11, fixed: 4 }]
+    : [{ left: 7, gap: 9, fixed: 4 }, { left: 11, gap: 10, fixed: 3 }];
+  const weights = big ? [1, 2, 5, 10] : [1, 2, 5];
+  let round = 0, rightKg = 0, stack = [], step = "balance", alive = true;
+
+  function render(){
+    if (!alive) return;
+    const c = cases[round];
+    const diff = rightKg - c.left;
+    const tilt = Math.max(-16, Math.min(16, diff * 2.5));
+    const balanced = diff === 0;
+    const spanNeed = c.gap - c.fixed;
+    const spanOpts = shuffle([spanNeed, spanNeed + 2, Math.max(1, spanNeed - 2)]);
+
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">${step === "balance" ? `Balance Scale (${round + 1}/${rounds}): Match Left (${c.left} kg) and Right (${rightKg} kg)!` : `Finish the ${c.gap}m Snow Bridge! Left span is ${c.fixed}m &mdash; pick the missing beam!`}</div>
+      ${step === "balance" ? `
+        <div class="xbeam-stage">
+          <div class="xbeam-bar" style="transform:rotate(${tilt}deg);">
+            <div class="xbeam-pan">${c.left} kg</div>
+            <div class="xbeam-pan" style="background:${balanced ? "#bbf7d0" : "#fff"}">${rightKg} kg</div>
+          </div>
+          <div class="xbeam-base"></div>
+        </div>
+        <div class="xstem-controls">
+          ${weights.map(w => `<button type="button" class="xstem-btn" data-wt="${w}">+${w} kg</button>`).join("")}
+          <button type="button" class="xstem-btn" data-wtreset="1">Clear</button>
+        </div>
+      ` : `
+        <div style="width:120px;height:90px;">${creature("snowtruck")}</div>
+        <div class="xstem-banner" style="background:#0f172a;">[ ${c.fixed}m ] + [ ?m ] = ${c.gap}m</div>
+        <div class="xstem-controls">
+          ${spanOpts.map(m => `<button type="button" class="xstem-btn" data-span="${m}">${m}m Beam</button>`).join("")}
+        </div>
+      `}
+    </div>`;
+
+    $$("[data-wt]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || step !== "balance") return;
+      const w = Number(b.dataset.wt);
+      rightKg += w; stack.push(w);
+      if (rightKg === c.left){
+        sfxGood(); step = "span";
+        feedback(`Scale balanced at ${rightKg} kg! Now fit the missing bridge beam!`);
+      } else if (rightKg > c.left){
+        sfxGentle(); feedback(`${rightKg} kg is too heavy for ${c.left} kg! Tap Clear to rebalance.`);
+      } else {
+        sfxPop(2);
+      }
+      render();
+    }));
+    $("[data-wtreset]", stage)?.addEventListener("click", () => {
+      if (!alive) return;
+      rightKg = 0; stack = []; sfxBloop(); render();
+    });
+    $$("[data-span]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || step !== "span") return;
+      const m = Number(b.dataset.span);
+      if (m !== spanNeed){
+        xWiggle(b); sfxGentle();
+        feedback(`Not quite! ${c.fixed} + ${m} = ${c.fixed + m}m (need ${c.gap}m).`);
+        return;
+      }
+      round++; setDots(round, rounds);
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .4);
+      sfxSleigh();
+      if (round >= rounds){
+        alive = false;
+        feedback("Vroom vroom! Every snowy bridge held strong for the Snow Plough Truck!");
+        gameTimeout(finish, 800);
+        return;
+      }
+      rightKg = 0; stack = []; step = "balance"; render();
+      feedback("Truck crossed safely! Next mountain canyon!");
+    }));
+  }
+
+  setDots(0, rounds);
+  render();
+  feedback("Add weight crates until the seesaw sits flat at 0°!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 16: Santa's Power Grid (Boolean Logic Switches) ---- */
+function startXcircuit(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.xcircuitRounds[level()];
+  const boards = big ? [
+    { rule: "Lamp = A AND B (Keep Safe C OFF!)", check: s => s.A && s.B && !s.C, labels: ["Switch A","Switch B","Safety C"] },
+    { rule: "Light A OR B, AND turn Switch C ON!", check: s => (s.A || s.B) && s.C && !(s.A && s.B), labels: ["Switch A","Switch B","Switch C"] },
+    { rule: "Power Rule: A ON, B OFF, and C ON!", check: s => s.A && !s.B && s.C, labels: ["Switch A","Switch B","Switch C"] },
+  ] : [
+    { rule: "Series Grid: Turn Switch A AND Switch B ON (Keep C OFF)!", check: s => s.A && s.B && !s.C, labels: ["Switch A","Switch B","Overload C"] },
+    { rule: "Beacon Grid: Switch B ON, Switch C ON, Switch A OFF!", check: s => !s.A && s.B && s.C, labels: ["Switch A","Switch B","Switch C"] },
+  ];
+  let round = 0, sw = { A: false, B: false, C: false }, alive = true;
+
+  function render(){
+    if (!alive) return;
+    const b = boards[round];
+    const lit = b.check(sw);
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">Board ${round + 1}/${rounds}: ${b.rule}</div>
+      <div class="xcircuit-board">
+        <div class="xcircuit-row">
+          <div style="width:58px;height:52px;">${creature("battery")}</div>
+          <div class="xcircuit-wire ${sw.A ? "on" : ""}"></div>
+          <div class="xcircuit-wire ${sw.B ? "on" : ""}"></div>
+          <div class="xcircuit-wire ${lit ? "on" : ""}"></div>
+          <span class="xstem-chip" style="background:${lit ? "#22c55e" : "#334155"};color:#fff;font-size:1rem;">${lit ? "GRID LIVE!" : "LIGHTS OFF"}</span>
+        </div>
+        <div class="xstem-controls">
+          ${[["A", b.labels[0]], ["B", b.labels[1]], ["C", b.labels[2]]].map(([k, lbl]) => `
+            <button type="button" class="xstem-btn ${sw[k] ? "is-active" : ""}" data-sw="${k}">${lbl}: ${sw[k] ? "ON" : "OFF"}</button>
+          `).join("")}
+        </div>
+      </div>
+    </div>`;
+
+    $$("[data-sw]", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (!alive) return;
+      const k = btn.dataset.sw;
+      sw[k] = !sw[k];
+      sfxPop(sw[k] ? 3 : 0);
+      if (boards[round].check(sw)){
+        render();
+        round++; setDots(round, rounds);
+        const r = stage.getBoundingClientRect();
+        burst(stage, r.width / 2, r.height * .4);
+        sfxSleigh();
+        if (round >= rounds){
+          alive = false;
+          feedback("Circuit complete! Workshop beacons glowing across the North Pole!");
+          gameTimeout(finish, 800);
+          return;
+        }
+        sw = { A: false, B: false, C: false };
+        feedback("Power online! Moving to next circuit board!");
+        gameTimeout(render, 800);
+        return;
+      }
+      render();
+    }));
+  }
+
+  setDots(0, rounds);
+  render();
+  feedback("Flip circuit switches to match the electrical logic rule!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 17: Magnetic Crane Sort (Magnetism Physics) ---- */
+function startXmagnet(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.xmagnetRounds[level()];
+  const catalog = [
+    { name: "Steel Gear", mag: true, icon: () => xGearSvg("#94a3b8", 12, "Fe") },
+    { name: "Iron Bolt", mag: true, icon: () => svgWrap(`<rect x="22" y="20" width="56" height="18" rx="5" fill="#94a3b8" stroke="${INK}" stroke-width="4"/><rect x="38" y="38" width="24" height="44" rx="4" fill="#cbd5e1" stroke="${INK}" stroke-width="4"/>`, "0 0 100 100") },
+    { name: "Metal Wrench", mag: true, icon: () => svgWrap(`<path d="M36 22 C24 30 24 44 36 52 L60 76 L74 62 L50 38 C56 26 48 16 36 22Z" fill="#64748b" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>`, "0 0 100 100") },
+    { name: "Tin Train", mag: true, icon: () => creature("train") },
+    { name: "Wooden Duck", mag: false, icon: () => svgWrap(`<ellipse cx="52" cy="64" rx="28" ry="18" fill="#d97706" stroke="${INK}" stroke-width="4.5"/><circle cx="64" cy="36" r="14" fill="#f59e0b" stroke="${INK}" stroke-width="4.5"/><polygon points="78,34 92,38 78,44" fill="#ef4444" stroke="${INK}" stroke-width="3"/>`, "0 0 100 100") },
+    { name: "Rubber Ball", mag: false, icon: () => svgWrap(`<circle cx="50" cy="50" r="30" fill="#ec4899" stroke="${INK}" stroke-width="5"/><path d="M24 44 Q50 58 76 44" fill="none" stroke="#fff" stroke-width="5"/>`, "0 0 100 100") },
+    { name: "Glass Ornament", mag: false, icon: () => xOrnamentSvg("ball", "#38bdf8") },
+    { name: "Copper Pipe", mag: false, icon: () => svgWrap(`<rect x="20" y="38" width="60" height="24" rx="8" fill="#ea580c" stroke="${INK}" stroke-width="4.5"/>`, "0 0 100 100") },
+  ];
+  let round = 0, items = [], picked = new Set(), cranePos = 50, alive = true;
+
+  function loadRound(){
+    picked = new Set();
+    const mags = shuffle(catalog.filter(x => x.mag)).slice(0, big ? 4 : 3);
+    const nonMags = shuffle(catalog.filter(x => !x.mag)).slice(0, big ? 4 : 3);
+    items = shuffle([...mags, ...nonMags]).map((it, idx) => ({ ...it, idx }));
+  }
+
+  function render(){
+    if (!alive) return;
+    const totalMag = items.filter(x => x.mag).length;
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">Magnet Lab (${round + 1}/${rounds}): Pick up ONLY magnetic iron/steel parts (${picked.size}/${totalMag})!</div>
+      <div style="position:relative;width:min(420px,100%);height:76px;border-bottom:4px dashed rgba(255,255,255,.45);">
+        <div style="position:absolute;top:4px;left:${cranePos}%;transform:translateX(-50%);width:68px;height:68px;transition:left .25s ease;">${creature("magnet")}</div>
+      </div>
+      <div class="xstem-controls">
+        ${items.map(it => `<button type="button" class="xstem-btn ${picked.has(it.idx) ? "is-done" : ""}" data-mag="${it.idx}" ${picked.has(it.idx) ? "disabled" : ""} style="flex-direction:column;min-width:94px;min-height:92px;">
+          ${it.icon()}<span>${it.name}</span>
+        </button>`).join("")}
+      </div>
+    </div>`;
+
+    $$("[data-mag]", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (!alive) return;
+      const idx = Number(btn.dataset.mag), it = items.find(x => x.idx === idx);
+      cranePos = 15 + (items.indexOf(it) / Math.max(1, items.length - 1)) * 70;
+      if (!it.mag){
+        xWiggle(btn); sfxGentle();
+        feedback(`${it.name} is NOT magnetic! Magnets attract iron & steel.`);
+        return;
+      }
+      picked.add(idx); sfxPop(picked.size);
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width * (cranePos / 100), r.height * .45);
+      if (picked.size >= items.filter(x => x.mag).length){
+        render();
+        round++; setDots(round, rounds);
+        sfxSleigh();
+        if (round >= rounds){
+          alive = false;
+          feedback("Magnetic snap! Every steel tool lifted cleanly!");
+          gameTimeout(finish, 800);
+          return;
+        }
+        loadRound();
+        feedback("Bin sorted! Next conveyor batch incoming!");
+        gameTimeout(render, 850);
+        return;
+      }
+      feedback(`Snapped! ${it.name} pulled up by the magnet!`);
+      render();
+    }));
+  }
+
+  setDots(0, rounds);
+  loadRound();
+  render();
+  feedback("Aim the magnet! Tap only steel & iron parts!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 18: North Pole Weather Radar (Grid Coordinates & Vectors) ---- */
+function startXradar(stage, { finish }){
+  const big = level() === "big";
+  const n = big ? 5 : 4;
+  const cols = big ? ["A","B","C","D","E"] : ["A","B","C","D"];
+  const rounds = TUNING.xradarRounds[level()];
+  let round = 0, alive = true, targetCol = 0, targetRow = 0, clueText = "";
+
+  function loadRound(){
+    if (!big){
+      targetCol = randInt(0, n - 1); targetRow = randInt(0, n - 1);
+      clueText = `Ping Gift Pod at coordinate ${cols[targetCol]}${targetRow + 1}!`;
+    } else {
+      const sc = randInt(1, 2), sr = randInt(1, 2);
+      const dc = pick([-1, 1, 2]), dr = pick([-1, 1, 2]);
+      targetCol = sc + dc; targetRow = sr + dr;
+      const hStr = dc > 0 ? `${dc} East (Right)` : `${Math.abs(dc)} West (Left)`;
+      const vStr = dr > 0 ? `${dr} South (Down)` : `${Math.abs(dr)} North (Up)`;
+      clueText = `Start from ${cols[sc]}${sr + 1} → go ${hStr} and ${vStr}!`;
+    }
+  }
+
+  function render(){
+    if (!alive) return;
+    let html = `<div class="xradar-hdr"></div>` + cols.map(c => `<div class="xradar-hdr">${c}</div>`).join("");
+    for (let r = 0; r < n; r++){
+      html += `<div class="xradar-hdr">${r + 1}</div>`;
+      for (let c = 0; c < n; c++){
+        html += `<button type="button" class="xradar-cell" data-rc="${c},${r}">${cols[c]}${r + 1}</button>`;
+      }
+    }
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">Radar Ping ${round + 1}/${rounds}: <strong>${clueText}</strong></div>
+      <div class="xradar-grid" style="grid-template-columns:repeat(${n + 1},1fr);">${html}</div>
+    </div>`;
+
+    $$("[data-rc]", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (!alive) return;
+      const [c, rIdx] = btn.dataset.rc.split(",").map(Number);
+      if (c !== targetCol || rIdx !== targetRow){
+        xWiggle(btn); sfxGentle();
+        feedback(`Radar miss at ${cols[c]}${rIdx + 1}! Check column ${cols[targetCol]} and row ${targetRow + 1}.`);
+        return;
+      }
+      btn.classList.add("found");
+      btn.innerHTML = creature("giftbox");
+      round++; setDots(round, rounds);
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .45);
+      sfxSleigh();
+      if (round >= rounds){
+        alive = false;
+        feedback("Radar lock complete! Every gift pod beamed aboard!");
+        gameTimeout(finish, 800);
+        return;
+      }
+      loadRound();
+      feedback("Pod locked! Next radar coordinate incoming!");
+      gameTimeout(render, 850);
+    }));
+  }
+
+  setDots(0, rounds);
+  loadRound();
+  render();
+  feedback("Find the matching column letter + row number on the green radar!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 19: Dino Fossil Excavator (Number Logic Chisel & Assembly) ---- */
+function startXdino(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.xdinoRounds[level()];
+  const quizzes = big ? [
+    { prompt: "Crack all MULTIPLES OF 3 (3, 6, 9, 12)!", nums: [3, 4, 6, 8, 9, 11, 12, 14], check: v => v % 3 === 0 },
+    { prompt: "Crack all ODD numbers bigger than 5!", nums: [2, 3, 7, 8, 9, 10, 11, 12], check: v => v % 2 === 1 && v > 5 },
+    { prompt: "Crack numbers that equal 15 - 5 or 4 + 8!", nums: [5, 7, 10, 11, 12, 14, 15, 16], check: v => v === 10 || v === 12 },
+  ] : [
+    { prompt: "Crack all EVEN numbers (2, 4, 6, 8)!", nums: [2, 3, 4, 5, 6, 7], check: v => v % 2 === 0 },
+    { prompt: "Crack all numbers BIGGER than 6!", nums: [3, 5, 7, 8, 9, 4], check: v => v > 6 },
+  ];
+  let round = 0, cracked = new Set(), building = false, alive = true;
+
+  function render(){
+    if (!alive) return;
+    if (building){
+      stage.innerHTML = `<div class="xstem-wrap">
+        <div class="xstem-banner">All fossil bones rescued! Tap to assemble Turbo T-Rex!</div>
+        <div style="width:170px;height:140px;">${creature("dino")}</div>
+        <button type="button" class="big-btn primary" data-builddino="1" style="background:#16a34a;box-shadow:0 6px 0 #14532d;">ROAR! Assemble Turbo T-Rex!</button>
+      </div>`;
+      $("[data-builddino]", stage)?.addEventListener("click", () => {
+        if (!alive) return;
+        alive = false; setDots(rounds + 1, rounds + 1);
+        sfxSleigh();
+        const r = stage.getBoundingClientRect();
+        burst(stage, r.width / 2, r.height * .4);
+        feedback("ROAR! Turbo T-Rex stands tall for Christmas!");
+        gameTimeout(finish, 800);
+      });
+      return;
+    }
+    const q = quizzes[round];
+    const totalGood = q.nums.filter(q.check).length;
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">Excavation ${round + 1}/${rounds}: <strong>${q.prompt}</strong> (${cracked.size}/${totalGood})</div>
+      <div class="xstem-controls">
+        ${q.nums.map((v, i) => `<button type="button" class="xstem-btn ${cracked.has(i) ? "is-active" : ""}" data-ice="${i}" ${cracked.has(i) ? "disabled" : ""} style="min-width:74px;min-height:74px;font-size:1.35rem;background:${cracked.has(i) ? "#fde047" : "#e0f2fe"};">
+          ${cracked.has(i) ? "🦴" : v}
+        </button>`).join("")}
+      </div>
+    </div>`;
+
+    $$("[data-ice]", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (!alive) return;
+      const idx = Number(btn.dataset.ice), val = q.nums[idx];
+      if (!q.check(val)){
+        xWiggle(btn); sfxGentle();
+        feedback(`Check ${val} against the clue: ${q.prompt}`);
+        return;
+      }
+      cracked.add(idx); sfxPop(cracked.size);
+      if (cracked.size >= totalGood){
+        round++; setDots(round, rounds + 1);
+        sfxGood();
+        if (round >= rounds) building = true;
+        cracked = new Set();
+        gameTimeout(render, 700);
+        return;
+      }
+      render();
+    }));
+  }
+
+  setDots(0, rounds + 1);
+  render();
+  feedback("Use number logic to crack the right ice blocks for dino bones!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 20: Gup A-Z Hangar (Alphabet Sequencing & Specs Match) ---- */
+function startXgupa(stage, { finish }){
+  const big = level() === "big";
+  const fleet = [
+    { let: "A", gup: "Gup-A", art: "gupa", job: "Captain Barnacles' all-purpose Anglerfish Sub" },
+    { let: "B", gup: "Gup-B", art: "gupb", job: "Kwazii's super-fast Tiger Shark speedster!" },
+    { let: "C", gup: "Gup-C", art: "gups", job: "Heavy Whale Icebreaker tug with strong tow crane!" },
+    { let: "D", gup: "Gup-D", art: "gupx", job: "Crab-claw drill excavator for digging rock tunnels!" },
+    { let: "E", gup: "Gup-E", art: "gupa", job: "Peso's Guppy medic ambulance for injured friends!" },
+    { let: "H", gup: "Gup-H", art: "gupb", job: "Dragonfly sky helicopter that flies over clouds!" },
+    { let: "S", gup: "Gup-S", art: "gups", job: "Narwhal Polar Crawler with snow-skis and ice drill!" },
+    { let: "X", gup: "Gup-X", art: "gupx", job: "Heavy Horseshoe Crab tank & rescue glider!" },
+    { let: "Z", gup: "Gup-Z", art: "gupz", job: "5-Unit Combiner Mega Gup for extreme rescues!" },
+  ];
+  const launchSet = big ? fleet.slice(0, 8) : fleet.slice(0, 6);
+  const specTasks = big
+    ? [{ clue: "Break thick Arctic icebergs!", ans: "C" }, { clue: "Fly high above snowy treetops!", ans: "H" }, { clue: "Dig through an icy cave tunnel!", ans: "D" }, { clue: "Race fast like a Tiger Shark!", ans: "B" }]
+    : [{ clue: "Race fast like a Tiger Shark!", ans: "B" }, { clue: "Rescue hurt penguins as Medic!", ans: "E" }, { clue: "Split into Polar Snow-Skis!", ans: "S" }];
+  let phase = "alpha", alphaIdx = 0, specIdx = 0, scrambled = shuffle([...launchSet]), alive = true;
+  const totalDots = launchSet.length + specTasks.length;
+
+  function render(){
+    if (!alive) return;
+    if (phase === "alpha"){
+      const nextNeed = launchSet[alphaIdx];
+      stage.innerHTML = `<div class="xstem-wrap">
+        <div class="xstem-banner">Part 1: Launch A–Z Gups in alphabetical order! Next up: <strong>${alphaIdx === 0 ? "First Letter!" : `After ${launchSet[alphaIdx - 1].gup}`}</strong> (${alphaIdx}/${launchSet.length})</div>
+        <div class="xstem-controls">
+          ${scrambled.map((g, i) => {
+            const done = launchSet.findIndex(x => x.let === g.let) < alphaIdx;
+            return `<button type="button" class="xstem-btn ${done ? "is-done" : ""}" data-alpha="${g.let}" ${done ? "disabled" : ""} style="min-width:106px;min-height:84px;flex-direction:column;">
+              <span style="font-size:1.3rem;color:#dc2626;">${g.let}</span>
+              <span>${g.gup}</span>
+            </button>`;
+          }).join("")}
+        </div>
+      </div>`;
+      $$("[data-alpha]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        if (b.dataset.alpha !== nextNeed.let){
+          xWiggle(b); sfxGentle();
+          feedback(`Alphabet order A → Z! We need letter "${nextNeed.let}" (${nextNeed.gup}) next.`);
+          return;
+        }
+        alphaIdx++; setDots(alphaIdx, totalDots);
+        sfxPop(alphaIdx % 5);
+        if (alphaIdx >= launchSet.length){
+          phase = "spec"; sfxGood();
+          feedback("A–Z Hangar launched! Now match each rescue mission to its Gup!");
+        }
+        render();
+      }));
+    } else {
+      const task = specTasks[specIdx];
+      const choices = shuffle([fleet.find(x => x.let === task.ans), ...shuffle(fleet.filter(x => x.let !== task.ans)).slice(0, 2)]);
+      stage.innerHTML = `<div class="xstem-wrap">
+        <div class="xstem-banner">Part 2 (${specIdx + 1}/${specTasks.length}): <strong>${task.clue}</strong></div>
+        <div class="xstem-controls">
+          ${choices.map(g => `<button type="button" class="xstem-btn" data-spec="${g.let}" style="min-width:136px;min-height:110px;flex-direction:column;padding:10px;">
+            <div style="width:70px;height:56px;">${creature(g.art)}</div>
+            <span>${g.gup}</span>
+          </button>`).join("")}
+        </div>
+      </div>`;
+      $$("[data-spec]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        if (b.dataset.spec !== task.ans){
+          xWiggle(b); sfxGentle();
+          feedback(`Think about Gup engineering! Look closely at which Gup fits: ${task.clue}`);
+          return;
+        }
+        specIdx++; setDots(launchSet.length + specIdx, totalDots);
+        const r = stage.getBoundingClientRect();
+        burst(stage, r.width / 2, r.height * .45);
+        sfxSleigh();
+        if (specIdx >= specTasks.length){
+          alive = false;
+          feedback("A to Z Fleet ready for action! Every Gup launched cleanly!");
+          gameTimeout(finish, 800);
+          return;
+        }
+        render();
+      }));
+    }
+  }
+
+  setDots(0, totalDots);
+  render();
+  feedback("Launch Gups in alphabetical order A to Z!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 21: Turbo Gup-B & Alpha Pod (3-Lane High-Speed Race) ---- */
+function startXgupb(stage, { finish }){
+  const big = level() === "big";
+  const need = TUNING.xgupbNeed[level()];
+  const speed = big ? 160 : 120;
+  let lane = 1, caught = 0, alive = true, raf = 0, lastTs = 0, spawnMs = 0, objs = [];
+  setDots(0, need);
+
+  stage.innerHTML = `<div class="xstem-wrap">
+    <div class="xstem-banner" id="xgupbHud">Grab <strong>${need} Alpha Energy Pods</strong> (&alpha;) &amp; dodge Ice Boulders!</div>
+    <div class="xlane-field" id="xgupbField">
+      <div class="xlane-track" data-lane="0"></div>
+      <div class="xlane-track" data-lane="1"></div>
+      <div class="xlane-track" data-lane="2"></div>
+      <div class="xlane-player" id="xgupbHero">${creature("gupb")}</div>
+    </div>
+    <div class="xstem-controls">
+      <button type="button" class="xstem-btn" data-steer="-1">&uarr; Lane Up</button>
+      <button type="button" class="xstem-btn" data-steer="1">&darr; Lane Down</button>
+    </div>
+  </div>`;
+
+  const field = $("#xgupbField", stage), hero = $("#xgupbHero", stage);
+  function positionHero(){ hero.style.top = `${lane * 33.33 + 6}%`; }
+  positionHero();
+
+  $$("[data-lane]", field).forEach(el => el.addEventListener("click", () => {
+    if (!alive) return;
+    lane = Number(el.dataset.lane); positionHero(); sfxPop(lane);
+  }));
+  $$("[data-steer]", stage).forEach(b => b.addEventListener("click", () => {
+    if (!alive) return;
+    lane = Math.max(0, Math.min(2, lane + Number(b.dataset.steer)));
+    positionHero(); sfxPop(lane);
+  }));
+
+  function spawnWave(){
+    const podLane = randInt(0, 2);
+    const rockLane = (podLane + randInt(1, 2)) % 3;
+    const fw = field.clientWidth || 360;
+    [{ lane: podLane, kind: "pod" }, { lane: rockLane, kind: "rock" }].forEach(spec => {
+      const el = document.createElement("div");
+      el.className = "xlane-item";
+      el.innerHTML = spec.kind === "pod"
+        ? svgWrap(`<circle cx="50" cy="50" r="34" fill="#fde047" stroke="${INK}" stroke-width="5"/><text x="50" y="61" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="34" fill="#0369a1">&alpha;</text>`, "0 0 100 100")
+        : svgWrap(`<polygon points="50,12 86,44 74,88 26,88 14,44" fill="#38bdf8" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`, "0 0 100 100");
+      field.appendChild(el);
+      objs.push({ el, x: fw + 30, lane: spec.lane, kind: spec.kind });
+    });
+  }
+  spawnWave();
+
+  function loop(ts){
+    if (!alive) return;
+    const dt = Math.min(0.05, lastTs ? (ts - lastTs) / 1000 : 0.016);
+    lastTs = ts;
+    spawnMs += dt * 1000;
+    if (spawnMs > (big ? 1250 : 1650)){ spawnMs = 0; spawnWave(); }
+    const fh = field.clientHeight || 280;
+    for (let i = objs.length - 1; i >= 0; i--){
+      const o = objs[i];
+      o.x -= speed * dt;
+      o.el.style.left = `${o.x}px`;
+      o.el.style.top = `${o.lane * (fh / 3) + fh / 6}px`;
+      if (o.lane === lane && o.x > 20 && o.x < 118){
+        o.el.remove(); objs.splice(i, 1);
+        if (o.kind === "pod"){
+          caught++; setDots(caught, need); sfxSleigh();
+          burst(field, 72, lane * (fh / 3) + fh / 6);
+          feedback(caught < need ? `Alpha Pod ${caught}/${need}! Keep boosting!` : "100% Alpha Charge! Turbo Gup-B wins!");
+          if (caught >= need){ alive = false; gameTimeout(finish, 750); return; }
+        } else {
+          sfxGentle();
+          feedback("Bumped ice crystal! Switch lanes to catch golden Alpha Pods!");
+        }
+      } else if (o.x < -40){
+        o.el.remove(); objs.splice(i, 1);
+      }
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  raf = requestAnimationFrame(loop);
+  onCleanup(() => { alive = false; cancelAnimationFrame(raf); });
+}
+
+/* ---- Xmas 22: Gup-S Arctic Split (Vehicle Modes + Thermal Calibrator) ---- */
+function startXgups(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.xgupsRounds[level()];
+  const scenarios = [
+    { terrain: "Deep Frozen Ocean Tunnel", needMode: "sub", targetTemp: 24, tol: big ? 1 : 2 },
+    { terrain: "Slippery Mountain Snow Ridge", needMode: "ski", targetTemp: 28, tol: big ? 1 : 2 },
+    { terrain: "Thick Polar Glacier Wall", needMode: "drill", targetTemp: 36, tol: big ? 1 : 2 },
+    { terrain: "Sub-Zero Ice Cavern", needMode: "drill", targetTemp: 32, tol: big ? 1 : 2 },
+  ];
+  const modes = [
+    { key: "sub", label: "Sub Shuttle" },
+    { key: "ski", label: "Polar Snow-Skis" },
+    { key: "drill", label: "Heated Horn Drill" },
+  ];
+  let round = 0, mode = "sub", temp = 10, alive = true;
+
+  function render(){
+    if (!alive) return;
+    const sc = scenarios[round];
+    const inZone = Math.abs(temp - sc.targetTemp) <= sc.tol;
+    const modeOk = mode === sc.needMode;
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">Arctic Stage ${round + 1}/${rounds}: <strong>${sc.terrain}</strong></div>
+      <div style="width:128px;height:96px;">${creature("gups")}</div>
+      <div class="xstem-controls">
+        ${modes.map(m => `<button type="button" class="xstem-btn ${mode === m.key ? "is-active" : ""}" data-gmode="${m.key}">${m.label}</button>`).join("")}
+      </div>
+      <div class="xstem-banner" style="background:${inZone ? "#15803d" : "#1e293b"};">
+        Thermal Heater: <strong>${temp}&deg;C</strong> (Target: ${sc.targetTemp - sc.tol}&ndash;${sc.targetTemp + sc.tol}&deg;C)
+      </div>
+      <div class="xstem-controls">
+        ${[-10, -2, 2, 10].map(d => `<button type="button" class="xstem-btn" data-dtemp="${d}">${d > 0 ? "+" + d : d}&deg;</button>`).join("")}
+      </div>
+      <button type="button" class="big-btn primary" data-launch="1" style="background:${modeOk && inZone ? "#22c55e" : "#dc2626"};min-height:56px;">Launch Gup-S!</button>
+    </div>`;
+
+    $$("[data-gmode]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive) return;
+      mode = b.dataset.gmode; sfxPop(1); render();
+    }));
+    $$("[data-dtemp]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive) return;
+      temp = Math.max(0, Math.min(50, temp + Number(b.dataset.dtemp)));
+      sfxPop(2); render();
+    }));
+    $("[data-launch]", stage)?.addEventListener("click", () => {
+      if (!alive) return;
+      if (!modeOk){
+        sfxGentle();
+        feedback(`Wrong Gup-S split mode for ${sc.terrain}! Pick ${modes.find(m => m.key === sc.needMode).label}.`);
+        return;
+      }
+      if (!inZone){
+        sfxGentle();
+        feedback(`Adjust thermal dial closer to ${sc.targetTemp}°C before launching!`);
+        return;
+      }
+      round++; setDots(round, rounds);
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .4);
+      sfxSleigh();
+      if (round >= rounds){
+        alive = false;
+        feedback("Polar Gup-S conquered ocean, ice ridge, and glacier!");
+        gameTimeout(finish, 800);
+        return;
+      }
+      temp = 12; render();
+      feedback("Terrain cleared! Calibrate Gup-S for next ice zone!");
+    });
+  }
+
+  setDots(0, rounds);
+  render();
+  feedback("Pick the right Gup-S split mode and warm the thermal dial into the green zone!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 23: Terra-Gup Mountain Rescue (Dispatch + Jump Physics) ---- */
+function startXterragup(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.xterragupRounds[level()];
+  const missions = [
+    { clue: "Heavy Fallen Pine Logs blocking Polar Road!", unit: "TG-1", angle: 45, boost: 2 },
+    { clue: "Vertical 70° Ice Cliff Rescue!", unit: "TG-2", angle: 70, boost: 3 },
+    { clue: "Wide Open Snowy Valley Jump!", unit: "TG-3", angle: 25, boost: 2 },
+  ];
+  const units = [
+    { key: "TG-1", desc: "TG-1 Heavy Forest Crawler" },
+    { key: "TG-2", desc: "TG-2 Cliff Grapple" },
+    { key: "TG-3", desc: "TG-3 Rapid Snow Scout" },
+  ];
+  let round = 0, pickUnit = "TG-1", angle = 25, boost = 1, alive = true;
+
+  function render(){
+    if (!alive) return;
+    const m = missions[round];
+    const ready = pickUnit === m.unit && angle === m.angle && boost === m.boost;
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">Above &amp; Beyond (${round + 1}/${rounds}): <strong>${m.clue}</strong></div>
+      <div style="width:128px;height:96px;">${creature("terragup")}</div>
+      <div class="xstem-controls">
+        ${units.map(u => `<button type="button" class="xstem-btn ${pickUnit === u.key ? "is-active" : ""}" data-tg="${u.key}">${u.desc}</button>`).join("")}
+      </div>
+      <div class="xstem-banner" style="background:rgba(15,23,42,.75);">Target Jump: <strong>${m.angle}&deg; Ramp</strong> &middot; <strong>${m.boost}x Boost</strong></div>
+      <div class="xstem-controls">
+        ${[25, 45, 70].map(a => `<button type="button" class="xstem-btn ${angle === a ? "is-active" : ""}" data-ang="${a}">${a}&deg;</button>`).join("")}
+        ${[1, 2, 3].map(p => `<button type="button" class="xstem-btn ${boost === p ? "is-active" : ""}" data-bst="${p}">${p}x Boost</button>`).join("")}
+      </div>
+      <button type="button" class="big-btn primary" data-jump="1" style="background:${ready ? "#22c55e" : "#ea580c"};box-shadow:0 6px 0 #9a3412;min-height:56px;">LAUNCH TERRA-GUP!</button>
+    </div>`;
+
+    $$("[data-tg]", stage).forEach(b => b.addEventListener("click", () => { pickUnit = b.dataset.tg; sfxPop(1); render(); }));
+    $$("[data-ang]", stage).forEach(b => b.addEventListener("click", () => { angle = Number(b.dataset.ang); sfxPop(2); render(); }));
+    $$("[data-bst]", stage).forEach(b => b.addEventListener("click", () => { boost = Number(b.dataset.bst); sfxPop(3); render(); }));
+    $("[data-jump]", stage)?.addEventListener("click", () => {
+      if (!alive) return;
+      if (pickUnit !== m.unit){ sfxGentle(); feedback(`Choose ${m.unit} for: ${m.clue}`); return; }
+      if (angle !== m.angle || boost !== m.boost){
+        sfxGentle();
+        feedback(`Match Target Trajectory: ${m.angle}° Ramp & ${m.boost}x Boost!`);
+        return;
+      }
+      round++; setDots(round, rounds);
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .4);
+      sfxSleigh();
+      if (round >= rounds){
+        alive = false;
+        feedback("Above & Beyond success! Terra-Gups rescued Santa's mountain trail!");
+        gameTimeout(finish, 800);
+        return;
+      }
+      pickUnit = "TG-1"; angle = 25; boost = 1; render();
+      feedback("Clean landing! Prepare next Terra-Gup dispatch!");
+    });
+  }
+
+  setDots(0, rounds);
+  render();
+  feedback("Pick the right Terra-Gup unit and dial in the mountain jump angle!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 24: Alpha & Beta Bay Overdrive (Module Parity + Dual Sequence) ---- */
+function startXgupx(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.xgupxRounds[level()];
+  const modules = [
+    { name: "Wing A-24", bay: "alpha", hint: "EVEN number 24 -> Alpha Bay (α)" },
+    { name: "Tread B-17", bay: "beta", hint: "ODD number 17 -> Beta Bay (β)" },
+    { name: "Ski A-42", bay: "alpha", hint: "EVEN number 42 -> Alpha Bay (α)" },
+    { name: "Core B-35", bay: "beta", hint: "ODD number 35 -> Beta Bay (β)" },
+    { name: "Sonar A-68", bay: "alpha", hint: "EVEN number 68 -> Alpha Bay (α)" },
+    { name: "Armor B-91", bay: "beta", hint: "ODD number 91 -> Beta Bay (β)" },
+  ];
+  let round = 0, step = "bay", modIdx = 0, syncSeq = [], syncPos = 0, alive = true;
+  const modsPerRound = big ? 4 : 3;
+
+  function makeSync(){
+    const len = big ? 5 : 4;
+    const pool = ["α", "β", "γ"];
+    syncSeq = Array.from({ length: len }, () => pick(pool));
+    syncPos = 0;
+  }
+
+  function render(){
+    if (!alive) return;
+    if (step === "bay"){
+      const cur = modules[(round * 2 + modIdx) % modules.length];
+      stage.innerHTML = `<div class="xstem-wrap">
+        <div class="xstem-banner">Bay ${round + 1}/${rounds}: Even Codes &rarr; <strong>Alpha (&alpha;)</strong> &middot; Odd Codes &rarr; <strong>Beta (&beta;)</strong></div>
+        <div style="width:128px;height:96px;">${creature("gupx")}</div>
+        <div class="xstem-banner" style="background:#fff;color:#07304d;font-size:1.25rem;width:auto;padding:12px 24px;">Module: <strong>${cur.name}</strong></div>
+        <div class="xstem-controls">
+          <button type="button" class="xstem-btn" data-bay="alpha" style="background:#dbeafe;">Alpha Bay (&alpha;)</button>
+          <button type="button" class="xstem-btn" data-bay="beta" style="background:#fee2e2;">Beta Bay (&beta;)</button>
+        </div>
+      </div>`;
+      $$("[data-bay]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        if (b.dataset.bay !== cur.bay){
+          xWiggle(b); sfxGentle();
+          feedback(`Check number parity! ${cur.hint}.`);
+          return;
+        }
+        modIdx++; sfxPop(modIdx);
+        if (modIdx >= modsPerRound){
+          step = "sync"; modIdx = 0; makeSync();
+          feedback("Modules docked! Now tap the Alpha/Beta/Gamma thruster launch code!");
+        }
+        render();
+      }));
+    } else {
+      stage.innerHTML = `<div class="xstem-wrap">
+        <div class="xstem-banner">Tap Dual-Bay Launch Code (${syncPos}/${syncSeq.length}):</div>
+        <div class="xstem-queue">
+          ${syncSeq.map((s, i) => `<span class="xstem-chip" style="background:${i < syncPos ? "#22c55e" : "#fff"};color:${i < syncPos ? "#fff" : "#07304d"};font-size:1.1rem;padding:6px 14px;">${s}</span>`).join("")}
+        </div>
+        <div class="xstem-controls">
+          ${["α", "β", "γ"].map(sym => `<button type="button" class="xstem-btn" data-sync="${sym}" style="min-width:86px;min-height:80px;font-size:1.5rem;">${sym}</button>`).join("")}
+        </div>
+      </div>`;
+      $$("[data-sync]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        if (b.dataset.sync !== syncSeq[syncPos]){
+          xWiggle(b); sfxGentle();
+          feedback(`Check step ${syncPos + 1} in the code: need ${syncSeq[syncPos]}!`);
+          return;
+        }
+        syncPos++; sfxBell(620 + syncPos * 90);
+        if (syncPos >= syncSeq.length){
+          round++; setDots(round, rounds);
+          const r = stage.getBoundingClientRect();
+          burst(stage, r.width / 2, r.height * .4);
+          sfxSleigh();
+          if (round >= rounds){
+            alive = false;
+            feedback("Alpha & Beta Bays synced! Gup-X deployed at full overdrive!");
+            gameTimeout(finish, 800);
+            return;
+          }
+          step = "bay"; modIdx = 0;
+          feedback("Overdrive round cleared! Load next bay modules!");
+          gameTimeout(render, 750);
+          return;
+        }
+        render();
+      }));
+    }
+  }
+
+  setDots(0, rounds);
+  render();
+  feedback("Sort Gup-X modules by even & odd codes, then fire the launch code!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- Xmas 25: Mega Gup-Z Christmas Finale (5-Part Combine + Meteor Shield) ---- */
+function startXgupz(stage, { finish }){
+  const big = level() === "big";
+  const skyTarget = TUNING.xgupzTargets[level()];
+  const parts = [
+    { key: "Z1", name: "Z1 Optics Head", slot: "Top Cockpit Sensor" },
+    { key: "Z2", name: "Z2 Left Thruster", slot: "Port Wing Jet" },
+    { key: "Z3", name: "Z3 Right Wing", slot: "Starboard Stabilizer" },
+    { key: "Z4", name: "Z4 Fusion Core", slot: "Center Chest Power" },
+    { key: "Z5", name: "Z5 Heavy Treads", slot: "Ground Traction" },
+  ];
+  let phase = "combine", combined = [], skyScore = 0, hx = 50, alive = true, raf = 0, lastTs = 0, spawnMs = 0, drops = [];
+  const totalDots = parts.length + skyTarget;
+  setDots(0, totalDots);
+
+  function renderCombine(){
+    if (!alive) return;
+    const nextPart = parts[combined.length];
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">Grand Finale Part 1: Snap <strong>${nextPart.slot}</strong> (${combined.length}/5)!</div>
+      <div style="width:142px;height:108px;">${creature("gupz")}</div>
+      <div class="xstem-controls">
+        ${parts.map(p => {
+          const used = combined.includes(p.key);
+          return `<button type="button" class="xstem-btn ${used ? "is-done" : ""}" data-zpart="${p.key}" ${used ? "disabled" : ""}>${p.name}</button>`;
+        }).join("")}
+      </div>
+    </div>`;
+    $$("[data-zpart]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive) return;
+      if (b.dataset.zpart !== nextPart.key){
+        xWiggle(b); sfxGentle();
+        feedback(`Match "${nextPart.slot}" → pick ${nextPart.name}!`);
+        return;
+      }
+      combined.push(nextPart.key); setDots(combined.length, totalDots);
+      sfxBell(540 + combined.length * 80);
+      if (combined.length >= parts.length){
+        phase = "sky"; sfxSleigh();
+        feedback("MEGA GUP-Z COMBINED! Catch Golden Stars or tap Ice Meteors to zap them!");
+        startSkyBattle();
+      } else renderCombine();
+    }));
+  }
+
+  function startSkyBattle(){
+    stage.innerHTML = `<div class="xstem-wrap">
+      <div class="xstem-banner">Part 2: Catch Stars &amp; Tap Ice Meteors! (<strong>${skyScore}/${skyTarget}</strong>)</div>
+      <div class="xsky-stage" id="xgupzSky">
+        <div class="xsky-hero" id="xgupzHero" style="left:50%;">${creature("gupz")}</div>
+      </div>
+      <div class="xstem-controls">
+        <button type="button" class="xstem-btn" data-zmove="-14">&larr; Left</button>
+        <button type="button" class="xstem-btn" data-zmove="14">Right &rarr;</button>
+      </div>
+    </div>`;
+
+    const sky = $("#xgupzSky", stage), heroEl = $("#xgupzHero", stage);
+    function setHero(x){
+      hx = Math.max(10, Math.min(90, x));
+      heroEl.style.left = `${hx}%`;
+    }
+    $$("[data-zmove]", stage).forEach(b => b.addEventListener("click", () => { if (alive) setHero(hx + Number(b.dataset.zmove)); }));
+    let dragging = false;
+    sky.onpointerdown = e => {
+      if (e.target.closest("[data-drop]")) return;
+      dragging = true; sky.setPointerCapture?.(e.pointerId);
+      const r = sky.getBoundingClientRect(); setHero(((e.clientX - r.left) / r.width) * 100);
+    };
+    sky.onpointermove = e => {
+      if (!dragging) return;
+      const r = sky.getBoundingClientRect(); setHero(((e.clientX - r.left) / r.width) * 100);
+    };
+    sky.onpointerup = sky.onpointercancel = () => { dragging = false; };
+
+    function spawnDrop(kind){
+      const el = document.createElement("button");
+      el.type = "button"; el.className = "xsky-drop"; el.dataset.drop = kind;
+      el.setAttribute("aria-label", kind === "star" ? "Catch Golden Star" : "Zap Ice Meteor");
+      el.innerHTML = kind === "star"
+        ? xOrnamentSvg("star", "#fde047")
+        : svgWrap(`<polygon points="50,10 88,42 74,88 26,88 12,42" fill="#ef4444" stroke="${INK}" stroke-width="5"/>`, "0 0 100 100");
+      const d = { el, x: rand(14, 86), y: 24, kind };
+      el.addEventListener("click", () => scoreDrop(d));
+      sky.appendChild(el);
+      drops.push(d);
+    }
+
+    function scoreDrop(d){
+      const idx = drops.indexOf(d);
+      if (idx < 0 || !alive) return;
+      drops.splice(idx, 1); d.el.remove();
+      skyScore++; setDots(parts.length + skyScore, totalDots);
+      sfxSleigh();
+      const sr = sky.getBoundingClientRect();
+      burst(sky, sr.width * (d.x / 100), Math.min(sr.height - 40, d.y));
+      const ban = $(".xstem-banner", stage);
+      if (ban) ban.innerHTML = `Part 2: Catch Stars &amp; Tap Ice Meteors! (<strong>${skyScore}/${skyTarget}</strong>)`;
+      if (skyScore >= skyTarget){
+        alive = false; cancelAnimationFrame(raf);
+        feedback("HO HO HO! Mega Gup-Z & Santa saved Christmas!");
+        gameTimeout(finish, 800);
+      }
+    }
+
+    spawnDrop("star");
+    spawnDrop("meteor");
+    function loop(ts){
+      if (!alive) return;
+      const dt = Math.min(0.05, lastTs ? (ts - lastTs) / 1000 : 0.016);
+      lastTs = ts;
+      spawnMs += dt * 1000;
+      if (spawnMs > (big ? 950 : 1250)){ spawnMs = 0; spawnDrop(Math.random() < .5 ? "star" : "meteor"); }
+      const h = sky.clientHeight || 320;
+      for (let i = drops.length - 1; i >= 0; i--){
+        const d = drops[i];
+        d.y += (big ? 95 : 70) * dt;
+        d.el.style.left = `${d.x}%`;
+        d.el.style.top = `${d.y}px`;
+        if (d.y > h - 68 && Math.abs(d.x - hx) < 16){ scoreDrop(d); continue; }
+        if (d.y > h + 30){ d.el.remove(); drops.splice(i, 1); }
+      }
+      raf = requestAnimationFrame(loop);
+    }
+    raf = requestAnimationFrame(loop);
+  }
+
+  renderCombine();
+  feedback("Snap all 5 Mini-Gup Units together to power up Mega Gup-Z!");
+  onCleanup(() => { alive = false; cancelAnimationFrame(raf); });
+}
+
 const GAME_STARTERS = {
   hello: startStarter, colors: startStarter, bubblesort: startStarter, shapes: startStarter, matching: startStarter,
   bigsmall: startStarter, patterns: startStarter, rescue: startStarter, moreless: startStarter, sequence: startStarter,
@@ -3401,6 +4982,9 @@ const GAME_STARTERS = {
   treasure: startTreasure, sizes: startSizes, photo: startPhoto, oddone: startOddOne, catch: startCatch,
   xtree: startXtree, xgift: startXgift, xcookies: startXcookies, xbell: startXbell, xreindeer: startXreindeer,
   xsnowman: startXsnowman, xlights: startXlights, xstocking: startXstocking, xsleigh: startXsleigh, xchimney: startXchimney,
+  xrobot: startXrobot, xtrain: startXtrain, xrocket: startXrocket, xgears: startXgears, xbridge: startXbridge,
+  xcircuit: startXcircuit, xmagnet: startXmagnet, xradar: startXradar, xdino: startXdino,
+  xgupa: startXgupa, xgupb: startXgupb, xgups: startXgups, xterragup: startXterragup, xgupx: startXgupx, xgupz: startXgupz,
 };
 
 /* ============================================================
