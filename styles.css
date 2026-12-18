@@ -71,6 +71,11 @@ body.is-family .bubble, body.is-family .seaweed, body.is-family .snow{display:no
 body.is-family .section-head p{color:#fde68a;}
 body.is-family .game-stage{background:linear-gradient(180deg,#312e81,#1e1b4b);}
 body.is-family .game-stage::after{opacity:.16;}
+body.is-surprise{background:linear-gradient(180deg,#0284c7 0%,#1d4ed8 38%,#4c1d95 78%,#2e1065 100%);}
+body.is-surprise .bubble, body.is-surprise .seaweed, body.is-surprise .snow{display:none;}
+body.is-surprise .section-head p{color:#fef08a;}
+body.is-surprise .game-stage{background:linear-gradient(180deg,#1e3a8a,#1e1b4b);}
+body.is-surprise .game-stage::after{opacity:.18;}
 
 .screen{position:relative; z-index:1; max-width:1060px; margin:0 auto; overflow-x:clip;
   padding:calc(14px + var(--safe-t)) calc(16px + var(--safe-r)) calc(28px + var(--safe-b)) calc(16px + var(--safe-l));}
@@ -91,10 +96,11 @@ body.is-family .game-stage::after{opacity:.16;}
 .chip-btn.icon-only{width:56px; padding:0; justify-content:center; color:var(--sea-800);}
 
 /* top world switcher */
-.mode-switch{margin-top:14px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;
+.mode-switch{margin-top:14px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;
   background:rgba(4,37,61,.55); padding:6px; border-radius:26px; box-shadow:var(--shadow-sm);}
 body.is-xmas .mode-switch{background:rgba(7,30,38,.72);}
 body.is-family .mode-switch{background:rgba(30,27,75,.78);}
+body.is-surprise .mode-switch{background:rgba(30,27,75,.78);}
 .mode-btn{border:2px solid transparent; border-radius:20px; min-width:0; min-height:64px; padding:8px 10px;
   background:transparent; color:#dbeafe; display:flex; align-items:center; justify-content:center; gap:9px; text-align:left; overflow:hidden;
   transition:transform .12s ease, background .15s ease;}
@@ -105,9 +111,11 @@ body.is-family .mode-switch{background:rgba(30,27,75,.78);}
 .mode-btn small{font-size:.76rem; font-weight:800; opacity:.88; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .mode-btn.is-xmas-tab:not(.is-active){background:rgba(220,38,38,.28); border-color:rgba(253,224,71,.55); color:#fff7ed;}
 .mode-btn.is-family-tab:not(.is-active){background:rgba(245,158,11,.24); border-color:rgba(253,224,71,.48); color:#fef3c7;}
+.mode-btn.is-surprise-tab:not(.is-active){background:rgba(99,102,241,.28); border-color:rgba(165,180,252,.55); color:#eef2ff;}
 .mode-btn.is-active{background:#fff; color:var(--ink); box-shadow:0 4px 0 rgba(2,32,54,.35);}
 .mode-btn.is-xmas-tab.is-active{background:linear-gradient(180deg,#fff,#fef2f2); color:#7f1d1d; border-color:#facc15; box-shadow:0 4px 0 #991b1b;}
 .mode-btn.is-family-tab.is-active{background:linear-gradient(180deg,#fffbeb,#fef3c7); color:#78350f; border-color:#f59e0b; box-shadow:0 4px 0 #b45309;}
+.mode-btn.is-surprise-tab.is-active{background:linear-gradient(180deg,#fff,#eef2ff); color:#312e81; border-color:#818cf8; box-shadow:0 4px 0 #4338ca;}
 body.is-xmas .mission-scene{background:#133d38;}
 body.is-xmas .scene-label{background:rgba(153,27,27,.9);}
 body.is-xmas .eyebrow{color:#b91c1c;}
@@ -118,6 +126,25 @@ body.is-family .scene-label{background:rgba(180,83,9,.92);}
 body.is-family .eyebrow{color:#b45309;}
 body.is-family .game-title-wrap .eyebrow{color:var(--sun);}
 body.is-family .mission-next-btn.primary{background:#d97706; box-shadow:0 6px 0 #92400e;}
+body.is-surprise .mission-scene{background:#0284c7;}
+body.is-surprise .scene-label{background:rgba(79,70,229,.92);}
+body.is-surprise .eyebrow{color:#4338ca;}
+body.is-surprise .game-title-wrap .eyebrow{color:var(--sun);}
+body.is-surprise .mission-next-btn.primary{background:#6366f1; box-shadow:0 6px 0 #3730a3;}
+
+/* surprise world sub-tabs (LEGO, Peppa Pig World, Car Garage & Race) */
+.surprise-subtabs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:14px;
+  background:rgba(15,23,42,.45); padding:6px; border-radius:22px; border:2px solid rgba(255,255,255,.28); box-shadow:var(--shadow-sm);}
+.surprise-subtabs[hidden]{display:none;}
+.sub-tab{border:2px solid transparent; border-radius:16px; min-height:52px; padding:7px 8px; background:rgba(255,255,255,.12);
+  color:#e0f2fe; font-family:"Fredoka","Nunito",system-ui,sans-serif; font-weight:700; font-size:.94rem;
+  display:flex; align-items:center; justify-content:center; gap:6px; min-width:0; transition:transform .12s ease, background .15s ease;}
+.sub-tab:active{transform:scale(.97);}
+.sub-tab.is-lego.is-active{background:linear-gradient(180deg,#fef08a,#fde047); color:#7f1d1d; border-color:#ef4444; box-shadow:0 4px 0 #dc2626;}
+.sub-tab.is-peppa.is-active{background:linear-gradient(180deg,#fce7f3,#fbcfe8); color:#831843; border-color:#ec4899; box-shadow:0 4px 0 #be185d;}
+.sub-tab.is-cars.is-active{background:linear-gradient(180deg,#ffedd5,#fed7aa); color:#7c2d12; border-color:#f97316; box-shadow:0 4px 0 #c2410c;}
+.sub-count{padding:2px 8px; border-radius:999px; background:rgba(15,23,42,.25); font-size:.76rem; font-weight:900;}
+.sub-tab.is-active .sub-count{background:rgba(15,23,42,.14);}
 
 /* mission */
 .mission-card{margin-top:18px; background:linear-gradient(120deg,#ffffff 55%, #fff3cf); border-radius:var(--radius);
@@ -239,6 +266,21 @@ body.is-family .mission-next-btn.primary{background:#d97706; box-shadow:0 6px 0 
 .thumb-frangoli{background:linear-gradient(160deg,#fbcfe8,#be185d);}
 .thumb-fdiwali{background:linear-gradient(160deg,#fef08a,#b45309);}
 .thumb-ffeast{background:linear-gradient(160deg,#fde047,#991b1b);}
+.thumb-slegotrain{background:linear-gradient(160deg,#fecaca,#dc2626);}
+.thumb-slegofire{background:linear-gradient(160deg,#fed7aa,#ea580c);}
+.thumb-slegobot{background:linear-gradient(160deg,#bae6fd,#0284c7);}
+.thumb-slegobridge{background:linear-gradient(160deg,#fef08a,#ca8a04);}
+.thumb-slegorocket{background:linear-gradient(160deg,#ddd6fe,#6d28d9);}
+.thumb-speppapuddle{background:linear-gradient(160deg,#fbcfe8,#be185d);}
+.thumb-speppatrain{background:linear-gradient(160deg,#bbf7d0,#15803d);}
+.thumb-speppagarden{background:linear-gradient(160deg,#fed7aa,#f97316);}
+.thumb-speppatree{background:linear-gradient(160deg,#fde68a,#b45309);}
+.thumb-speppaboat{background:linear-gradient(160deg,#bae6fd,#0369a1);}
+.thumb-scarbuild{background:linear-gradient(160deg,#fca5a5,#b91c1c);}
+.thumb-scarfuel{background:linear-gradient(160deg,#fef08a,#d97706);}
+.thumb-scarrace{background:linear-gradient(160deg,#c7d2fe,#3730a3);}
+.thumb-scarwash{background:linear-gradient(160deg,#99f6e4,#0f766e);}
+.thumb-scarramp{background:linear-gradient(160deg,#fde047,#b91c1c);}
 
 /* --- Christmas Surprise mini-games --- */
 .xmas-panel{display:flex; flex-direction:column; align-items:center; gap:14px; position:relative; z-index:1; text-align:center;}
@@ -542,11 +584,42 @@ body.is-family .mission-next-btn.primary{background:#d97706; box-shadow:0 6px 0 
   .fam-polaroid-item svg{width:38px; height:38px;}
 }
 
+/* --- Surprise World Interactive Lab (LEGO / Peppa / Cars) --- */
+.spr-blueprint{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; width:min(360px,100%);
+  background:rgba(15,23,42,.55); border:3px solid #facc15; border-radius:20px; padding:10px; box-sizing:border-box;}
+.spr-stud-slot{min-height:60px; border-radius:12px; border:2px dashed rgba(255,255,255,.45); background:rgba(255,255,255,.08);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:.7rem; font-weight:900; color:#cbd5e1; padding:4px;}
+.spr-stud-slot.filled{border-style:solid; border-color:#4ade80; background:#fff; color:var(--ink); animation:winpop .35s ease;}
+.spr-fire-tower{position:relative; width:min(380px,100%); background:#e2e8f0; border:4px solid #475569; border-radius:22px; padding:10px;
+  display:flex; flex-direction:column; gap:8px; box-sizing:border-box;}
+.spr-floor{display:flex; align-items:center; justify-content:space-between; padding:6px 12px; border-radius:14px; background:#cbd5e1; border:2px solid #94a3b8;
+  font-weight:900; font-size:.86rem; color:var(--ink);}
+.spr-floor.is-aimed{border-color:#0284c7; background:#bae6fd; box-shadow:0 0 0 3px rgba(56,189,248,.45);}
+.spr-puddle-field{position:relative; width:min(500px,100%); height:136px; border-radius:22px; overflow:hidden; border:3px solid #f472b6;
+  background:linear-gradient(180deg,#7dd3fc 0%,#bae6fd 58%,#4ade80 58%,#16a34a 100%); box-sizing:border-box;}
+.spr-target-ring{position:absolute; left:54px; bottom:18px; width:74px; height:42px; border-radius:50%; border:4px dashed #fde047;
+  background:rgba(254,240,138,.25); z-index:2;}
+.spr-puddle-item{position:absolute; bottom:18px; width:64px; height:36px; margin-left:-32px; z-index:3; pointer-events:none;}
+.spr-pip-hero{position:absolute; left:58px; bottom:30px; width:68px; height:76px; transition:bottom .16s ease; z-index:4; pointer-events:none;}
+.spr-pie-plate{width:140px; height:140px; display:grid; place-items:center; background:#fff; border-radius:50%; border:4px solid #f59e0b; box-shadow:var(--shadow-sm);}
+.spr-car-bay{position:relative; width:min(440px,100%); background:linear-gradient(180deg,#1e293b,#334155); border:3px solid #38bdf8;
+  border-radius:22px; padding:12px; display:flex; flex-direction:column; align-items:center; gap:8px; box-sizing:border-box;}
+.spr-race-road{position:relative; width:min(520px,100%); height:196px; border-radius:22px; overflow:hidden; border:3px solid #fde047;
+  background:linear-gradient(180deg,#334155,#1e293b); touch-action:none; box-sizing:border-box;}
+.spr-race-lane{position:absolute; left:0; right:0; height:33.33%; border-bottom:3px dashed rgba(255,255,255,.32);}
+.spr-race-lane:nth-child(2){top:33.33%;}
+.spr-race-lane:nth-child(3){top:66.66%; border-bottom:0;}
+.spr-race-hero{position:absolute; left:14px; width:92px; height:52px; z-index:4; transition:top .15s ease; pointer-events:none;}
+.spr-race-obs{position:absolute; width:54px; height:40px; margin:-20px 0 0 -27px; z-index:3; pointer-events:none;}
+.spr-ramp-stage{position:relative; width:min(500px,100%); height:172px; border-radius:22px; overflow:hidden; border:3px solid #fde047;
+  background:linear-gradient(180deg,#0f172a 0%,#1d4ed8 72%,#334155 72%); box-sizing:border-box;}
+
 /* album */
-.album-tabs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:14px;
+.album-tabs{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:14px;
   background:rgba(4,37,61,.55); padding:6px; border-radius:22px; box-shadow:var(--shadow-sm);}
 body.is-xmas .album-tabs{background:rgba(7,30,38,.72);}
 body.is-family .album-tabs{background:rgba(30,27,75,.78);}
+body.is-surprise .album-tabs{background:rgba(30,27,75,.78);}
 .album-tab{border:2px solid transparent; border-radius:16px; min-height:54px; padding:8px 10px; background:transparent;
   color:#dbeafe; font-family:"Fredoka","Nunito",system-ui,sans-serif; font-weight:700; font-size:.96rem;
   display:flex; align-items:center; justify-content:center; gap:6px; min-width:0; transition:transform .12s ease, background .15s ease;}
@@ -556,10 +629,13 @@ body.is-family .album-tabs{background:rgba(30,27,75,.78);}
 .album-tab.is-xmas-album.is-active{background:linear-gradient(180deg,#fff,#fef2f2); color:#7f1d1d; border-color:#facc15; box-shadow:0 4px 0 #991b1b;}
 .album-tab.is-family-album:not(.is-active){background:rgba(245,158,11,.22); border-color:rgba(253,224,71,.42); color:#fef3c7;}
 .album-tab.is-family-album.is-active{background:linear-gradient(180deg,#fffbeb,#fef3c7); color:#78350f; border-color:#f59e0b; box-shadow:0 4px 0 #b45309;}
+.album-tab.is-surprise-album:not(.is-active){background:rgba(99,102,241,.28); border-color:rgba(165,180,252,.5); color:#eef2ff;}
+.album-tab.is-surprise-album.is-active{background:linear-gradient(180deg,#fff,#eef2ff); color:#312e81; border-color:#818cf8; box-shadow:0 4px 0 #4338ca;}
 .album-count{padding:3px 9px; border-radius:999px; background:rgba(4,37,61,.2); font-size:.82rem; font-weight:900;}
 .album-tab.is-active .album-count{background:var(--sun); color:var(--ink);}
 .album-tab.is-xmas-album.is-active .album-count{background:#dc2626; color:#fff;}
 .album-tab.is-family-album.is-active .album-count{background:#d97706; color:#fff;}
+.album-tab.is-surprise-album.is-active .album-count{background:#6366f1; color:#fff;}
 .album-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(124px,1fr)); gap:12px;}
 .sticker{border-radius:22px; border:3px dashed rgba(255,255,255,.55); background:rgba(255,255,255,.12); color:#dcefff;
   padding:12px 8px 10px; text-align:center; min-height:138px; display:flex; flex-direction:column; align-items:center; gap:6px;}
@@ -906,13 +982,17 @@ button.sticker.owned:active{transform:scale(.96);}
   .game-card .thumb{min-height:96px;}
   .game-card .thumb svg{height:84px;}
 }
+@media (max-width:680px){
+  .mode-switch,.album-tabs{grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px;}
+  .sub-tab{flex-direction:column; font-size:.8rem; gap:3px; padding:6px 4px; text-align:center;}
+  .sub-count{font-size:.7rem;}
+}
 @media (max-width:560px){
-  .mode-btn{flex-direction:column; text-align:center; padding:7px 4px; gap:4px; min-height:66px;}
-  .mode-ico{width:28px; height:28px;}
-  .mode-title{font-size:.82rem; white-space:normal; line-height:1.08;}
-  .mode-btn small{display:none;}
-  .album-tab{flex-direction:column; font-size:.82rem; gap:3px; padding:6px 4px; text-align:center;}
-  .album-count{font-size:.72rem; padding:2px 7px;}
+  .mode-btn{text-align:left; padding:7px 8px; gap:8px; min-height:56px;}
+  .mode-ico{width:30px; height:30px;}
+  .mode-title{font-size:.86rem; white-space:normal; line-height:1.08;}
+  .album-tab{font-size:.84rem; gap:4px; padding:7px 6px; text-align:center;}
+  .album-count{font-size:.74rem; padding:2px 7px;}
 }
 @media (max-width:420px){
   .game-grid{gap:12px;}
