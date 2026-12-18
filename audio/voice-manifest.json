@@ -1533,16 +1533,16 @@
     {
       "id": "inst-slegobot",
       "file": "audio/inst-slegobot.mp3",
-      "durationSec": 7.835,
-      "bytes": 31783,
-      "text": "Wire up the Brick Bot's battery, axle, and sensor eye, then program step arrows to reach the gems!"
+      "durationSec": 9.092,
+      "bytes": 36798,
+      "text": "Snap Battery, Axle, and Eye onto Brick Bot, then tap Up, Down, Left, Right arrows to walk straight to the Gem!"
     },
     {
       "id": "inst-slegobridge",
       "file": "audio/inst-slegobridge.mp3",
-      "durationSec": 7.332,
-      "bytes": 29693,
-      "text": "Add matching counterweight bricks until the river bridge balances level, then drive the cargo truck across!"
+      "durationSec": 8.198,
+      "bytes": 33141,
+      "text": "Swing the giant LEGO crane hook to drop sturdy colored bridge pillars across the river, then drive the dump truck over!"
     },
     {
       "id": "inst-slegorocket",
@@ -1582,9 +1582,9 @@
     {
       "id": "inst-speppaboat",
       "file": "audio/inst-speppaboat.mp3",
-      "durationSec": 6.571,
-      "bytes": 26663,
-      "text": "Steer Grandpa's Pirate Boat across three river lanes through the glowing number and shape buoys!"
+      "durationSec": 9.075,
+      "bytes": 36694,
+      "text": "Ahoy Grandpa's Treasure Map! Sail Grandpa's boat around the sunny river islands and dig up every sparkling treasure chest!"
     },
     {
       "id": "inst-scarbuild",
@@ -1617,9 +1617,9 @@
     {
       "id": "inst-scarramp",
       "file": "audio/inst-scarramp.mp3",
-      "durationSec": 7.243,
-      "bytes": 29380,
-      "text": "Dial in the jump ramp angle, match the engine boost force, and fly right through the golden sky rings!"
+      "durationSec": 7.394,
+      "bytes": 30007,
+      "text": "Tap Charge Turbo right inside the glowing green power zone to soar over the ramp and smash stunt crates!"
     },
     {
       "id": "swin-slegotrain",
@@ -1750,16 +1750,16 @@
     {
       "id": "spr-lego-botrun",
       "file": "audio/spr-lego-botrun.mp3",
-      "durationSec": 5.641,
-      "bytes": 23006,
-      "text": "Tap arrow commands to plan a path around brick blocks, then press Run Code!"
+      "durationSec": 7.287,
+      "bytes": 29589,
+      "text": "Follow the glowing path dots! Tap Up, Down, Left, or Right arrows, then press Go!"
     },
     {
       "id": "spr-lego-balance",
       "file": "audio/spr-lego-balance.mp3",
-      "durationSec": 5.115,
-      "bytes": 20811,
-      "text": "Place counterweight bricks on the right side until both sides weigh the same!"
+      "durationSec": 5.593,
+      "bytes": 22797,
+      "text": "Wait for the crane hook over the glowing gap and tap Drop Brick to lock the bridge span!"
     },
     {
       "id": "spr-lego-launch",
@@ -1813,9 +1813,9 @@
     {
       "id": "spr-pep-boat",
       "file": "audio/spr-pep-boat.mp3",
-      "durationSec": 5.517,
-      "bytes": 22483,
-      "text": "Check the target clue and steer your river boat cleanly through the right glowing buoy!"
+      "durationSec": 6.23,
+      "bytes": 25305,
+      "text": "Tap on the water or islands to sail Grandpa's boat to the X treasure spot and tap Dig!"
     },
     {
       "id": "spr-car-bolt",
@@ -1862,9 +1862,324 @@
     {
       "id": "spr-car-ramp",
       "file": "audio/spr-car-ramp.mp3",
-      "durationSec": 5.64,
-      "bytes": 22901,
-      "text": "Set the ramp angle and add engine boost gears to hit the target jump force!"
+      "durationSec": 6.032,
+      "bytes": 24469,
+      "text": "Tap Charge Turbo inside the green zone to launch your stunt truck through floating crates!"
+    },
+    {
+      "id": "inst-slegotower",
+      "file": "audio/inst-slegotower.mp3",
+      "durationSec": 8.745,
+      "bytes": 35336,
+      "text": "Build wild LEGO animals by matching funny heads, bodies, and feet, then feed each zoo friend a yummy snack!"
+    },
+    {
+      "id": "inst-slegocastle",
+      "file": "audio/inst-slegocastle.mp3",
+      "durationSec": 8.535,
+      "bytes": 34500,
+      "text": "Load the brick catapult, aim left, center, or right, and fling soft cannonballs to tumble the castle blocks!"
+    },
+    {
+      "id": "inst-slegoheli",
+      "file": "audio/inst-slegoheli.mp3",
+      "durationSec": 7.615,
+      "bytes": 30843,
+      "text": "Fly the LEGO rescue chopper left and right over the jungle river and drop the rescue hook to lift stranded toys!"
+    },
+    {
+      "id": "inst-slegopark",
+      "file": "audio/inst-slegopark.mp3",
+      "durationSec": 7.221,
+      "bytes": 29275,
+      "text": "Snap the rainbow coaster tracks together, then ride the roller coaster ringing bells at every big drop!"
+    },
+    {
+      "id": "inst-slegomonster",
+      "file": "audio/inst-slegomonster.mp3",
+      "durationSec": 9.207,
+      "bytes": 37216,
+      "text": "Invent your own silly LEGO monster with googly eyes, funky hats, and wild colors, then start the monster dance party!"
+    },
+    {
+      "id": "swin-slegotower",
+      "file": "audio/swin-slegotower.mp3",
+      "durationSec": 7.13,
+      "bytes": 28962,
+      "text": "Roar and stomp! All your LEGO zoo animals are built and fed! You earned the Brick Giraffe sticker!"
+    },
+    {
+      "id": "swin-slegocastle",
+      "file": "audio/swin-slegocastle.mp3",
+      "durationSec": 6.548,
+      "bytes": 26558,
+      "text": "Kaboom! Friendly castle blocks tumbled safely! You earned the Golden Castle sticker!"
+    },
+    {
+      "id": "swin-slegoheli",
+      "file": "audio/swin-slegoheli.mp3",
+      "durationSec": 7.349,
+      "bytes": 29798,
+      "text": "Chopper rescue complete! Every safari brick lifted safely! You earned the Jungle Chopper sticker!"
+    },
+    {
+      "id": "swin-slegopark",
+      "file": "audio/swin-slegopark.mp3",
+      "durationSec": 5.746,
+      "bytes": 23424,
+      "text": "Wheee! Coaster loops and bells ringing bright! You earned the Brick Coaster sticker!"
+    },
+    {
+      "id": "swin-slegomonster",
+      "file": "audio/swin-slegomonster.mp3",
+      "durationSec": 5.384,
+      "bytes": 21961,
+      "text": "Best LEGO monster dance crew ever! You earned the Silly Monster sticker!"
+    },
+    {
+      "id": "spr-lego-zoo",
+      "file": "audio/spr-lego-zoo.mp3",
+      "durationSec": 7.086,
+      "bytes": 28753,
+      "text": "Pick matching head, body, and feet bricks to build each animal, then feed its favorite treat!"
+    },
+    {
+      "id": "spr-lego-catapult",
+      "file": "audio/spr-lego-catapult.mp3",
+      "durationSec": 6.233,
+      "bytes": 25305,
+      "text": "Aim the catapult target across the wall and tap Fling to knock down all castle blocks!"
+    },
+    {
+      "id": "spr-lego-heli",
+      "file": "audio/spr-lego-heli.mp3",
+      "durationSec": 5.443,
+      "bytes": 22170,
+      "text": "Move the chopper left or right over the stranded brick friend and tap Drop Hook!"
+    },
+    {
+      "id": "spr-lego-coaster",
+      "file": "audio/spr-lego-coaster.mp3",
+      "durationSec": 6.781,
+      "bytes": 27499,
+      "text": "Snap the coaster track pieces together, then tap Bell Ring whenever your car hits a rainbow hill!"
+    },
+    {
+      "id": "spr-lego-monster",
+      "file": "audio/spr-lego-monster.mp3",
+      "durationSec": 7.541,
+      "bytes": 30529,
+      "text": "Customize body, googly eyes, and hat, then hit Dance Party and tap falling musical stars!"
+    },
+    {
+      "id": "inst-speppadino",
+      "file": "audio/inst-speppadino.mp3",
+      "durationSec": 7.722,
+      "bytes": 31260,
+      "text": "Oh no, George lost Mr. Dinosaur! Lift cushions, curtains, and garden bushes to find him!"
+    },
+    {
+      "id": "inst-speppaice",
+      "file": "audio/inst-speppaice.mp3",
+      "durationSec": 7.813,
+      "bytes": 31678,
+      "text": "Open Miss Rabbit's Seaside Ice Cream Van! Stack tall colorful scoops and sprinkles for hungry friends!"
+    },
+    {
+      "id": "inst-speppacamp",
+      "file": "audio/inst-speppacamp.mp3",
+      "durationSec": 8.496,
+      "bytes": 34395,
+      "text": "Set up Daddy Pig's tent pegs, sweep your torchlight through the dark woods to spot shy owls, and toast marshmallows!"
+    },
+    {
+      "id": "inst-speppafarm",
+      "file": "audio/inst-speppafarm.mp3",
+      "durationSec": 8.402,
+      "bytes": 33977,
+      "text": "Help Granny Pig feed her clucking chickens! Search pots for wiggly worms, scatter corn, and tuck cozy nests!"
+    },
+    {
+      "id": "inst-speppaparty",
+      "file": "audio/inst-speppaparty.mp3",
+      "durationSec": 8.363,
+      "bytes": 33873,
+      "text": "Peppa's birthday party! Pump up colorful balloons gently, pop confetti stars, and swing to open the pinata!"
+    },
+    {
+      "id": "swin-speppadino",
+      "file": "audio/swin-speppadino.mp3",
+      "durationSec": 5.873,
+      "bytes": 23842,
+      "text": "Dine-saw! George gives the happiest hug! You earned Mr. Dinosaur sticker!"
+    },
+    {
+      "id": "swin-speppaice",
+      "file": "audio/swin-speppaice.mp3",
+      "durationSec": 6.615,
+      "bytes": 26872,
+      "text": "Yummy! Tallest ice cream cones on the beach! You earned Miss Rabbit's Cone sticker!"
+    },
+    {
+      "id": "swin-speppacamp",
+      "file": "audio/swin-speppacamp.mp3",
+      "durationSec": 5.889,
+      "bytes": 23946,
+      "text": "Cozy campfire and twinkly owl friends! You earned the Campfire Tent sticker!"
+    },
+    {
+      "id": "swin-speppafarm",
+      "file": "audio/swin-speppafarm.mp3",
+      "durationSec": 6.531,
+      "bytes": 26558,
+      "text": "Bawk bawk! Happy full chickens in Granny's garden! You earned Granny's Chicken sticker!"
+    },
+    {
+      "id": "swin-speppaparty",
+      "file": "audio/swin-speppaparty.mp3",
+      "durationSec": 6.845,
+      "bytes": 27812,
+      "text": "Happy party! Pinata burst with sweet surprises! You earned the Party Pinata sticker!"
+    },
+    {
+      "id": "spr-pep-dino",
+      "file": "audio/spr-pep-dino.mp3",
+      "durationSec": 6.832,
+      "bytes": 27708,
+      "text": "Tap behind sofa cushions, curtains, and flowerpots to find George's green Mr. Dinosaur!"
+    },
+    {
+      "id": "spr-pep-ice",
+      "file": "audio/spr-pep-ice.mp3",
+      "durationSec": 6.367,
+      "bytes": 25827,
+      "text": "Tap scoops in the exact flavor order shown to stack Miss Rabbit's tall ice cream cone!"
+    },
+    {
+      "id": "spr-pep-camp",
+      "file": "audio/spr-pep-camp.mp3",
+      "durationSec": 7.48,
+      "bytes": 30320,
+      "text": "Hammer tent pegs, shine your yellow flashlight over hiding bushes, then toast fluffy marshmallows!"
+    },
+    {
+      "id": "spr-pep-farm",
+      "file": "audio/spr-pep-farm.mp3",
+      "durationSec": 6.695,
+      "bytes": 27185,
+      "text": "Peek under flowerpots for worms, tap corn bags to feed chickens, and collect golden eggs!"
+    },
+    {
+      "id": "spr-pep-party",
+      "file": "audio/spr-pep-party.mp3",
+      "durationSec": 7.005,
+      "bytes": 28439,
+      "text": "Pump balloons cleanly into the green size band, pop party stars, and whack the star pinata!"
+    },
+    {
+      "id": "inst-scarpaint",
+      "file": "audio/inst-scarpaint.mp3",
+      "durationSec": 9.96,
+      "bytes": 40247,
+      "text": "Welcome to the Neon Paint Shop! Spray glossy paint on body, roof, and spoiler, add cool decals, and test wild horns!"
+    },
+    {
+      "id": "inst-scarpolice",
+      "file": "audio/inst-scarpolice.mp3",
+      "durationSec": 8.835,
+      "bytes": 35754,
+      "text": "Switch on red and blue sirens! Race after the sneaky getaway van, dodge traffic, and fire the bubble net when close!"
+    },
+    {
+      "id": "inst-scartow",
+      "file": "audio/inst-scartow.mp3",
+      "durationSec": 8.125,
+      "bytes": 32932,
+      "text": "Drive your heavy Tow Truck to mud-stuck cars, hook the bumper cleanly in the green target, and reel them safely out!"
+    },
+    {
+      "id": "inst-scarpizza",
+      "file": "audio/inst-scarpizza.mp3",
+      "durationSec": 9.047,
+      "bytes": 36589,
+      "text": "Grab piping-hot pizzas from the brick oven, wait at red traffic lights, zoom across open bridges, and ring doorbells!"
+    },
+    {
+      "id": "inst-scarmud",
+      "file": "audio/inst-scarmud.mp3",
+      "durationSec": 8.841,
+      "bytes": 35754,
+      "text": "Hit the giant Monster Arena! Bounce over stacked tires, wheelie-smash wooden crates, and splash through muddy trenches!"
+    },
+    {
+      "id": "swin-scarpaint",
+      "file": "audio/swin-scarpaint.mp3",
+      "durationSec": 5.439,
+      "bytes": 22170,
+      "text": "Flashy paint job and hilarious horns! You earned the Spray Gun sticker!"
+    },
+    {
+      "id": "swin-scarpolice",
+      "file": "audio/swin-scarpolice.mp3",
+      "durationSec": 4.733,
+      "bytes": 19349,
+      "text": "Case closed, Officer! You earned the Police Cruiser sticker!"
+    },
+    {
+      "id": "swin-scartow",
+      "file": "audio/swin-scartow.mp3",
+      "durationSec": 4.879,
+      "bytes": 19871,
+      "text": "Heavy crane rescue success! You earned the Tow Truck Hook sticker!"
+    },
+    {
+      "id": "swin-scarpizza",
+      "file": "audio/swin-scarpizza.mp3",
+      "durationSec": 6.137,
+      "bytes": 24887,
+      "text": "Hot cheese pizzas delivered piping fresh! You earned the Turbo Pizza Box sticker!"
+    },
+    {
+      "id": "swin-scarmud",
+      "file": "audio/swin-scarmud.mp3",
+      "durationSec": 4.688,
+      "bytes": 19140,
+      "text": "Mud-splash smash champion! You earned the Monster Belt sticker!"
+    },
+    {
+      "id": "spr-car-paint",
+      "file": "audio/spr-car-paint.mp3",
+      "durationSec": 7.697,
+      "bytes": 31156,
+      "text": "Pick spray paint colors for body, roof, and wing, add a flame decal, and beep three funny horns!"
+    },
+    {
+      "id": "spr-car-police",
+      "file": "audio/spr-car-police.mp3",
+      "durationSec": 6.295,
+      "bytes": 25618,
+      "text": "Steer into the van's lane while flashing sirens until you close in to fire the Bubble Net!"
+    },
+    {
+      "id": "spr-car-tow",
+      "file": "audio/spr-car-tow.mp3",
+      "durationSec": 6.639,
+      "bytes": 26976,
+      "text": "Line up your Tow Crane hook inside the green bumper box, latch on, and tap Reel In!"
+    },
+    {
+      "id": "spr-car-pizza",
+      "file": "audio/spr-car-pizza.mp3",
+      "durationSec": 6.567,
+      "bytes": 26663,
+      "text": "Drive to the glowing green bridge signal, stop when red, and tap Ring Bell at each house!"
+    },
+    {
+      "id": "spr-car-mud",
+      "file": "audio/spr-car-mud.mp3",
+      "durationSec": 6.365,
+      "bytes": 25827,
+      "text": "Tap Bounce over giant tires and Smash into wooden crates to tear across the mud arena!"
     },
     {
       "id": "win-hello",
@@ -2266,5 +2581,5 @@
       "text": "Jingle bells festive holiday chime melody"
     }
   ],
-  "totalBytes": 7031359
+  "totalBytes": 8352193
 }

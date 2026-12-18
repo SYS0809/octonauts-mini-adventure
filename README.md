@@ -1,6 +1,6 @@
 # Octonauts Mini Adventure
 
-A mobile-friendly collection of mini-games for young children ages 4–8. Switch between 25 **Christmas Surprise** (holiday, STEM & A–Z / Terra-Gup) levels with Santa, 25 **Ocean Adventures** with the Octonauts crew, 10 **Avyan's Family** levels (good habits, family relations, London life & Indian culture), and 15 **Surprise World** missions across **LEGO Bricks**, **Peppa Pig World**, and **Car Garage & Race**!
+A mobile-friendly collection of mini-games for young children ages 4–8. Switch between 25 **Christmas Surprise** (holiday, STEM & A–Z / Terra-Gup) levels with Santa, 25 **Ocean Adventures** with the Octonauts crew, 10 **Avyan's Family** levels (good habits, family relations, London life & Indian culture), and 30 **Surprise World** missions across **LEGO Bricks**, **Peppa Pig World**, and **Car Garage & Race**!
 
 **[Play the game](https://octonauts-mini-adventure.vercel.app/)**
 
@@ -8,11 +8,11 @@ This is an unofficial fan project inspired by Octonauts. It is not affiliated wi
 
 ## Features
 
-- Opens on **Christmas Surprise** (`25` holiday, STEM & Gup levels) by default alongside **Ocean Adventures** (`25` levels), **Avyan's Family** (`10` levels), and **Surprise World** (`15` starter levels across 3 sub-tabs: **LEGO Bricks**, **Peppa Pig World**, and **Car Garage & Race**).
-- Optional **Order** sequential unlock toggle (**Order 1–25** on Ocean & Christmas, **Order 1–10** on Avyan's Family, **Order 1–5** per Surprise sub-tab) alongside open-play mode.
-- Two age settings (`Ages 4–5` and `Ages 6–8`), matching `en-IN-NeerjaNeural` spoken instructions, in-stage Listen cues, and celebrations across all **75 levels**, plus an audio mute control.
+- Opens on **Christmas Surprise** (`25` holiday, STEM & Gup levels) by default alongside **Ocean Adventures** (`25` levels), **Avyan's Family** (`10` levels), and **Surprise World** (`30` creative & action levels across 3 sub-tabs: **LEGO Bricks**, **Peppa Pig World**, and **Car Garage & Race**).
+- Optional **Order** sequential unlock toggle (**Order 1–25** on Ocean & Christmas, **Order 1–10** on Avyan's Family & each Surprise sub-tab) alongside open-play mode.
+- Two age settings (`Ages 4–5` and `Ages 6–8`), matching `en-IN-NeerjaNeural` spoken instructions, in-stage Listen cues, and celebrations across all **90 levels**, plus an audio mute control.
 - **Ask the Crew!** AI buddy & ocean riddles powered by Groq free tier (`openai/gpt-oss-20b` with automatic model fallback) via `api/crew-buddy.js`, with browser voice and automatic offline fallback.
-- Four sticker albums (**25 General**, **25 Christmas**, **10 Family**, and **15 Surprise** stickers), plus locally saved player profiles with shareable links.
+- Four sticker albums (**25 General**, **25 Christmas**, **10 Family**, and **30 Surprise** stickers), plus locally saved player profiles with shareable links.
 - Responsive layout, keyboard-accessible controls, and reduced-motion support.
 
 ## Levels 1–25
@@ -92,25 +92,40 @@ All 25 ocean levels award their own collectible General sea-friend sticker; exis
 | 9 | Diwali in London | Nani | Safe diya light patterns | Golden Diya |
 | 10 | Sunday Family Feast! | Avyan | Cultural meal, sleep & family photo | Avyan's Family |
 
-## Surprise World Levels 1–15 (Starter 5 per Sub-Tab)
+## Surprise World Levels 1–30 (10 per Sub-Tab)
 
 | Sub-Tab | Level | Game | Focus | Sticker |
 |---|---|---|---|---|
 | LEGO Bricks | 1 | Steam Train Build | Stud assembly & coal math | Steam Brick Train |
 | LEGO Bricks | 2 | Fire Truck Aim | Ladder angles & rescue | Brick Fire Truck |
-| LEGO Bricks | 3 | Program Brick Bot | Power core & arrow coding | Coding Brick Bot |
-| LEGO Bricks | 4 | Balance Bridge | Counterweight math balance | Brick Cargo Truck |
+| LEGO Bricks | 3 | Program Brick Bot | Power core & D-pad arrows | Coding Brick Bot |
+| LEGO Bricks | 4 | Crane Drop Bridge | Swinging crane hook drop | Brick Cargo Truck |
 | LEGO Bricks | 5 | Orbit Brick Rocket | Stage stack, countdown & meteors | Space Brick Rocket |
+| LEGO Bricks | 6 | Brick Zoo Mix! | Mix animal bricks & feed treats | Brick Giraffe |
+| LEGO Bricks | 7 | Castle Catapult! | Aim & fling block catapult | Golden Castle |
+| LEGO Bricks | 8 | Chopper Rescue! | Steer chopper & lower hook | Jungle Chopper |
+| LEGO Bricks | 9 | Rainbow Coaster! | Snap loop & ring drop bells | Brick Coaster |
+| LEGO Bricks | 10 | Monster Dance Party | Monster dress-up & disco stars | Silly Monster |
 | Peppa Pig World | 1 | Muddy Puddles Jump | Rhythm timing & splash count | Golden Muddy Boots |
 | Peppa Pig World | 2 | Grandpa's Track Switch | Ticket math & track lever | Grandpa's Train |
 | Peppa Pig World | 3 | Orchard Smoothie | Ripe picking & blender | Orchard Fruit Bowl |
 | Peppa Pig World | 4 | Treehouse Winch | Pulley crank & fractions | Treehouse Crown |
-| Peppa Pig World | 5 | Pirate Boat Race | 3-lane river even buoys | Pirate Toy Boat |
+| Peppa Pig World | 5 | Pirate Boat Map | Open-water island sail & dig | Pirate Toy Boat |
+| Peppa Pig World | 6 | Find Mr. Dinosaur! | Cushion & garden seek | Mr. Dinosaur |
+| Peppa Pig World | 7 | Seaside Ice Cream | Stack flavor cone orders | Miss Rabbit's Cone |
+| Peppa Pig World | 8 | Woods Campfire! | Tent pegs, flashlight & mallows | Campfire Tent |
+| Peppa Pig World | 9 | Granny's Chickens | Worm pots, corn & golden eggs | Granny's Chicken |
+| Peppa Pig World | 10 | Party Pinata! | Pump balloons, stars & pinata | Party Pinata |
 | Car Garage & Race | 1 | Garage Car Build | Part bolting & RPM dyno | Turbo Race Car |
 | Car Garage & Race | 2 | Pit Stop & Fuel | Tire PSI, wash & fuel math | Gold Pit Helmet |
 | Car Garage & Race | 3 | 3-Lane Grand Prix | Live 3-lane nitro highway race | Grand Prix Trophy |
 | Car Garage & Race | 4 | Car Wash & Headlights | Foam wash & circuit wiring | Monster Wash Truck |
-| Car Garage & Race | 5 | Stunt Ramp Jump! | Ramp angle & gear boost flight | Golden Nitro Rim |
+| Car Garage & Race | 5 | Stunt Crate Jump! | Turbo bar boost & crate smash | Golden Nitro Rim |
+| Car Garage & Race | 6 | Neon Paint Studio | Custom spray colors & funny horns | Neon Spray Gun |
+| Car Garage & Race | 7 | Police Car Chase | Sirens, pursuit & Bubble Net | Police Cruiser |
+| Car Garage & Race | 8 | Tow Truck Rescue | Winch hook align & reel out | Tow Truck Hook |
+| Car Garage & Race | 9 | Hot Pizza Dash! | Brick oven, green lights & bells | Turbo Pizza Box |
+| Car Garage & Race | 10 | Monster Mud Smash | Tire bounces & crate smashes | Monster Belt |
 
 ## Run locally
 
