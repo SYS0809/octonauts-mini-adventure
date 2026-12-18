@@ -703,6 +703,102 @@ const CREATURE_ART = {
     <circle cx="100" cy="72" r="46" fill="#1e293b" stroke="${INK}" stroke-width="5"/>
     <circle cx="100" cy="72" r="28" fill="#facc15" stroke="${INK}" stroke-width="4.5"/>
     <polygon points="104,48 88,74 102,74 96,96 116,68 102,68" fill="#ef4444" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`),
+  brickgiraffe: () => svgWrap(`
+    <rect x="86" y="42" width="24" height="58" rx="4" fill="#facc15" stroke="${INK}" stroke-width="4.5"/>
+    <rect x="66" y="90" width="66" height="28" rx="6" fill="#facc15" stroke="${INK}" stroke-width="4.5"/>
+    <rect x="74" y="114" width="12" height="16" rx="3" fill="#92400e" stroke="${INK}" stroke-width="3.5"/>
+    <rect x="112" y="114" width="12" height="16" rx="3" fill="#92400e" stroke="${INK}" stroke-width="3.5"/>
+    <rect x="82" y="20" width="38" height="26" rx="6" fill="#fde047" stroke="${INK}" stroke-width="4.5"/>
+    <rect x="88" y="10" width="8" height="12" rx="2" fill="#ea580c" stroke="${INK}" stroke-width="3"/>
+    <rect x="104" y="10" width="8" height="12" rx="2" fill="#ea580c" stroke="${INK}" stroke-width="3"/>
+    <circle cx="96" cy="58" r="5" fill="#b45309"/><circle cx="102" cy="78" r="5" fill="#b45309"/><circle cx="88" cy="102" r="6" fill="#b45309"/>
+    <circle cx="93" cy="30" r="3.5" fill="${INK}"/><circle cx="109" cy="30" r="3.5" fill="${INK}"/>`),
+  goldencastle: () => svgWrap(`
+    <rect x="46" y="54" width="108" height="66" rx="6" fill="#fde047" stroke="${INK}" stroke-width="5"/>
+    <rect x="34" y="34" width="32" height="86" rx="5" fill="#facc15" stroke="${INK}" stroke-width="4.5"/>
+    <rect x="134" y="34" width="32" height="86" rx="5" fill="#facc15" stroke="${INK}" stroke-width="4.5"/>
+    <polygon points="34,34 50,12 66,34" fill="#ef4444" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="134,34 150,12 166,34" fill="#ef4444" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M84 120V88a16 16 0 0 1 32 0v32z" fill="#92400e" stroke="${INK}" stroke-width="4.5"/>
+    <rect x="74" y="44" width="14" height="10" fill="#facc15" stroke="${INK}" stroke-width="3"/><rect x="112" y="44" width="14" height="10" fill="#facc15" stroke="${INK}" stroke-width="3"/>`),
+  junglechopper: () => svgWrap(`
+    <line x1="42" y1="30" x2="158" y2="30" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
+    <rect x="92" y="30" width="16" height="14" fill="#facc15" stroke="${INK}" stroke-width="3.5"/>
+    <rect x="52" y="44" width="90" height="44" rx="18" fill="#22c55e" stroke="${INK}" stroke-width="5"/>
+    <rect x="140" y="58" width="34" height="14" rx="6" fill="#16a34a" stroke="${INK}" stroke-width="4"/>
+    <rect x="64" y="52" width="38" height="22" rx="8" fill="#bae6fd" stroke="${INK}" stroke-width="3.5"/>
+    <path d="M96 88v20a8 8 0 1 0 12 8" fill="none" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>`),
+  brickcoaster: () => svgWrap(`
+    <path d="M22 104 Q66 26 106 88 T178 48" fill="none" stroke="#ef4444" stroke-width="10" stroke-linecap="round"/>
+    <path d="M22 104 Q66 26 106 88 T178 48" fill="none" stroke="#fef08a" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/>
+    <g transform="translate(64 38) rotate(-18)">
+      <rect x="0" y="8" width="44" height="22" rx="6" fill="#2563eb" stroke="${INK}" stroke-width="4"/>
+      <rect x="8" y="0" width="12" height="8" fill="#facc15" stroke="${INK}" stroke-width="2.5"/><rect x="24" y="0" width="12" height="8" fill="#facc15" stroke="${INK}" stroke-width="2.5"/>
+    </g>`),
+  sillymonster: () => svgWrap(`
+    <rect x="54" y="34" width="92" height="80" rx="22" fill="#a855f7" stroke="${INK}" stroke-width="5"/>
+    <polygon points="64,36 52,14 78,28" fill="#facc15" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="136,36 148,14 122,28" fill="#facc15" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="76" cy="60" r="11" fill="#fff" stroke="${INK}" stroke-width="3.5"/><circle cx="100" cy="54" r="12" fill="#fff" stroke="${INK}" stroke-width="3.5"/><circle cx="124" cy="60" r="11" fill="#fff" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="77" cy="61" r="4.5" fill="${INK}"/><circle cx="100" cy="54" r="5" fill="${INK}"/><circle cx="123" cy="61" r="4.5" fill="${INK}"/>
+    <path d="M76 86q24 18 48 0" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="88,88 94,98 100,88" fill="#fff"/><polygon points="104,88 110,98 116,88" fill="#fff"/>`),
+  mrdinosaur: () => svgWrap(`
+    <polygon points="62,48 48,36 70,34" fill="#16a34a" stroke="${INK}" stroke-width="3.5"/><polygon points="56,68 40,60 58,54" fill="#16a34a" stroke="${INK}" stroke-width="3.5"/>
+    <path d="M64 114V60c0-20 14-34 36-34 20 0 34 10 34 24 0 12-10 18-24 18h-12v46z" fill="#4ade80" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M64 96q-26 12-34 0" fill="none" stroke="#4ade80" stroke-width="14" stroke-linecap="round"/>
+    <path d="M64 96q-26 12-34 0" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="110" cy="40" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="112" cy="40" r="3" fill="${INK}"/>
+    <path d="M112 58h18" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`),
+  icecreamcone: () => svgWrap(`
+    <polygon points="72,68 128,68 100,128" fill="#f59e0b" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="86" cy="58" r="20" fill="#f472b6" stroke="${INK}" stroke-width="4.5"/>
+    <circle cx="114" cy="58" r="20" fill="#fef3c7" stroke="${INK}" stroke-width="4.5"/>
+    <circle cx="100" cy="36" r="20" fill="#4ade80" stroke="${INK}" stroke-width="4.5"/>
+    <circle cx="100" cy="14" r="7" fill="#ef4444" stroke="${INK}" stroke-width="3"/>`),
+  campfiretent: () => svgWrap(`
+    <polygon points="28,110 82,30 136,110" fill="#0ea5e9" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="70,110 82,66 94,110" fill="#fef08a" stroke="${INK}" stroke-width="3.5"/>
+    <path d="M142 108c0-16 14-26 14-36 10 10 14 22 14 36z" fill="#fb923c" stroke="${INK}" stroke-width="4"/>
+    <path d="M150 108c0-8 6-14 6-20 4 6 6 12 6 20z" fill="#fde047"/>
+    <rect x="136" y="108" width="40" height="10" rx="4" fill="#92400e" stroke="${INK}" stroke-width="3.5"/>`),
+  grannychick: () => svgWrap(`
+    <ellipse cx="96" cy="82" rx="40" ry="30" fill="#fff" stroke="${INK}" stroke-width="5"/>
+    <circle cx="122" cy="52" r="20" fill="#fff" stroke="${INK}" stroke-width="4.5"/>
+    <path d="M114 32q8-12 18-2q-4 8-18 2z" fill="#ef4444" stroke="${INK}" stroke-width="3.5"/>
+    <polygon points="140,50 156,56 140,62" fill="#f59e0b" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="126" cy="48" r="3.5" fill="${INK}"/>
+    <ellipse cx="52" cy="112" rx="14" ry="10" fill="#fde047" stroke="${INK}" stroke-width="4"/>`),
+  partypinata: () => svgWrap(`
+    <line x1="100" y1="8" x2="100" y2="28" stroke="#fef08a" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="100,24 114,52 146,56 122,78 128,110 100,94 72,110 78,78 54,56 86,52" fill="#ec4899" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="100" cy="68" r="14" fill="#fde047" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="48" cy="42" r="5" fill="#38bdf8"/><circle cx="154" cy="42" r="5" fill="#4ade80"/><circle cx="144" cy="112" r="5" fill="#facc15"/>`),
+  neonspray: () => svgWrap(`
+    <rect x="64" y="48" width="54" height="74" rx="12" fill="#38bdf8" stroke="${INK}" stroke-width="5"/>
+    <rect x="78" y="24" width="26" height="24" rx="5" fill="#ef4444" stroke="${INK}" stroke-width="4"/>
+    <polygon points="104,30 132,24 132,42 104,38" fill="#facc15" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="148" cy="24" r="6" fill="#f472b6"/><circle cx="164" cy="36" r="5" fill="#fde047"/><circle cx="152" cy="48" r="4.5" fill="#4ade80"/>`),
+  policecar: () => svgWrap(`
+    <rect x="34" y="64" width="132" height="38" rx="14" fill="#1d4ed8" stroke="${INK}" stroke-width="5"/>
+    <path d="M56 64l14-26h54l16 26z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="86" y="28" width="14" height="10" rx="3" fill="#ef4444" stroke="${INK}" stroke-width="3"/><rect x="100" y="28" width="14" height="10" rx="3" fill="#38bdf8" stroke="${INK}" stroke-width="3"/>
+    <circle cx="64" cy="102" r="15" fill="#1e293b" stroke="${INK}" stroke-width="4.5"/><circle cx="136" cy="102" r="15" fill="#1e293b" stroke="${INK}" stroke-width="4.5"/>`),
+  towhook: () => svgWrap(`
+    <path d="M36 96 L94 34 L126 34" fill="none" stroke="#f97316" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M36 96 L94 34 L126 34" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="126" y1="34" x2="126" y2="74" stroke="#64748b" stroke-width="6"/>
+    <path d="M126 74v10a16 16 0 1 1-14 24" fill="none" stroke="#facc15" stroke-width="10" stroke-linecap="round"/>
+    <path d="M126 74v10a16 16 0 1 1-14 24" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`),
+  pizzabox: () => svgWrap(`
+    <rect x="38" y="42" width="124" height="76" rx="10" fill="#fff" stroke="${INK}" stroke-width="5"/>
+    <rect x="38" y="42" width="124" height="20" rx="8" fill="#ef4444" stroke="${INK}" stroke-width="4.5"/>
+    <polygon points="100,66 138,108 62,108" fill="#fde047" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="94" cy="92" r="5" fill="#dc2626"/><circle cx="110" cy="98" r="5" fill="#dc2626"/>`),
+  monsterbelt: () => svgWrap(`
+    <rect x="24" y="54" width="152" height="36" rx="10" fill="#1e293b" stroke="${INK}" stroke-width="5"/>
+    <circle cx="100" cy="72" r="32" fill="#facc15" stroke="${INK}" stroke-width="5"/>
+    <polygon points="100,48 107,64 124,66 111,78 114,94 100,86 86,94 89,78 76,66 93,64" fill="#ef4444" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`),
 };
 function familyFaceSvg({ skin, hair, style, shirt, trim, glasses, bindi, mustache, beard, flower }){
   const hairBack = style === "woman"
@@ -803,13 +899,20 @@ const CREW_ART = {
     <path d="M48 74q14 10 28 0" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>
     <rect x="26" y="90" width="72" height="24" rx="8" fill="#2563eb" stroke="${INK}" stroke-width="4.5"/>`, "0 0 124 124"),
   peppapal: () => svgWrap(`
-    <ellipse cx="42" cy="30" rx="9" ry="18" fill="#f9a8d4" stroke="${INK}" stroke-width="4.5"/><ellipse cx="76" cy="30" rx="9" ry="18" fill="#f9a8d4" stroke="${INK}" stroke-width="4.5"/>
-    <circle cx="62" cy="64" r="34" fill="#fbcfe8" stroke="${INK}" stroke-width="5"/>
-    <ellipse cx="86" cy="60" rx="14" ry="11" fill="#f472b6" stroke="${INK}" stroke-width="4"/>
-    <circle cx="84" cy="58" r="2.5" fill="${INK}"/><circle cx="91" cy="62" r="2.5" fill="${INK}"/>
-    <circle cx="50" cy="54" r="5" fill="${INK}"/><circle cx="66" cy="54" r="5" fill="${INK}"/>
-    <path d="M44 76q14 10 24 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
-    <path d="M36 92h52l6 24H30z" fill="#ef4444" stroke="${INK}" stroke-width="4.5"/>`, "0 0 124 124"),
+    <ellipse cx="42" cy="24" rx="7.5" ry="15" transform="rotate(-10 42 24)" fill="#f9a8d4" stroke="#db2777" stroke-width="3.8"/>
+    <ellipse cx="64" cy="22" rx="7.5" ry="15" transform="rotate(8 64 22)" fill="#f9a8d4" stroke="#db2777" stroke-width="3.8"/>
+    <path d="M22 92c-10-4-11-15-4-16 6-1 8 6 2 8" fill="none" stroke="#f472b6" stroke-width="4" stroke-linecap="round"/>
+    <path d="M32 82l10 28h46l8-28z" fill="#ef4444" stroke="#b91c1c" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M34 86l-14-10M92 86l14-10" stroke="#f9a8d4" stroke-width="5.5" stroke-linecap="round"/>
+    <rect x="46" y="109" width="12" height="9" rx="4" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>
+    <rect x="70" y="109" width="12" height="9" rx="4" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>
+    <path d="M28 56c0-18 14-31 32-31 12 0 21 5 27 12l24-3c8-1 11 16 1 18l-20 4c-5 15-17 24-32 24-18 0-32-11-32-24z" fill="#fbcfe8" stroke="#db2777" stroke-width="4.2" stroke-linejoin="round"/>
+    <ellipse cx="105" cy="44" rx="7" ry="10" transform="rotate(-8 105 44)" fill="#f472b6" stroke="#db2777" stroke-width="3.2"/>
+    <circle cx="102" cy="42" r="2" fill="#9d174d"/><circle cx="108" cy="45" r="2" fill="#9d174d"/>
+    <circle cx="48" cy="44" r="7" fill="#fff" stroke="#db2777" stroke-width="2.8"/><circle cx="67" cy="42" r="7" fill="#fff" stroke="#db2777" stroke-width="2.8"/>
+    <circle cx="50" cy="44" r="3.2" fill="${INK}"/><circle cx="69" cy="42" r="3.2" fill="${INK}"/>
+    <circle cx="44" cy="60" r="8" fill="#fb7185" opacity=".75"/>
+    <path d="M56 64q10 9 20 1" fill="none" stroke="#be185d" stroke-width="3.8" stroke-linecap="round"/>`, "0 0 124 124"),
   turbomax: () => svgWrap(`
     <path d="M24 62a38 36 0 0 1 76 0v14H24z" fill="#2563eb" stroke="${INK}" stroke-width="5"/>
     <rect x="30" y="54" width="64" height="20" rx="8" fill="#38bdf8" stroke="${INK}" stroke-width="4"/>
@@ -947,7 +1050,22 @@ const SURPRISE_KEEPSAKES = [
   { id: "pithelmet",    sub: "cars",  name: "Gold Pit Helmet",     fact: "Pumped green PSI pressure and poured exact fuel litres!", hint: "Play Cars Level 2: Pit Stop & Fuel!" },
   { id: "racetrophy",   sub: "cars",  name: "Grand Prix Trophy",   fact: "Swerved 3 highway lanes with nitro speed to cross first!", gold: true, hint: "Play Cars Level 3: 3-Lane Grand Prix!" },
   { id: "monstertruck", sub: "cars",  name: "Monster Wash Truck",  fact: "Foam washed & wired both night headlights cleanly!", hint: "Play Cars Level 4: Car Wash & Lights!" },
-  { id: "nitrowheel",   sub: "cars",  name: "Golden Nitro Rim",    fact: "Matched launch angle & boost force through golden sky rings!", gold: true, hint: "Play Cars Level 5: Stunt Ramp Jump!" },
+  { id: "nitrowheel",   sub: "cars",  name: "Golden Nitro Rim",    fact: "Charged Turbo power into green zone & smashed stunt crates!", gold: true, hint: "Play Cars Level 5: Stunt Crate Jump!" },
+  { id: "brickgiraffe", sub: "lego",  name: "Brick Giraffe",       fact: "Built silly LEGO zoo animals & fed every buddy's favorite treat!", hint: "Play LEGO Level 6: Brick Zoo Mix!" },
+  { id: "goldencastle", sub: "lego",  name: "Golden Castle",       fact: "Aimed & flung catapult balls to tumble every brick tower!", hint: "Play LEGO Level 7: Castle Catapult!" },
+  { id: "junglechopper",sub: "lego",  name: "Jungle Chopper",      fact: "Piloted the spinning LEGO chopper & hooked safari crates!", hint: "Play LEGO Level 8: Chopper Rescue!" },
+  { id: "brickcoaster", sub: "lego",  name: "Brick Coaster",       fact: "Snapped rainbow coaster loops & rang bells at big drops!", gold: true, hint: "Play LEGO Level 9: Rainbow Coaster!" },
+  { id: "sillymonster", sub: "lego",  name: "Silly Monster",       fact: "Invented a funky 3-eyed LEGO monster & rocked the dance floor!", gold: true, hint: "Play LEGO Level 10: Monster Party!" },
+  { id: "mrdinosaur",   sub: "peppa", name: "Mr. Dinosaur",        fact: "Dine-saw!! Searched cushions, curtains & pots until found!", gold: true, hint: "Play Peppa Level 6: Find Mr. Dinosaur!" },
+  { id: "icecreamcone", sub: "peppa", name: "Miss Rabbit's Cone",  fact: "Stacked tall pink & mint scoops cleanly on the beach!", hint: "Play Peppa Level 7: Seaside Ice Cream!" },
+  { id: "campfiretent", sub: "peppa", name: "Campfire Tent",       fact: "Pitched Daddy's tent, swept torchlight for owls & toasted mallows!", hint: "Play Peppa Level 8: Woods Campfire!" },
+  { id: "grannychick",  sub: "peppa", name: "Granny's Chicken",    fact: "Found wiggly worms, scattered corn & gathered golden eggs!", hint: "Play Peppa Level 9: Granny's Chickens!" },
+  { id: "partypinata",  sub: "peppa", name: "Party Pinata",        fact: "Pumped balloons, popped confetti bubbles & cracked open the pinata!", gold: true, hint: "Play Peppa Level 10: Party Pinata!" },
+  { id: "neonspray",    sub: "cars",  name: "Neon Spray Gun",      fact: "Painted glossy stripes, added flame decals & honked wild horns!", hint: "Play Cars Level 6: Neon Paint Studio!" },
+  { id: "policecar",    sub: "cars",  name: "Police Cruiser",      fact: "Flashed red-blue sirens, chased bandit van & fired Bubble Net!", hint: "Play Cars Level 7: Police Chase!" },
+  { id: "towhook",      sub: "cars",  name: "Tow Truck Hook",      fact: "Aligned the heavy crane hook in green zone & towed muddy trucks!", hint: "Play Cars Level 8: Tow Truck Rescue!" },
+  { id: "pizzabox",     sub: "cars",  name: "Turbo Pizza Box",     fact: "Paused at red traffic lights & delivered piping-hot pizza fast!", hint: "Play Cars Level 9: Hot Pizza Dash!" },
+  { id: "monsterbelt",  sub: "cars",  name: "Monster Belt",        fact: "Bounced over monster tires & smashed mud arena crates to victory!", gold: true, hint: "Play Cars Level 10: Monster Mud Smash!" },
 ];
 const surpriseById = id => SURPRISE_KEEPSAKES.find(s => s.id === id);
 
@@ -1125,15 +1243,30 @@ const GAMES = [
   { id: "slegofire",  tab: "surprise", sub: "lego", title: "Fire Truck Aim",      skill: "Angles & rescue",  host: "legobuilder", hostName: "Brick Builder Leo",
     art: "brickfire",   keepsake: "brickfire",   time: "3 min", thumb: "thumb-slegofire",
     say: "Build the Brick Fire Truck and aim the water ladder at every blazing tower window!" },
-  { id: "slegobot",   tab: "surprise", sub: "lego", title: "Program Brick Bot",   skill: "Step coding",      host: "legobuilder", hostName: "Brick Builder Leo",
+  { id: "slegobot",   tab: "surprise", sub: "lego", title: "Program Brick Bot",   skill: "Easy D-Pad code",  host: "legobuilder", hostName: "Brick Builder Leo",
     art: "brickbot",    keepsake: "brickbot",    time: "3 min", thumb: "thumb-slegobot",
-    say: "Wire up the Brick Bot's battery, axle, and sensor eye, then program step arrows to reach the gems!" },
-  { id: "slegobridge",tab: "surprise", sub: "lego", title: "Balance Bridge",      skill: "Weight balance",   host: "legobuilder", hostName: "Brick Builder Leo",
+    say: "Snap Battery, Axle, and Eye onto Brick Bot, then tap Up, Down, Left, Right arrows to walk straight to the Gem!" },
+  { id: "slegobridge",tab: "surprise", sub: "lego", title: "Crane Drop Bridge",   skill: "Crane timing",     host: "legobuilder", hostName: "Brick Builder Leo",
     art: "bricktruck",  keepsake: "bricktruck",  time: "3 min", thumb: "thumb-slegobridge",
-    say: "Add matching counterweight bricks until the river bridge balances level, then drive the cargo truck across!" },
+    say: "Swing the giant LEGO crane hook to drop sturdy colored bridge pillars across the river, then drive the dump truck over!" },
   { id: "slegorocket",tab: "surprise", sub: "lego", title: "Orbit Brick Rocket",  skill: "Count & dodge",    host: "legobuilder", hostName: "Brick Builder Leo",
     art: "brickrocket", keepsake: "brickrocket", time: "3 min", thumb: "thumb-slegorocket",
     say: "Stack the LEGO rocket stages, count down three two one, and steer past space meteors!" },
+  { id: "slegotower", tab: "surprise", sub: "lego", title: "Brick Zoo Mix!",      skill: "Build & feed",     host: "legobuilder", hostName: "Brick Builder Leo",
+    art: "brickgiraffe",keepsake: "brickgiraffe",time: "3 min", thumb: "thumb-slegotower",
+    say: "Build wild LEGO animals by matching funny heads, bodies, and feet, then feed each zoo friend a yummy snack!" },
+  { id: "slegocastle",tab: "surprise", sub: "lego", title: "Castle Catapult!",    skill: "Aim & tumble",     host: "legobuilder", hostName: "Brick Builder Leo",
+    art: "goldencastle",keepsake: "goldencastle",time: "3 min", thumb: "thumb-slegocastle",
+    say: "Load the brick catapult, aim left, center, or right, and fling soft cannonballs to tumble the castle blocks!" },
+  { id: "slegoheli",  tab: "surprise", sub: "lego", title: "Chopper Rescue!",     skill: "Fly & hook",       host: "legobuilder", hostName: "Brick Builder Leo",
+    art: "junglechopper",keepsake:"junglechopper",time:"3 min", thumb: "thumb-slegoheli",
+    say: "Fly the LEGO rescue chopper left and right over the jungle river and drop the rescue hook to lift stranded toys!" },
+  { id: "slegopark",  tab: "surprise", sub: "lego", title: "Rainbow Coaster!",    skill: "Track & rhythm",   host: "legobuilder", hostName: "Brick Builder Leo",
+    art: "brickcoaster",keepsake: "brickcoaster",time: "3 min", thumb: "thumb-slegopark",
+    say: "Snap the rainbow coaster tracks together, then ride the roller coaster ringing bells at every big drop!" },
+  { id: "slegomonster",tab:"surprise", sub: "lego", title: "Monster Dance Party", skill: "Dress & groove",   host: "legobuilder", hostName: "Brick Builder Leo",
+    art: "sillymonster",keepsake: "sillymonster",time: "3 min", thumb: "thumb-slegomonster",
+    say: "Invent your own silly LEGO monster with googly eyes, funky hats, and wild colors, then start the monster dance party!" },
   { id: "speppapuddle",tab: "surprise", sub: "peppa", title: "Muddy Puddles Jump", skill: "Rhythm & count",   host: "peppapal",   hostName: "Piggy Pal Pip",
     art: "goldenboots", keepsake: "goldenboots", time: "2 min", thumb: "thumb-speppapuddle",
     say: "Pull on golden boots! Tap jump right as muddy puddles pass under Pip to count big splashes!" },
@@ -1146,9 +1279,24 @@ const GAMES = [
   { id: "speppatree", tab: "surprise", sub: "peppa", title: "Treehouse Winch",    skill: "Pulley & halves",  host: "peppapal",   hostName: "Piggy Pal Pip",
     art: "treecrown",   keepsake: "treecrown",   time: "3 min", thumb: "thumb-speppatree",
     say: "Crank the pulley rope carefully to raise the basket to the treehouse, then share equal cake fractions!" },
-  { id: "speppaboat", tab: "surprise", sub: "peppa", title: "Pirate Boat Race",   skill: "River steer",      host: "peppapal",   hostName: "Piggy Pal Pip",
+  { id: "speppaboat", tab: "surprise", sub: "peppa", title: "Pirate Boat Map",    skill: "Island treasure",  host: "peppapal",   hostName: "Piggy Pal Pip",
     art: "pirateboat",  keepsake: "pirateboat",  time: "3 min", thumb: "thumb-speppaboat",
-    say: "Steer Grandpa's Pirate Boat across three river lanes through the glowing number and shape buoys!" },
+    say: "Ahoy Grandpa's Treasure Map! Sail Grandpa's boat around the sunny river islands and dig up every sparkling treasure chest!" },
+  { id: "speppadino", tab: "surprise", sub: "peppa", title: "Find Mr. Dinosaur!", skill: "Peek & find",      host: "peppapal",   hostName: "Piggy Pal Pip",
+    art: "mrdinosaur",  keepsake: "mrdinosaur",  time: "3 min", thumb: "thumb-speppadino",
+    say: "Oh no, George lost Mr. Dinosaur! Lift cushions, curtains, and garden bushes to find him!" },
+  { id: "speppaice",  tab: "surprise", sub: "peppa", title: "Seaside Ice Cream",   skill: "Scoop & stack",    host: "peppapal",   hostName: "Piggy Pal Pip",
+    art: "icecreamcone",keepsake: "icecreamcone",time: "3 min", thumb: "thumb-speppaice",
+    say: "Open Miss Rabbit's Seaside Ice Cream Van! Stack tall colorful scoops and sprinkles for hungry friends!" },
+  { id: "speppacamp", tab: "surprise", sub: "peppa", title: "Woods Campfire!",    skill: "Torch & camp",     host: "peppapal",   hostName: "Piggy Pal Pip",
+    art: "campfiretent",keepsake: "campfiretent",time: "3 min", thumb: "thumb-speppacamp",
+    say: "Set up Daddy Pig's tent pegs, sweep your torchlight through the dark woods to spot shy owls, and toast marshmallows!" },
+  { id: "speppafarm", tab: "surprise", sub: "peppa", title: "Granny's Chickens",  skill: "Feed & farm",      host: "peppapal",   hostName: "Piggy Pal Pip",
+    art: "grannychick", keepsake: "grannychick", time: "3 min", thumb: "thumb-speppafarm",
+    say: "Help Granny Pig feed her clucking chickens! Search pots for wiggly worms, scatter corn, and tuck cozy nests!" },
+  { id: "speppaparty",tab: "surprise", sub: "peppa", title: "Party Pinata!",      skill: "Blow & swing",     host: "peppapal",   hostName: "Piggy Pal Pip",
+    art: "partypinata", keepsake: "partypinata", time: "3 min", thumb: "thumb-speppaparty",
+    say: "Peppa's birthday party! Pump up colorful balloons gently, pop confetti stars, and swing to open the pinata!" },
   { id: "scarbuild",  tab: "surprise", sub: "cars", title: "Garage Car Build",    skill: "Build & dyno",     host: "turbomax",   hostName: "Turbo Max",
     art: "turbocar",    keepsake: "turbocar",    time: "3 min", thumb: "thumb-scarbuild",
     say: "Jack up the frame, tighten bolts on engine, wheels, and spoiler, then rev into the green zone!" },
@@ -1161,9 +1309,24 @@ const GAMES = [
   { id: "scarwash",   tab: "surprise", sub: "cars", title: "Car Wash & Headlights",skill:"Clean & circuits", host: "turbomax",   hostName: "Turbo Max",
     art: "monstertruck",keepsake: "monstertruck",time: "3 min", thumb: "thumb-scarwash",
     say: "Wash the muddy monster truck with pink foam and blue rollers, then wire both bright headlights!" },
-  { id: "scarramp",   tab: "surprise", sub: "cars", title: "Stunt Ramp Jump!",    skill: "Angle & boost",    host: "turbomax",   hostName: "Turbo Max",
+  { id: "scarramp",   tab: "surprise", sub: "cars", title: "Stunt Crate Jump!",   skill: "Turbo smash",      host: "turbomax",   hostName: "Turbo Max",
     art: "nitrowheel",  keepsake: "nitrowheel",  time: "3 min", thumb: "thumb-scarramp",
-    say: "Dial in the jump ramp angle, match the engine boost force, and fly right through the golden sky rings!" },
+    say: "Tap Charge Turbo right inside the glowing green power zone to soar over the ramp and smash stunt crates!" },
+  { id: "scarpaint",  tab: "surprise", sub: "cars", title: "Neon Paint Studio",   skill: "Spray & horns",    host: "turbomax",   hostName: "Turbo Max",
+    art: "neonspray",   keepsake: "neonspray",   time: "3 min", thumb: "thumb-scarpaint",
+    say: "Welcome to the Neon Paint Shop! Spray glossy paint on body, roof, and spoiler, add cool decals, and test wild horns!" },
+  { id: "scarpolice", tab: "surprise", sub: "cars", title: "Police Car Chase",    skill: "Sirens & net",     host: "turbomax",   hostName: "Turbo Max",
+    art: "policecar",   keepsake: "policecar",   time: "3 min", thumb: "thumb-scarpolice",
+    say: "Switch on red and blue sirens! Race after the sneaky getaway van, dodge traffic, and fire the bubble net when close!" },
+  { id: "scartow",    tab: "surprise", sub: "cars", title: "Tow Truck Rescue",    skill: "Hook & winch",     host: "turbomax",   hostName: "Turbo Max",
+    art: "towhook",     keepsake: "towhook",     time: "3 min", thumb: "thumb-scartow",
+    say: "Drive your heavy Tow Truck to mud-stuck cars, hook the bumper cleanly in the green target, and reel them safely out!" },
+  { id: "scarpizza",  tab: "surprise", sub: "cars", title: "Hot Pizza Dash!",     skill: "Stop & deliver",   host: "turbomax",   hostName: "Turbo Max",
+    art: "pizzabox",    keepsake: "pizzabox",    time: "3 min", thumb: "thumb-scarpizza",
+    say: "Grab piping-hot pizzas from the brick oven, wait at red traffic lights, zoom across open bridges, and ring doorbells!" },
+  { id: "scarmud",    tab: "surprise", sub: "cars", title: "Monster Mud Smash",   skill: "Bounce & smash",   host: "turbomax",   hostName: "Turbo Max",
+    art: "monsterbelt", keepsake: "monsterbelt", time: "3 min", thumb: "thumb-scarmud",
+    say: "Hit the giant Monster Arena! Bounce over stacked tires, wheelie-smash wooden crates, and splash through muddy trenches!" },
 ];
 const _tabCounts = { ocean: 0, xmas: 0, family: 0, surprise: 0 };
 const _subCounts = { lego: 0, peppa: 0, cars: 0 };
@@ -1674,6 +1837,51 @@ const VOICE_CLIPS = {
   "spr-car-foam": "audio/spr-car-foam.mp3",
   "spr-car-wire": "audio/spr-car-wire.mp3",
   "spr-car-ramp": "audio/spr-car-ramp.mp3",
+  "inst-slegotower": "audio/inst-slegotower.mp3",
+  "inst-slegocastle": "audio/inst-slegocastle.mp3",
+  "inst-slegoheli": "audio/inst-slegoheli.mp3",
+  "inst-slegopark": "audio/inst-slegopark.mp3",
+  "inst-slegomonster": "audio/inst-slegomonster.mp3",
+  "swin-slegotower": "audio/swin-slegotower.mp3",
+  "swin-slegocastle": "audio/swin-slegocastle.mp3",
+  "swin-slegoheli": "audio/swin-slegoheli.mp3",
+  "swin-slegopark": "audio/swin-slegopark.mp3",
+  "swin-slegomonster": "audio/swin-slegomonster.mp3",
+  "spr-lego-zoo": "audio/spr-lego-zoo.mp3",
+  "spr-lego-catapult": "audio/spr-lego-catapult.mp3",
+  "spr-lego-heli": "audio/spr-lego-heli.mp3",
+  "spr-lego-coaster": "audio/spr-lego-coaster.mp3",
+  "spr-lego-monster": "audio/spr-lego-monster.mp3",
+  "inst-speppadino": "audio/inst-speppadino.mp3",
+  "inst-speppaice": "audio/inst-speppaice.mp3",
+  "inst-speppacamp": "audio/inst-speppacamp.mp3",
+  "inst-speppafarm": "audio/inst-speppafarm.mp3",
+  "inst-speppaparty": "audio/inst-speppaparty.mp3",
+  "swin-speppadino": "audio/swin-speppadino.mp3",
+  "swin-speppaice": "audio/swin-speppaice.mp3",
+  "swin-speppacamp": "audio/swin-speppacamp.mp3",
+  "swin-speppafarm": "audio/swin-speppafarm.mp3",
+  "swin-speppaparty": "audio/swin-speppaparty.mp3",
+  "spr-pep-dino": "audio/spr-pep-dino.mp3",
+  "spr-pep-ice": "audio/spr-pep-ice.mp3",
+  "spr-pep-camp": "audio/spr-pep-camp.mp3",
+  "spr-pep-farm": "audio/spr-pep-farm.mp3",
+  "spr-pep-party": "audio/spr-pep-party.mp3",
+  "inst-scarpaint": "audio/inst-scarpaint.mp3",
+  "inst-scarpolice": "audio/inst-scarpolice.mp3",
+  "inst-scartow": "audio/inst-scartow.mp3",
+  "inst-scarpizza": "audio/inst-scarpizza.mp3",
+  "inst-scarmud": "audio/inst-scarmud.mp3",
+  "swin-scarpaint": "audio/swin-scarpaint.mp3",
+  "swin-scarpolice": "audio/swin-scarpolice.mp3",
+  "swin-scartow": "audio/swin-scartow.mp3",
+  "swin-scarpizza": "audio/swin-scarpizza.mp3",
+  "swin-scarmud": "audio/swin-scarmud.mp3",
+  "spr-car-paint": "audio/spr-car-paint.mp3",
+  "spr-car-police": "audio/spr-car-police.mp3",
+  "spr-car-tow": "audio/spr-car-tow.mp3",
+  "spr-car-pizza": "audio/spr-car-pizza.mp3",
+  "spr-car-mud": "audio/spr-car-mud.mp3",
 };
 const voiceEl = new Audio();
 voiceEl.preload = "auto";
@@ -1899,7 +2107,7 @@ function renderHub(){
     ? (doneCount >= list.length
         ? `Awesome! All ${list.length} ${subLabelMap[sub]} levels cleared · ${surpriseCount} of ${SURPRISE_KEEPSAKES.length} Surprise stickers!`
         : doneCount === 0
-        ? `${list.length} hands-on ${subLabelMap[sub]} levels await — switch sub-tabs for all 15 Surprise missions!`
+        ? `${list.length} hands-on ${subLabelMap[sub]} levels await — switch sub-tabs for all ${SURPRISE_KEEPSAKES.length} Surprise missions!`
         : `${doneCount} of ${list.length} ${subLabelMap[sub]} levels cleared · ${surpriseCount} of ${SURPRISE_KEEPSAKES.length} Surprise stickers!`)
     : isFamily
     ? (doneCount >= list.length
@@ -1925,7 +2133,7 @@ function renderHub(){
     nextPill.dataset.game = nextGame.id;
   }
   if ($("#gamesTitle")) $("#gamesTitle").textContent = isSurprise ? `${subLabelMap[sub]} adventures` : isFamily ? "Avyan's Family adventures" : isXmas ? "Christmas Surprise adventures" : "Choose an adventure";
-  if ($("#gamesHint")) $("#gamesHint").textContent = isSurprise ? `5 builds, math puzzles & action games (${surpriseCount}/${SURPRISE_KEEPSAKES.length} stickers)` : isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
+  if ($("#gamesHint")) $("#gamesHint").textContent = isSurprise ? `${list.length} creative, hands-on & action games (${surpriseCount}/${SURPRISE_KEEPSAKES.length} stickers)` : isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
 
   // game cards for active tab
   $("#gameGrid").innerHTML = list.map(g => {
@@ -5636,8 +5844,8 @@ const FAM_VOICE_COPY = {
   "spr-lego-stud": "Snap the glowing brick parts together in order from bottom chassis up!",
   "spr-lego-coal": "Add coal fuel bricks until the gauge hits the exact target number!",
   "spr-lego-fire": "Set the water ladder aim Low, Middle, or High to match the burning floor and tap Spray!",
-  "spr-lego-botrun": "Tap arrow commands to plan a path around brick blocks, then press Run Code!",
-  "spr-lego-balance": "Place counterweight bricks on the right side until both sides weigh the same!",
+  "spr-lego-botrun": "Follow the glowing path dots! Tap Up, Down, Left, or Right arrows, then press Go!",
+  "spr-lego-balance": "Wait for the crane hook over the glowing gap and tap Drop Brick to lock the bridge span!",
   "spr-lego-launch": "Count down three, two, one, blast off, then steer left or right past space rocks!",
   "spr-pep-jump": "Tap Jump right when each muddy puddle glides under the glowing target ring!",
   "spr-pep-ticket": "Add the passengers together, tap their ticket total, then flip the matching track switch!",
@@ -5645,14 +5853,29 @@ const FAM_VOICE_COPY = {
   "spr-pep-blend": "Lid locked! Tap Blend three times to swirl a delicious rainbow smoothie!",
   "spr-pep-crank": "Tap Wind Pulley to hoist the picnic basket all the way up to the treehouse!",
   "spr-pep-slice": "Share fair fractions! Pick the matching equal slice share for the tea party!",
-  "spr-pep-boat": "Check the target clue and steer your river boat cleanly through the right glowing buoy!",
+  "spr-pep-boat": "Tap on the water or islands to sail Grandpa's boat to the X treasure spot and tap Dig!",
   "spr-car-bolt": "Tap to bolt every car part onto the lift, then rev the engine into the green RPM zone!",
   "spr-car-psi": "Pump air until the tire pressure gauge lands safely inside the green PSI zone!",
   "spr-car-fuel": "Tap fuel nozzles to fill the tank to the exact target litres!",
   "spr-car-race": "Steer between highway lanes to grab lightning nitro bolts and reach the checkered flag!",
   "spr-car-foam": "Spread pink soap foam, spin the blue brushes, and spray clean water until gleaming!",
   "spr-car-wire": "Connect the battery and switch switches so both bright headlights shine through the tunnel!",
-  "spr-car-ramp": "Set the ramp angle and add engine boost gears to hit the target jump force!",
+  "spr-car-ramp": "Tap Charge Turbo inside the green zone to launch your stunt truck through floating crates!",
+  "spr-lego-zoo": "Pick matching head, body, and feet bricks to build each animal, then feed its favorite treat!",
+  "spr-lego-catapult": "Aim the catapult target across the wall and tap Fling to knock down all castle blocks!",
+  "spr-lego-heli": "Move the chopper left or right over the stranded brick friend and tap Drop Hook!",
+  "spr-lego-coaster": "Snap the coaster track pieces together, then tap Bell Ring whenever your car hits a rainbow hill!",
+  "spr-lego-monster": "Customize body, googly eyes, and hat, then hit Dance Party and tap falling musical stars!",
+  "spr-pep-dino": "Tap behind sofa cushions, curtains, and flowerpots to find George's green Mr. Dinosaur!",
+  "spr-pep-ice": "Tap scoops in the exact flavor order shown to stack Miss Rabbit's tall ice cream cone!",
+  "spr-pep-camp": "Hammer tent pegs, shine your yellow flashlight over hiding bushes, then toast fluffy marshmallows!",
+  "spr-pep-farm": "Peek under flowerpots for worms, tap corn bags to feed chickens, and collect golden eggs!",
+  "spr-pep-party": "Pump balloons cleanly into the green size band, pop party stars, and whack the star pinata!",
+  "spr-car-paint": "Pick spray paint colors for body, roof, and wing, add a flame decal, and beep three funny horns!",
+  "spr-car-police": "Steer into the van's lane while flashing sirens until you close in to fire the Bubble Net!",
+  "spr-car-tow": "Line up your Tow Crane hook inside the green bumper box, latch on, and tap Reel In!",
+  "spr-car-pizza": "Drive to the glowing green bridge signal, stop when red, and tap Ring Bell at each house!",
+  "spr-car-mud": "Tap Bounce over giant tires and Smash into wooden crates to tear across the mud arena!",
 };
 
 function famBanner(html, clipKey){
@@ -6939,6 +7162,29 @@ function sprPieSvg(slicesTotal, slicesShaded, fill = "#ec4899"){
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="#fde68a" stroke="#92400e" stroke-width="3"/>${parts}</svg>`;
 }
 
+function sprPeppaFullSvg(who = "peppa", dress = "#ef4444"){
+  const isGeorge = who === "george";
+  const outfit = isGeorge ? "#2563eb" : dress;
+  const outStroke = isGeorge ? "#1e40af" : "#b91c1c";
+  const scale = isGeorge ? 0.88 : 1;
+  return `<svg viewBox="0 0 124 124" aria-hidden="true"><g transform="translate(${(1 - scale) * 62} ${(1 - scale) * 100}) scale(${scale})">
+    <ellipse cx="42" cy="24" rx="7.5" ry="15" transform="rotate(-10 42 24)" fill="#f9a8d4" stroke="#db2777" stroke-width="3.8"/>
+    <ellipse cx="64" cy="22" rx="7.5" ry="15" transform="rotate(8 64 22)" fill="#f9a8d4" stroke="#db2777" stroke-width="3.8"/>
+    <path d="M22 92c-10-4-11-15-4-16 6-1 8 6 2 8" fill="none" stroke="#f472b6" stroke-width="4" stroke-linecap="round"/>
+    <path d="M32 82l10 28h46l8-28z" fill="${outfit}" stroke="${outStroke}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M34 86l-14-10M92 86l14-10" stroke="#f9a8d4" stroke-width="5.5" stroke-linecap="round"/>
+    <rect x="46" y="109" width="12" height="9" rx="4" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>
+    <rect x="70" y="109" width="12" height="9" rx="4" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>
+    <path d="M28 56c0-18 14-31 32-31 12 0 21 5 27 12l24-3c8-1 11 16 1 18l-20 4c-5 15-17 24-32 24-18 0-32-11-32-24z" fill="#fbcfe8" stroke="#db2777" stroke-width="4.2" stroke-linejoin="round"/>
+    <ellipse cx="105" cy="44" rx="7" ry="10" transform="rotate(-8 105 44)" fill="#f472b6" stroke="#db2777" stroke-width="3.2"/>
+    <circle cx="102" cy="42" r="2" fill="#9d174d"/><circle cx="108" cy="45" r="2" fill="#9d174d"/>
+    <circle cx="48" cy="44" r="7" fill="#fff" stroke="#db2777" stroke-width="2.8"/><circle cx="67" cy="42" r="7" fill="#fff" stroke="#db2777" stroke-width="2.8"/>
+    <circle cx="50" cy="44" r="3.2" fill="#07304d"/><circle cx="69" cy="42" r="3.2" fill="#07304d"/>
+    <circle cx="44" cy="60" r="8" fill="#fb7185" opacity=".75"/>
+    <path d="M56 64q10 9 20 1" fill="none" stroke="#be185d" stroke-width="3.8" stroke-linecap="round"/>
+  </g></svg>`;
+}
+
 function sprRunLaneArcade(stage, {
   bannerHtml, bannerClip, laneCount = 3, heroHtml, roadStyle = "",
   targetGoal, progressLabel, speedBase = 48, spawnRate = 0.95,
@@ -7184,14 +7430,14 @@ function startSlegofire(stage, { finish }){
   onCleanup(() => { alive = false; });
 }
 
-/* ---- LEGO 3: Assemble Sensor & Program Brick Bot Maze ---- */
+/* ---- LEGO 3: Assemble Sensor & Intuitive D-Pad Brick Bot Maze ---- */
 function startSlegobot(stage, { finish }){
-  const big = level() === "big";
   const boards = [
-    { cols: 4, rows: 3, start: [0, 2, 0], goal: [3, 0], walls: [[1, 2], [1, 1], [3, 2]] },
-    { cols: 5, rows: 3, start: [0, 2, 3], goal: [4, 0], walls: [[0, 0], [2, 2], [2, 1], [4, 2]] },
+    { cols: 4, rows: 3, start: [0, 2], goal: [3, 0], walls: [[1, 2], [1, 1], [3, 2]], dots: [[0, 1], [0, 0], [1, 0], [2, 0]] },
+    { cols: 5, rows: 3, start: [0, 2], goal: [4, 0], walls: [[0, 0], [2, 2], [2, 1], [4, 2]], dots: [[1, 2], [1, 1], [1, 0], [2, 0], [3, 0]] },
   ];
-  let phase = "wire", wired = 0, bIdx = 0, cmds = [], bot = [0, 2, 0], running = false, alive = true;
+  const vecs = { U: [0, -1, "⬆"], D: [0, 1, "⬇"], L: [-1, 0, "⬅"], R: [1, 0, "➡"] };
+  let phase = "wire", wired = 0, bIdx = 0, cmds = [], bot = [0, 2], running = false, alive = true;
   setDots(0, 3);
 
   function loadMaze(){
@@ -7201,12 +7447,23 @@ function startSlegobot(stage, { finish }){
     running = false;
   }
 
+  function traceCmds(bd){
+    const seen = [];
+    let [cx, cy] = bd.start;
+    for (const c of cmds){
+      const [dx, dy] = vecs[c];
+      cx += dx; cy += dy;
+      seen.push(`${cx},${cy}`);
+    }
+    return { path: seen, end: [cx, cy] };
+  }
+
   function render(isInit = false){
     if (!alive) return;
     if (phase === "wire"){
       const mods = [{ id: "bat", lbl: "Power Battery" }, { id: "ax", lbl: "Motor Axle" }, { id: "eye", lbl: "Laser Eye" }];
       stage.innerHTML = `<div class="xstem-wrap">
-        ${famBanner(`Power Up Brick Bot (${wired}/3): Snap <strong>${mods[wired].lbl}</strong>!`, "spr-lego-stud")}
+        ${famBanner(`Step 1 (${wired}/3): Tap <strong>${mods[wired].lbl}</strong> to wake Brick Bot!`, "spr-lego-stud")}
         <div style="width:94px;height:94px;">${creature("brickbot")}</div>
         <div class="xstem-controls">
           ${mods.map((m, i) => `<button type="button" class="xstem-btn ${i < wired ? "is-done" : ""}" data-wiremod="${i}" ${i < wired ? "disabled" : ""}>${m.lbl}</button>`).join("")}
@@ -7216,7 +7473,7 @@ function startSlegobot(stage, { finish }){
       if (isInit) famSayStep("spr-lego-stud", true);
       $$("[data-wiremod]", stage).forEach(b => b.addEventListener("click", () => {
         if (!alive) return;
-        if (Number(b.dataset.wiremod) !== wired){ xWiggle(b); sfxGentle(); feedback(`Install ${mods[wired].lbl} first!`); return; }
+        if (Number(b.dataset.wiremod) !== wired){ xWiggle(b); sfxGentle(); feedback(`Tap ${mods[wired].lbl} first!`); return; }
         wired++; sfxPop(wired);
         if (wired >= 3){
           phase = "code"; setDots(1, 3); loadMaze(); sfxGood();
@@ -7228,33 +7485,51 @@ function startSlegobot(stage, { finish }){
     }
 
     const bd = boards[bIdx];
-    const dirArrow = ["➡", "⬇", "⬅", "⬆"][bot[2]];
     const isWall = (x, y) => bd.walls.some(w => w[0] === x && w[1] === y);
+    const traced = running ? { path: [], end: bot } : traceCmds(bd);
     stage.innerHTML = `<div class="xstem-wrap">
-      ${famBanner(`Maze ${bIdx + 1}/2: Program <strong>Step/Turn</strong> blocks to reach the Gem!`, "spr-lego-botrun")}
+      ${famBanner(`Maze ${bIdx + 1}/2: Follow yellow dots with <strong>Up / Down / Left / Right</strong> arrows, then tap <strong>GO!</strong>`, "spr-lego-botrun")}
       <div class="xstem-grid" style="grid-template-columns:repeat(${bd.cols},1fr);">
         ${Array.from({ length: bd.rows * bd.cols }, (_, idx) => {
           const x = idx % bd.cols, y = Math.floor(idx / bd.cols);
-          const atBot = bot[0] === x && bot[1] === y, atGoal = bd.goal[0] === x && bd.goal[1] === y, wall = isWall(x, y);
-          return `<div class="xstem-cell ${wall ? "is-wall" : atGoal ? "is-goal" : atBot ? "is-bot" : ""}">
-            ${atBot ? dirArrow : atGoal ? "💎" : wall ? "🧱" : "·"}
+          const atBot = (running ? bot[0] === x && bot[1] === y : bd.start[0] === x && bd.start[1] === y);
+          const atPreview = !running && cmds.length > 0 && traced.end[0] === x && traced.end[1] === y;
+          const atGoal = bd.goal[0] === x && bd.goal[1] === y, wall = isWall(x, y);
+          const onHint = bd.dots.some(d => d[0] === x && d[1] === y);
+          const onPath = traced.path.includes(`${x},${y}`);
+          return `<div class="xstem-cell ${wall ? "is-wall" : atGoal ? "is-goal" : (atBot || atPreview) ? "is-bot" : ""}">
+            ${atBot ? "🤖" : atPreview ? "👣" : atGoal ? "💎" : wall ? "🧱" : onPath ? "🌟" : onHint ? "✨" : "·"}
           </div>`;
         }).join("")}
       </div>
-      <div class="xstem-queue">${cmds.length ? cmds.map(c => `<span class="xstem-chip">${c === "F" ? "⬆ Step" : c === "L" ? "↩ Left" : "↪ Right"}</span>`).join("") : `<span class="xstem-chip" style="opacity:.7;">Queue empty — add arrows!</span>`}</div>
+      <div class="xstem-queue">${cmds.length ? cmds.map(c => `<span class="xstem-chip">${vecs[c][2]}</span>`).join("") : `<span class="xstem-chip" style="opacity:.75;">Tap arrows toward the Gem 💎!</span>`}</div>
+      <div class="spr-dpad">
+        <div></div><button type="button" class="spr-dpad-btn" data-bdir="U" aria-label="Move Up">⬆</button><div></div>
+        <button type="button" class="spr-dpad-btn" data-bdir="L" aria-label="Move Left">⬅</button>
+        <button type="button" class="spr-dpad-btn" data-bdir="D" aria-label="Move Down">⬇</button>
+        <button type="button" class="spr-dpad-btn" data-bdir="R" aria-label="Move Right">➡</button>
+      </div>
       <div class="xstem-controls">
-        <button type="button" class="xstem-btn" data-bcmd="F">⬆ Step</button>
-        <button type="button" class="xstem-btn" data-bcmd="L">↩ Turn L</button>
-        <button type="button" class="xstem-btn" data-bcmd="R">↪ Turn R</button>
-        <button type="button" class="xstem-btn" data-bundo="1">⌫ Clear</button>
-        <button type="button" class="big-btn primary" data-brun="1" style="min-height:52px;padding:10px 18px;background:#16a34a;box-shadow:0 5px 0 #14532d;">▶ RUN!</button>
+        <button type="button" class="xstem-btn" data-bback="1">⌫ Undo</button>
+        <button type="button" class="xstem-btn" data-bundo="1">Clear</button>
+        <button type="button" class="big-btn primary" data-brun="1" style="min-height:52px;padding:10px 22px;background:#16a34a;box-shadow:0 5px 0 #14532d;">▶ GO!</button>
       </div>
     </div>`;
     famBindSpeak(stage);
-    $$("[data-bcmd]", stage).forEach(b => b.addEventListener("click", () => {
-      if (!alive || running || cmds.length >= 12) return;
-      cmds.push(b.dataset.bcmd); sfxPop(1); render(false);
+    $$("[data-bdir]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || running || cmds.length >= 10) return;
+      const d = b.dataset.bdir, [dx, dy] = vecs[d], cur = traceCmds(bd).end;
+      const nx = cur[0] + dx, ny = cur[1] + dy;
+      if (nx < 0 || ny < 0 || nx >= bd.cols || ny >= bd.rows || isWall(nx, ny)){
+        xWiggle(b); sfxGentle(); feedback("Oof, brick wall there! Try a yellow sparkle ✨ path!");
+        return;
+      }
+      cmds.push(d); sfxPop(1); render(false);
     }));
+    $("[data-bback]", stage)?.addEventListener("click", () => {
+      if (!alive || running || !cmds.length) return;
+      cmds.pop(); sfxGentle(); render(false);
+    });
     $("[data-bundo]", stage)?.addEventListener("click", () => {
       if (!alive || running) return;
       loadMaze(); sfxGentle(); render(false);
@@ -7265,25 +7540,19 @@ function startSlegobot(stage, { finish }){
       const seq = [...cmds];
       bot = [...bd.start];
       let stepI = 0;
-      const dirs = [[1, 0], [0, 1], [-1, 0], [0, -1]];
       function tick(){
         if (!alive) return;
         if (stepI >= seq.length){
-          running = false; sfxGentle(); feedback("Almost there! Clear & add more steps to reach the Gem!");
+          running = false; sfxGentle(); feedback("Almost there! Add one more arrow step toward the Gem 💎!");
+          render(false); return;
+        }
+        const [dx, dy] = vecs[seq[stepI++]];
+        const nx = bot[0] + dx, ny = bot[1] + dy;
+        if (nx < 0 || ny < 0 || nx >= bd.cols || ny >= bd.rows || isWall(nx, ny)){
+          running = false; sfxGentle(); feedback("Bump! Check the brick walls and tap Undo!");
           bot = [...bd.start]; render(false); return;
         }
-        const op = seq[stepI++];
-        if (op === "L") bot[2] = (bot[2] + 3) % 4;
-        else if (op === "R") bot[2] = (bot[2] + 1) % 4;
-        else {
-          const [dx, dy] = dirs[bot[2]];
-          const nx = bot[0] + dx, ny = bot[1] + dy;
-          if (nx < 0 || ny < 0 || nx >= bd.cols || ny >= bd.rows || isWall(nx, ny)){
-            running = false; sfxGentle(); feedback("Bump! Check turns around the brick walls and try again!");
-            bot = [...bd.start]; render(false); return;
-          }
-          bot[0] = nx; bot[1] = ny;
-        }
+        bot = [nx, ny];
         sfxPop(stepI % 4);
         render(false);
         if (bot[0] === bd.goal[0] && bot[1] === bd.goal[1]){
@@ -7291,73 +7560,99 @@ function startSlegobot(stage, { finish }){
           const r = stage.getBoundingClientRect();
           burst(stage, r.width / 2, r.height * .4); sfxGood();
           if (bIdx >= boards.length){
-            alive = false; feedback("Gem unlocked! Super Brick Bot programming!");
+            alive = false; feedback("Gem unlocked! Super easy Brick Bot coding!");
             gameTimeout(finish, 800); return;
           }
-          feedback("Gem reached! One more coding maze!");
+          feedback("Gem reached! Ready for Maze 2!");
           gameTimeout(() => { loadMaze(); render(false); }, 650);
           return;
         }
-        gameTimeout(tick, 240);
+        gameTimeout(tick, 220);
       }
       tick();
     });
   }
   render(true);
-  feedback("Install Brick Bot modules, then code step arrows around brick towers!");
+  feedback("Wake Brick Bot, then tap Up, Down, Left, or Right arrows along the dots!");
   onCleanup(() => { alive = false; });
 }
 
-/* ---- LEGO 4: Balance Beam Bridge & Cargo Truck Crossing ---- */
+/* ---- LEGO 4: Swinging Crane Hook Bridge Pillars & Dump Truck Crossing ---- */
 function startSlegobridge(stage, { finish }){
   const big = level() === "big";
-  const goals = big ? [6, 9, 12] : [5, 7];
-  let round = 0, rightW = 0, alive = true;
-  setDots(0, goals.length);
+  const gaps = big
+    ? [{ x: 24, col: "#ef4444" }, { x: 46, col: "#facc15" }, { x: 68, col: "#22c55e" }, { x: 86, col: "#3b82f6" }]
+    : [{ x: 26, col: "#ef4444" }, { x: 52, col: "#facc15" }, { x: 78, col: "#22c55e" }];
+  let dropped = 0, craneX = 16, dir = 1, readyToDrive = false, raf = 0, lastTs = 0, alive = true;
+  setDots(0, gaps.length + 1);
 
-  function render(isInit = false){
+  function renderAll(isInit = false){
     if (!alive) return;
-    const leftW = goals[round];
-    const tilt = Math.max(-14, Math.min(14, (rightW - leftW) * 3));
-    const balanced = rightW === leftW;
+    const cur = gaps[dropped] || gaps[gaps.length - 1];
     stage.innerHTML = `<div class="xstem-wrap">
-      ${famBanner(`Bridge ${round + 1}/${goals.length}: Match <strong>${leftW} Studs</strong> on both sides so Cargo Truck crosses!`, "spr-lego-balance")}
-      <div class="xbeam-stage">
-        <div class="xbeam-bar" style="transform:rotate(${tilt}deg);background:${balanced ? "#4ade80" : "#facc15"};">
-          <div class="xbeam-pan">Left: <strong>${leftW}</strong></div>
-          <div class="xbeam-pan">Right: <strong>${rightW}</strong></div>
+      ${famBanner(readyToDrive ? "Bridge Built! Tap <strong>DRIVE TRUCK!</strong> to cross!" : `Bridge Pillar (${dropped}/${gaps.length}): Drop brick over the <strong>Glowing Target</strong>!`, "spr-lego-balance")}
+      <div class="spr-crane-bay">
+        <div style="position:absolute;top:12px;left:0;right:0;height:4px;background:#07304d;"></div>
+        <div class="spr-crane-hook" data-hook="1" style="left:${craneX}%;">
+          <svg viewBox="0 0 64 66" style="width:100%;height:100%;"><rect x="22" y="0" width="20" height="12" rx="4" fill="#facc15" stroke="#07304d" stroke-width="2.5"/><line x1="32" y1="12" x2="32" y2="30" stroke="#334155" stroke-width="3.5"/><rect x="12" y="30" width="40" height="22" rx="4" fill="${readyToDrive ? "#cbd5e1" : cur.col}" stroke="#07304d" stroke-width="3"/></svg>
         </div>
-        <div class="xbeam-base" style="border-bottom-color:#2563eb;"></div>
+        ${gaps.map((g, i) => `
+          <div style="position:absolute;bottom:0;left:${g.x}%;width:44px;height:58px;margin-left:-22px;border-radius:8px 8px 0 0;background:${i < dropped ? g.col : (i === dropped ? "rgba(250,204,21,.45)" : "rgba(255,255,255,.2)")};border:${i === dropped ? "3px dashed #fff" : "3px solid #07304d"};display:grid;place-items:center;font-weight:900;color:#fff;">
+            ${i < dropped ? "🧱" : (i === dropped ? "⬇" : "")}
+          </div>`).join("")}
+        ${readyToDrive ? `<div data-btruck="1" style="position:absolute;bottom:56px;left:6%;width:72px;height:48px;transition:left .75s ease;">${creature("bricktruck")}</div>` : ""}
       </div>
-      <div class="xstem-controls">
-        ${[1, 2, 3, 4].map(w => `<button type="button" class="xstem-btn" data-bw="${w}">+${w} Brick</button>`).join("")}
-        <button type="button" class="xstem-btn" data-breset="1" style="background:#fee2e2;">Clear</button>
-      </div>
-      <button type="button" class="big-btn primary" data-bcross="1" style="background:${balanced ? "#16a34a" : "#94a3b8"};box-shadow:0 5px 0 #1e293b;">🚚 DRIVE TRUCK ACROSS!</button>
+      ${readyToDrive
+        ? `<button type="button" class="big-btn primary" data-bcross="1" style="background:#16a34a;box-shadow:0 6px 0 #14532d;">🚚 DRIVE TRUCK ACROSS!</button>`
+        : `<button type="button" class="big-btn primary" data-cdrop="1" style="background:#ef4444;box-shadow:0 6px 0 #991b1b;">🏗 DROP BRIDGE BRICK!</button>`}
     </div>`;
     famBindSpeak(stage);
     if (isInit) famSayStep("spr-lego-balance", true);
-    $("[data-breset]", stage)?.addEventListener("click", () => { rightW = 0; sfxGentle(); render(false); });
-    $$("[data-bw]", stage).forEach(b => b.addEventListener("click", () => {
-      if (!alive) return;
-      rightW += Number(b.dataset.bw); sfxPop(rightW % 4); render(false);
-    }));
-    $("[data-bcross]", stage)?.addEventListener("click", () => {
-      if (!alive) return;
-      if (!balanced){ xWiggle($("[data-bcross]", stage)); sfxGentle(); feedback(`Match ${leftW} studs on the Right side (currently ${rightW})!`); return; }
-      round++; setDots(round, goals.length);
-      const r = stage.getBoundingClientRect();
-      burst(stage, r.width / 2, r.height * .4); sfxGood();
-      if (round >= goals.length){
-        alive = false; feedback("Flat level bridge! Brick Cargo Truck crossed safely!");
-        gameTimeout(finish, 800); return;
+
+    $("[data-cdrop]", stage)?.addEventListener("click", () => {
+      if (!alive || readyToDrive) return;
+      const g = gaps[dropped], tol = big ? 13 : 17;
+      if (Math.abs(craneX - g.x) <= tol){
+        dropped++; setDots(dropped, gaps.length + 1); sfxPop(dropped);
+        const r = stage.getBoundingClientRect();
+        burst(stage, r.width * (g.x / 100), r.height * .55);
+        if (dropped >= gaps.length){
+          readyToDrive = true; cancelAnimationFrame(raf); sfxGood();
+          feedback("Awesome crane aim! Now drive the Dump Truck across!");
+        }
+        renderAll(false);
+      } else {
+        sfxGentle(); feedback("Wait for the swinging hook right above the glowing arrow ⬇!");
       }
-      rightW = 0; render(false);
+    });
+
+    $("[data-bcross]", stage)?.addEventListener("click", () => {
+      if (!alive || !readyToDrive) return;
+      const tr = $("[data-btruck]", stage);
+      if (tr) tr.style.left = "78%";
+      alive = false; setDots(gaps.length + 1, gaps.length + 1); sfxGood();
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width * .65, r.height * .45);
+      feedback("Vroom! Brick Dump Truck zoomed cleanly across your crane bridge!");
+      gameTimeout(finish, 820);
     });
   }
-  render(true);
-  feedback("Balance left & right stud weights so the Cargo Truck crosses level!");
-  onCleanup(() => { alive = false; });
+
+  function loop(ts){
+    if (!alive || readyToDrive) return;
+    const dt = Math.min(0.05, lastTs ? (ts - lastTs) / 1000 : 0.016);
+    lastTs = ts;
+    craneX += dir * (big ? 58 : 44) * dt;
+    if (craneX >= 88){ craneX = 88; dir = -1; }
+    if (craneX <= 12){ craneX = 12; dir = 1; }
+    const hk = $("[data-hook]", stage);
+    if (hk) hk.style.left = `${craneX}%`;
+    raf = requestAnimationFrame(loop);
+  }
+  renderAll(true);
+  raf = requestAnimationFrame(loop);
+  feedback("Swing the LEGO crane hook and drop sturdy brick pillars across the river!");
+  onCleanup(() => { alive = false; cancelAnimationFrame(raf); });
 }
 
 /* ---- LEGO 5: Stack Rocket Stages, Countdown & Asteroid Dodge ---- */
@@ -7722,48 +8017,73 @@ function startSpeppatree(stage, { finish }){
   onCleanup(() => { alive = false; });
 }
 
-/* ---- PEPPA 5: Grandpa's Pirate Boat River Race (Live Buoy Rules) ---- */
+/* ---- PEPPA 5: Grandpa's Open-Water Treasure Island Map Adventure ---- */
 function startSpeppaboat(stage, { finish }){
   const big = level() === "big";
-  const needGates = big ? 6 : 4;
-  let alive = true, hits = 0;
-  const wantEven = true;
-  const cancelLoop = sprRunLaneArcade(stage, {
-    bannerHtml: (sc, goal) => `River Boat (${sc}/${goal}): Sail through <strong>EVEN Numbers (2, 4, 6)</strong> &amp; dodge Logs!`,
-    bannerClip: "spr-pep-boat",
-    heroHtml: `<div style="width:74px;height:52px;">${creature("pirateboat")}</div>`,
-    roadStyle: "background:linear-gradient(180deg,#0284c7,#0369a1);",
-    targetGoal: needGates,
-    speedBase: big ? 58 : 44,
-    spawnRate: big ? 0.9 : 1.15,
-    makeDrop: lc => {
-      const ok = Math.random() < .58;
-      const num = ok ? pick([2, 4, 6, 8]) : pick([1, 3, 5, 7]);
-      const isLog = !ok && Math.random() < .45;
-      return {
-        x: 94, lane: randInt(0, lc - 1), ok: !isLog && (num % 2 === 0) === wantEven, isLog,
-        html: isLog ? "🪵" : `<div style="width:42px;height:36px;border-radius:12px;background:${ok ? "#fde047" : "#f8fafc"};color:#0f172a;font-weight:900;display:grid;place-items:center;border:3px solid #07304d;">${num}</div>`,
-      };
-    },
-    onHit: o => {
-      if (o.isLog){ sfxGentle(); feedback("Steer cleanly around floating logs!"); return { deltaScore: 0 }; }
-      if (!o.ok){ sfxGentle(); feedback("Look for EVEN numbers: 2, 4, 6, 8!"); return { deltaScore: 0 }; }
-      hits++; setDots(hits, needGates); sfxPop(hits % 5);
-      return { deltaScore: 1 };
-    },
-    setAliveCheck: () => alive,
-    onWin: () => {
-      alive = false; setDots(needGates, needGates); sfxGood();
+  const islands = big
+    ? [{ id: 0, name: "Crab Cove", x: 24, y: 26, ic: "🦀" }, { id: 1, name: "Palm Bay", x: 76, y: 24, ic: "🌴" }, { id: 2, name: "Shell Reef", x: 26, y: 74, ic: "🐚" }, { id: 3, name: "Gold Island", x: 78, y: 72, ic: "👑" }]
+    : [{ id: 0, name: "Palm Bay", x: 76, y: 24, ic: "🌴" }, { id: 1, name: "Shell Reef", x: 26, y: 72, ic: "🐚" }, { id: 2, name: "Gold Island", x: 78, y: 74, ic: "👑" }];
+  const order = shuffle(islands.map(i => i.id));
+  let step = 0, dug = [], bx = 50, by = 50, alive = true;
+  setDots(0, order.length);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const goalId = order[step];
+    const goal = islands[goalId];
+    const dist = Math.hypot(bx - goal.x, by - goal.y);
+    const docked = dist < 16;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Treasure Map (${step + 1}/${order.length}): Tap the sea to sail to <strong>❌ ${goal.name}</strong>!`, "spr-pep-boat")}
+      <div class="spr-open-sea" data-sea="1">
+        ${islands.map(is => {
+          const isDug = dug.includes(is.id), isTarget = is.id === goalId;
+          return `<div class="spr-island ${isDug ? "is-dug" : ""}" style="left:${is.x}%;top:${is.y}%;${isTarget ? "box-shadow:0 0 0 5px #fde047;" : ""}">
+            <span style="font-size:1.35rem;">${isDug ? "💎" : (isTarget ? "❌" : is.ic)}</span>
+            <span>${is.name}</span>
+          </div>`;
+        }).join("")}
+        <div class="spr-sail-boat" data-pboat="1" style="left:${bx}%;top:${by}%;">${creature("pirateboat")}</div>
+      </div>
+      <div class="xstem-controls">
+        ${islands.map(is => `<button type="button" class="xstem-btn ${is.id === goalId ? "is-active" : ""}" data-sailto="${is.id}">${is.id === goalId ? "❌ " : ""}${is.name}</button>`).join("")}
+        ${docked ? `<button type="button" class="big-btn primary" data-digx="1" style="background:#f59e0b;box-shadow:0 5px 0 #b45309;color:#07304d;">⛏️ DIG TREASURE!</button>` : ""}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("spr-pep-boat", true);
+
+    function sailTo(nx, ny){
+      if (!alive) return;
+      bx = Math.max(8, Math.min(92, nx));
+      by = Math.max(12, Math.min(88, ny));
+      sfxPop(1);
+      render(false);
+    }
+    const sea = $("[data-sea]", stage);
+    sea?.addEventListener("pointerdown", e => {
+      const rect = sea.getBoundingClientRect();
+      sailTo(((e.clientX - rect.left) / rect.width) * 100, ((e.clientY - rect.top) / rect.height) * 100);
+    });
+    $$("[data-sailto]", stage).forEach(b => b.addEventListener("click", () => {
+      const isl = islands[Number(b.dataset.sailto)];
+      sailTo(isl.x, isl.y);
+    }));
+    $("[data-digx]", stage)?.addEventListener("click", () => {
+      if (!alive) return;
+      dug.push(goalId); step++; setDots(step, order.length);
       const r = stage.getBoundingClientRect();
-      burst(stage, r.width / 2, r.height * .4);
-      feedback("Ahoy! Grandpa's Pirate Boat sailed smoothly to Treasure Island!");
-      gameTimeout(finish, 800);
-    },
-  });
-  setDots(0, needGates);
-  famSayStep("spr-pep-boat", true);
-  feedback("Steer Grandpa Pig's boat across 3 river lanes into Even Number buoys!");
-  onCleanup(() => { alive = false; cancelLoop(); });
+      burst(stage, r.width * (goal.x / 100), r.height * .45); sfxSleigh();
+      if (step >= order.length){
+        alive = false; feedback("Ahoy! Every sparkling treasure chest unearthed with Grandpa Pig!");
+        gameTimeout(finish, 800); return;
+      }
+      render(false);
+    });
+  }
+  render(true);
+  feedback("Tap anywhere on the blue sea or island buttons to sail to ❌ and dig!");
+  onCleanup(() => { alive = false; });
 }
 
 /* ---- CARS 1: Pit Garage Hydraulic Lift Assembly & Dyno Test ---- */
@@ -8050,86 +8370,1140 @@ function startScarwash(stage, { finish }){
   onCleanup(() => { alive = false; });
 }
 
-/* ---- CARS 5: Monster Truck Stunt Ramp Jump & Parabolic Ring Flight ---- */
+/* ---- CARS 5: Tap Charge Turbo into Green Zone & Smash Stunt Crates! ---- */
 function startScarramp(stage, { finish }){
   const big = level() === "big";
-  const jumps = big
-    ? [{ ang: 20, force: 6, ring: "Low Ring" }, { ang: 45, force: 9, ring: "Mid Sky Ring" }, { ang: 65, force: 11, ring: "High Canyon Ring" }]
-    : [{ ang: 20, force: 6, ring: "Low Ring" }, { ang: 45, force: 8, ring: "Sky Ring" }];
-  let jIdx = 0, pickAng = 20, gearBoost = 0, alive = true, jumping = false, truckPct = 0, raf = 0;
-  setDots(0, jumps.length);
+  const needJumps = big ? 3 : 2;
+  let jIdx = 0, power = 12, dir = 1, flying = false, truckPct = 0, smashed = false, raf = 0, lastTs = 0, alive = true;
+  setDots(0, needJumps);
 
   function render(isInit = false){
     if (!alive) return;
-    const j = jumps[jIdx];
-    const ready = pickAng === j.ang && gearBoost === j.force;
+    const lo = big ? 44 : 34, hi = big ? 76 : 78;
     stage.innerHTML = `<div class="xstem-wrap">
-      ${famBanner(`Jump ${jIdx + 1}/${jumps.length}: Set <strong>${j.ang}° Ramp</strong> &amp; <strong>${j.force}x Force</strong> (Now: ${gearBoost}x)!`, "spr-car-ramp")}
+      ${famBanner(`Stunt ${jIdx + 1}/${needJumps}: Tap <strong>⚡ CHARGE TURBO</strong> inside the Green Zone to smash crates!`, "spr-car-ramp")}
       <div class="spr-ramp-stage">
         <svg viewBox="0 0 420 148" style="width:100%;height:100%;display:block;" aria-hidden="true">
-          <polygon points="18,120 140,120 140,${120 - pickAng * 0.7}" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/>
-          <circle cx="290" cy="${110 - j.ang * 0.9}" r="22" fill="none" stroke="#fde047" stroke-width="6"/>
-          <rect x="330" y="108" width="76" height="22" rx="6" fill="#22c55e" stroke="#fff" stroke-width="2"/>
-          <text x="368" y="123" text-anchor="middle" font-size="11" font-weight="900" fill="#07304d">LANDING</text>
+          <polygon points="16,124 142,124 142,74" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/>
+          <rect x="298" y="42" width="54" height="44" rx="8" fill="${smashed ? "transparent" : "#d97706"}" stroke="${smashed ? "transparent" : "#fef08a"}" stroke-width="3"/>
+          ${smashed ? `<text x="325" y="72" text-anchor="middle" font-size="28">💥</text>` : `<text x="325" y="70" text-anchor="middle" font-size="22">📦</text>`}
+          <rect x="336" y="108" width="70" height="22" rx="6" fill="#22c55e" stroke="#fff" stroke-width="2"/>
         </svg>
-        <div data-rtruck="1" style="position:absolute;left:${8 + truckPct * 0.75}%;bottom:${22 + Math.sin((truckPct / 100) * Math.PI) * 72}px;width:72px;height:52px;pointer-events:none;">
+        <div data-rtruck="1" style="position:absolute;left:${6 + truckPct * 0.76}%;bottom:${22 + Math.sin((truckPct / 100) * Math.PI) * 76}px;width:74px;height:52px;pointer-events:none;">
           ${creature("monstertruck")}
         </div>
       </div>
-      <div class="xstem-controls">
-        ${[20, 45, 65].map(a => `<button type="button" class="xstem-btn ${pickAng === a ? "is-active" : ""}" data-rang="${a}">${a}° Ramp</button>`).join("")}
+      <div class="xtemp-track" style="height:30px;">
+        <div class="xtemp-zone" style="left:${lo}%;width:${hi - lo}%;"></div>
+        <div class="xtemp-marker" data-tpow="1" style="left:${power}%;width:14px;background:#fde047;"></div>
       </div>
-      <div class="xstem-controls">
-        <button type="button" class="xstem-btn" data-gadd="1">+1 Gear</button>
-        <button type="button" class="xstem-btn" data-gadd="2">+2 Gear</button>
-        <button type="button" class="xstem-btn" data-gadd="3">+3 Gear</button>
-        <button type="button" class="xstem-btn" data-gadd="5">+5 Gear</button>
-        <button type="button" class="xstem-btn" data-greset="1" style="background:#fee2e2;">Reset</button>
-      </div>
-      <button type="button" class="big-btn primary" data-launchjump="1" style="background:${ready ? "#22c55e" : "#dc2626"};box-shadow:0 6px 0 #7f1d1d;">🚀 LAUNCH STUNT!</button>
+      <button type="button" class="big-btn primary" data-launchjump="1" style="background:#ef4444;box-shadow:0 6px 0 #991b1b;">⚡ CHARGE TURBO &amp; JUMP!</button>
     </div>`;
     famBindSpeak(stage);
     if (isInit) famSayStep("spr-car-ramp", true);
-    $$("[data-rang]", stage).forEach(b => b.addEventListener("click", () => { if (!jumping){ pickAng = Number(b.dataset.rang); sfxPop(1); render(false); } }));
-    $$("[data-gadd]", stage).forEach(b => b.addEventListener("click", () => { if (!jumping){ gearBoost += Number(b.dataset.gadd); sfxPop(2); render(false); } }));
-    $("[data-greset]", stage)?.addEventListener("click", () => { if (!jumping){ gearBoost = 0; sfxGentle(); render(false); } });
+
     $("[data-launchjump]", stage)?.addEventListener("click", () => {
-      if (!alive || jumping) return;
-      if (pickAng !== j.ang || gearBoost !== j.force){
+      if (!alive || flying) return;
+      if (power < lo || power > hi){
         xWiggle($("[data-launchjump]", stage)); sfxGentle();
-        feedback(`Match Target: ${j.ang}° Ramp & exactly ${j.force}x Gear Boost!`);
+        feedback("Tap right when the yellow turbo needle enters the GREEN band!");
         return;
       }
-      jumping = true; truckPct = 0; sfxSleigh();
-      const truckEl = $("[data-rtruck]", stage);
-      let prevTs = 0;
+      flying = true; truckPct = 0; smashed = false; sfxSleigh();
+      let prev = 0;
       function fly(ts){
         if (!alive) return;
-        const dt = Math.min(0.05, prevTs ? (ts - prevTs) / 1000 : 0.016);
-        prevTs = ts;
+        const dt = Math.min(0.05, prev ? (ts - prev) / 1000 : 0.016);
+        prev = ts;
         truckPct = Math.min(100, truckPct + dt * 135);
+        if (!smashed && truckPct >= 62){ smashed = true; sfxGood(); burst(stage, stage.getBoundingClientRect().width * .72, stage.getBoundingClientRect().height * .36); }
+        const truckEl = $("[data-rtruck]", stage);
         if (truckEl){
-          truckEl.style.left = `${8 + truckPct * 0.75}%`;
-          truckEl.style.bottom = `${22 + Math.sin((truckPct / 100) * Math.PI) * 72}px`;
+          truckEl.style.left = `${6 + truckPct * 0.76}%`;
+          truckEl.style.bottom = `${22 + Math.sin((truckPct / 100) * Math.PI) * 76}px`;
         }
         if (truckPct >= 100){
-          jumping = false; jIdx++; setDots(jIdx, jumps.length);
-          const r = stage.getBoundingClientRect();
-          burst(stage, r.width * .78, r.height * .4); sfxGood();
-          if (jIdx >= jumps.length){
-            alive = false; feedback("STUNT CHAMPION!! Flew cleanly through every Golden Sky Ring!");
+          flying = false; jIdx++; setDots(jIdx, needJumps);
+          if (jIdx >= needJumps){
+            alive = false; feedback("KABOOM! Stunt crate champion!");
             gameTimeout(finish, 800); return;
           }
-          gearBoost = 0; truckPct = 0; render(false); return;
+          truckPct = 0; smashed = false; render(false); return;
         }
         raf = requestAnimationFrame(fly);
       }
       raf = requestAnimationFrame(fly);
     });
   }
+
+  function sweep(ts){
+    if (!alive) return;
+    if (!flying){
+      const dt = Math.min(0.05, lastTs ? (ts - lastTs) / 1000 : 0.016);
+      lastTs = ts;
+      power += dir * (big ? 92 : 66) * dt;
+      if (power >= 92){ power = 92; dir = -1; }
+      if (power <= 8){ power = 8; dir = 1; }
+      const mark = $("[data-tpow]", stage);
+      if (mark) mark.style.left = `${power}%`;
+    } else lastTs = ts;
+    raf = requestAnimationFrame(sweep);
+  }
   render(true);
-  feedback("Dial in the launch ramp angle and add exact gear boost to soar!");
+  raf = requestAnimationFrame(sweep);
+  feedback("Time your turbo boost into the green zone to smash the flying crates!");
   onCleanup(() => { alive = false; cancelAnimationFrame(raf); });
+}
+
+/* ---- LEGO 6: Crazy Animal Zoo Mix & Snack Feed ---- */
+function startSlegotower(stage, { finish }){
+  const big = level() === "big";
+  const zoo = big
+    ? [
+        { id: "giraffe", name: "Giraffe", head: "🦒 Head", body: "🟨 Tall Neck", feet: "🥾 Hooves", food: "🌿 Tree Leaves", art: "brickgiraffe" },
+        { id: "elephant", name: "Elephant", head: "🐘 Trunk Head", body: "🩶 Big Body", feet: "🦶 Stompers", food: "🥜 Crunchy Peanuts", art: "penguin" },
+        { id: "croc", name: "Crocodile", head: "🐊 Snappy Head", body: "🟩 Scaly Back", feet: "🐾 Claws", food: "🍉 Sweet Melon", art: "turtle" },
+        { id: "dino", name: "Brick Dino", head: "🦖 T-Rex Head", body: "🟩 Dino Tail", feet: "🦵 Big Feet", food: "🍎 Red Apple", art: "mrdinosaur" },
+      ]
+    : [
+        { id: "giraffe", name: "Giraffe", head: "🦒 Head", body: "🟨 Tall Neck", feet: "🥾 Hooves", food: "🌿 Tree Leaves", art: "brickgiraffe" },
+        { id: "elephant", name: "Elephant", head: "🐘 Trunk Head", body: "🩶 Big Body", feet: "🦶 Stompers", food: "🥜 Crunchy Peanuts", art: "penguin" },
+        { id: "croc", name: "Crocodile", head: "🐊 Snappy Head", body: "🟩 Scaly Back", feet: "🐾 Claws", food: "🍉 Sweet Melon", art: "turtle" },
+      ];
+  let idx = 0, pickH = 0, pickB = 1, pickF = 2 % zoo.length, phase = "build", alive = true;
+  setDots(0, zoo.length);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const goal = zoo[idx];
+    const matched = pickH === idx && pickB === idx && pickF === idx;
+    if (phase === "build"){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Zoo ${idx + 1}/${zoo.length}: Mix Bricks to build <strong>${goal.name}</strong>!`, "spr-lego-zoo")}
+        <div style="display:grid;gap:6px;width:min(360px,100%);background:#fff;border-radius:20px;padding:10px;border:3px solid #facc15;">
+          <button type="button" class="xstem-btn" data-cycle="H">Head: <strong>${zoo[pickH].head}</strong> ↻</button>
+          <button type="button" class="xstem-btn" data-cycle="B">Body: <strong>${zoo[pickB].body}</strong> ↻</button>
+          <button type="button" class="xstem-btn" data-cycle="F">Feet: <strong>${zoo[pickF].feet}</strong> ↻</button>
+        </div>
+        <button type="button" class="big-btn primary" data-snapzoo="1" style="background:${matched ? "#16a34a" : "#64748b"};box-shadow:0 6px 0 #1e293b;">🧱 SNAP ${goal.name.toUpperCase()}!</button>
+      </div>`;
+      famBindSpeak(stage);
+      if (isInit) famSayStep("spr-lego-zoo", true);
+      $$("[data-cycle]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        const c = b.dataset.cycle;
+        if (c === "H") pickH = (pickH + 1) % zoo.length;
+        else if (c === "B") pickB = (pickB + 1) % zoo.length;
+        else pickF = (pickF + 1) % zoo.length;
+        sfxPop(1); render(false);
+      }));
+      $("[data-snapzoo]", stage)?.addEventListener("click", () => {
+        if (!alive) return;
+        if (!matched){
+          xWiggle($("[data-snapzoo]", stage)); sfxGentle();
+          feedback(`Match Head, Body & Feet all to ${goal.name}!`);
+          return;
+        }
+        phase = "feed"; sfxGood(); render(false);
+      });
+      return;
+    }
+
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Yay! Tap <strong>${goal.food}</strong> to feed your ${goal.name}!`, "spr-lego-zoo")}
+      <div style="width:110px;height:94px;">${creature(goal.art)}</div>
+      <div class="fam-choice-grid">
+        ${shuffle([...zoo]).map(z => `<button type="button" class="fam-card-btn" data-zfood="${z.id === goal.id ? "ok" : "no"}">${z.food}</button>`).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    $$("[data-zfood]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive) return;
+      if (b.dataset.zfood !== "ok"){ xWiggle(b); sfxGentle(); feedback(`${goal.name} loves ${goal.food}!`); return; }
+      idx++; setDots(idx, zoo.length);
+      burst(stage, stage.getBoundingClientRect().width / 2, stage.getBoundingClientRect().height * .4); sfxGood();
+      if (idx >= zoo.length){
+        alive = false; feedback("Roar! Full happy LEGO zoo buddies!");
+        gameTimeout(finish, 800); return;
+      }
+      phase = "build"; pickH = (idx + 1) % zoo.length; pickB = idx; pickF = (idx + 2) % zoo.length;
+      render(false);
+    }));
+  }
+  render(true);
+  feedback("Tap Head, Body, and Feet bricks to mix or match each zoo buddy!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- LEGO 7: Knock-Down Castle Catapult ---- */
+function startSlegocastle(stage, { finish }){
+  const big = level() === "big";
+  const towers = big
+    ? [{ id: 0, lbl: "Left Gate", x: 18, hit: false }, { id: 1, lbl: "Center Keep", x: 42, hit: false }, { id: 2, lbl: "Bell Spire", x: 64, hit: false }, { id: 3, lbl: "Right Tower", x: 86, hit: false }]
+    : [{ id: 0, lbl: "Left Tower", x: 20, hit: false }, { id: 1, lbl: "Center Keep", x: 50, hit: false }, { id: 2, lbl: "Right Tower", x: 80, hit: false }];
+  let aim = 0, loaded = false, alive = true;
+  setDots(0, towers.length);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const remain = towers.filter(t => !t.hit).length;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Castle Smash (${towers.length - remain}/${towers.length}): Load Ball, Aim a standing Tower &amp; <strong>FLING!</strong>`, "spr-lego-catapult")}
+      <div class="spr-crane-bay" style="background:linear-gradient(180deg,#bae6fd,#fde68a 74%,#86efac 74%);">
+        ${towers.map((t, i) => `
+          <div style="position:absolute;bottom:24px;left:${t.x}%;width:52px;height:${t.hit ? 20 : 88}px;margin-left:-26px;border-radius:8px;background:${t.hit ? "#94a3b8" : "#facc15"};border:${aim === i ? "4px solid #ef4444" : "3px solid #07304d"};display:grid;place-items:center;font-size:1.4rem;">
+            ${t.hit ? "💥" : "🏰"}
+          </div>`).join("")}
+        <div style="position:absolute;bottom:6px;left:${towers[aim].x}%;width:40px;height:24px;margin-left:-20px;text-align:center;font-size:1.3rem;">${loaded ? "🟡" : "🎯"}</div>
+      </div>
+      <div class="xstem-controls">
+        ${towers.map((t, i) => `<button type="button" class="xstem-btn ${aim === i ? "is-active" : ""}" data-caim="${i}" ${t.hit ? "disabled" : ""}>Aim ${t.lbl}</button>`).join("")}
+      </div>
+      <div class="xstem-controls">
+        <button type="button" class="big-btn primary" data-cload="1" style="background:${loaded ? "#16a34a" : "#f59e0b"};box-shadow:0 5px 0 #78350f;color:#07304d;">${loaded ? "✔ Loaded!" : "1. Load Soft Ball"}</button>
+        <button type="button" class="big-btn primary" data-cfling="1" style="background:#ef4444;box-shadow:0 5px 0 #991b1b;">2. 💥 FLING!</button>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("spr-lego-catapult", true);
+
+    $$("[data-caim]", stage).forEach(b => b.addEventListener("click", () => { aim = Number(b.dataset.caim); sfxPop(1); render(false); }));
+    $("[data-cload]", stage)?.addEventListener("click", () => { loaded = true; sfxPop(2); render(false); });
+    $("[data-cfling]", stage)?.addEventListener("click", () => {
+      if (!alive) return;
+      if (!loaded){ xWiggle($("[data-cload]", stage)); sfxGentle(); feedback("Tap Load Soft Ball first!"); return; }
+      const target = towers[aim];
+      if (target.hit){ sfxGentle(); feedback("Choose a standing brick tower to tumble!"); return; }
+      target.hit = true; loaded = false;
+      const done = towers.filter(t => t.hit).length;
+      setDots(done, towers.length);
+      burst(stage, stage.getBoundingClientRect().width * (target.x / 100), stage.getBoundingClientRect().height * .4);
+      sfxSleigh();
+      const next = towers.find(t => !t.hit);
+      if (next) aim = next.id;
+      if (done >= towers.length){
+        alive = false; feedback("KABOOM! All castle blocks tumbled down! Wake up friendly dragon!");
+        gameTimeout(finish, 800); return;
+      }
+      render(false);
+    });
+  }
+  render(true);
+  feedback("Load the brick catapult, aim at each standing tower, and fling!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- LEGO 8: Jungle Chopper Crane Rescue ---- */
+function startSlegoheli(stage, { finish }){
+  const big = level() === "big";
+  const goals = big
+    ? [{ lbl: "Monkey 🐒", x: 20 }, { lbl: "Crate 📦", x: 46 }, { lbl: "Hippo 🦛", x: 74 }, { lbl: "Safari Jeep 🚙", x: 86 }]
+    : [{ lbl: "Monkey 🐒", x: 24 }, { lbl: "Crate 📦", x: 54 }, { lbl: "Hippo 🦛", x: 82 }];
+  let rescued = 0, heliX = 50, alive = true;
+  setDots(0, goals.length);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const cur = goals[rescued];
+    const inRange = Math.abs(heliX - cur.x) <= (big ? 11 : 15);
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Rescue (${rescued}/${goals.length}): Fly Chopper above <strong>${cur.lbl}</strong> &amp; tap Drop Hook!`, "spr-lego-heli")}
+      <div class="spr-crane-bay" data-sky="1" style="background:linear-gradient(180deg,#bae6fd,#dcfce7 66%,#0284c7 66%);">
+        <div class="spr-crane-hook" style="left:${heliX}%;top:10px;width:84px;height:66px;margin-left:-42px;">${creature("junglechopper")}</div>
+        <div style="position:absolute;bottom:14px;left:${cur.x}%;width:72px;margin-left:-36px;text-align:center;font-weight:900;font-size:1.1rem;background:#fef08a;border-radius:14px;padding:4px 6px;border:3px solid #07304d;">${cur.lbl}</div>
+      </div>
+      <div class="xstem-controls">
+        <button type="button" class="xstem-btn" data-hdir="-12">⬅ Fly Left</button>
+        <button type="button" class="big-btn primary" data-hhook="1" style="min-height:54px;padding:10px 20px;background:${inRange ? "#16a34a" : "#64748b"};box-shadow:0 5px 0 #1e293b;">🪝 DROP HOOK!</button>
+        <button type="button" class="xstem-btn" data-hdir="12">Fly Right ➡</button>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("spr-lego-heli", true);
+
+    const sky = $("[data-sky]", stage);
+    sky?.addEventListener("pointerdown", e => {
+      if (!alive) return;
+      const r = sky.getBoundingClientRect();
+      heliX = Math.max(12, Math.min(88, ((e.clientX - r.left) / r.width) * 100));
+      sfxPop(1); render(false);
+    });
+    $$("[data-hdir]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive) return;
+      heliX = Math.max(12, Math.min(88, heliX + Number(b.dataset.hdir)));
+      sfxPop(1); render(false);
+    }));
+    $("[data-hhook]", stage)?.addEventListener("click", () => {
+      if (!alive) return;
+      if (!inRange){ xWiggle($("[data-hhook]", stage)); sfxGentle(); feedback(`Fly ${heliX < cur.x ? "Right ➡" : "Left ⬅"} closer over ${cur.lbl}!`); return; }
+      rescued++; setDots(rescued, goals.length);
+      burst(stage, stage.getBoundingClientRect().width * (cur.x / 100), stage.getBoundingClientRect().height * .55);
+      sfxGood();
+      if (rescued >= goals.length){
+        alive = false; feedback("Air lift complete! All safari toys rescued!");
+        gameTimeout(finish, 800); return;
+      }
+      render(false);
+    });
+  }
+  render(true);
+  feedback("Steer the jungle chopper left or right above each toy and drop the hook!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- LEGO 9: Rainbow Roller Coaster Snap & Bell Ride ---- */
+function startSlegopark(stage, { finish }){
+  const big = level() === "big";
+  const tracks = ["Start Hill", "Rainbow Loop", "Finish Dip"];
+  const bells = big ? [28, 52, 74, 90] : [30, 62, 86];
+  let phase = "snap", snapped = 0, cartPct = 0, rung = 0, raf = 0, lastTs = 0, alive = true;
+  setDots(0, 1 + bells.length);
+
+  function renderBuild(isInit = false){
+    if (!alive) return;
+    const next = tracks[snapped];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Coaster Build (${snapped + 1}/3): Snap <strong>${next}</strong> Track!`, "spr-lego-coaster")}
+      <div style="width:128px;height:94px;">${creature("brickcoaster")}</div>
+      <div class="xstem-controls">
+        ${tracks.map((t, i) => `<button type="button" class="xstem-btn ${i < snapped ? "is-done" : ""}" data-trsnap="${i}" ${i < snapped ? "disabled" : ""}>${t}</button>`).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("spr-lego-coaster", true);
+    $$("[data-trsnap]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive) return;
+      if (Number(b.dataset.trsnap) !== snapped){ xWiggle(b); sfxGentle(); feedback(`Snap ${next} next!`); return; }
+      snapped++; sfxPop(snapped);
+      if (snapped >= tracks.length){
+        phase = "ride"; setDots(1, 1 + bells.length); sfxGood();
+        startRide(); return;
+      }
+      renderBuild(false);
+    }));
+  }
+
+  function startRide(){
+    if (!alive) return;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Coaster Ride! Bells (${rung}/${bells.length}): Tap <strong>🔔 RING BELL!</strong> over each Golden Star!`, "spr-lego-coaster")}
+      <div class="spr-ramp-stage" style="background:linear-gradient(180deg,#1e1b4b,#4338ca);">
+        <svg viewBox="0 0 420 148" style="width:100%;height:100%;display:block;" aria-hidden="true">
+          <path d="M12 110 Q110 22 210 92 T408 42" fill="none" stroke="#facc15" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+        ${bells.map((bx, i) => `<div style="position:absolute;left:${bx}%;top:42%;transform:translate(-50%,-50%);font-size:1.5rem;opacity:${i < rung ? .3 : 1};">${i < rung ? "✨" : "🔔"}</div>`).join("")}
+        <div data-cart="1" style="position:absolute;left:5%;top:46%;width:64px;height:44px;transform:translate(-50%,-50%);">${creature("brickcoaster")}</div>
+      </div>
+      <button type="button" class="big-btn primary" data-ringbell="1" style="background:#f59e0b;box-shadow:0 6px 0 #b45309;color:#07304d;">🔔 RING BELL! WHEEE!</button>
+    </div>`;
+    famBindSpeak(stage);
+    $("[data-ringbell]", stage)?.addEventListener("click", () => {
+      if (!alive || phase !== "ride") return;
+      const hitBell = bells.findIndex((bx, i) => i === rung && Math.abs(cartPct - bx) <= (big ? 16 : 22));
+      if (hitBell >= 0){
+        rung++; setDots(1 + rung, 1 + bells.length);
+        sfxBell(660 + rung * 110);
+        burst(stage, stage.getBoundingClientRect().width / 2, stage.getBoundingClientRect().height * .4);
+        if (rung >= bells.length){
+          alive = false; cancelAnimationFrame(raf);
+          feedback("WHEEE! Best rainbow roller coaster ride ever!");
+          gameTimeout(finish, 800); return;
+        }
+        startRide();
+      } else {
+        sfxPop(1); feedback("Tap Bell Ring right as your coaster zooms through a 🔔 Star!");
+      }
+    });
+    function loop(ts){
+      if (!alive || phase !== "ride") return;
+      const dt = Math.min(0.05, lastTs ? (ts - lastTs) / 1000 : 0.016);
+      lastTs = ts;
+      cartPct = (cartPct + dt * (big ? 38 : 29)) % 102;
+      const cart = $("[data-cart]", stage);
+      if (cart){
+        cart.style.left = `${4 + cartPct * 0.9}%`;
+        cart.style.top = `${60 - Math.sin((cartPct / 100) * Math.PI * 2) * 24}%`;
+      }
+      raf = requestAnimationFrame(loop);
+    }
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(loop);
+  }
+  renderBuild(true);
+  feedback("Build the rainbow roller coaster and ring bells at thrilling drops!");
+  onCleanup(() => { alive = false; cancelAnimationFrame(raf); });
+}
+
+/* ---- LEGO 10: Silly Rainbow Monster Creator & Disco Party ---- */
+function startSlegomonster(stage, { finish }){
+  const big = level() === "big";
+  const cols = [{ lbl: "Purple", h: "#a855f7" }, { lbl: "Lime", h: "#22c55e" }, { lbl: "Coral", h: "#f43f5e" }, { lbl: "Sky", h: "#0ea5e9" }];
+  const eyes = [1, 2, 3];
+  const hats = [{ id: "crown", lbl: "👑 Crown" }, { id: "horns", lbl: "😈 Horns" }, { id: "prop", lbl: "🧢 Cap" }];
+  let bodyCol = 0, eyeCnt = 2, hatIdx = 0, phase = "build", popped = 0, stars = [], needStars = big ? 6 : 4, alive = true;
+  setDots(0, 1 + needStars);
+
+  function monsterSvg(bounce = 0){
+    const hex = cols[bodyCol].h;
+    const eyeXs = eyeCnt === 1 ? [100] : eyeCnt === 2 ? [82, 118] : [74, 100, 126];
+    const topArt = hatIdx === 0
+      ? `<polygon points="74,34 82,12 96,26 100,10 104,26 118,12 126,34" fill="#facc15" stroke="#07304d" stroke-width="3.5" stroke-linejoin="round"/>`
+      : hatIdx === 1
+      ? `<polygon points="62,38 50,14 78,30" fill="#fde047" stroke="#07304d" stroke-width="3.5"/><polygon points="138,38 150,14 122,30" fill="#fde047" stroke="#07304d" stroke-width="3.5"/>`
+      : `<path d="M68 34c8-20 56-20 64 0z" fill="#ef4444" stroke="#07304d" stroke-width="3.5"/><rect x="86" y="12" width="28" height="6" rx="3" fill="#facc15" stroke="#07304d" stroke-width="2"/>`;
+    return `<svg viewBox="0 0 200 132" style="width:170px;height:112px;transform:translateY(${bounce}px);transition:transform .2s;">${topArt}
+      <rect x="52" y="34" width="96" height="78" rx="24" fill="${hex}" stroke="#07304d" stroke-width="5"/>
+      ${eyeXs.map(x => `<circle cx="${x}" cy="60" r="12" fill="#fff" stroke="#07304d" stroke-width="3.5"/><circle cx="${x}" cy="60" r="5" fill="#07304d"/>`).join("")}
+      <path d="M74 88q26 16 52 0" fill="none" stroke="#07304d" stroke-width="4.5" stroke-linecap="round"/>
+      <rect x="66" y="112" width="20" height="14" rx="5" fill="#07304d"/><rect x="114" y="112" width="20" height="14" rx="5" fill="#07304d"/>
+    </svg>`;
+  }
+
+  function render(isInit = false){
+    if (!alive) return;
+    if (phase === "build"){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner("Monster Lab: Pick Color, Googly Eyes &amp; Hat, then start the <strong>DANCE PARTY!</strong>", "spr-lego-monster")}
+        ${monsterSvg()}
+        <div class="xstem-controls">
+          ${cols.map((c, i) => `<button type="button" class="xstem-btn ${bodyCol === i ? "is-active" : ""}" data-mcol="${i}" style="background:${c.h};color:#fff;">${c.lbl}</button>`).join("")}
+        </div>
+        <div class="xstem-controls">
+          ${eyes.map(n => `<button type="button" class="xstem-btn ${eyeCnt === n ? "is-active" : ""}" data-meye="${n}">${n} Eye${n > 1 ? "s" : ""}</button>`).join("")}
+          ${hats.map((h, i) => `<button type="button" class="xstem-btn ${hatIdx === i ? "is-active" : ""}" data-mhat="${i}">${h.lbl}</button>`).join("")}
+        </div>
+        <button type="button" class="big-btn primary" data-mparty="1" style="background:#a855f7;box-shadow:0 6px 0 #581c87;">🕺 START DANCE PARTY!</button>
+      </div>`;
+      famBindSpeak(stage);
+      if (isInit) famSayStep("spr-lego-monster", true);
+      $$("[data-mcol]", stage).forEach(b => b.addEventListener("click", () => { bodyCol = Number(b.dataset.mcol); sfxPop(1); render(false); }));
+      $$("[data-meye]", stage).forEach(b => b.addEventListener("click", () => { eyeCnt = Number(b.dataset.meye); sfxPop(2); render(false); }));
+      $$("[data-mhat]", stage).forEach(b => b.addEventListener("click", () => { hatIdx = Number(b.dataset.mhat); sfxPop(3); render(false); }));
+      $("[data-mparty]", stage)?.addEventListener("click", () => {
+        phase = "dance"; setDots(1, 1 + needStars); sfxSleigh();
+        stars = Array.from({ length: needStars }, (_, i) => ({ id: i, x: 14 + (i * 15) % 76, y: 20 + ((i * 23) % 52), popped: false }));
+        render(false);
+      });
+      return;
+    }
+
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Monster Disco! Pop <strong>${popped}/${needStars} Musical Stars!</strong>`, "spr-lego-monster")}
+      <div class="spr-crane-bay" style="background:radial-gradient(circle at 50% 40%,#7e22ce,#1e1b4b);height:210px;">
+        <div style="position:absolute;left:50%;bottom:8px;transform:translateX(-50%);">${monsterSvg(popped % 2 === 0 ? 0 : -10)}</div>
+        ${stars.filter(s => !s.popped).map(s => `<button type="button" data-dstar="${s.id}" style="position:absolute;left:${s.x}%;top:${s.y}%;width:52px;height:52px;border-radius:50%;border:3px solid #fff;background:#facc15;font-size:1.5rem;cursor:pointer;">🎵</button>`).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    $$("[data-dstar]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive) return;
+      const st = stars.find(s => s.id === Number(b.dataset.dstar));
+      if (!st || st.popped) return;
+      st.popped = true; popped++; setDots(1 + popped, 1 + needStars);
+      sfxBell(520 + popped * 90);
+      if (popped >= needStars){
+        alive = false; burst(stage, stage.getBoundingClientRect().width / 2, stage.getBoundingClientRect().height * .4);
+        sfxGood(); feedback("GROOVY! Best LEGO monster dance party!");
+        gameTimeout(finish, 800); return;
+      }
+      render(false);
+    }));
+  }
+  render(true);
+  feedback("Invent your silly LEGO monster and tap falling disco stars!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- PEPPA 6: Find George's Lost Mr. Dinosaur ---- */
+function startSpeppadino(stage, { finish }){
+  const big = level() === "big";
+  const rooms = big
+    ? [
+        { name: "Living Room", spots: ["🛋 Red Sofa", "🪟 Blue Curtains", "📰 Newspaper", "🧸 Toy Box"], dinoAt: 2, deco: ["👓 Daddy's Glasses", "⚽ Bouncy Ball", "🦖 DINE-SAW!!", "🦆 Rubber Duck"] },
+        { name: "Muddy Garden", spots: ["🪴 Flowerpot", "🌳 Green Bush", "🏡 Playhouse", "🧺 Picnic Basket"], dinoAt: 1, deco: ["🐸 Hop Frog!", "🦖 DINE-SAW!!", "🦋 Butterfly", "🍓 Berry Bowl"] },
+        { name: "Bedtime Tent", spots: ["🛏 Blue Pillow", "🚀 Moon Rug", "🎒 School Bag", "🎸 Toy Guitar"], dinoAt: 0, deco: ["🦖 DINE-SAW!!", "⭐ Star Lamp", "📘 Storybook", "🧦 Fuzzy Sock"] },
+      ]
+    : [
+        { name: "Living Room", spots: ["🛋 Red Sofa", "🪟 Blue Curtains", "📰 Newspaper", "🧸 Toy Box"], dinoAt: 1, deco: ["👓 Glasses", "🦖 DINE-SAW!!", "🦆 Duck", "⚽ Ball"] },
+        { name: "Muddy Garden", spots: ["🪴 Flowerpot", "🌳 Green Bush", "🏡 Playhouse", "🧺 Picnic Basket"], dinoAt: 2, deco: ["🐸 Ribbit!", "🦋 Flutter!", "🦖 DINE-SAW!!", "🍓 Berries"] },
+      ];
+  let rIdx = 0, opened = [], found = false, alive = true;
+  setDots(0, rooms.length);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const rm = rooms[rIdx];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`${rm.name} (${rIdx + 1}/${rooms.length}): Tap hiding spots to find <strong>Mr. Dinosaur 🦖</strong>!`, "spr-pep-dino")}
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:76px;height:76px;">${sprPeppaFullSvg("george")}</div>
+        <div style="font-weight:900;color:#fff;font-size:1.05rem;">${found ? "DINE-SAW!! Giant George hug!" : "Waah! Where is Mr. Dinosaur?"}</div>
+      </div>
+      <div class="fam-choice-grid">
+        ${rm.spots.map((s, i) => {
+          const isOpen = opened.includes(i), isDino = i === rm.dinoAt;
+          return `<button type="button" class="fam-card-btn ${isOpen && isDino ? "is-correct" : ""}" data-peek="${i}" style="min-height:86px;${isOpen && !isDino ? "opacity:.7;" : ""}">
+            ${isOpen ? `<span style="font-size:1.45rem;">${rm.deco[i]}</span>` : `<span>${s}</span>`}
+          </button>`;
+        }).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("spr-pep-dino", true);
+
+    $$("[data-peek]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || found) return;
+      const i = Number(b.dataset.peek);
+      if (opened.includes(i)) return;
+      opened.push(i);
+      if (i === rm.dinoAt){
+        found = true; setDots(rIdx + 1, rooms.length);
+        burst(stage, stage.getBoundingClientRect().width / 2, stage.getBoundingClientRect().height * .45);
+        sfxGood();
+        render(false);
+        gameTimeout(() => {
+          if (!alive) return;
+          rIdx++;
+          if (rIdx >= rooms.length){
+            alive = false; feedback("Dine-saw! George hugged Mr. Dinosaur tight!");
+            gameTimeout(finish, 400);
+          } else {
+            opened = []; found = false; render(false);
+          }
+        }, 700);
+      } else {
+        sfxPop(1); feedback(`Haha, found ${rm.deco[i]}! Keep peeking!`); render(false);
+      }
+    }));
+  }
+  render(true);
+  feedback("Help George lift cushions, curtains, and bushes to spot green Mr. Dinosaur!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- PEPPA 7: Miss Rabbit's Seaside Ice Cream Van ---- */
+function startSpeppaice(stage, { finish }){
+  const big = level() === "big";
+  const flavors = [
+    { id: "pink", lbl: "🍓 Strawberry", col: "#f472b6" },
+    { id: "mint", lbl: "🍏 Mint Choc", col: "#4ade80" },
+    { id: "choc", lbl: "🍫 Chocolate", col: "#92400e" },
+    { id: "blue", lbl: "🫐 Blueberry", col: "#38bdf8" },
+  ];
+  const orders = big
+    ? [
+        { who: "George", seq: ["pink", "mint"] },
+        { who: "Suzy", seq: ["mint", "blue", "pink"] },
+        { who: "Peppa", seq: ["pink", "choc", "mint", "blue"] },
+      ]
+    : [
+        { who: "George", seq: ["pink", "mint"] },
+        { who: "Peppa", seq: ["pink", "blue", "mint"] },
+      ];
+  let idx = 0, stack = [], alive = true;
+  setDots(0, orders.length);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const ord = orders[idx];
+    const coneSvg = `<svg viewBox="0 0 100 130" style="width:94px;height:120px;">
+      <polygon points="32,76 68,76 50,124" fill="#f59e0b" stroke="#07304d" stroke-width="3.5" stroke-linejoin="round"/>
+      ${stack.map((sid, i) => `<circle cx="50" cy="${66 - i * 19}" r="18" fill="${flavors.find(f => f.id === sid).col}" stroke="#07304d" stroke-width="3"/>`).join("")}
+    </svg>`;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Order ${idx + 1}/${orders.length} for <strong>${ord.who}</strong>: Stack Bottom to Top!`, "spr-pep-ice")}
+      <div style="display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:10px 14px;border:3px solid #f472b6;">
+        ${coneSvg}
+        <div style="text-align:left;">
+          <div style="font-weight:900;color:#07304d;margin-bottom:6px;">Order Card:</div>
+          ${[...ord.seq].reverse().map(sid => {
+            const fl = flavors.find(f => f.id === sid);
+            return `<div style="font-weight:800;font-size:.9rem;padding:2px 8px;border-radius:10px;background:${fl.col};color:#fff;margin-bottom:4px;">${fl.lbl}</div>`;
+          }).join("")}
+        </div>
+      </div>
+      <div class="xstem-controls">
+        ${flavors.map(f => `<button type="button" class="xstem-btn" data-scoop="${f.id}" style="background:${f.col};color:#fff;">+ ${f.lbl}</button>`).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("spr-pep-ice", true);
+
+    $$("[data-scoop]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive) return;
+      const want = ord.seq[stack.length];
+      if (b.dataset.scoop !== want){
+        const w = flavors.find(f => f.id === want);
+        xWiggle(b); sfxGentle(); feedback(`Next scoop is ${w.lbl}!`); return;
+      }
+      stack.push(want); sfxPop(stack.length);
+      if (stack.length >= ord.seq.length){
+        idx++; setDots(idx, orders.length);
+        burst(stage, stage.getBoundingClientRect().width / 2, stage.getBoundingClientRect().height * .4);
+        sfxGood();
+        if (idx >= orders.length){
+          alive = false; feedback("Yummy! Tallest seaside ice cream cones served!");
+          gameTimeout(finish, 800); return;
+        }
+        stack = [];
+      }
+      render(false);
+    }));
+  }
+  render(true);
+  feedback("Stack colorful ice cream scoops from bottom up for Peppa's friends!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- PEPPA 8: Woods Campfire, Torchlight Owls & Mallows ---- */
+function startSpeppacamp(stage, { finish }){
+  const big = level() === "big";
+  const critters = big
+    ? [{ id: 0, x: 18, y: 30, ic: "🦉", lbl: "Owl" }, { id: 1, x: 78, y: 28, ic: "🦔", lbl: "Hedgehog" }, { id: 2, x: 32, y: 74, ic: "✨", lbl: "Fireflies" }, { id: 3, x: 72, y: 72, ic: "🦊", lbl: "Fox" }]
+    : [{ id: 0, x: 22, y: 32, ic: "🦉", lbl: "Owl" }, { id: 1, x: 78, y: 34, ic: "🦔", lbl: "Hedgehog" }, { id: 2, x: 48, y: 74, ic: "✨", lbl: "Fireflies" }];
+  let phase = "pegs", pegs = 0, bx = 50, by = 50, spotted = [], toasts = 0, alive = true;
+  setDots(0, 2 + critters.length);
+
+  function render(isInit = false){
+    if (!alive) return;
+    if (phase === "pegs"){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Pitch Tent (${pegs}/3): Hammer wooden tent pegs cleanly!`, "spr-pep-camp")}
+        <div style="width:116px;height:96px;">${creature("campfiretent")}</div>
+        <button type="button" class="big-btn primary" data-hpeg="1" style="background:#0284c7;box-shadow:0 6px 0 #075985;">🔨 TAP TENT PEG (${pegs}/3)!</button>
+      </div>`;
+      famBindSpeak(stage);
+      if (isInit) famSayStep("spr-pep-camp", true);
+      $("[data-hpeg]", stage)?.addEventListener("click", () => {
+        if (!alive) return;
+        pegs++; setDots(pegs >= 3 ? 1 : 0, 2 + critters.length); sfxPop(pegs);
+        if (pegs >= 3){ phase = "torch"; sfxGood(); }
+        render(false);
+      });
+      return;
+    }
+
+    if (phase === "torch"){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Night Woods (${spotted.length}/${critters.length}): Drag Torchlight &amp; Tap Shy Buddies!`, "spr-pep-camp")}
+        <div class="spr-woods-box" data-woods="1">
+          <div class="spr-beam-circle" data-beam="1" style="left:${bx}%;top:${by}%;"></div>
+          ${critters.map(c => {
+            const done = spotted.includes(c.id);
+            const lit = done || Math.hypot(bx - c.x, by - c.y) < 28;
+            return `<button type="button" class="spr-critter-spot ${done ? "is-done" : ""}" data-cspot="${c.id}" ${done ? "disabled" : ""} style="left:${c.x}%;top:${c.y}%;opacity:${lit ? 1 : .25};">${lit ? c.ic : "?"}</button>`;
+          }).join("")}
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      const woods = $("[data-woods]", stage);
+      const moveBeam = e => {
+        const r = woods.getBoundingClientRect();
+        bx = Math.max(8, Math.min(92, ((e.clientX - r.left) / r.width) * 100));
+        by = Math.max(12, Math.min(88, ((e.clientY - r.top) / r.height) * 100));
+        const bm = $("[data-beam]", stage);
+        if (bm){ bm.style.left = `${bx}%`; bm.style.top = `${by}%`; }
+        $$("[data-cspot]", stage).forEach(btn => {
+          const c = critters[Number(btn.dataset.cspot)];
+          const lit = spotted.includes(c.id) || Math.hypot(bx - c.x, by - c.y) < 28;
+          btn.style.opacity = lit ? "1" : ".25";
+          btn.textContent = lit ? c.ic : "?";
+        });
+      };
+      woods?.addEventListener("pointermove", moveBeam);
+      woods?.addEventListener("pointerdown", moveBeam);
+      $$("[data-cspot]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        const c = critters[Number(b.dataset.cspot)];
+        if (spotted.includes(c.id)) return;
+        spotted.push(c.id); setDots(1 + spotted.length, 2 + critters.length); sfxBell(680);
+        if (spotted.length >= critters.length){ phase = "mallow"; sfxGood(); }
+        render(false);
+      }));
+      return;
+    }
+
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Cozy Fire (${toasts}/3): Toast fluffy marshmallows with Peppa &amp; George!`, "spr-pep-camp")}
+      <div style="font-size:3rem;">${toasts === 0 ? "🔥⬜" : toasts === 1 ? "🔥🍡" : "🔥✨🍡✨"}</div>
+      <button type="button" class="big-btn primary" data-toast="1" style="background:#f97316;box-shadow:0 6px 0 #9a3412;">🍡 TOAST MARSHMALLOW!</button>
+    </div>`;
+    famBindSpeak(stage);
+    $("[data-toast]", stage)?.addEventListener("click", () => {
+      if (!alive) return;
+      toasts++; sfxPop(toasts);
+      if (toasts >= 3){
+        alive = false; setDots(2 + critters.length, 2 + critters.length);
+        burst(stage, stage.getBoundingClientRect().width / 2, stage.getBoundingClientRect().height * .4);
+        sfxGood(); feedback("Yum! Golden campfire marshmallows & twinkly owls!");
+        gameTimeout(finish, 800); return;
+      }
+      render(false);
+    });
+  }
+  render(true);
+  feedback("Hammer tent pegs, shine the flashlight to spot owls & toast mallows!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- PEPPA 9: Granny Pig's Clucking Chickens ---- */
+function startSpeppafarm(stage, { finish }){
+  const big = level() === "big";
+  const needEggs = big ? 4 : 3;
+  let phase = "worms", worms = 0, corns = 0, eggs = 0, alive = true;
+  setDots(0, 2 + needEggs);
+
+  function render(isInit = false){
+    if (!alive) return;
+    if (phase === "worms"){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Farm 1 · Peek Pots (${worms}/3): Find wiggly worms for Granny's hens!`, "spr-pep-farm")}
+        <div class="fam-choice-grid">
+          ${[0, 1, 2].map(i => `<button type="button" class="fam-card-btn ${i < worms ? "is-done" : ""}" data-pot="${i}" ${i < worms ? "disabled" : ""}>
+            <span style="font-size:1.8rem;">${i < worms ? "🪱 Found!" : "🪴 Flowerpot"}</span>
+          </button>`).join("")}
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      if (isInit) famSayStep("spr-pep-farm", true);
+      $$("[data-pot]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        worms++; setDots(worms >= 3 ? 1 : 0, 2 + needEggs); sfxPop(worms);
+        if (worms >= 3){ phase = "corn"; sfxGood(); }
+        render(false);
+      }));
+      return;
+    }
+    if (phase === "corn"){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Farm 2 · Scatter Corn (${corns}/3): Feed Sarah &amp; Jemima Hens!`, "spr-pep-farm")}
+        <div style="width:116px;height:96px;">${creature("grannychick")}</div>
+        <button type="button" class="big-btn primary" data-corn="1" style="background:#eab308;box-shadow:0 6px 0 #854d0e;color:#07304d;">🌽 SCATTER CORN (${corns}/3)!</button>
+      </div>`;
+      famBindSpeak(stage);
+      $("[data-corn]", stage)?.addEventListener("click", () => {
+        if (!alive) return;
+        corns++; setDots(corns >= 3 ? 2 : 1, 2 + needEggs); sfxPop(corns);
+        if (corns >= 3){ phase = "eggs"; sfxGood(); }
+        render(false);
+      });
+      return;
+    }
+
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Farm 3 · Nest Eggs (${eggs}/${needEggs}): Gather Golden Eggs!`, "spr-pep-farm")}
+      <div class="fam-choice-grid">
+        ${Array.from({ length: needEggs }, (_, i) => `<button type="button" class="fam-card-btn ${i < eggs ? "is-done" : ""}" data-egg="${i}" ${i < eggs ? "disabled" : ""}>
+          <span style="font-size:1.8rem;">${i < eggs ? "🧺 Safe!" : "🥚 Golden Egg"}</span>
+        </button>`).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    $$("[data-egg]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive) return;
+      eggs++; setDots(2 + eggs, 2 + needEggs); sfxBell(620 + eggs * 80);
+      if (eggs >= needEggs){
+        alive = false; burst(stage, stage.getBoundingClientRect().width / 2, stage.getBoundingClientRect().height * .4);
+        sfxGood(); feedback("Bawk bawk! Warm eggs & very happy hens at Granny Pig's farm!");
+        gameTimeout(finish, 800); return;
+      }
+      render(false);
+    }));
+  }
+  render(true);
+  feedback("Dig for worms, scatter golden corn, and collect cozy nest eggs!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- PEPPA 10: Birthday Disco Balloons, Confetti & Star Pinata ---- */
+function startSpeppaparty(stage, { finish }){
+  const big = level() === "big";
+  const needBalloons = big ? 3 : 2;
+  let phase = "balloon", bDone = 0, bSize = 32, starsLeft = big ? 5 : 4, whacks = 0, alive = true;
+  setDots(0, needBalloons + 2);
+
+  function render(isInit = false){
+    if (!alive) return;
+    if (phase === "balloon"){
+      const inBand = bSize >= 62 && bSize <= 88;
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Balloons (${bDone + 1}/${needBalloons}): Pump into the <strong>Green Ring (Now ${bSize}%)</strong> &amp; Tie!`, "spr-pep-party")}
+        <div style="width:140px;height:140px;display:grid;place-items:center;border-radius:50%;border:5px dashed ${inBand ? "#4ade80" : "#facc15"};background:rgba(255,255,255,.1);">
+          <div style="width:${bSize}px;height:${bSize}px;border-radius:50%;background:${["#f472b6", "#38bdf8", "#facc15"][bDone % 3]};border:3px solid #fff;transition:width .14s,height .14s;"></div>
+        </div>
+        <div class="xstem-controls">
+          <button type="button" class="big-btn primary" data-bpump="1" style="background:#ec4899;box-shadow:0 5px 0 #9d174d;">🎈 PUMP AIR</button>
+          <button type="button" class="big-btn primary" data-btie="1" style="background:${inBand ? "#16a34a" : "#64748b"};box-shadow:0 5px 0 #1e293b;">🎀 TIE KNOT!</button>
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      if (isInit) famSayStep("spr-pep-party", true);
+      $("[data-bpump]", stage)?.addEventListener("click", () => {
+        if (!alive) return;
+        bSize += 16; sfxPop(1);
+        if (bSize > 98){ bSize = 32; sfxGentle(); feedback("Whoops! POP! Pump gently into the green band!"); }
+        render(false);
+      });
+      $("[data-btie]", stage)?.addEventListener("click", () => {
+        if (!alive) return;
+        if (!inBand){ xWiggle($("[data-btie]", stage)); sfxGentle(); feedback("Pump a little bigger into the green 62-88% ring first!"); return; }
+        bDone++; setDots(bDone, needBalloons + 2); sfxGood(); bSize = 32;
+        if (bDone >= needBalloons) phase = "stars";
+        render(false);
+      });
+      return;
+    }
+
+    if (phase === "stars"){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Confetti Pop! Tap <strong>${starsLeft} Party Stars!</strong>`, "spr-pep-party")}
+        <div class="xstem-controls">
+          ${Array.from({ length: starsLeft }, () => `<button type="button" class="big-btn primary" data-pstar="1" style="background:#facc15;color:#07304d;box-shadow:0 5px 0 #b45309;font-size:1.8rem;">🎉</button>`).join("")}
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      $$("[data-pstar]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        starsLeft--; sfxPop(starsLeft + 1);
+        if (starsLeft <= 0){ phase = "pinata"; setDots(needBalloons + 1, needBalloons + 2); sfxGood(); }
+        render(false);
+      }));
+      return;
+    }
+
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Star Pinata (${whacks}/3): Swing bat to open party treats!`, "spr-pep-party")}
+      <div style="width:120px;height:106px;">${creature("partypinata")}</div>
+      <button type="button" class="big-btn primary" data-whack="1" style="background:#a855f7;box-shadow:0 6px 0 #581c87;">🪅 SWING BAT (${whacks}/3)!</button>
+    </div>`;
+    famBindSpeak(stage);
+    $("[data-whack]", stage)?.addEventListener("click", () => {
+      if (!alive) return;
+      whacks++; sfxSleigh();
+      burst(stage, stage.getBoundingClientRect().width / 2, stage.getBoundingClientRect().height * .4);
+      if (whacks >= 3){
+        alive = false; setDots(needBalloons + 2, needBalloons + 2);
+        feedback("HAPPY BIRTHDAY PEPPA!! Pinata burst with sweet surprises!");
+        gameTimeout(finish, 800); return;
+      }
+      render(false);
+    });
+  }
+  render(true);
+  feedback("Pump party balloons, pop stars, and crack the giant star pinata!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CARS 6: Neon Spray Paint, Decals & Funny Horn Studio ---- */
+function startScarpaint(stage, { finish }){
+  const big = level() === "big";
+  const paints = ["#ef4444", "#22c55e", "#2563eb", "#a855f7", "#f59e0b"];
+  const decals = [{ id: "flame", lbl: "🔥 Flame" }, { id: "bolt", lbl: "⚡ Bolt" }, { id: "shark", lbl: "🦈 Shark" }];
+  const horns = [{ lbl: "📯 AWOOGA!", f: 310 }, { lbl: "🦆 QUACK!", f: 460 }, { lbl: "🚨 TURBO!", f: 740 }];
+  let bodyC = "#ef4444", roofC = "#facc15", decal = "", honked = new Set(), bodyPainted = false, roofPainted = false, alive = true;
+  const needHorns = big ? 3 : 2;
+  setDots(0, 3 + needHorns);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const ready = bodyPainted && roofPainted && !!decal && honked.size >= needHorns;
+    const doneDots = (bodyPainted ? 1 : 0) + (roofPainted ? 1 : 0) + (decal ? 1 : 0) + Math.min(needHorns, honked.size);
+    setDots(doneDots, 3 + needHorns);
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner("Paint Shop: Spray <strong>Body &amp; Wing</strong>, pick <strong>Decal</strong> &amp; Beep Horns!", "spr-car-paint")}
+      <div class="spr-paint-car">
+        <svg viewBox="0 0 260 110" style="width:210px;height:88px;display:block;margin:0 auto;">
+          <path d="M26 70c0-14 14-24 44-26l32-24h68l26 24h26c14 0 18 10 18 26v12H26z" fill="${bodyC}" stroke="#07304d" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="88,42 108,24 156,24 176,42" fill="${roofC}" stroke="#07304d" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="72" cy="82" r="18" fill="#1e293b" stroke="#07304d" stroke-width="4"/><circle cx="72" cy="82" r="8" fill="#facc15"/>
+          <circle cx="192" cy="82" r="18" fill="#1e293b" stroke="#07304d" stroke-width="4"/><circle cx="192" cy="82" r="8" fill="#facc15"/>
+          <text x="132" y="68" text-anchor="middle" font-size="22">${decal === "flame" ? "🔥" : decal === "bolt" ? "⚡" : decal === "shark" ? "🦈" : ""}</text>
+        </svg>
+      </div>
+      <div class="xstem-controls">
+        <span style="color:#fff;font-weight:900;">Body:</span>
+        ${paints.map(c => `<button type="button" class="xstem-btn" data-pbody="${c}" style="background:${c};min-width:44px;color:#fff;">🎨</button>`).join("")}
+      </div>
+      <div class="xstem-controls">
+        <span style="color:#fff;font-weight:900;">Roof:</span>
+        ${paints.map(c => `<button type="button" class="xstem-btn" data-proof="${c}" style="background:${c};min-width:44px;color:#fff;">🖌</button>`).join("")}
+      </div>
+      <div class="xstem-controls">
+        ${decals.map(d => `<button type="button" class="xstem-btn ${decal === d.id ? "is-active" : ""}" data-pdecal="${d.id}">${d.lbl}</button>`).join("")}
+        ${horns.slice(0, needHorns).map((h, i) => `<button type="button" class="xstem-btn ${honked.has(i) ? "is-done" : ""}" data-phorn="${i}">${h.lbl}</button>`).join("")}
+      </div>
+      <button type="button" class="big-btn primary" data-pfinish="1" style="background:${ready ? "#16a34a" : "#64748b"};box-shadow:0 6px 0 #1e293b;">✨ ROLL OUT SUPERCAR!</button>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("spr-car-paint", true);
+
+    $$("[data-pbody]", stage).forEach(b => b.addEventListener("click", () => { bodyC = b.dataset.pbody; bodyPainted = true; sfxPop(1); render(false); }));
+    $$("[data-proof]", stage).forEach(b => b.addEventListener("click", () => { roofC = b.dataset.proof; roofPainted = true; sfxPop(2); render(false); }));
+    $$("[data-pdecal]", stage).forEach(b => b.addEventListener("click", () => { decal = b.dataset.pdecal; sfxPop(3); render(false); }));
+    $$("[data-phorn]", stage).forEach(b => b.addEventListener("click", () => {
+      const i = Number(b.dataset.phorn);
+      honked.add(i); sfxBell(horns[i].f); render(false);
+    }));
+    $("[data-pfinish]", stage)?.addEventListener("click", () => {
+      if (!alive) return;
+      if (!ready){ xWiggle($("[data-pfinish]", stage)); sfxGentle(); feedback("Paint Body & Roof, pick a Decal, and beep every funny Horn!"); return; }
+      alive = false; burst(stage, stage.getBoundingClientRect().width / 2, stage.getBoundingClientRect().height * .4);
+      sfxGood(); feedback("Flashy custom supercar & hilarious horns!");
+      gameTimeout(finish, 800);
+    });
+  }
+  render(true);
+  feedback("Customize your supercar colors, stickers, and silly horns!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CARS 7: Police Interceptor Chase & Bubble Net ---- */
+function startScarpolice(stage, { finish }){
+  const big = level() === "big";
+  let sirenOn = false, alive = true, caught = 0, cancelLoop = () => {};
+  const needBolts = big ? 6 : 4;
+  setDots(0, needBolts + 2);
+
+  function renderSiren(){
+    if (!alive) return;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner("Switch on <strong>🚨 RED &amp; BLUE SIRENS</strong> to chase the Bandit Van!", "spr-car-police")}
+      <div style="width:128px;height:96px;">${creature("policecar")}</div>
+      <button type="button" class="big-btn primary" data-sirenon="1" style="background:#1d4ed8;box-shadow:0 6px 0 #1e3a8a;">🚨 FLASH SIRENS &amp; CHASE!</button>
+    </div>`;
+    famBindSpeak(stage);
+    famSayStep("spr-car-police", true);
+    $("[data-sirenon]", stage)?.addEventListener("click", () => {
+      if (!alive || sirenOn) return;
+      sirenOn = true; setDots(1, needBolts + 2); sfxSleigh();
+      cancelLoop = sprRunLaneArcade(stage, {
+        bannerHtml: (sc, goal) => `🚨 Chase (${sc}/${goal}): Collect <strong>⚡ Boosts</strong> &amp; dodge Cones to catch Bandit Van!`,
+        bannerClip: "spr-car-police",
+        heroHtml: `<div style="width:74px;height:52px;">${creature("policecar")}</div>`,
+        roadStyle: "background:linear-gradient(180deg,#1e293b,#0f172a);",
+        targetGoal: needBolts,
+        speedBase: big ? 60 : 46,
+        spawnRate: big ? 0.78 : 0.96,
+        makeDrop: lc => {
+          const isBoost = Math.random() < .68;
+          return { x: 94, lane: randInt(0, lc - 1), kind: isBoost ? "bolt" : "cone", html: isBoost ? "⚡" : "🚧" };
+        },
+        onHit: o => {
+          if (o.kind === "cone"){ sfxGentle(); feedback("Steer around orange road cones!"); return { deltaScore: 0 }; }
+          caught++; setDots(1 + Math.min(needBolts, caught), needBolts + 2); sfxBell(720);
+          return { deltaScore: 1 };
+        },
+        setAliveCheck: () => alive,
+        onWin: () => {
+          alive = false; setDots(needBolts + 2, needBolts + 2);
+          burst(stage, stage.getBoundingClientRect().width / 2, stage.getBoundingClientRect().height * .4);
+          sfxGood(); feedback("🕸 BUBBLE NET FIRED!! Bandit Van caught cleanly!");
+          gameTimeout(finish, 800);
+        },
+      });
+    });
+  }
+  renderSiren();
+  feedback("Turn on flashing police sirens, dodge traffic cones & fire the Bubble Net!");
+  onCleanup(() => { alive = false; cancelLoop(); });
+}
+
+/* ---- CARS 8: Heavy Tow Truck Hook Align & Reel Rescue ---- */
+function startScartow(stage, { finish }){
+  const big = level() === "big";
+  const rigs = big
+    ? ["Muddy City Bus 🚌", "Sand Buggy 🏜", "Ice Cream Van 🍦", "Farm Tractor 🚜"]
+    : ["Muddy City Bus 🚌", "Ice Cream Van 🍦", "Farm Tractor 🚜"];
+  let idx = 0, phase = "hook", hookPos = 15, dir = 1, pulls = 0, raf = 0, lastTs = 0, alive = true;
+  setDots(0, rigs.length);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const lo = big ? 42 : 34, hi = big ? 68 : 74;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(phase === "hook" ? `Rescue ${idx + 1}/${rigs.length}: Latch <strong>${rigs[idx]}</strong> inside Green Target!` : `Latched! Tap <strong>REEL IN (${pulls}/3)!</strong>`, "spr-car-tow")}
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="width:94px;height:74px;">${creature("towhook")}</div>
+        <div style="font-size:1.35rem;font-weight:900;color:#fff;">${rigs[idx]}</div>
+      </div>
+      ${phase === "hook" ? `
+        <div class="xtemp-track" style="height:30px;">
+          <div class="xtemp-zone" style="left:${lo}%;width:${hi - lo}%;"></div>
+          <div class="xtemp-marker" data-hk="1" style="left:${hookPos}%;width:14px;background:#fde047;"></div>
+        </div>
+        <button type="button" class="big-btn primary" data-latch="1" style="background:#f97316;box-shadow:0 6px 0 #9a3412;">🪝 LATCH TOW HOOK!</button>
+      ` : `<button type="button" class="big-btn primary" data-reel="1" style="background:#16a34a;box-shadow:0 6px 0 #14532d;">⚙ REEL WINCH (${pulls}/3)!</button>`}
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("spr-car-tow", true);
+
+    $("[data-latch]", stage)?.addEventListener("click", () => {
+      if (!alive || phase !== "hook") return;
+      if (hookPos < lo || hookPos > hi){ sfxGentle(); feedback("Wait until the yellow hook enters the Green bumper target!"); return; }
+      phase = "reel"; pulls = 0; sfxGood(); render(false);
+    });
+    $("[data-reel]", stage)?.addEventListener("click", () => {
+      if (!alive || phase !== "reel") return;
+      pulls++; sfxPop(pulls);
+      if (pulls >= 3){
+        idx++; setDots(idx, rigs.length);
+        burst(stage, stage.getBoundingClientRect().width / 2, stage.getBoundingClientRect().height * .4);
+        sfxGood();
+        if (idx >= rigs.length){
+          alive = false; cancelAnimationFrame(raf);
+          feedback("Every muddy rig towed safely back onto the road!");
+          gameTimeout(finish, 800); return;
+        }
+        phase = "hook"; hookPos = 15;
+      }
+      render(false);
+    });
+  }
+
+  function sweep(ts){
+    if (!alive) return;
+    if (phase === "hook"){
+      const dt = Math.min(0.05, lastTs ? (ts - lastTs) / 1000 : 0.016);
+      lastTs = ts;
+      hookPos += dir * (big ? 86 : 62) * dt;
+      if (hookPos >= 92){ hookPos = 92; dir = -1; }
+      if (hookPos <= 8){ hookPos = 8; dir = 1; }
+      const el = $("[data-hk]", stage);
+      if (el) el.style.left = `${hookPos}%`;
+    } else lastTs = ts;
+    raf = requestAnimationFrame(sweep);
+  }
+  render(true);
+  raf = requestAnimationFrame(sweep);
+  feedback("Align your heavy Tow Crane hook in the green target and reel rescued rigs out!");
+  onCleanup(() => { alive = false; cancelAnimationFrame(raf); });
+}
+
+/* ---- CARS 9: Hot Pizza Oven, Green Light Dash & Doorbell ---- */
+function startScarpizza(stage, { finish }){
+  const big = level() === "big";
+  const needStops = big ? 3 : 2;
+  let idx = 0, phase = "oven", lightGreen = true, stepDist = 0, timer = null, alive = true;
+  setDots(0, needStops);
+
+  function scheduleLight(){
+    clearTimeout(timer);
+    if (!alive || phase !== "drive") return;
+    timer = gameTimeout(() => {
+      lightGreen = !lightGreen;
+      const ind = $("[data-sig]", stage);
+      if (ind){
+        ind.textContent = lightGreen ? "🟢 GREEN — GO!" : "🔴 RED — STOP!";
+        ind.style.background = lightGreen ? "#16a34a" : "#dc2626";
+      }
+      scheduleLight();
+    }, lightGreen ? (big ? 1600 : 2100) : 1300);
+  }
+
+  function render(isInit = false){
+    if (!alive) return;
+    if (phase === "oven"){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Order ${idx + 1}/${needStops}: Grab hot pepperoni pizza from Luigi's oven!`, "spr-car-pizza")}
+        <div style="width:116px;height:94px;">${creature("pizzabox")}</div>
+        <button type="button" class="big-btn primary" data-grabpz="1" style="background:#ef4444;box-shadow:0 6px 0 #991b1b;">🍕 GRAB HOT PIZZA!</button>
+      </div>`;
+      famBindSpeak(stage);
+      if (isInit) famSayStep("spr-car-pizza", true);
+      $("[data-grabpz]", stage)?.addEventListener("click", () => {
+        phase = "drive"; lightGreen = true; stepDist = 0; sfxPop(1); render(false); scheduleLight();
+      });
+      return;
+    }
+
+    if (phase === "drive"){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Drive (${stepDist}/3): Tap <strong>🚗 ZOOM</strong> ONLY on Green Light!`, "spr-car-pizza")}
+        <div data-sig="1" style="padding:10px 24px;border-radius:18px;font-weight:900;color:#fff;font-size:1.25rem;border:3px solid #fff;background:${lightGreen ? "#16a34a" : "#dc2626"};">${lightGreen ? "🟢 GREEN — GO!" : "🔴 RED — STOP!"}</div>
+        <div class="xgauge-track"><div class="xgauge-fill" style="width:${(stepDist / 3) * 100}%;background:#facc15;"></div></div>
+        <button type="button" class="big-btn primary" data-pdrive="1" style="background:#2563eb;box-shadow:0 6px 0 #1e40af;">🚗 ZOOM FORWARD!</button>
+      </div>`;
+      famBindSpeak(stage);
+      $("[data-pdrive]", stage)?.addEventListener("click", () => {
+        if (!alive) return;
+        if (!lightGreen){ xWiggle($("[data-pdrive]", stage)); sfxGentle(); feedback("Whoa! Red Light means STOP safely!"); return; }
+        stepDist++; sfxPop(stepDist);
+        if (stepDist >= 3){ clearTimeout(timer); phase = "bell"; sfxGood(); }
+        render(false);
+      });
+      return;
+    }
+
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner("House Reached! Tap <strong>🔔 RING DOORBELL!</strong>", "spr-car-pizza")}
+      <div style="font-size:3rem;">🏡🍕</div>
+      <button type="button" class="big-btn primary" data-dbell="1" style="background:#16a34a;box-shadow:0 6px 0 #14532d;">🔔 DING DONG!</button>
+    </div>`;
+    famBindSpeak(stage);
+    $("[data-dbell]", stage)?.addEventListener("click", () => {
+      if (!alive) return;
+      idx++; setDots(idx, needStops); sfxBell(784);
+      burst(stage, stage.getBoundingClientRect().width / 2, stage.getBoundingClientRect().height * .4);
+      if (idx >= needStops){
+        alive = false; feedback("Ding dong! Steaming hot pizza delivered!");
+        gameTimeout(finish, 800); return;
+      }
+      phase = "oven"; render(false);
+    });
+  }
+  render(true);
+  feedback("Grab fresh oven pizzas, pause on red lights & ring doorbells!");
+  onCleanup(() => { alive = false; clearTimeout(timer); });
+}
+
+/* ---- CARS 10: Monster Truck Mud-Trench & Crate Smash Arena ---- */
+function startScarmud(stage, { finish }){
+  const big = level() === "big";
+  const seq = big
+    ? [{ kind: "tire", ic: "🛞 Tall Tires" }, { kind: "crate", ic: "📦 Wood Crate" }, { kind: "tire", ic: "🛞 Mud Tires" }, { kind: "crate", ic: "📦 Brick Crate" }, { kind: "crate", ic: "📦 Final Stack" }, { kind: "tire", ic: "🛞 Giant Jump" }]
+    : [{ kind: "tire", ic: "🛞 Tall Tires" }, { kind: "crate", ic: "📦 Wood Crate" }, { kind: "tire", ic: "🛞 Mud Tires" }, { kind: "crate", ic: "📦 Brick Crate" }];
+  let idx = 0, heroY = 0, alive = true;
+  setDots(0, seq.length);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const cur = seq[idx];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Monster Arena (${idx + 1}/${seq.length}): ${cur.kind === "tire" ? "🦘 <strong>BOUNCE</strong> over Tires!" : "💥 <strong>SMASH</strong> into Crates!"}`, "spr-car-mud")}
+      <div class="spr-mud-track">
+        <div style="position:absolute;bottom:${26 + heroY}px;left:8%;width:86px;height:62px;transition:bottom .2s;">${creature("monstertruck")}</div>
+        <div style="position:absolute;bottom:24px;right:10%;background:#fef08a;padding:6px 10px;border-radius:14px;border:3px solid #07304d;font-weight:900;color:#07304d;">${cur.ic}</div>
+      </div>
+      <div class="xstem-controls">
+        <button type="button" class="big-btn primary" data-mbounce="1" style="background:#0284c7;box-shadow:0 6px 0 #075985;">🦘 BOUNCE OVER TIRES</button>
+        <button type="button" class="big-btn primary" data-msmash="1" style="background:#ef4444;box-shadow:0 6px 0 #991b1b;">💥 SMASH CRATES</button>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("spr-car-mud", true);
+
+    const handleAct = act => {
+      if (!alive) return;
+      if (act !== cur.kind){
+        xWiggle($(act === "tire" ? "[data-mbounce]" : "[data-msmash]", stage));
+        sfxGentle(); feedback(cur.kind === "tire" ? "Use BOUNCE to leap over Giant Tires!" : "Use SMASH to crash right through Crates!");
+        return;
+      }
+      heroY = act === "tire" ? 42 : 12;
+      idx++; setDots(idx, seq.length); sfxSleigh();
+      burst(stage, stage.getBoundingClientRect().width * .72, stage.getBoundingClientRect().height * .5);
+      if (idx >= seq.length){
+        alive = false; feedback("SPLASH!! Monster Mud Smash Grand Champion!");
+        gameTimeout(finish, 800); return;
+      }
+      gameTimeout(() => { heroY = 0; render(false); }, 220);
+    };
+    $("[data-mbounce]", stage)?.addEventListener("click", () => handleAct("tire"));
+    $("[data-msmash]", stage)?.addEventListener("click", () => handleAct("crate"));
+  }
+  render(true);
+  feedback("Bounce cleanly over giant tires and wheelie-smash wooden crates!");
+  onCleanup(() => { alive = false; });
 }
 
 const GAME_STARTERS = {
@@ -8147,8 +9521,11 @@ const GAME_STARTERS = {
   fmorning: startFmorning, fbus: startFbus, fkitchen: startFkitchen, ftree: startFtree, fnamaste: startFnamaste,
   ftidy: startFtidy, fmama: startFmama, frangoli: startFrangoli, fdiwali: startFdiwali, ffeast: startFfeast,
   slegotrain: startSlegotrain, slegofire: startSlegofire, slegobot: startSlegobot, slegobridge: startSlegobridge, slegorocket: startSlegorocket,
+  slegotower: startSlegotower, slegocastle: startSlegocastle, slegoheli: startSlegoheli, slegopark: startSlegopark, slegomonster: startSlegomonster,
   speppapuddle: startSpeppapuddle, speppatrain: startSpeppatrain, speppagarden: startSpeppagarden, speppatree: startSpeppatree, speppaboat: startSpeppaboat,
+  speppadino: startSpeppadino, speppaice: startSpeppaice, speppacamp: startSpeppacamp, speppafarm: startSpeppafarm, speppaparty: startSpeppaparty,
   scarbuild: startScarbuild, scarfuel: startScarfuel, scarrace: startScarrace, scarwash: startScarwash, scarramp: startScarramp,
+  scarpaint: startScarpaint, scarpolice: startScarpolice, scartow: startScartow, scarpizza: startScarpizza, scarmud: startScarmud,
 };
 
 /* ============================================================
@@ -8204,7 +9581,7 @@ $$(".sub-tab").forEach(b => b.addEventListener("click", () => {
   state.tab = "surprise";
   state.surpriseSub = nextSub;
   save(); renderHub(); sfxPop(2);
-  const names = { lego: "LEGO Bricks (5 missions)", peppa: "Peppa Pig World (5 missions)", cars: "Car Garage & Race (5 missions)" };
+  const names = { lego: "LEGO Bricks (10 missions)", peppa: "Peppa Pig World (10 missions)", cars: "Car Garage & Race (10 missions)" };
   toast(names[nextSub]);
 }));
 $("#musicBtn")?.addEventListener("click", () => {

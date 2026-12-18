@@ -281,6 +281,21 @@ body.is-surprise .mission-next-btn.primary{background:#6366f1; box-shadow:0 6px 
 .thumb-scarrace{background:linear-gradient(160deg,#c7d2fe,#3730a3);}
 .thumb-scarwash{background:linear-gradient(160deg,#99f6e4,#0f766e);}
 .thumb-scarramp{background:linear-gradient(160deg,#fde047,#b91c1c);}
+.thumb-slegotower{background:linear-gradient(160deg,#fef08a,#15803d);}
+.thumb-slegocastle{background:linear-gradient(160deg,#fed7aa,#7c2d12);}
+.thumb-slegoheli{background:linear-gradient(160deg,#bae6fd,#0284c7);}
+.thumb-slegopark{background:linear-gradient(160deg,#fbcfe8,#7e22ce);}
+.thumb-slegomonster{background:linear-gradient(160deg,#d9f99d,#4338ca);}
+.thumb-speppadino{background:linear-gradient(160deg,#bbf7d0,#16a34a);}
+.thumb-speppaice{background:linear-gradient(160deg,#fbcfe8,#db2777);}
+.thumb-speppacamp{background:linear-gradient(160deg,#312e81,#b45309);}
+.thumb-speppafarm{background:linear-gradient(160deg,#fef08a,#ea580c);}
+.thumb-speppaparty{background:linear-gradient(160deg,#ddd6fe,#ec4899);}
+.thumb-scarpaint{background:linear-gradient(160deg,#f9a8d4,#6d28d9);}
+.thumb-scarpolice{background:linear-gradient(160deg,#93c5fd,#dc2626);}
+.thumb-scartow{background:linear-gradient(160deg,#fde68a,#92400e);}
+.thumb-scarpizza{background:linear-gradient(160deg,#fecaca,#ea580c);}
+.thumb-scarmud{background:linear-gradient(160deg,#d97706,#451a03);}
 
 /* --- Christmas Surprise mini-games --- */
 .xmas-panel{display:flex; flex-direction:column; align-items:center; gap:14px; position:relative; z-index:1; text-align:center;}
@@ -613,6 +628,27 @@ body.is-surprise .mission-next-btn.primary{background:#6366f1; box-shadow:0 6px 
 .spr-race-obs{position:absolute; width:54px; height:40px; margin:-20px 0 0 -27px; z-index:3; pointer-events:none;}
 .spr-ramp-stage{position:relative; width:min(500px,100%); height:172px; border-radius:22px; overflow:hidden; border:3px solid #fde047;
   background:linear-gradient(180deg,#0f172a 0%,#1d4ed8 72%,#334155 72%); box-sizing:border-box;}
+.spr-dpad{display:grid; grid-template-columns:repeat(3,64px); gap:6px; justify-content:center; align-items:center;}
+.spr-dpad-btn{min-height:54px; border-radius:16px; border:3px solid #fff; background:#fff; color:var(--ink); font-weight:900; font-size:1.15rem; box-shadow:var(--shadow-sm);}
+.spr-dpad-btn:active{transform:scale(.93);}
+.spr-open-sea{position:relative; width:min(500px,100%); height:228px; border-radius:24px; overflow:hidden; border:3px solid #fef08a;
+  background:radial-gradient(circle at 20% 25%,#38bdf8,#0284c7 65%,#0369a1 100%); touch-action:none; box-sizing:border-box;}
+.spr-island{position:absolute; width:82px; height:64px; margin:-32px 0 0 -41px; border-radius:50%; background:#fde68a; border:4px solid #d97706;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:900; font-size:.76rem; color:#78350f; pointer-events:none;}
+.spr-island.is-dug{background:#86efac; border-color:#15803d; color:#14532d;}
+.spr-sail-boat{position:absolute; width:74px; height:62px; margin:-31px 0 0 -37px; transition:left .32s ease, top .32s ease; pointer-events:none; z-index:4;}
+.spr-crane-bay{position:relative; width:min(480px,100%); height:164px; border-radius:22px; overflow:hidden; border:3px solid #facc15;
+  background:linear-gradient(180deg,#bae6fd 0%,#7dd3fc 68%,#0284c7 68%); box-sizing:border-box;}
+.spr-crane-hook{position:absolute; top:6px; width:64px; height:66px; margin-left:-32px; z-index:4; pointer-events:none;}
+.spr-woods-box{position:relative; width:min(480px,100%); height:200px; border-radius:22px; overflow:hidden; border:3px solid #facc15;
+  background:#0f172a; touch-action:none; box-sizing:border-box;}
+.spr-critter-spot{position:absolute; width:62px; height:62px; margin:-31px 0 0 -31px; border-radius:50%; border:2px dashed rgba(255,255,255,.32);
+  background:rgba(30,41,59,.78); color:#f8fafc; display:grid; place-items:center; font-size:1.7rem; font-weight:900; transition:opacity .2s ease;}
+.spr-beam-circle{position:absolute; width:108px; height:108px; margin:-54px 0 0 -54px; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle,rgba(254,240,138,.52) 0%,rgba(254,240,138,.12) 60%,transparent 75%); z-index:2;}
+.spr-paint-car{position:relative; width:min(440px,100%); background:#fff; border-radius:24px; padding:12px; border:4px solid #818cf8; box-sizing:border-box;}
+.spr-mud-track{position:relative; width:min(500px,100%); height:158px; border-radius:22px; overflow:hidden; border:3px solid #facc15;
+  background:linear-gradient(180deg,#38bdf8 0%,#7dd3fc 56%,#78350f 56%,#451a03 100%); box-sizing:border-box;}
 
 /* album */
 .album-tabs{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:14px;
