@@ -87,6 +87,19 @@
         <small>10 Habits, London &amp; Culture</small>
       </span>
     </button>
+    <button id="tabSurprise" type="button" role="tab" data-tab="surprise" class="mode-btn is-surprise-tab" aria-selected="false">
+      <svg class="mode-ico" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="#6366f1" stroke="#07304d" stroke-width="2.5"/>
+        <rect x="9" y="16" width="22" height="14" rx="3" fill="#facc15" stroke="#07304d" stroke-width="2"/>
+        <rect x="12" y="11" width="6" height="5" rx="1.5" fill="#ef4444" stroke="#07304d" stroke-width="1.8"/>
+        <rect x="22" y="11" width="6" height="5" rx="1.5" fill="#38bdf8" stroke="#07304d" stroke-width="1.8"/>
+        <circle cx="20" cy="23" r="3" fill="#07304d"/>
+      </svg>
+      <span class="mode-copy">
+        <span class="mode-title">Surprise World</span>
+        <small>LEGO, Peppa &amp; Car Race</small>
+      </span>
+    </button>
   </nav>
 
   <section class="mission-card" aria-labelledby="missionTitle">
@@ -145,6 +158,22 @@
           <circle cx="262" cy="138" r="8" fill="#334155"/><circle cx="308" cy="138" r="8" fill="#334155"/>
         </g>
       </svg>
+      <svg id="sceneSurprise" class="scene-landscape" viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice" hidden>
+        <path d="M0 0h600v180H0z" fill="#0284c7"/>
+        <circle cx="75" cy="34" r="16" fill="#fde047" opacity=".92"/>
+        <path d="M0 120c130-35 230 10 380-12s160-18 220 12v60H0z" fill="#22c55e"/>
+        <path d="M0 144h600v36H0z" fill="#334155"/>
+        <path d="M0 160h600" stroke="#fde047" stroke-width="4" stroke-dasharray="18 14"/>
+        <g stroke="#07304d" stroke-width="3.5" stroke-linejoin="round">
+          <rect x="52" y="96" width="54" height="24" rx="4" fill="#ef4444"/>
+          <rect x="60" y="88" width="14" height="8" rx="2" fill="#ef4444"/><rect x="84" y="88" width="14" height="8" rx="2" fill="#ef4444"/>
+          <rect x="64" y="72" width="38" height="24" rx="4" fill="#facc15"/>
+          <ellipse cx="184" cy="126" rx="34" ry="11" fill="#92400e"/>
+          <rect x="260" y="102" width="96" height="32" rx="12" fill="#ef4444"/>
+          <path d="M276 102l16-18h36l14 18z" fill="#bae6fd"/>
+          <circle cx="282" cy="136" r="11" fill="#0f172a"/><circle cx="334" cy="136" r="11" fill="#0f172a"/>
+        </g>
+      </svg>
       <div class="mission-art" id="missionArt"></div>
     </div>
     <div class="mission-copy">
@@ -185,6 +214,20 @@
 
   <section aria-labelledby="gamesTitle">
     <div class="section-head"><h2 id="gamesTitle">Choose an adventure</h2><p id="gamesHint">Tap a card to play</p></div>
+    <div id="surpriseSubTabs" class="surprise-subtabs" role="tablist" aria-label="Surprise categories" hidden>
+      <button type="button" role="tab" data-sub="lego" class="sub-tab is-lego is-active" aria-selected="true">
+        <span>LEGO Bricks</span>
+        <span class="sub-count" id="subCountLego">0/5</span>
+      </button>
+      <button type="button" role="tab" data-sub="peppa" class="sub-tab is-peppa" aria-selected="false">
+        <span>Peppa Pig World</span>
+        <span class="sub-count" id="subCountPeppa">0/5</span>
+      </button>
+      <button type="button" role="tab" data-sub="cars" class="sub-tab is-cars" aria-selected="false">
+        <span>Car Garage &amp; Race</span>
+        <span class="sub-count" id="subCountCars">0/5</span>
+      </button>
+    </div>
     <div id="gameGrid" class="game-grid"></div>
   </section>
 
@@ -202,6 +245,10 @@
       <button id="albumTabFamily" type="button" role="tab" data-album="family" class="album-tab is-family-album" aria-selected="false">
         <span>Family Stickers</span>
         <span class="album-count" id="albumTabFamilyCount">0/10</span>
+      </button>
+      <button id="albumTabSurprise" type="button" role="tab" data-album="surprise" class="album-tab is-surprise-album" aria-selected="false">
+        <span>Surprise Stickers</span>
+        <span class="album-count" id="albumTabSurpriseCount">0/15</span>
       </button>
     </div>
     <div id="albumGrid" class="album-grid"></div>

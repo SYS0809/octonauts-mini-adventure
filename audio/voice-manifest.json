@@ -1496,6 +1496,377 @@
       "text": "Everyone gather close! Tap the camera to snap Avyan's happy London family portrait!"
     },
     {
+      "id": "crew-legobuilder",
+      "file": "audio/crew-legobuilder.mp3",
+      "durationSec": 7.598,
+      "bytes": 30738,
+      "text": "Brick Builder Leo loves snapping colorful studs together to invent trains, fire trucks, and rockets!"
+    },
+    {
+      "id": "crew-peppapal",
+      "file": "audio/crew-peppapal.mp3",
+      "durationSec": 7.045,
+      "bytes": 28544,
+      "text": "Piggy Pal Pip loves splashing in muddy puddles, picking orchard fruit, and sailing down the river!"
+    },
+    {
+      "id": "crew-turbomax",
+      "file": "audio/crew-turbomax.mp3",
+      "durationSec": 7.677,
+      "bytes": 31051,
+      "text": "Turbo Mechanic Max builds fast engines, checks tire pressure, and races across three highway lanes!"
+    },
+    {
+      "id": "inst-slegotrain",
+      "file": "audio/inst-slegotrain.mp3",
+      "durationSec": 7.268,
+      "bytes": 29484,
+      "text": "Assemble the Brick Steam Train from wheels up to smokestack, then load fuel bricks to cross Brick Station!"
+    },
+    {
+      "id": "inst-slegofire",
+      "file": "audio/inst-slegofire.mp3",
+      "durationSec": 5.743,
+      "bytes": 23319,
+      "text": "Build the Brick Fire Truck and aim the water ladder at every blazing tower window!"
+    },
+    {
+      "id": "inst-slegobot",
+      "file": "audio/inst-slegobot.mp3",
+      "durationSec": 7.835,
+      "bytes": 31783,
+      "text": "Wire up the Brick Bot's battery, axle, and sensor eye, then program step arrows to reach the gems!"
+    },
+    {
+      "id": "inst-slegobridge",
+      "file": "audio/inst-slegobridge.mp3",
+      "durationSec": 7.332,
+      "bytes": 29693,
+      "text": "Add matching counterweight bricks until the river bridge balances level, then drive the cargo truck across!"
+    },
+    {
+      "id": "inst-slegorocket",
+      "file": "audio/inst-slegorocket.mp3",
+      "durationSec": 7.013,
+      "bytes": 28439,
+      "text": "Stack the LEGO rocket stages, count down three two one, and steer past space meteors!"
+    },
+    {
+      "id": "inst-speppapuddle",
+      "file": "audio/inst-speppapuddle.mp3",
+      "durationSec": 6.913,
+      "bytes": 28021,
+      "text": "Pull on golden boots! Tap jump right as muddy puddles pass under Pip to count big splashes!"
+    },
+    {
+      "id": "inst-speppatrain",
+      "file": "audio/inst-speppatrain.mp3",
+      "durationSec": 6.996,
+      "bytes": 28335,
+      "text": "Count the animal passengers for Grandpa's train tickets, then flip the colored track switch in time!"
+    },
+    {
+      "id": "inst-speppagarden",
+      "file": "audio/inst-speppagarden.mp3",
+      "durationSec": 5.921,
+      "bytes": 24051,
+      "text": "Pick only the ripe apples and strawberries requested, then spin the smoothie blender!"
+    },
+    {
+      "id": "inst-speppatree",
+      "file": "audio/inst-speppatree.mp3",
+      "durationSec": 7.071,
+      "bytes": 28648,
+      "text": "Crank the pulley rope carefully to raise the basket to the treehouse, then share equal cake fractions!"
+    },
+    {
+      "id": "inst-speppaboat",
+      "file": "audio/inst-speppaboat.mp3",
+      "durationSec": 6.571,
+      "bytes": 26663,
+      "text": "Steer Grandpa's Pirate Boat across three river lanes through the glowing number and shape buoys!"
+    },
+    {
+      "id": "inst-scarbuild",
+      "file": "audio/inst-scarbuild.mp3",
+      "durationSec": 7.329,
+      "bytes": 29693,
+      "text": "Jack up the frame, tighten bolts on engine, wheels, and spoiler, then rev into the green zone!"
+    },
+    {
+      "id": "inst-scarfuel",
+      "file": "audio/inst-scarfuel.mp3",
+      "durationSec": 8.139,
+      "bytes": 32932,
+      "text": "Quick pit stop! Pump tire pressure, scrub muddy lights, and add exact litres of fuel without overfilling!"
+    },
+    {
+      "id": "inst-scarrace",
+      "file": "audio/inst-scarrace.mp3",
+      "durationSec": 9.125,
+      "bytes": 36903,
+      "text": "Three, two, one, go! Steer across three highway lanes, grab nitro bolts, and beat rival racers!"
+    },
+    {
+      "id": "inst-scarwash",
+      "file": "audio/inst-scarwash.mp3",
+      "durationSec": 6.753,
+      "bytes": 27394,
+      "text": "Wash the muddy monster truck with pink foam and blue rollers, then wire both bright headlights!"
+    },
+    {
+      "id": "inst-scarramp",
+      "file": "audio/inst-scarramp.mp3",
+      "durationSec": 7.243,
+      "bytes": 29380,
+      "text": "Dial in the jump ramp angle, match the engine boost force, and fly right through the golden sky rings!"
+    },
+    {
+      "id": "swin-slegotrain",
+      "file": "audio/swin-slegotrain.mp3",
+      "durationSec": 6.105,
+      "bytes": 24782,
+      "text": "Choo choo! Brick Train running smoothly! You earned the Steam Brick Train sticker!"
+    },
+    {
+      "id": "swin-slegofire",
+      "file": "audio/swin-slegofire.mp3",
+      "durationSec": 6.607,
+      "bytes": 26872,
+      "text": "Splash! Fires out! Heroic engineering! You earned the Brick Fire Truck sticker!"
+    },
+    {
+      "id": "swin-slegobot",
+      "file": "audio/swin-slegobot.mp3",
+      "durationSec": 5.367,
+      "bytes": 21856,
+      "text": "Beep boop! Code ran cleanly! You earned the Coding Brick Bot sticker!"
+    },
+    {
+      "id": "swin-slegobridge",
+      "file": "audio/swin-slegobridge.mp3",
+      "durationSec": 5.755,
+      "bytes": 23424,
+      "text": "Perfectly balanced! Cargo delivered! You earned the Brick Dump Truck sticker!"
+    },
+    {
+      "id": "swin-slegorocket",
+      "file": "audio/swin-slegorocket.mp3",
+      "durationSec": 5.208,
+      "bytes": 21229,
+      "text": "Blast off into brick orbit! You earned the Space Brick Rocket sticker!"
+    },
+    {
+      "id": "swin-speppapuddle",
+      "file": "audio/swin-speppapuddle.mp3",
+      "durationSec": 6.254,
+      "bytes": 25409,
+      "text": "Splash splash! Muddy puddles mastered! You earned the Golden Muddy Boots sticker!"
+    },
+    {
+      "id": "swin-speppatrain",
+      "file": "audio/swin-speppatrain.mp3",
+      "durationSec": 6.303,
+      "bytes": 25618,
+      "text": "All aboard Gertrude! Great ticket math! You earned Grandpa's Park Train sticker!"
+    },
+    {
+      "id": "swin-speppagarden",
+      "file": "audio/swin-speppagarden.mp3",
+      "durationSec": 5.025,
+      "bytes": 20498,
+      "text": "Yummy fresh berry smoothie! You earned the Orchard Basket sticker!"
+    },
+    {
+      "id": "swin-speppatree",
+      "file": "audio/swin-speppatree.mp3",
+      "durationSec": 5.553,
+      "bytes": 22588,
+      "text": "Equal slices shared in the treehouse! You earned the Treehouse Crown sticker!"
+    },
+    {
+      "id": "swin-speppaboat",
+      "file": "audio/swin-speppaboat.mp3",
+      "durationSec": 5.629,
+      "bytes": 22901,
+      "text": "Ahoy sailor! Clean river steering! You earned the Pirate Toy Boat sticker!"
+    },
+    {
+      "id": "swin-scarbuild",
+      "file": "audio/swin-scarbuild.mp3",
+      "durationSec": 6.006,
+      "bytes": 24469,
+      "text": "Roaring engine! Amazing garage build! You earned the Turbo Race Car sticker!"
+    },
+    {
+      "id": "swin-scarfuel",
+      "file": "audio/swin-scarfuel.mp3",
+      "durationSec": 4.806,
+      "bytes": 19662,
+      "text": "Speedy pit crew champion! You earned the Gold Pit Helmet sticker!"
+    },
+    {
+      "id": "swin-scarrace",
+      "file": "audio/swin-scarrace.mp3",
+      "durationSec": 4.957,
+      "bytes": 20185,
+      "text": "First place checkered flag! You earned the Grand Prix Trophy sticker!"
+    },
+    {
+      "id": "swin-scarwash",
+      "file": "audio/swin-scarwash.mp3",
+      "durationSec": 5.814,
+      "bytes": 23633,
+      "text": "Sparkling shine and glowing headlights! You earned the Monster Wash Truck sticker!"
+    },
+    {
+      "id": "swin-scarramp",
+      "file": "audio/swin-scarramp.mp3",
+      "durationSec": 5.158,
+      "bytes": 21020,
+      "text": "Mega sky jump complete! You earned the Golden Nitro Rim sticker!"
+    },
+    {
+      "id": "spr-lego-stud",
+      "file": "audio/spr-lego-stud.mp3",
+      "durationSec": 4.913,
+      "bytes": 20080,
+      "text": "Snap the glowing brick parts together in order from bottom chassis up!"
+    },
+    {
+      "id": "spr-lego-coal",
+      "file": "audio/spr-lego-coal.mp3",
+      "durationSec": 4.982,
+      "bytes": 20289,
+      "text": "Add coal fuel bricks until the gauge hits the exact target number!"
+    },
+    {
+      "id": "spr-lego-fire",
+      "file": "audio/spr-lego-fire.mp3",
+      "durationSec": 6.611,
+      "bytes": 26872,
+      "text": "Set the water ladder aim Low, Middle, or High to match the burning floor and tap Spray!"
+    },
+    {
+      "id": "spr-lego-botrun",
+      "file": "audio/spr-lego-botrun.mp3",
+      "durationSec": 5.641,
+      "bytes": 23006,
+      "text": "Tap arrow commands to plan a path around brick blocks, then press Run Code!"
+    },
+    {
+      "id": "spr-lego-balance",
+      "file": "audio/spr-lego-balance.mp3",
+      "durationSec": 5.115,
+      "bytes": 20811,
+      "text": "Place counterweight bricks on the right side until both sides weigh the same!"
+    },
+    {
+      "id": "spr-lego-launch",
+      "file": "audio/spr-lego-launch.mp3",
+      "durationSec": 7.186,
+      "bytes": 29171,
+      "text": "Count down three, two, one, blast off, then steer left or right past space rocks!"
+    },
+    {
+      "id": "spr-pep-jump",
+      "file": "audio/spr-pep-jump.mp3",
+      "durationSec": 5.069,
+      "bytes": 20707,
+      "text": "Tap Jump right when each muddy puddle glides under the glowing target ring!"
+    },
+    {
+      "id": "spr-pep-ticket",
+      "file": "audio/spr-pep-ticket.mp3",
+      "durationSec": 6.441,
+      "bytes": 26140,
+      "text": "Add the passengers together, tap their ticket total, then flip the matching track switch!"
+    },
+    {
+      "id": "spr-pep-pick",
+      "file": "audio/spr-pep-pick.mp3",
+      "durationSec": 5.044,
+      "bytes": 20603,
+      "text": "Tap only the ripe fruits Granny asked for to fill your orchard basket!"
+    },
+    {
+      "id": "spr-pep-blend",
+      "file": "audio/spr-pep-blend.mp3",
+      "durationSec": 5.391,
+      "bytes": 21961,
+      "text": "Lid locked! Tap Blend three times to swirl a delicious rainbow smoothie!"
+    },
+    {
+      "id": "spr-pep-crank",
+      "file": "audio/spr-pep-crank.mp3",
+      "durationSec": 5.323,
+      "bytes": 21647,
+      "text": "Tap Wind Pulley to hoist the picnic basket all the way up to the treehouse!"
+    },
+    {
+      "id": "spr-pep-slice",
+      "file": "audio/spr-pep-slice.mp3",
+      "durationSec": 5.476,
+      "bytes": 22274,
+      "text": "Share fair fractions! Pick the matching equal slice share for the tea party!"
+    },
+    {
+      "id": "spr-pep-boat",
+      "file": "audio/spr-pep-boat.mp3",
+      "durationSec": 5.517,
+      "bytes": 22483,
+      "text": "Check the target clue and steer your river boat cleanly through the right glowing buoy!"
+    },
+    {
+      "id": "spr-car-bolt",
+      "file": "audio/spr-car-bolt.mp3",
+      "durationSec": 6.715,
+      "bytes": 27290,
+      "text": "Tap to bolt every car part onto the lift, then rev the engine into the green RPM zone!"
+    },
+    {
+      "id": "spr-car-psi",
+      "file": "audio/spr-car-psi.mp3",
+      "durationSec": 6.092,
+      "bytes": 24782,
+      "text": "Pump air until the tire pressure gauge lands safely inside the green PSI zone!"
+    },
+    {
+      "id": "spr-car-fuel",
+      "file": "audio/spr-car-fuel.mp3",
+      "durationSec": 4.617,
+      "bytes": 18826,
+      "text": "Tap fuel nozzles to fill the tank to the exact target litres!"
+    },
+    {
+      "id": "spr-car-race",
+      "file": "audio/spr-car-race.mp3",
+      "durationSec": 6.163,
+      "bytes": 25096,
+      "text": "Steer between highway lanes to grab lightning nitro bolts and reach the checkered flag!"
+    },
+    {
+      "id": "spr-car-foam",
+      "file": "audio/spr-car-foam.mp3",
+      "durationSec": 6.392,
+      "bytes": 25931,
+      "text": "Spread pink soap foam, spin the blue brushes, and spray clean water until gleaming!"
+    },
+    {
+      "id": "spr-car-wire",
+      "file": "audio/spr-car-wire.mp3",
+      "durationSec": 5.345,
+      "bytes": 21752,
+      "text": "Connect the battery and switch switches so both bright headlights shine through the tunnel!"
+    },
+    {
+      "id": "spr-car-ramp",
+      "file": "audio/spr-car-ramp.mp3",
+      "durationSec": 5.64,
+      "bytes": 22901,
+      "text": "Set the ramp angle and add engine boost gears to hit the target jump force!"
+    },
+    {
       "id": "win-hello",
       "file": "audio/win-hello.mp3",
       "durationSec": 5.962,
@@ -1895,5 +2266,5 @@
       "text": "Jingle bells festive holiday chime melody"
     }
   ],
-  "totalBytes": 5699520
+  "totalBytes": 7031359
 }
