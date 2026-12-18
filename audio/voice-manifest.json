@@ -2579,7 +2579,147 @@
       "durationSec": 29.115,
       "bytes": 175143,
       "text": "Jingle bells festive holiday chime melody"
+    },
+    {
+      "id": "crew-blippi",
+      "file": "audio/crew-blippi.mp3",
+      "durationSec": 9.67,
+      "bytes": 39097,
+      "text": "Blippi wears bright orange glasses and a blue cap! He loves excavators, dinosaurs, music, and exploring how things work!"
+    },
+    {
+      "id": "crew-meekah",
+      "file": "audio/crew-meekah.mp3",
+      "durationSec": 8.46,
+      "bytes": 34186,
+      "text": "Meekah is Blippi's best explorer buddy! She loves science experiments, dancing, and playground adventures!"
+    },
+    {
+      "id": "inst-bexcavator",
+      "file": "audio/inst-bexcavator.mp3",
+      "durationSec": 9.379,
+      "bytes": 37948,
+      "text": "Whoa, look at that giant orange excavator! Scoop heavy dirt from the pit, swing over to dump into the truck, and honk the horn!"
+    },
+    {
+      "id": "inst-bsinkfloat",
+      "file": "audio/inst-bsinkfloat.mp3",
+      "durationSec": 9.16,
+      "bytes": 37007,
+      "text": "Welcome to Blippi's Sink or Float Lab! Guess whether each fun toy will float on top or sink down splash, then drop it in!"
+    },
+    {
+      "id": "inst-bdinopark",
+      "file": "audio/inst-bdinopark.mp3",
+      "durationSec": 8.755,
+      "bytes": 35440,
+      "text": "Let's explore the Dino Park! Brush the sand off every dinosaur bone, then wake up friendly T-Rex with a giant roar!"
+    },
+    {
+      "id": "inst-bmusicstudio",
+      "file": "audio/inst-bmusicstudio.mp3",
+      "durationSec": 9.173,
+      "bytes": 37112,
+      "text": "Time to jam in Blippi's Music Studio! Tap drums, piano, horns, and guitar to build your silly song, then hit Play!"
+    },
+    {
+      "id": "inst-bphoneplay",
+      "file": "audio/inst-bphoneplay.mp3",
+      "durationSec": 11.391,
+      "bytes": 45994,
+      "text": "Bring bring! Blippi is calling on your play phone! Answer his call, toss rainbow pit balls aside to find his glasses and hat, and zoom down the slide!"
+    },
+    {
+      "id": "bwin-bexcavator",
+      "file": "audio/bwin-bexcavator.mp3",
+      "durationSec": 7.143,
+      "bytes": 28962,
+      "text": "Hey dirt, see ya later! That dump truck is packed! You earned the Orange Excavator sticker!"
+    },
+    {
+      "id": "bwin-bsinkfloat",
+      "file": "audio/bwin-bsinkfloat.mp3",
+      "durationSec": 8.258,
+      "bytes": 33455,
+      "text": "Splashy curiosity scientist! What an awesome water experiment! You earned the Curiosity Duck Tank sticker!"
+    },
+    {
+      "id": "bwin-bdinopark",
+      "file": "audio/bwin-bdinopark.mp3",
+      "durationSec": 7.731,
+      "bytes": 31365,
+      "text": "RAWR! Dino Park champion! You uncovered every fossil bone and earned the Museum T-Rex sticker!"
+    },
+    {
+      "id": "bwin-bmusicstudio",
+      "file": "audio/bwin-bmusicstudio.mp3",
+      "durationSec": 7.205,
+      "bytes": 29171,
+      "text": "Dance party superstar! That silly Blippi beat rocks! You earned the Blippi Boombox sticker!"
+    },
+    {
+      "id": "bwin-bphoneplay",
+      "file": "audio/bwin-bphoneplay.mp3",
+      "durationSec": 7.654,
+      "bytes": 31051,
+      "text": "Wheee! Thanks for answering Blippi's call and diving in the ball pit! You earned the Magic Walkie Phone sticker!"
+    },
+    {
+      "id": "blp-dig-load",
+      "file": "audio/blp-dig-load.mp3",
+      "durationSec": 4.2,
+      "bytes": 17154,
+      "text": "Tap Dig Dirt Pile to scoop up clay with your excavator claw!"
+    },
+    {
+      "id": "blp-dig-dump",
+      "file": "audio/blp-dig-dump.mp3",
+      "durationSec": 4.651,
+      "bytes": 19035,
+      "text": "Awesome scoop! Now tap Dump Into Truck to fill up the dump bed!"
+    },
+    {
+      "id": "blp-sink-ask",
+      "file": "audio/blp-sink-ask.mp3",
+      "durationSec": 5.78,
+      "bytes": 23528,
+      "text": "Will this toy float on top or sink down to the bottom? Tap your guess to drop it in!"
+    },
+    {
+      "id": "blp-dino-brush",
+      "file": "audio/blp-dino-brush.mp3",
+      "durationSec": 6.891,
+      "bytes": 27917,
+      "text": "Brush back and forth across each sandy rock slab until the shiny dinosaur bone appears!"
+    },
+    {
+      "id": "blp-dino-roar",
+      "file": "audio/blp-dino-roar.mp3",
+      "durationSec": 6.179,
+      "bytes": 25096,
+      "text": "All bones uncovered! Tap Tickle T-Rex to hear a giant friendly dinosaur roar!"
+    },
+    {
+      "id": "blp-music-jam",
+      "file": "audio/blp-music-jam.mp3",
+      "durationSec": 6.335,
+      "bytes": 25723,
+      "text": "Tap any instrument pads to add silly sounds to your Blippi song, then tap Play Song!"
+    },
+    {
+      "id": "blp-phone-ring",
+      "file": "audio/blp-phone-ring.mp3",
+      "durationSec": 4.487,
+      "bytes": 18304,
+      "text": "Ring ring! Tap the green Answer button to talk to Blippi!"
+    },
+    {
+      "id": "blp-phone-pit",
+      "file": "audio/blp-phone-pit.mp3",
+      "durationSec": 5.724,
+      "bytes": 23319,
+      "text": "Tap colored balls to clear the rainbow ball pit and collect Blippi's hidden props!"
     }
   ],
-  "totalBytes": 8352193
+  "totalBytes": 8953057
 }

@@ -1,6 +1,6 @@
 # Octonauts Mini Adventure
 
-A mobile-friendly collection of mini-games for young children ages 4–8. Switch between 25 **Christmas Surprise** (holiday, STEM & A–Z / Terra-Gup) levels with Santa, 25 **Ocean Adventures** with the Octonauts crew, 10 **Avyan's Family** levels (good habits, family relations, London life & Indian culture), and 30 **Surprise World** missions across **LEGO Bricks**, **Peppa Pig World**, and **Car Garage & Race**!
+A mobile-friendly collection of mini-games for young children ages 4–8. Switch between 25 **Christmas Surprise** (holiday, STEM & A–Z / Terra-Gup) levels with Santa, 25 **Ocean Adventures** with the Octonauts crew, 10 **Avyan's Family** levels (good habits, family relations, London life & Indian culture), 30 **Surprise World** missions across **LEGO Bricks**, **Peppa Pig World**, and **Car Garage & Race**, and 5 playful **Blippi Fun** curiosity adventures!
 
 **[Play the game](https://octonauts-mini-adventure.vercel.app/)**
 
@@ -8,11 +8,11 @@ This is an unofficial fan project inspired by Octonauts. It is not affiliated wi
 
 ## Features
 
-- Opens on **Christmas Surprise** (`25` holiday, STEM & Gup levels) by default alongside **Ocean Adventures** (`25` levels), **Avyan's Family** (`10` levels), and **Surprise World** (`30` creative & action levels across 3 sub-tabs: **LEGO Bricks**, **Peppa Pig World**, and **Car Garage & Race**).
-- Optional **Order** sequential unlock toggle (**Order 1–25** on Ocean & Christmas, **Order 1–10** on Avyan's Family & each Surprise sub-tab) alongside open-play mode.
-- Two age settings (`Ages 4–5` and `Ages 6–8`), matching `en-IN-NeerjaNeural` spoken instructions, in-stage Listen cues, and celebrations across all **90 levels**, plus an audio mute control.
+- Opens on **Christmas Surprise** (`25` holiday, STEM & Gup levels) by default alongside **Ocean Adventures** (`25` levels), **Avyan's Family** (`10` levels), **Surprise World** (`30` creative & action levels across 3 sub-tabs: **LEGO Bricks**, **Peppa Pig World**, and **Car Garage & Race**), and **Blippi Fun** (`5` playful sandbox & discovery levels).
+- Optional **Order** sequential unlock toggle (**Order 1–25** on Ocean & Christmas, **Order 1–10** on Avyan's Family & each Surprise sub-tab, **Order 1–5** on Blippi Fun) alongside open-play mode.
+- Two age settings (`Ages 4–5` and `Ages 6–8`), matching `en-IN-NeerjaNeural` spoken instructions, in-stage Listen cues, and celebrations across all **95 levels**, plus an audio mute control.
 - **Ask the Crew!** AI buddy & ocean riddles powered by Groq free tier (`openai/gpt-oss-20b` with automatic model fallback) via `api/crew-buddy.js`, with browser voice and automatic offline fallback.
-- Four sticker albums (**25 General**, **25 Christmas**, **10 Family**, and **30 Surprise** stickers), plus locally saved player profiles with shareable links.
+- Five sticker albums (**25 General**, **25 Christmas**, **10 Family**, **30 Surprise**, and **5 Blippi** stickers), plus locally saved player profiles with shareable links.
 - Responsive layout, keyboard-accessible controls, and reduced-motion support.
 
 ## Levels 1–25
@@ -126,6 +126,16 @@ All 25 ocean levels award their own collectible General sea-friend sticker; exis
 | Car Garage & Race | 8 | Tow Truck Rescue | Winch hook align & reel out | Tow Truck Hook |
 | Car Garage & Race | 9 | Hot Pizza Dash! | Brick oven, green lights & bells | Turbo Pizza Box |
 | Car Garage & Race | 10 | Monster Mud Smash | Tire bounces & crate smashes | Monster Belt |
+
+## Blippi Fun Levels 1–5
+
+| Level | Game | Focus | Sticker |
+|---|---|---|---|
+| 1 | Excavator Dirt Sandbox! | Scoop dirt pit, paint excavator & load truck | Orange Excavator |
+| 2 | Sink or Float Tank! | Playful water physics discovery & notebook | Curiosity Duck Tank |
+| 3 | Dino Fossil Brush & Roar! | Scrub sandy slabs clean & wake T-Rex | Museum T-Rex |
+| 4 | Blippi's Silly Song Mixer! | Multi-track drum, piano, horn & guitar jam | Blippi Boombox |
+| 5 | Blippi Call & Ball Pit Play! | Answer Blippi's call, ball-pit dig & slide | Magic Walkie Phone |
 
 ## Run locally
 

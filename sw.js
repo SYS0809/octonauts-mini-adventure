@@ -1,5 +1,5 @@
 // Change this version when the cached game assets change.
-const CACHE = "octonauts-offline-v13";
+const CACHE = "octonauts-offline-v14";
 const ASSETS = [
   "./",
   "index.html",
@@ -378,6 +378,26 @@ const ASSETS = [
   "audio/spr-car-tow.mp3",
   "audio/spr-car-pizza.mp3",
   "audio/spr-car-mud.mp3",
+  "audio/crew-blippi.mp3",
+  "audio/crew-meekah.mp3",
+  "audio/inst-bexcavator.mp3",
+  "audio/inst-bsinkfloat.mp3",
+  "audio/inst-bdinopark.mp3",
+  "audio/inst-bmusicstudio.mp3",
+  "audio/inst-bphoneplay.mp3",
+  "audio/bwin-bexcavator.mp3",
+  "audio/bwin-bsinkfloat.mp3",
+  "audio/bwin-bdinopark.mp3",
+  "audio/bwin-bmusicstudio.mp3",
+  "audio/bwin-bphoneplay.mp3",
+  "audio/blp-dig-load.mp3",
+  "audio/blp-dig-dump.mp3",
+  "audio/blp-sink-ask.mp3",
+  "audio/blp-dino-brush.mp3",
+  "audio/blp-dino-roar.mp3",
+  "audio/blp-music-jam.mp3",
+  "audio/blp-phone-ring.mp3",
+  "audio/blp-phone-pit.mp3",
 ];
 
 self.addEventListener("install", event => {

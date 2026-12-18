@@ -799,6 +799,40 @@ const CREATURE_ART = {
     <rect x="24" y="54" width="152" height="36" rx="10" fill="#1e293b" stroke="${INK}" stroke-width="5"/>
     <circle cx="100" cy="72" r="32" fill="#facc15" stroke="${INK}" stroke-width="5"/>
     <polygon points="100,48 107,64 124,66 111,78 114,94 100,86 86,94 89,78 76,66 93,64" fill="#ef4444" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`),
+  blippiexcavator: () => svgWrap(`
+    <rect x="44" y="64" width="66" height="38" rx="8" fill="#f97316" stroke="${INK}" stroke-width="4.5"/>
+    <rect x="54" y="42" width="38" height="24" rx="6" fill="#2563eb" stroke="${INK}" stroke-width="4"/>
+    <rect x="62" y="48" width="22" height="12" rx="3" fill="#bae6fd"/>
+    <path d="M108 72 L144 38 L166 74" fill="none" stroke="#f97316" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M108 72 L144 38 L166 74" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="154,70 182,76 168,96" fill="#38bdf8" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="38" y="102" width="78" height="18" rx="9" fill="#1e293b" stroke="${INK}" stroke-width="4.5"/>`),
+  blippifloat: () => svgWrap(`
+    <rect x="36" y="28" width="128" height="86" rx="14" fill="#bae6fd" stroke="${INK}" stroke-width="5"/>
+    <path d="M38 66 Q70 56 100 66 T162 66 V112 H38 Z" fill="#0284c7" opacity=".82"/>
+    <circle cx="88" cy="54" r="18" fill="#fde047" stroke="${INK}" stroke-width="4"/>
+    <circle cx="102" cy="40" r="12" fill="#fde047" stroke="${INK}" stroke-width="4"/>
+    <polygon points="113,38 124,42 113,46" fill="#f97316" stroke="${INK}" stroke-width="2.5"/>
+    <circle cx="104" cy="37" r="2.5" fill="${INK}"/>
+    <circle cx="136" cy="90" r="10" fill="#ef4444" stroke="${INK}" stroke-width="3.5"/>`),
+  blippidino: () => svgWrap(`
+    <path d="M62 114 V60 c0-22 18-36 42-36 22 0 36 10 36 24 0 12-10 18-24 18 h-14 v48 z" fill="#22c55e" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M62 98 Q34 110 26 96" fill="none" stroke="#22c55e" stroke-width="14" stroke-linecap="round"/>
+    <path d="M62 98 Q34 110 26 96" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="114" cy="40" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="116" cy="40" r="3" fill="${INK}"/>
+    <rect x="44" y="20" width="24" height="8" rx="4" transform="rotate(-24 56 24)" fill="#fef08a" stroke="${INK}" stroke-width="3"/>`),
+  blippimusic: () => svgWrap(`
+    <rect x="42" y="48" width="116" height="66" rx="14" fill="#f97316" stroke="${INK}" stroke-width="5"/>
+    <path d="M72 48 V34 H128 V48" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="74" cy="82" r="20" fill="#1e293b" stroke="${INK}" stroke-width="4"/><circle cx="74" cy="82" r="8" fill="#38bdf8"/>
+    <circle cx="126" cy="82" r="20" fill="#1e293b" stroke="${INK}" stroke-width="4"/><circle cx="126" cy="82" r="8" fill="#fde047"/>
+    <text x="100" y="30" text-anchor="middle" font-size="20">🎵</text>`),
+  blippiphone: () => svgWrap(`
+    <rect x="66" y="18" width="68" height="106" rx="16" fill="#f97316" stroke="${INK}" stroke-width="5"/>
+    <rect x="75" y="30" width="50" height="72" rx="8" fill="#bae6fd" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="91" cy="64" r="9" fill="#fff" stroke="#f97316" stroke-width="3.5"/>
+    <circle cx="109" cy="64" r="9" fill="#fff" stroke="#f97316" stroke-width="3.5"/>
+    <circle cx="100" cy="111" r="6" fill="#22c55e" stroke="${INK}" stroke-width="2.5"/>`),
 };
 function familyFaceSvg({ skin, hair, style, shirt, trim, glasses, bindi, mustache, beard, flower }){
   const hairBack = style === "woman"
@@ -920,6 +954,25 @@ const CREW_ART = {
     <circle cx="52" cy="76" r="4" fill="${INK}"/><circle cx="72" cy="76" r="4" fill="${INK}"/>
     <path d="M52 88q10 7 20 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
     <rect x="28" y="96" width="68" height="20" rx="8" fill="#ef4444" stroke="${INK}" stroke-width="4.5"/>`, "0 0 124 124"),
+  blippi: () => svgWrap(`
+    <path d="M34 86h56l6 28H28z" fill="#38bdf8" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <line x1="46" y1="86" x2="46" y2="114" stroke="#f97316" stroke-width="6"/><line x1="78" y1="86" x2="78" y2="114" stroke="#f97316" stroke-width="6"/>
+    <polygon points="48,92 62,88 62,96" fill="#f97316" stroke="${INK}" stroke-width="2"/><polygon points="76,92 62,88 62,96" fill="#f97316" stroke="${INK}" stroke-width="2"/>
+    <circle cx="62" cy="58" r="28" fill="#fed7aa" stroke="${INK}" stroke-width="4.5"/>
+    <path d="M34 44c0-18 56-18 56 0z" fill="#2563eb" stroke="${INK}" stroke-width="4.5"/>
+    <rect x="28" y="42" width="68" height="9" rx="4" fill="#f97316" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="50" cy="58" r="10" fill="#fff" stroke="#f97316" stroke-width="4"/><circle cx="74" cy="58" r="10" fill="#fff" stroke="#f97316" stroke-width="4"/>
+    <line x1="60" y1="58" x2="64" y2="58" stroke="#f97316" stroke-width="3.5"/>
+    <circle cx="50" cy="58" r="3.5" fill="${INK}"/><circle cx="74" cy="58" r="3.5" fill="${INK}"/>
+    <path d="M51 73q11 8 22 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`, "0 0 124 124"),
+  meekah: () => svgWrap(`
+    <path d="M34 86h56l6 28H28z" fill="#facc15" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="62,92 66,99 74,100 68,105 69,112 62,108 55,112 56,105 50,100 58,99" fill="#9333ea"/>
+    <circle cx="62" cy="58" r="28" fill="#b45309" stroke="${INK}" stroke-width="4.5"/>
+    <path d="M34 48c2-20 54-20 56 0" fill="#1e293b" stroke="${INK}" stroke-width="4"/>
+    <path d="M40 38l22-12 22 12" fill="none" stroke="#a855f7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="52" cy="58" r="4.5" fill="${INK}"/><circle cx="72" cy="58" r="4.5" fill="${INK}"/>
+    <path d="M50 72q12 9 24 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`, "0 0 124 124"),
 };
 const crewArt = id => (CREW_ART[id] || CREW_ART.barnacles)();
 
@@ -990,6 +1043,8 @@ const CREW = [
   { id: "legobuilder",name: "Brick Builder Leo",job: "Brick Builder Leo snaps colorful bricks into trains, bots & space rockets!", surprise: true },
   { id: "peppapal",  name: "Piggy Pal Pip",     job: "Piggy Pal Pip loves muddy puddles, counting orchard fruit & river boat races!", surprise: true },
   { id: "turbomax",  name: "Turbo Max",         job: "Turbo Max tunes racing engines, fills pit-stop fuel & jumps giant stunt ramps!", surprise: true },
+  { id: "blippi",    name: "Blippi",            job: "Blippi wears bright orange glasses and loves excavators, sink or float experiments, dinosaurs & music!", blippi: true },
+  { id: "meekah",    name: "Meekah",            job: "Meekah explores Dino Park, playground ball pits & colorful musical beats with Blippi!", blippi: true },
 ];
 
 const XMAS_KEEPSAKES = [
@@ -1068,6 +1123,15 @@ const SURPRISE_KEEPSAKES = [
   { id: "monsterbelt",  sub: "cars",  name: "Monster Belt",        fact: "Bounced over monster tires & smashed mud arena crates to victory!", gold: true, hint: "Play Cars Level 10: Monster Mud Smash!" },
 ];
 const surpriseById = id => SURPRISE_KEEPSAKES.find(s => s.id === id);
+
+const BLIPPI_KEEPSAKES = [
+  { id: "blippiexcavator", name: "Orange Excavator",    fact: "Scooped dirt mounds and filled the giant dump truck!", gold: true, hint: "Play Blippi Level 1: Excavator Dirt Sandbox!" },
+  { id: "blippifloat",     name: "Curiosity Duck Tank", fact: "Tested floating ducks and heavy steel toys inside the tank!", hint: "Play Blippi Level 2: Sink or Float Tank!" },
+  { id: "blippidino",      name: "Museum T-Rex",        fact: "Brushed away sand to uncover fossil bones & wake T-Rex!", gold: true, hint: "Play Blippi Level 3: Dino Fossil Brush & Roar!" },
+  { id: "blippimusic",     name: "Blippi Boombox",      fact: "Jammed drums, piano, kazoo horn & guitar on Blippi's stage!", hint: "Play Blippi Level 4: Blippi's Silly Song Mixer!" },
+  { id: "blippiphone",     name: "Magic Walkie Phone",  fact: "Answered Blippi's call, dug through pit balls & slid down!", gold: true, hint: "Play Blippi Level 5: Blippi Call & Ball Pit!" },
+];
+const blippiById = id => BLIPPI_KEEPSAKES.find(b => b.id === id);
 
 const GAMES = [
   { id: "dive",       title: "Deep Dive Rescue",    skill: "Driving & steering", host: "barnacles", hostName: "Captain Barnacles",
@@ -1327,10 +1391,26 @@ const GAMES = [
   { id: "scarmud",    tab: "surprise", sub: "cars", title: "Monster Mud Smash",   skill: "Bounce & smash",   host: "turbomax",   hostName: "Turbo Max",
     art: "monsterbelt", keepsake: "monsterbelt", time: "3 min", thumb: "thumb-scarmud",
     say: "Hit the giant Monster Arena! Bounce over stacked tires, wheelie-smash wooden crates, and splash through muddy trenches!" },
+  // --- Blippi Fun Levels 1-5 (Blippi's Curiosity Club Playful Sandboxes) ---
+  { id: "bexcavator",  tab: "blippi", title: "Excavator Dirt Sandbox!",  skill: "Scoop & dump",    host: "blippi", hostName: "Blippi",
+    art: "blippiexcavator", keepsake: "blippiexcavator", time: "3 min", thumb: "thumb-bexcavator",
+    say: "Whoa, look at that giant orange excavator! Scoop heavy dirt from the pit, swing over to dump into the truck, and honk the horn!" },
+  { id: "bsinkfloat",  tab: "blippi", title: "Sink or Float Tank!",      skill: "Curiosity water", host: "blippi", hostName: "Blippi",
+    art: "blippifloat",     keepsake: "blippifloat",     time: "3 min", thumb: "thumb-bsinkfloat",
+    say: "Welcome to Blippi's Sink or Float Lab! Guess whether each fun toy will float on top or sink down splash, then drop it in!" },
+  { id: "bdinopark",   tab: "blippi", title: "Dino Fossil Brush & Roar!",skill: "Brush & roar",    host: "blippi", hostName: "Blippi",
+    art: "blippidino",      keepsake: "blippidino",      time: "3 min", thumb: "thumb-bdinopark",
+    say: "Let's explore the Dino Park! Brush the sand off every dinosaur bone, then wake up friendly T-Rex with a giant roar!" },
+  { id: "bmusicstudio",tab: "blippi", title: "Blippi's Silly Song Mixer!",skill:"Music studio",    host: "blippi", hostName: "Blippi",
+    art: "blippimusic",     keepsake: "blippimusic",     time: "3 min", thumb: "thumb-bmusicstudio",
+    say: "Time to jam in Blippi's Music Studio! Tap drums, piano, horns, and guitar to build your silly song, then hit Play!" },
+  { id: "bphoneplay",  tab: "blippi", title: "Blippi Call & Ball Pit!",  skill: "Call & playground",host:"blippi", hostName: "Blippi",
+    art: "blippiphone",     keepsake: "blippiphone",     time: "3 min", thumb: "thumb-bphoneplay",
+    say: "Bring bring! Blippi is calling on your play phone! Answer his call, toss rainbow pit balls aside to find his glasses and hat, and zoom down the slide!" },
 ];
-const _tabCounts = { ocean: 0, xmas: 0, family: 0, surprise: 0 };
+const _tabCounts = { ocean: 0, xmas: 0, family: 0, surprise: 0, blippi: 0 };
 const _subCounts = { lego: 0, peppa: 0, cars: 0 };
-const normalizeTab = t => (t === "xmas" || t === "family" || t === "ocean" || t === "surprise") ? t : "xmas";
+const normalizeTab = t => (t === "xmas" || t === "family" || t === "ocean" || t === "surprise" || t === "blippi") ? t : "xmas";
 const normalizeSub = s => (s === "lego" || s === "peppa" || s === "cars") ? s : "lego";
 GAMES.forEach(g => {
   g.tab = normalizeTab(g.tab || "ocean");
@@ -1360,7 +1440,7 @@ const gameById = id => GAMES.find(g => g.id === id);
    ============================================================ */
 const SAVE_KEY = "octonauts-mini-adventure-v1";            // legacy single-profile save (migrated once)
 const PROFILE_KEY = "octonauts-mini-profiles-v2";
-let state = { stickers: [], xmas: [], family: [], surprise: [], done: {}, muted: false, level: "little", sequential: false, tab: "xmas", albumTab: "xmas", surpriseSub: "lego" };
+let state = { stickers: [], xmas: [], family: [], surprise: [], blippi: [], done: {}, muted: false, level: "little", sequential: false, tab: "xmas", albumTab: "xmas", surpriseSub: "lego" };
 let profiles = {}, currentProfile = "explorer", prefs = { muted: false, level: "little", sequential: false, tab: "xmas", surpriseSub: "lego", homeVersion: "xmas-default-v1" };
 
 function sanitizeProfileName(name){
@@ -1369,13 +1449,14 @@ function sanitizeProfileName(name){
 }
 function displayName(name){ return name ? name.charAt(0).toUpperCase() + name.slice(1) : "Explorer"; }
 function encodeState(s){
-  const json = JSON.stringify({ stickers: s.stickers, xmas: s.xmas || [], family: s.family || [], surprise: s.surprise || [], done: s.done });
+  const json = JSON.stringify({ stickers: s.stickers, xmas: s.xmas || [], family: s.family || [], surprise: s.surprise || [], blippi: s.blippi || [], done: s.done });
   return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 const validStickerSet = () => new Set(SEA_FRIENDS.map(f => f.id));
 const validXmasSet = () => new Set(XMAS_KEEPSAKES.map(k => k.id));
 const validFamilySet = () => new Set(FAMILY_KEEPSAKES.map(f => f.id));
 const validSurpriseSet = () => new Set(SURPRISE_KEEPSAKES.map(s => s.id));
+const validBlippiSet = () => new Set(BLIPPI_KEEPSAKES.map(b => b.id));
 function decodeState(str){
   try {
     const b64 = str.replace(/-/g, "+").replace(/_/g, "/");
@@ -1385,12 +1466,14 @@ function decodeState(str){
     const validXmas = validXmasSet();
     const validFamily = validFamilySet();
     const validSurprise = validSurpriseSet();
+    const validBlippi = validBlippiSet();
     const validGames = new Set(GAMES.map(g => g.id));
     return {
       stickers: (obj.stickers || []).filter(id => validStickers.has(id)),
       xmas: (obj.xmas || []).filter(id => validXmas.has(id)),
       family: (obj.family || []).filter(id => validFamily.has(id)),
       surprise: (obj.surprise || []).filter(id => validSurprise.has(id)),
+      blippi: (obj.blippi || []).filter(id => validBlippi.has(id)),
       done: Object.fromEntries(Object.entries(obj.done || {}).filter(([k, v]) => validGames.has(k) && v)),
     };
   } catch (e) { return null; }
@@ -1399,15 +1482,15 @@ function persistAll(){
   try { localStorage.setItem(PROFILE_KEY, JSON.stringify({ current: currentProfile, profiles, prefs })); } catch (e) {}
 }
 function save(){
-  profiles[currentProfile] = { stickers: state.stickers, xmas: state.xmas, family: state.family, surprise: state.surprise, done: state.done };
+  profiles[currentProfile] = { stickers: state.stickers, xmas: state.xmas, family: state.family, surprise: state.surprise, blippi: state.blippi, done: state.done };
   prefs = { muted: state.muted, level: state.level, sequential: !!state.sequential, tab: normalizeTab(state.tab), surpriseSub: normalizeSub(state.surpriseSub), homeVersion: prefs.homeVersion || "xmas-default-v1" };
   persistAll();
 }
 function applyProfile(name, imported){
   currentProfile = name;
-  if (imported) profiles[name] = { stickers: imported.stickers, xmas: imported.xmas || [], family: imported.family || [], surprise: imported.surprise || [], done: imported.done };
-  else if (!profiles[name]) profiles[name] = { stickers: [], xmas: [], family: [], surprise: [], done: {} };
-  const validStickers = validStickerSet(), validXmas = validXmasSet(), validFamily = validFamilySet(), validSurprise = validSurpriseSet();
+  if (imported) profiles[name] = { stickers: imported.stickers, xmas: imported.xmas || [], family: imported.family || [], surprise: imported.surprise || [], blippi: imported.blippi || [], done: imported.done };
+  else if (!profiles[name]) profiles[name] = { stickers: [], xmas: [], family: [], surprise: [], blippi: [], done: {} };
+  const validStickers = validStickerSet(), validXmas = validXmasSet(), validFamily = validFamilySet(), validSurprise = validSurpriseSet(), validBlippi = validBlippiSet();
   const defaultTab = normalizeTab(prefs.tab);
   const defaultSub = normalizeSub(prefs.surpriseSub);
   state = {
@@ -1415,6 +1498,7 @@ function applyProfile(name, imported){
     xmas: [...new Set((profiles[name].xmas || []).filter(id => validXmas.has(id)))],
     family: [...new Set((profiles[name].family || []).filter(id => validFamily.has(id)))],
     surprise: [...new Set((profiles[name].surprise || []).filter(id => validSurprise.has(id)))],
+    blippi: [...new Set((profiles[name].blippi || []).filter(id => validBlippi.has(id)))],
     done: { ...(profiles[name].done || {}) },
     muted: prefs.muted, level: prefs.level, sequential: !!prefs.sequential,
     tab: defaultTab,
@@ -1447,7 +1531,7 @@ function loadProfiles(){
   } catch (e) { /* private mode: play unsaved */ }
   const params = new URLSearchParams(location.search);
   const urlTab = params.get("tab");
-  if (urlTab === "xmas" || urlTab === "ocean" || urlTab === "family" || urlTab === "surprise") prefs.tab = urlTab;
+  if (urlTab === "xmas" || urlTab === "ocean" || urlTab === "family" || urlTab === "surprise" || urlTab === "blippi") prefs.tab = urlTab;
   const urlSub = params.get("sub");
   if (urlSub === "lego" || urlSub === "peppa" || urlSub === "cars") prefs.surpriseSub = urlSub;
   const urlProfile = sanitizeProfileName(params.get("profile"));
@@ -1466,7 +1550,7 @@ loadProfiles();
 function profileShareUrl(){
   const u = new URL(location.href);
   u.searchParams.set("profile", currentProfile);
-  u.searchParams.set("s", encodeState({ stickers: state.stickers, xmas: state.xmas, family: state.family, surprise: state.surprise, done: state.done }));
+  u.searchParams.set("s", encodeState({ stickers: state.stickers, xmas: state.xmas, family: state.family, surprise: state.surprise, blippi: state.blippi, done: state.done }));
   return u.toString();
 }
 function renderProfileChip(){
@@ -1882,6 +1966,26 @@ const VOICE_CLIPS = {
   "spr-car-tow": "audio/spr-car-tow.mp3",
   "spr-car-pizza": "audio/spr-car-pizza.mp3",
   "spr-car-mud": "audio/spr-car-mud.mp3",
+  "crew-blippi": "audio/crew-blippi.mp3",
+  "crew-meekah": "audio/crew-meekah.mp3",
+  "inst-bexcavator": "audio/inst-bexcavator.mp3",
+  "inst-bsinkfloat": "audio/inst-bsinkfloat.mp3",
+  "inst-bdinopark": "audio/inst-bdinopark.mp3",
+  "inst-bmusicstudio": "audio/inst-bmusicstudio.mp3",
+  "inst-bphoneplay": "audio/inst-bphoneplay.mp3",
+  "bwin-bexcavator": "audio/bwin-bexcavator.mp3",
+  "bwin-bsinkfloat": "audio/bwin-bsinkfloat.mp3",
+  "bwin-bdinopark": "audio/bwin-bdinopark.mp3",
+  "bwin-bmusicstudio": "audio/bwin-bmusicstudio.mp3",
+  "bwin-bphoneplay": "audio/bwin-bphoneplay.mp3",
+  "blp-dig-load": "audio/blp-dig-load.mp3",
+  "blp-dig-dump": "audio/blp-dig-dump.mp3",
+  "blp-sink-ask": "audio/blp-sink-ask.mp3",
+  "blp-dino-brush": "audio/blp-dino-brush.mp3",
+  "blp-dino-roar": "audio/blp-dino-roar.mp3",
+  "blp-music-jam": "audio/blp-music-jam.mp3",
+  "blp-phone-ring": "audio/blp-phone-ring.mp3",
+  "blp-phone-pit": "audio/blp-phone-pit.mp3",
 };
 const voiceEl = new Audio();
 voiceEl.preload = "auto";
@@ -2044,10 +2148,11 @@ let activeCrewId = "inkling";
 function renderHub(){
   const tab = normalizeTab(state.tab);
   const sub = normalizeSub(state.surpriseSub);
-  const isXmas = tab === "xmas", isFamily = tab === "family", isSurprise = tab === "surprise";
+  const isXmas = tab === "xmas", isFamily = tab === "family", isSurprise = tab === "surprise", isBlippi = tab === "blippi";
   document.body.classList.toggle("is-xmas", isXmas);
   document.body.classList.toggle("is-family", isFamily);
   document.body.classList.toggle("is-surprise", isSurprise);
+  document.body.classList.toggle("is-blippi", isBlippi);
   $$(".mode-btn").forEach(b => {
     const on = b.dataset.tab === tab;
     b.classList.toggle("is-active", on);
@@ -2076,20 +2181,24 @@ function renderHub(){
   const keepsakeCount = XMAS_KEEPSAKES.filter(k => (state.xmas || []).includes(k.id)).length;
   const familyCount = FAMILY_KEEPSAKES.filter(k => (state.family || []).includes(k.id)).length;
   const surpriseCount = SURPRISE_KEEPSAKES.filter(s => (state.surprise || []).includes(s.id)).length;
+  const blippiCount = BLIPPI_KEEPSAKES.filter(b => (state.blippi || []).includes(b.id)).length;
 
-  $("#stickerCount").textContent = isSurprise ? surpriseCount : isFamily ? familyCount : isXmas ? keepsakeCount : state.stickers.length;
-  $("#stickerCountBtn")?.setAttribute("aria-label", isSurprise ? "Open Surprise sticker album" : isFamily ? "Open Family sticker album" : isXmas ? "Open Christmas sticker album" : "Open sticker album");
-  $("#brandBadge").innerHTML = isSurprise ? crewArt(subHostMap[sub]) : isFamily ? crewArt("avyan") : isXmas ? crewArt("santa") : crewArt("inkling");
-  $("#missionArt").innerHTML = isSurprise ? crewArt(subHostMap[sub]) : isFamily ? crewArt("avyan") : isXmas ? crewArt("santa") : missionArt();
-  const scOcean = $("#sceneOcean"), scXmas = $("#sceneXmas"), scFamily = $("#sceneFamily"), scSurprise = $("#sceneSurprise");
+  $("#stickerCount").textContent = isBlippi ? blippiCount : isSurprise ? surpriseCount : isFamily ? familyCount : isXmas ? keepsakeCount : state.stickers.length;
+  $("#stickerCountBtn")?.setAttribute("aria-label", isBlippi ? "Open Blippi sticker album" : isSurprise ? "Open Surprise sticker album" : isFamily ? "Open Family sticker album" : isXmas ? "Open Christmas sticker album" : "Open sticker album");
+  $("#brandBadge").innerHTML = isBlippi ? crewArt("blippi") : isSurprise ? crewArt(subHostMap[sub]) : isFamily ? crewArt("avyan") : isXmas ? crewArt("santa") : crewArt("inkling");
+  $("#missionArt").innerHTML = isBlippi ? crewArt("blippi") : isSurprise ? crewArt(subHostMap[sub]) : isFamily ? crewArt("avyan") : isXmas ? crewArt("santa") : missionArt();
+  const scOcean = $("#sceneOcean"), scXmas = $("#sceneXmas"), scFamily = $("#sceneFamily"), scSurprise = $("#sceneSurprise"), scBlippi = $("#sceneBlippi");
   if (scOcean) scOcean.toggleAttribute("hidden", tab !== "ocean");
   if (scXmas) scXmas.toggleAttribute("hidden", !isXmas);
   if (scFamily) scFamily.toggleAttribute("hidden", !isFamily);
   if (scSurprise) scSurprise.toggleAttribute("hidden", !isSurprise);
-  if ($("#missionSceneLabel")) $("#missionSceneLabel").textContent = isSurprise ? `SURPRISE · ${subLabelMap[sub].toUpperCase()}` : isFamily ? "LONDON & INDIA HOME" : isXmas ? "CHRISTMAS SURPRISE" : "OCEAN ADVENTURE";
-  if ($("#missionEyebrow")) $("#missionEyebrow").textContent = isSurprise ? `${subLabelMap[sub]} Challenge` : isFamily ? "Avyan's Family Life" : isXmas ? "Holiday mission" : "Today's mission";
-  if ($("#missionTitle")) $("#missionTitle").textContent = isSurprise ? `${subLabelMap[sub]}: Build, Play & Race!` : isFamily ? "Avyan's Family, Habits & Culture!" : isXmas ? "Help Santa's Christmas Surprise!" : "Find Irving the Giant Squid!";
-  if ($("#missionSubtitle")) $("#missionSubtitle").textContent = isSurprise
+  if (scBlippi) scBlippi.toggleAttribute("hidden", !isBlippi);
+  if ($("#missionSceneLabel")) $("#missionSceneLabel").textContent = isBlippi ? "BLIPPI'S CURIOSITY CLUB" : isSurprise ? `SURPRISE · ${subLabelMap[sub].toUpperCase()}` : isFamily ? "LONDON & INDIA HOME" : isXmas ? "CHRISTMAS SURPRISE" : "OCEAN ADVENTURE";
+  if ($("#missionEyebrow")) $("#missionEyebrow").textContent = isBlippi ? "Blippi Fun" : isSurprise ? `${subLabelMap[sub]} Challenge` : isFamily ? "Avyan's Family Life" : isXmas ? "Holiday mission" : "Today's mission";
+  if ($("#missionTitle")) $("#missionTitle").textContent = isBlippi ? "Explore, Dig, Splash & Play!" : isSurprise ? `${subLabelMap[sub]}: Build, Play & Race!` : isFamily ? "Avyan's Family, Habits & Culture!" : isXmas ? "Help Santa's Christmas Surprise!" : "Find Irving the Giant Squid!";
+  if ($("#missionSubtitle")) $("#missionSubtitle").textContent = isBlippi
+    ? "Scoop dirt in the excavator, test Sink or Float toys, brush Dino fossils & mix silly beats!"
+    : isSurprise
     ? "Snap LEGO machines together, jump Peppa's puddles, tune engines, fuel up & race!"
     : isFamily
     ? "Play with Avyan (5, London), Nancy, Abhi, Ishu Mama, Alpu Mami, Nani, Nana & Dada!"
@@ -2103,7 +2212,13 @@ function renderHub(){
         ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
         : `<span class="dot-num">${g.level}</span>`}
     </span>`).join("");
-  $("#missionStatus").textContent = isSurprise
+  $("#missionStatus").textContent = isBlippi
+    ? (doneCount >= list.length
+        ? "Whoa, awesome job! All 5 Blippi Fun games cleared and all 5 Blippi stickers unlocked!"
+        : doneCount === 0
+        ? "5 playful Curiosity Club adventures await — dig, splash, brush & jam!"
+        : `${doneCount} of ${list.length} Blippi Fun adventures cleared · ${blippiCount} of ${BLIPPI_KEEPSAKES.length} Blippi stickers!`)
+    : isSurprise
     ? (doneCount >= list.length
         ? `Awesome! All ${list.length} ${subLabelMap[sub]} levels cleared · ${surpriseCount} of ${SURPRISE_KEEPSAKES.length} Surprise stickers!`
         : doneCount === 0
@@ -2132,8 +2247,8 @@ function renderHub(){
     nextPill.textContent = doneCount >= list.length ? "Play Level 1 again" : `Play Level ${nextGame.level}: ${nextGame.title}`;
     nextPill.dataset.game = nextGame.id;
   }
-  if ($("#gamesTitle")) $("#gamesTitle").textContent = isSurprise ? `${subLabelMap[sub]} adventures` : isFamily ? "Avyan's Family adventures" : isXmas ? "Christmas Surprise adventures" : "Choose an adventure";
-  if ($("#gamesHint")) $("#gamesHint").textContent = isSurprise ? `${list.length} creative, hands-on & action games (${surpriseCount}/${SURPRISE_KEEPSAKES.length} stickers)` : isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
+  if ($("#gamesTitle")) $("#gamesTitle").textContent = isBlippi ? "Blippi Fun adventures" : isSurprise ? `${subLabelMap[sub]} adventures` : isFamily ? "Avyan's Family adventures" : isXmas ? "Christmas Surprise adventures" : "Choose an adventure";
+  if ($("#gamesHint")) $("#gamesHint").textContent = isBlippi ? "5 playful Curiosity Club games & surprises" : isSurprise ? `${list.length} creative, hands-on & action games (${surpriseCount}/${SURPRISE_KEEPSAKES.length} stickers)` : isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
 
   // game cards for active tab
   $("#gameGrid").innerHTML = list.map(g => {
@@ -2172,13 +2287,37 @@ function renderHub(){
   if ($("#albumTabXmasCount")) $("#albumTabXmasCount").textContent = `${keepsakeCount}/${XMAS_KEEPSAKES.length}`;
   if ($("#albumTabFamilyCount")) $("#albumTabFamilyCount").textContent = `${familyCount}/${FAMILY_KEEPSAKES.length}`;
   if ($("#albumTabSurpriseCount")) $("#albumTabSurpriseCount").textContent = `${surpriseCount}/${SURPRISE_KEEPSAKES.length}`;
+  if ($("#albumTabBlippiCount")) $("#albumTabBlippiCount").textContent = `${blippiCount}/${BLIPPI_KEEPSAKES.length}`;
   $$(".album-tab").forEach(b => {
     const on = b.dataset.album === albumTab;
     b.classList.toggle("is-active", on);
     b.setAttribute("aria-selected", String(on));
   });
 
-  if (albumTab === "surprise"){
+  if (albumTab === "blippi"){
+    if ($("#albumTitle")) $("#albumTitle").textContent = "My sticker album";
+    $("#albumHint").textContent = `${blippiCount} of ${BLIPPI_KEEPSAKES.length} Blippi stickers found`;
+    $("#albumGrid").innerHTML = BLIPPI_KEEPSAKES.map(k => {
+      const owned = (state.blippi || []).includes(k.id);
+      if (owned){
+        const gid = (GAMES.find(g => g.keepsake === k.id && g.tab === "blippi") || {}).id;
+        return `<button type="button" class="sticker owned ${k.gold ? "gold" : ""}" data-bwin="${gid || ""}" aria-label="Celebrate ${k.name}">
+          ${creature(k.id)}
+          <span class="s-name">${k.name}</span>
+          <span class="s-fact">${k.fact}</span>
+        </button>`;
+      }
+      return `<div class="sticker locked">
+        ${creature(k.id)}
+        <span class="s-name">???</span>
+        <span class="s-fact">${k.hint}</span>
+      </div>`;
+    }).join("");
+    $$("#albumGrid button.sticker.owned").forEach(btn => btn.addEventListener("click", () => {
+      sfxGood();
+      if (btn.dataset.bwin) speak("", "bwin-" + btn.dataset.bwin);
+    }));
+  } else if (albumTab === "surprise"){
     if ($("#albumTitle")) $("#albumTitle").textContent = "My sticker album";
     $("#albumHint").textContent = `${surpriseCount} of ${SURPRISE_KEEPSAKES.length} Surprise stickers found`;
     $("#albumGrid").innerHTML = SURPRISE_KEEPSAKES.map(k => {
@@ -2272,28 +2411,31 @@ function renderHub(){
   }
 
   // crew strip (Surprise builders in Surprise mode; Family in Family mode; Santa + Octonauts in Xmas; Octonauts in Ocean)
-  if ($("#crewTitle")) $("#crewTitle").textContent = isSurprise ? "Meet the Surprise Builders" : isFamily ? "Meet Avyan's Family" : "Meet the crew";
-  if ($("#crewHint")) $("#crewHint").textContent = isSurprise ? "Tap Leo, Pip, or Max to hear about their Surprise worlds!" : isFamily ? "Tap a family member to say Namaste & hear their story!" : "Tap a friend to hear their job";
-  const crewList = isSurprise
+  if ($("#crewTitle")) $("#crewTitle").textContent = isBlippi ? "Meet Blippi & Meekah" : isSurprise ? "Meet the Surprise Builders" : isFamily ? "Meet Avyan's Family" : "Meet the crew";
+  if ($("#crewHint")) $("#crewHint").textContent = isBlippi ? "Tap Blippi or Meekah to hear all about their curious world!" : isSurprise ? "Tap Leo, Pip, or Max to hear about their Surprise worlds!" : isFamily ? "Tap a family member to say Namaste & hear their story!" : "Tap a friend to hear their job";
+  const crewList = isBlippi
+    ? CREW.filter(c => c.blippi)
+    : isSurprise
     ? CREW.filter(c => c.surprise)
     : isFamily
     ? CREW.filter(c => c.family)
     : isXmas
-    ? [CREW.find(c => c.xmas), ...CREW.filter(c => !c.xmas && !c.family && !c.surprise)]
-    : CREW.filter(c => !c.xmas && !c.family && !c.surprise);
+    ? [CREW.find(c => c.xmas), ...CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi)]
+    : CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi);
+  if (isBlippi && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "blippi";
   if (isSurprise && !crewList.some(c => c.id === activeCrewId)) activeCrewId = subHostMap[sub];
   if (isFamily && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "avyan";
   if (isXmas && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "santa";
   $("#crewRow").innerHTML = crewList.map(c => `
     <button type="button" class="crew-btn" data-crew="${c.id}" aria-label="${c.name}">
-      ${crewArt(c.id)}<span>${c.id === "santa" ? "Santa" : (c.family || c.surprise) ? c.name : c.name.split(" ").pop()}</span>
+      ${crewArt(c.id)}<span>${c.id === "santa" ? "Santa" : (c.family || c.surprise || c.blippi) ? c.name : c.name.split(" ").pop()}</span>
     </button>`).join("");
   $$("#crewRow .crew-btn").forEach(btn => btn.addEventListener("click", () => {
     const c = CREW.find(x => x.id === btn.dataset.crew);
     activeCrewId = c.id;
     $("#crewFact").textContent = c.job;
     const cb = $("#crewBuddyBtn");
-    if (cb) cb.textContent = (c.id === "santa" || c.family || c.surprise) ? "Ask the Octonauts Crew for a Story!" : `Ask ${c.name} for a Story or Riddle!`;
+    if (cb) cb.textContent = (c.id === "santa" || c.family || c.surprise || c.blippi) ? "Ask the Octonauts Crew for a Story!" : `Ask ${c.name} for a Story or Riddle!`;
     if (c.id === "santa") sfxSleigh(); else sfxPop(randInt(0, 3));
     speak(c.job, "crew-" + c.id);
     btn.animate?.([{ transform: "scale(1)" }, { transform: "scale(.92)" }, { transform: "scale(1)" }], { duration: 250 });
@@ -2345,6 +2487,7 @@ function openGame(id, opener){
   $("#gameTitle").textContent = currentGame.title;
   const worldLbl = currentGame.tab === "surprise"
     ? (currentGame.sub === "lego" ? "LEGO " : currentGame.sub === "peppa" ? "Peppa World " : "Car Garage ")
+    : currentGame.tab === "blippi" ? "Blippi Fun "
     : currentGame.tab === "xmas" ? "Christmas " : currentGame.tab === "family" ? "Family " : "";
   $("#gameSkill").textContent = `${worldLbl}Level ${currentGame.level} · ${currentGame.skill}`;
   $("#winPanel").hidden = true;
@@ -2393,6 +2536,27 @@ function finishGame(){
   const g = currentGame; if (!g) return;
   const list = gamesForTab(g.tab, g.sub);
   const stage = $("#gameStage"), r = stage.getBoundingClientRect();
+  if (g.tab === "blippi"){
+    const ksId = g.keepsake;
+    if (!state.blippi) state.blippi = [];
+    const isNew = !!ksId && !state.blippi.includes(ksId);
+    if (isNew) state.blippi.push(ksId);
+    state.done[g.id] = true; save();
+    const ks = blippiById(ksId);
+    $("#winSticker").innerHTML = creature(ksId || g.art);
+    $("#winTitle").textContent = isNew ? "Whoa, So Much Fun!" : "Curious replay!";
+    $("#winText").textContent = ks
+      ? (isNew ? `Blippi Sticker unlocked: ${ks.name}! ${ks.fact}` : `You already earned the ${ks.name} sticker. Try another Blippi game!`)
+      : "Blippi Fun adventure complete!";
+    $("#winPanel").hidden = false;
+    $("#nextBtn").textContent = g.level < list.length ? `Next: Level ${g.level + 1}` : "Replay Level 1";
+    requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
+    sfxGood();
+    speak("Whoa, awesome explorer!", "bwin-" + g.id);
+    burst(stage, r.width / 2, r.height / 2.4);
+    $("#playAgainBtn").focus({ preventScroll: true });
+    return;
+  }
   if (g.tab === "surprise"){
     const ksId = g.keepsake;
     if (!state.surprise) state.surprise = [];
@@ -5876,6 +6040,14 @@ const FAM_VOICE_COPY = {
   "spr-car-tow": "Line up your Tow Crane hook inside the green bumper box, latch on, and tap Reel In!",
   "spr-car-pizza": "Drive to the glowing green bridge signal, stop when red, and tap Ring Bell at each house!",
   "spr-car-mud": "Tap Bounce over giant tires and Smash into wooden crates to tear across the mud arena!",
+  "blp-dig-load": "Tap Dig Dirt Pile to scoop up clay with your excavator claw!",
+  "blp-dig-dump": "Awesome scoop! Now tap Dump Into Truck to fill up the dump bed!",
+  "blp-sink-ask": "Will this toy float on top or sink down to the bottom? Tap your guess to drop it in!",
+  "blp-dino-brush": "Brush back and forth across each sandy rock slab until the shiny dinosaur bone appears!",
+  "blp-dino-roar": "All bones uncovered! Tap Tickle T-Rex to hear a giant friendly dinosaur roar!",
+  "blp-music-jam": "Tap any instrument pads to add silly sounds to your Blippi song, then tap Play Song!",
+  "blp-phone-ring": "Ring ring! Tap the green Answer button to talk to Blippi!",
+  "blp-phone-pit": "Tap colored balls to clear the rainbow ball pit and collect Blippi's hidden props!",
 };
 
 function famBanner(html, clipKey){
@@ -9506,6 +9678,387 @@ function startScarmud(stage, { finish }){
   onCleanup(() => { alive = false; });
 }
 
+/* ============================================================
+   BLIPPI FUN LEVELS 1-5 (Curiosity Club Sandboxes & Play)
+   ============================================================ */
+
+/* ---- BLIPPI 1: Articulated Excavator Dirt Sandbox & Dump Truck ---- */
+function startBexcavator(stage, { finish }){
+  const big = level() === "big";
+  const needLoads = big ? 4 : 3;
+  const swatches = ["#f97316", "#2563eb", "#22c55e", "#eab308"];
+  let cabCol = "#f97316", loads = 0, bucketFull = false, boomSide = "left", truckGone = false, alive = true;
+  setDots(0, needLoads + 1);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const armPath = boomSide === "left"
+      ? (bucketFull ? "M138 92 L92 50 L62 86" : "M138 92 L82 64 L54 108")
+      : "M154 92 L196 46 L236 74";
+    const scoopX = boomSide === "left" ? (bucketFull ? 58 : 50) : 238;
+    const scoopY = boomSide === "left" ? (bucketFull ? 88 : 112) : 76;
+    const stepClip = truckGone ? "blp-dig-dump" : bucketFull ? "blp-dig-dump" : "blp-dig-load";
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(loads >= needLoads ? "Dump Truck Full! Tap <strong>🚨 HONK &amp; ROLL!</strong>" : bucketFull ? `Dirt Scooped! Swing over &amp; tap <strong>DUMP INTO TRUCK (${loads}/${needLoads})!</strong>` : `Pit (${loads}/${needLoads}): Tap <strong>⬇ DIG DIRT PILE!</strong>`, stepClip)}
+      <div class="blp-sandbox">
+        <svg viewBox="0 0 320 156" style="width:100%;height:100%;display:block;" aria-hidden="true">
+          <ellipse cx="48" cy="126" rx="44" ry="24" fill="#92400e" stroke="#451a03" stroke-width="3"/>
+          <circle cx="38" cy="116" r="6" fill="#fde047"/><circle cx="58" cy="124" r="5" fill="#d97706"/>
+          <g style="transition:transform .55s ease;transform:translateX(${truckGone ? "140px" : "0"});">
+            <rect x="210" y="78" width="76" height="34" rx="6" fill="#facc15" stroke="#07304d" stroke-width="3"/>
+            <rect x="214" y="${78 + Math.max(0, 3 - loads) * 8}" width="68" height="${Math.min(28, loads * 8)}" fill="#92400e"/>
+            <rect x="284" y="88" width="24" height="24" rx="5" fill="#2563eb" stroke="#07304d" stroke-width="3"/>
+            <circle cx="228" cy="118" r="10" fill="#1e293b" stroke="#07304d" stroke-width="3"/><circle cx="282" cy="118" r="10" fill="#1e293b" stroke="#07304d" stroke-width="3"/>
+          </g>
+          <path d="${armPath}" fill="none" stroke="${cabCol}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="${armPath}" fill="none" stroke="#07304d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="${scoopX}" cy="${scoopY}" r="13" fill="${bucketFull ? "#92400e" : "#38bdf8"}" stroke="#07304d" stroke-width="3"/>
+          <rect x="116" y="86" width="52" height="30" rx="8" fill="${cabCol}" stroke="#07304d" stroke-width="3.5"/>
+          <rect x="122" y="66" width="32" height="22" rx="6" fill="#2563eb" stroke="#07304d" stroke-width="3"/>
+          <rect x="128" y="71" width="18" height="11" rx="2" fill="#bae6fd"/>
+          <rect x="110" y="114" width="64" height="14" rx="7" fill="#1e293b" stroke="#07304d" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="xstem-controls">
+        ${swatches.map(c => `<button type="button" class="xstem-btn" data-epaint="${c}" style="background:${c};min-width:44px;color:#fff;" aria-label="Paint excavator">🎨</button>`).join("")}
+        ${loads < needLoads
+          ? `<button type="button" class="big-btn primary" data-digpit="1" style="background:${bucketFull ? "#64748b" : "#ea580c"};box-shadow:0 5px 0 #9a3412;">⬇ DIG DIRT PILE!</button>
+             <button type="button" class="big-btn primary" data-dumpit="1" style="background:${bucketFull ? "#16a34a" : "#64748b"};box-shadow:0 5px 0 #14532d;">➡ DUMP INTO TRUCK!</button>`
+          : `<button type="button" class="big-btn primary" data-rolltruck="1" style="background:#f59e0b;box-shadow:0 6px 0 #b45309;color:#07304d;">🚨 HONK HORN &amp; ROLL!</button>`}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("blp-dig-load", true);
+
+    $$("[data-epaint]", stage).forEach(b => b.addEventListener("click", () => { cabCol = b.dataset.epaint; sfxPop(1); render(false); }));
+    $("[data-digpit]", stage)?.addEventListener("click", () => {
+      if (!alive || bucketFull){ xWiggle($("[data-digpit]", stage)); sfxGentle(); feedback("Bucket already full! Tap Dump Into Truck!"); return; }
+      boomSide = "left"; bucketFull = true; sfxPop(2);
+      if (loads === 0) famSayStep("blp-dig-dump");
+      render(false);
+    });
+    $("[data-dumpit]", stage)?.addEventListener("click", () => {
+      if (!alive || !bucketFull){ xWiggle($("[data-dumpit]", stage)); sfxGentle(); feedback("Scoop dirt from the pit first!"); return; }
+      boomSide = "right"; bucketFull = false; loads++; setDots(loads, needLoads + 1); sfxPop(3);
+      burst(stage, stage.getBoundingClientRect().width * .72, stage.getBoundingClientRect().height * .42);
+      render(false);
+    });
+    $("[data-rolltruck]", stage)?.addEventListener("click", () => {
+      if (!alive || truckGone) return;
+      truckGone = true; setDots(needLoads + 1, needLoads + 1);
+      tone(220, .2, "sawtooth", .14, 0); tone(277, .28, "sawtooth", .14, .18);
+      render(false);
+      alive = false;
+      feedback("Hey dirt, see ya later!! Dump truck rolled out full!");
+      gameTimeout(finish, 820);
+    });
+  }
+  render(true);
+  feedback("Dig heavy dirt, paint your excavator any color, fill the truck & honk!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- BLIPPI 2: Curiosity Club Sink or Float Water Physics Lab ---- */
+function startBsinkfloat(stage, { finish }){
+  const big = level() === "big";
+  const toys = big
+    ? [
+        { ic: "🦆", name: "Yellow Duck", sinks: false },
+        { ic: "🔧", name: "Steel Wrench", sinks: true },
+        { ic: "🍉", name: "Watermelon", sinks: false },
+        { ic: "⚓", name: "Heavy Anchor", sinks: true },
+        { ic: "🏖️", name: "Beach Ball", sinks: false },
+      ]
+    : [
+        { ic: "🦆", name: "Yellow Duck", sinks: false },
+        { ic: "🔧", name: "Steel Wrench", sinks: true },
+        { ic: "🏖️", name: "Beach Ball", sinks: false },
+        { ic: "⚓", name: "Heavy Anchor", sinks: true },
+      ];
+  let idx = 0, dropped = false, resText = "", log = [], alive = true;
+  setDots(0, toys.length);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const t = toys[idx];
+    const dropTop = !dropped ? 16 : (t.sinks ? 76 : 33);
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(dropped ? resText : `Experiment ${idx + 1}/${toys.length}: Will <strong>${t.ic} ${t.name}</strong> Float or Sink?`, "blp-sink-ask")}
+      <div class="blp-tank">
+        <div class="blp-water-line"></div>
+        <div class="blp-toy-drop" style="top:${dropTop}%;">${t.ic}</div>
+        ${dropped ? `<div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#07304d;padding:3px 12px;border-radius:999px;font-weight:900;font-size:.82rem;">${t.sinks ? "🪨 Sank to Bottom!" : "🎈 Floating on Top!"}</div>` : ""}
+      </div>
+      ${log.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">${log.map(l => `<span style="background:#fff7ed;color:#9a3412;padding:3px 9px;border-radius:999px;font-weight:900;font-size:.78rem;border:2px solid #f97316;">${l}</span>`).join("")}</div>` : ""}
+      <div class="xstem-controls">
+        ${!dropped
+          ? `<button type="button" class="big-btn primary" data-guess="float" style="background:#0ea5e9;box-shadow:0 6px 0 #0369a1;">🎈 IT FLOATS!</button>
+             <button type="button" class="big-btn primary" data-guess="sink" style="background:#f97316;box-shadow:0 6px 0 #9a3412;">🪨 IT SINKS!</button>`
+          : `<button type="button" class="big-btn primary" data-nexttoy="1" style="background:#16a34a;box-shadow:0 6px 0 #14532d;">${idx + 1 >= toys.length ? "📓 FINISH NOTEBOOK!" : "➡ NEXT TOY!"}</button>`}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("blp-sink-ask", true);
+
+    $$("[data-guess]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || dropped) return;
+      dropped = true;
+      const right = (b.dataset.guess === "sink") === t.sinks;
+      resText = right
+        ? (t.sinks ? `SPLASH! Great guess — ${t.name} sinks right down!` : `WOHOO! ${t.name} floats happily on top!`)
+        : (t.sinks ? `Surprise splash! ${t.name} is heavy so it sinks!` : `Look! ${t.name} floats right up on the water!`);
+      log.push(`${t.ic}${t.sinks ? "Sink" : "Float"}`);
+      setDots(idx + 1, toys.length);
+      sfxBell(t.sinks ? 340 : 780);
+      burst(stage, stage.getBoundingClientRect().width / 2, stage.getBoundingClientRect().height * .45);
+      render(false);
+    }));
+    $("[data-nexttoy]", stage)?.addEventListener("click", () => {
+      if (!alive || !dropped) return;
+      idx++;
+      if (idx >= toys.length){
+        alive = false; sfxGood();
+        feedback("Curiosity Notebook complete! Awesome Sink or Float science!");
+        gameTimeout(finish, 750); return;
+      }
+      dropped = false; resText = ""; render(false);
+    });
+  }
+  render(true);
+  feedback("Guess Float or Sink, splash toys into the tank & fill your orange notebook!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- BLIPPI 3: Dino Park Sand-Brush Fossil Dig & T-Rex Roar ---- */
+function startBdinopark(stage, { finish }){
+  const big = level() === "big";
+  const slabs = big
+    ? [{ id: 0, lbl: "Dino Skull 🦖", sand: 100 }, { id: 1, lbl: "Rib Bones 🦴", sand: 100 }, { id: 2, lbl: "Long Tail 🦕", sand: 100 }, { id: 3, lbl: "Giant Claw 🐾", sand: 100 }]
+    : [{ id: 0, lbl: "Dino Skull 🦖", sand: 100 }, { id: 1, lbl: "Rib Bones 🦴", sand: 100 }, { id: 2, lbl: "Long Tail 🦕", sand: 100 }];
+  let phase = "brush", roars = 0, alive = true;
+  setDots(0, slabs.length + 1);
+
+  function render(isInit = false){
+    if (!alive) return;
+    if (phase === "brush"){
+      const done = slabs.filter(s => s.sand <= 0).length;
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Fossil Dig (${done}/${slabs.length}): Swipe or tap sandy rocks to brush clean!`, "blp-dino-brush")}
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:10px;width:min(460px,100%);place-items:center;">
+          ${slabs.map(s => `<div class="blp-dino-slab" data-slab="${s.id}" role="button" tabindex="0" aria-label="Brush ${s.lbl}">
+            <span style="font-size:1.7rem;">${s.sand <= 0 ? "✅" : "🦴"}</span>
+            <strong style="color:#07304d;">${s.lbl}</strong>
+            <div class="blp-sand-veil" data-veil="${s.id}" style="opacity:${(s.sand / 100).toFixed(2)};">🧹 Brush Sand</div>
+          </div>`).join("")}
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      if (isInit) famSayStep("blp-dino-brush", true);
+
+      const brushSlab = (id, amt) => {
+        const sl = slabs[id];
+        if (!alive || !sl || sl.sand <= 0) return;
+        sl.sand = Math.max(0, sl.sand - amt);
+        const veil = $(`[data-veil="${id}"]`, stage);
+        if (veil) veil.style.opacity = (sl.sand / 100).toFixed(2);
+        sfxPop(1);
+        if (sl.sand <= 0){
+          const finished = slabs.filter(x => x.sand <= 0).length;
+          setDots(finished, slabs.length + 1); sfxGood();
+          burst(stage, stage.getBoundingClientRect().width / 2, stage.getBoundingClientRect().height * .45);
+          if (finished >= slabs.length){
+            phase = "roar"; famSayStep("blp-dino-roar");
+          }
+          render(false);
+        }
+      };
+      $$("[data-slab]", stage).forEach(el => {
+        const id = Number(el.dataset.slab);
+        el.addEventListener("pointerdown", () => brushSlab(id, 38));
+        el.addEventListener("pointermove", e => { if (e.buttons) brushSlab(id, 14); });
+        el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") brushSlab(id, 50); });
+      });
+      return;
+    }
+
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Dino Park (${roars}/2): Tap <strong>🦖 TICKLE T-REX!</strong> to hear him ROAR!`, "blp-dino-roar")}
+      <div style="width:146px;height:112px;transform:scale(${roars > 0 ? 1.08 : 1});transition:transform .2s;">${creature("blippidino")}</div>
+      <button type="button" class="big-btn primary" data-roarbtn="1" style="background:#16a34a;box-shadow:0 6px 0 #14532d;">🦖 TICKLE &amp; ROAR (${roars}/2)!</button>
+    </div>`;
+    famBindSpeak(stage);
+    $("[data-roarbtn]", stage)?.addEventListener("click", () => {
+      if (!alive) return;
+      roars++; setDots(slabs.length + (roars >= 2 ? 1 : 0), slabs.length + 1);
+      tone(135, .36, "sawtooth", .18, 0); tone(98, .28, "triangle", .16, .12);
+      burst(stage, stage.getBoundingClientRect().width / 2, stage.getBoundingClientRect().height * .4);
+      if (roars >= 2){
+        alive = false; sfxGood();
+        feedback("ROOOAAAR!! Happy Dino Park fossil friend!");
+        gameTimeout(finish, 800); return;
+      }
+      render(false);
+    });
+  }
+  render(true);
+  feedback("Rub or tap away warm sand to reveal hidden fossils, then wake T-Rex!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- BLIPPI 4: Blippi's Silly Music Mixer & Groove Studio ---- */
+function startBmusicstudio(stage, { finish }){
+  const big = level() === "big";
+  const needNotes = big ? 6 : 4;
+  const pads = [
+    { id: "drum", lbl: "🥁 Boom Drum", bg: "#ef4444", play: () => { tone(120, .18, "sine", .24); tone(380, .09, "triangle", .12, .05); } },
+    { id: "piano",lbl: "🎹 Silly Piano", bg: "#2563eb", play: () => [523, 659, 784].forEach((f, i) => sfxBell(f, i * .05)) },
+    { id: "horn", lbl: "📯 Honk Horn", bg: "#f97316", play: () => { tone(310, .15, "sawtooth", .14); tone(420, .18, "sawtooth", .14, .11); } },
+    { id: "guit", lbl: "🎸 Boing Guitar", bg: "#16a34a", play: () => { tone(260, .2, "triangle", .18); tone(330, .2, "triangle", .16, .08); } },
+  ];
+  let song = [], danceTick = 0, playing = false, alive = true;
+  setDots(0, needNotes + 1);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const ready = song.length >= needNotes;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(ready ? "Song Ready! Tap <strong>🎧 PLAY MY BLIPPI SONG!</strong>" : `Music Studio (${song.length}/${needNotes}): Tap any instruments to build a silly song!`, "blp-music-jam")}
+      <div style="width:94px;height:94px;transform:rotate(${danceTick % 2 === 0 ? -6 : 6}deg) scale(${playing ? 1.08 : 1});transition:transform .16s;">${crewArt("blippi")}</div>
+      <div class="xstem-queue">${song.length ? song.map((p, i) => `<span class="xstem-chip" style="${playing && danceTick === i + 1 ? "background:#fde047;" : ""}">${p.lbl.split(" ")[0]}</span>`).join("") : `<span class="xstem-chip" style="opacity:.75;">Tap pads below to mix sounds!</span>`}</div>
+      <div class="blp-pad-grid">
+        ${pads.map(p => `<button type="button" class="blp-pad-btn" data-mpad="${p.id}" style="background:${p.bg};box-shadow:0 5px 0 #07304d;">${p.lbl}</button>`).join("")}
+      </div>
+      ${ready ? `<button type="button" class="big-btn primary" data-mplay="1" style="background:#a855f7;box-shadow:0 6px 0 #581c87;">🎧 PLAY MY BLIPPI SONG!</button>` : ""}
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("blp-music-jam", true);
+
+    $$("[data-mpad]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || playing) return;
+      const pad = pads.find(p => p.id === b.dataset.mpad);
+      pad.play();
+      if (song.length < needNotes){
+        song.push(pad); danceTick++;
+        setDots(song.length, needNotes + 1);
+      }
+      render(false);
+    }));
+    $("[data-mplay]", stage)?.addEventListener("click", () => {
+      if (!alive || playing || !ready) return;
+      playing = true; danceTick = 0;
+      function stepPlay(){
+        if (!alive) return;
+        if (danceTick >= song.length){
+          playing = false; setDots(needNotes + 1, needNotes + 1); sfxGood();
+          burst(stage, stage.getBoundingClientRect().width / 2, stage.getBoundingClientRect().height * .4);
+          alive = false; feedback("Superstar DJ Blippi song remix complete!");
+          gameTimeout(finish, 750); return;
+        }
+        song[danceTick].play();
+        danceTick++; render(false);
+        gameTimeout(stepPlay, 240);
+      }
+      stepPlay();
+    });
+  }
+  render(true);
+  feedback("Mix your favorite silly sounds together, then dance to your Blippi remix!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- BLIPPI 5: Ringing Blippi Call, Rainbow Ball Pit & Playground Slide ---- */
+function startBphoneplay(stage, { finish }){
+  const big = level() === "big";
+  const treasures = big
+    ? [{ id: 0, lbl: "👓 Glasses", x: 22, y: 34 }, { id: 1, lbl: "🧢 Blue Cap", x: 76, y: 36 }, { id: 2, lbl: "🎀 Bowtie", x: 26, y: 74 }, { id: 3, lbl: "🚜 Toy Truck", x: 76, y: 72 }]
+    : [{ id: 0, lbl: "👓 Glasses", x: 24, y: 36 }, { id: 1, lbl: "🧢 Blue Cap", x: 76, y: 38 }, { id: 2, lbl: "🎀 Bowtie", x: 50, y: 74 }];
+  const ballCols = ["#ef4444", "#facc15", "#2563eb", "#22c55e", "#a855f7", "#f97316"];
+  const balls = [];
+  treasures.forEach((tr, ti) => {
+    for (let k = 0; k < 3; k++){
+      balls.push({ id: `${ti}-${k}`, ox: tr.x + (k - 1) * 9, oy: tr.y + ((k % 2) * 8 - 4), col: ballCols[(ti + k) % ballCols.length], tid: tr.id, cleared: false });
+    }
+  });
+  let phase = "ring", found = [], slid = false, alive = true;
+  setDots(0, treasures.length + 2);
+
+  function render(isInit = false){
+    if (!alive) return;
+    if (phase === "ring"){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner("RING RING!! <strong>Blippi is calling!</strong> Tap Answer!", "blp-phone-ring")}
+        <div class="blp-phone-card">
+          <div style="width:92px;height:92px;">${crewArt("blippi")}</div>
+          <div style="font-weight:900;color:#9a3412;font-size:1.1rem;">📱 Blippi Calling...</div>
+          <button type="button" class="big-btn primary" data-answer="1" style="background:#16a34a;box-shadow:0 6px 0 #14532d;">📞 ANSWER BLIPPI!</button>
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      if (isInit) famSayStep("blp-phone-ring", true);
+      $("[data-answer]", stage)?.addEventListener("click", () => {
+        if (!alive) return;
+        sfxBell(659, 0); sfxBell(880, .14);
+        phase = "pit"; setDots(1, treasures.length + 2); famSayStep("blp-phone-pit"); render(false);
+      });
+      return;
+    }
+
+    if (phase === "pit"){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Ball Pit (${found.length}/${treasures.length}): Pop Rainbow Balls to grab Blippi's Props!`, "blp-phone-pit")}
+        <div class="blp-ballpit">
+          ${treasures.map(tr => {
+            const covered = balls.some(b => b.tid === tr.id && !b.cleared);
+            const got = found.includes(tr.id);
+            return `<button type="button" class="blp-treasure-chip" data-grab="${tr.id}" ${got || covered ? "disabled" : ""} style="left:${tr.x}%;top:${tr.y}%;opacity:${got ? .3 : covered ? .2 : 1};">${got ? "✅" : tr.lbl}</button>`;
+          }).join("")}
+          ${balls.filter(b => !b.cleared).map(b => `<button type="button" class="blp-pit-ball" data-pball="${b.id}" style="left:${b.ox}%;top:${b.oy}%;background:${b.col};" aria-label="Pop pit ball"></button>`).join("")}
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      $$("[data-pball]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        const ball = balls.find(x => x.id === b.dataset.pball);
+        if (ball) ball.cleared = true;
+        sfxPop(2); render(false);
+      }));
+      $$("[data-grab]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        const tid = Number(b.dataset.grab);
+        if (found.includes(tid)) return;
+        found.push(tid); setDots(1 + found.length, treasures.length + 2); sfxGood();
+        if (found.length >= treasures.length) phase = "slide";
+        render(false);
+      }));
+      return;
+    }
+
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner("Playground Finale! Zoom down the <strong>Rainbow Slide!</strong>", "blp-phone-pit")}
+      <div class="spr-ramp-stage" style="background:linear-gradient(180deg,#bae6fd,#dcfce7 75%,#22c55e 75%);">
+        <svg viewBox="0 0 420 148" style="width:100%;height:100%;display:block;" aria-hidden="true">
+          <path d="M36 26 Q180 120 380 122" fill="none" stroke="#f97316" stroke-width="18" stroke-linecap="round"/>
+          <path d="M36 26 Q180 120 380 122" fill="none" stroke="#facc15" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+        <div style="position:absolute;left:${slid ? 78 : 8}%;top:${slid ? 54 : 8}%;width:66px;height:66px;transition:left .6s ease,top .6s ease;">${crewArt("blippi")}</div>
+      </div>
+      <button type="button" class="big-btn primary" data-bslide="1" style="background:#f97316;box-shadow:0 6px 0 #9a3412;">🛝 WHEEE! SLIDE DOWN!</button>
+    </div>`;
+    famBindSpeak(stage);
+    $("[data-bslide]", stage)?.addEventListener("click", () => {
+      if (!alive || slid) return;
+      slid = true; setDots(treasures.length + 2, treasures.length + 2); sfxSleigh(); render(false);
+      alive = false;
+      burst(stage, stage.getBoundingClientRect().width * .75, stage.getBoundingClientRect().height * .48);
+      feedback("WHEEEE!! What an awesome Blippi curiosity day!");
+      gameTimeout(finish, 820);
+    });
+  }
+  render(true);
+  feedback("Answer Blippi's call, toss ball-pit balls aside & slide to celebrate!");
+  onCleanup(() => { alive = false; });
+}
+
 const GAME_STARTERS = {
   hello: startStarter, colors: startStarter, bubblesort: startStarter, shapes: startStarter, matching: startStarter,
   bigsmall: startStarter, patterns: startStarter, rescue: startStarter, moreless: startStarter, sequence: startStarter,
@@ -9526,6 +10079,7 @@ const GAME_STARTERS = {
   speppadino: startSpeppadino, speppaice: startSpeppaice, speppacamp: startSpeppacamp, speppafarm: startSpeppafarm, speppaparty: startSpeppaparty,
   scarbuild: startScarbuild, scarfuel: startScarfuel, scarrace: startScarrace, scarwash: startScarwash, scarramp: startScarramp,
   scarpaint: startScarpaint, scarpolice: startScarpolice, scartow: startScartow, scarpizza: startScarpizza, scarmud: startScarmud,
+  bexcavator: startBexcavator, bsinkfloat: startBsinkfloat, bdinopark: startBdinopark, bmusicstudio: startBmusicstudio, bphoneplay: startBphoneplay,
 };
 
 /* ============================================================
@@ -9565,6 +10119,10 @@ $$(".mode-btn").forEach(b => b.addEventListener("click", () => {
     stopHolidayMusic();
     sfxBell(784);
     toast("Namaste! Welcome to Avyan's Family & London Life!");
+  } else if (nextTab === "blippi"){
+    stopHolidayMusic();
+    sfxGood();
+    toast("Blippi Fun! Dig, float, brush dinos & make music!");
   } else if (nextTab === "surprise"){
     stopHolidayMusic();
     sfxGood();
@@ -9605,7 +10163,7 @@ $("#missionArt")?.addEventListener("click", () => {
 $$(".album-tab").forEach(b => b.addEventListener("click", () => {
   state.albumTab = normalizeTab(b.dataset.album);
   renderHub();
-  sfxPop(state.albumTab === "xmas" ? 3 : state.albumTab === "family" ? 2 : state.albumTab === "surprise" ? 4 : 1);
+  sfxPop(state.albumTab === "xmas" ? 3 : state.albumTab === "family" ? 2 : state.albumTab === "blippi" ? 5 : state.albumTab === "surprise" ? 4 : 1);
 }));
 $("#seqBtn")?.addEventListener("click", () => {
   state.sequential = !state.sequential; save(); renderHub();
@@ -9642,7 +10200,7 @@ function bindTwoTapReset({ btn, defaultLabel, armedLabel, armToast, onConfirmed 
       return;
     }
     disarm();
-    state.stickers = []; state.xmas = []; state.family = []; state.surprise = []; state.done = {}; save();
+    state.stickers = []; state.xmas = []; state.family = []; state.surprise = []; state.blippi = []; state.done = {}; save();
     renderHub(); sfxGentle();
     onConfirmed();
   });
@@ -9897,7 +10455,7 @@ async function askCrewBuddy(mode){
 function openBuddy(opts = {}){
   if (!buddySheet) return;
   const activeObj = CREW.find(c => c.id === activeCrewId);
-  const usableActive = activeObj && !activeObj.xmas && !activeObj.family && !activeObj.surprise ? activeObj.id : "inkling";
+  const usableActive = activeObj && !activeObj.xmas && !activeObj.family && !activeObj.surprise && !activeObj.blippi ? activeObj.id : "inkling";
   if (opts.crewId && opts.crewId !== "santa") buddyState.crewId = opts.crewId;
   else buddyState.crewId = usableActive;
   if (opts.creatureId) buddyState.creatureId = opts.creatureId;
@@ -9941,7 +10499,7 @@ function renderProfileSheet(){
   const disp = displayName(currentProfile);
   $("#profileSheetName").textContent = disp;
   $("#profileSheetAvatar").textContent = disp.charAt(0) || "E";
-  $("#profileSheetCount").textContent = `${state.stickers.length}/${SEA_FRIENDS.length} General · ${(state.xmas || []).length}/${XMAS_KEEPSAKES.length} Christmas · ${(state.family || []).length}/${FAMILY_KEEPSAKES.length} Family · ${(state.surprise || []).length}/${SURPRISE_KEEPSAKES.length} Surprise`;
+  $("#profileSheetCount").textContent = `${state.stickers.length}/${SEA_FRIENDS.length} General · ${(state.xmas || []).length}/${XMAS_KEEPSAKES.length} Christmas · ${(state.family || []).length}/${FAMILY_KEEPSAKES.length} Family · ${(state.surprise || []).length}/${SURPRISE_KEEPSAKES.length} Surprise · ${(state.blippi || []).length}/${BLIPPI_KEEPSAKES.length} Blippi`;
   $("#profileInput").value = "";
   const list = $("#profileList");
   list.innerHTML = Object.keys(profiles).sort().map(n =>
