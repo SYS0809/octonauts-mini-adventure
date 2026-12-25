@@ -72,6 +72,14 @@ const TUNING = {
   fmamaRuns:      { little: 12, big: 24 },
   frangoliRounds: { little: 2, big: 3 },
   fdiwaliRounds:  { little: 2, big: 3 },
+  // Glow in the Dark Spooky House Levels 1-10
+  glowFindTargets:{ little: 3, big: 5 },
+  glowEyeRounds:  { little: 3, big: 4 },
+  glowGhostRounds:{ little: 3, big: 4 },
+  glowWebCount:   { little: 6, big: 10 },
+  glowPotionRounds:{ little: 2, big: 3 },
+  glowBatTargets: { little: 5, big: 8 },
+  glowClockRounds:{ little: 3, big: 4 },
 };
 
 /* ---------- tiny utils ---------- */
@@ -833,6 +841,67 @@ const CREATURE_ART = {
     <circle cx="91" cy="64" r="9" fill="#fff" stroke="#f97316" stroke-width="3.5"/>
     <circle cx="109" cy="64" r="9" fill="#fff" stroke="#f97316" stroke-width="3.5"/>
     <circle cx="100" cy="111" r="6" fill="#22c55e" stroke="${INK}" stroke-width="2.5"/>`),
+  glowlamp: () => svgWrap(`
+    <rect x="44" y="64" width="66" height="32" rx="12" fill="#7e22ce" stroke="${INK}" stroke-width="5"/>
+    <polygon points="110,60 144,44 144,116 110,100" fill="#22d3ee" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M144 48 L186 30 M144 80 L190 80 M144 112 L186 130" stroke="#a3e635" stroke-width="6" stroke-linecap="round"/>
+    <rect x="64" y="56" width="22" height="10" rx="4" fill="#fde047" stroke="${INK}" stroke-width="3"/>`),
+  glowowl: () => svgWrap(`
+    <ellipse cx="100" cy="88" rx="48" ry="52" fill="#4c1d95" stroke="${INK}" stroke-width="5"/>
+    <polygon points="64,46 56,22 82,38" fill="#7e22ce" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="136,46 144,22 118,38" fill="#7e22ce" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="80" cy="72" r="18" fill="#090418" stroke="#22d3ee" stroke-width="4"/>
+    <circle cx="120" cy="72" r="18" fill="#090418" stroke="#22d3ee" stroke-width="4"/>
+    <circle cx="80" cy="72" r="8" fill="#a3e635"/><circle cx="120" cy="72" r="8" fill="#a3e635"/>
+    <polygon points="100,82 92,96 108,96" fill="#fde047" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`),
+  glowghost: () => svgWrap(`
+    <path d="M54 118c0-48 20-84 46-84s46 36 46 84l-14 14-16-12-16 12-16-12-16 12z" fill="#a3e635" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="84" cy="76" r="10" fill="#0f172a"/><circle cx="116" cy="76" r="10" fill="#0f172a"/>
+    <circle cx="82" cy="73" r="3" fill="#22d3ee"/><circle cx="114" cy="73" r="3" fill="#22d3ee"/>
+    <ellipse cx="100" cy="100" rx="10" ry="7" fill="#0f172a"/>`),
+  glowspider: () => svgWrap(`
+    <path d="M100 18v34" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/>
+    <path d="M72 72L38 54M70 86L32 90M74 100L42 122M128 72L162 54M130 86L168 90M126 100L158 122" stroke="#c084fc" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="100" cy="86" r="30" fill="#7e22ce" stroke="${INK}" stroke-width="5"/>
+    <circle cx="88" cy="82" r="7" fill="#a3e635"/><circle cx="112" cy="82" r="7" fill="#a3e635"/>
+    <path d="M88 98q12 9 24 0" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>`),
+  glowpumpkin: () => svgWrap(`
+    <path d="M94 26c0-10 8-16 14-14" stroke="#22c55e" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <ellipse cx="100" cy="88" rx="58" ry="48" fill="#ea580c" stroke="${INK}" stroke-width="5"/>
+    <ellipse cx="100" cy="88" rx="28" ry="48" fill="#f97316" stroke="${INK}" stroke-width="3.5"/>
+    <polygon points="78,66 68,84 88,84" fill="#a3e635" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="122,66 112,84 132,84" fill="#a3e635" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M72 104q28 20 56 0l-8 14h-40z" fill="#fde047" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`),
+  glowcauldron: () => svgWrap(`
+    <circle cx="84" cy="40" r="10" fill="#a3e635" stroke="${INK}" stroke-width="3"/>
+    <circle cx="114" cy="30" r="12" fill="#22d3ee" stroke="${INK}" stroke-width="3"/>
+    <circle cx="102" cy="52" r="8" fill="#c084fc" stroke="${INK}" stroke-width="3"/>
+    <path d="M50 64h100c4 44-16 68-50 68s-54-24-50-68z" fill="#1e293b" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="44" y="54" width="112" height="14" rx="7" fill="#334155" stroke="${INK}" stroke-width="4.5"/>
+    <path d="M68 62c12-10 52-10 64 0" fill="#a3e635"/>`),
+  glowskelly: () => svgWrap(`
+    <circle cx="100" cy="60" r="34" fill="#ecfeff" stroke="${INK}" stroke-width="5"/>
+    <rect x="82" y="88" width="36" height="20" rx="8" fill="#ecfeff" stroke="${INK}" stroke-width="4.5"/>
+    <circle cx="86" cy="56" r="9" fill="#0f172a"/><circle cx="114" cy="56" r="9" fill="#0f172a"/>
+    <circle cx="86" cy="56" r="4" fill="#22d3ee"/><circle cx="114" cy="56" r="4" fill="#a3e635"/>
+    <path d="M88 96h24M94 90v16M106 90v16" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M54 126l92-12" stroke="#c084fc" stroke-width="10" stroke-linecap="round"/>`),
+  glowbat: () => svgWrap(`
+    <path d="M100 66c-18-24-54-24-70-2 14 6 24 22 22 36 16-10 34-6 48-2 14-4 32-8 48 2-2-14 8-30 22-36-16-22-52-22-70 2z" fill="#6d28d9" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="100" cy="80" r="24" fill="#7e22ce" stroke="${INK}" stroke-width="4.5"/>
+    <circle cx="90" cy="76" r="6" fill="#fde047"/><circle cx="110" cy="76" r="6" fill="#fde047"/>
+    <path d="M90 90q10 7 20 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`),
+  glowclock: () => svgWrap(`
+    <path d="M62 134V52l38-30 38 30v82z" fill="#312e81" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="100" cy="68" r="26" fill="#090418" stroke="#22d3ee" stroke-width="4.5"/>
+    <path d="M100 68V52M100 68h14" stroke="#a3e635" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="100" cy="112" r="10" fill="#fde047" stroke="${INK}" stroke-width="3"/>`),
+  glowmanor: () => svgWrap(`
+    <path d="M48 130V66l52-38 52 38v64z" fill="#1e1b4b" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="64" y="72" width="22" height="24" rx="4" fill="#22d3ee" stroke="${INK}" stroke-width="3"/>
+    <rect x="114" y="72" width="22" height="24" rx="4" fill="#a3e635" stroke="${INK}" stroke-width="3"/>
+    <path d="M88 130v-26c0-10 24-10 24 0v26z" fill="#fde047" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="152" cy="36" r="14" fill="#c084fc" stroke="${INK}" stroke-width="4"/>`),
 };
 function familyFaceSvg({ skin, hair, style, shirt, trim, glasses, bindi, mustache, beard, flower }){
   const hairBack = style === "woman"
@@ -973,6 +1042,21 @@ const CREW_ART = {
     <path d="M40 38l22-12 22 12" fill="none" stroke="#a855f7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="52" cy="58" r="4.5" fill="${INK}"/><circle cx="72" cy="58" r="4.5" fill="${INK}"/>
     <path d="M50 72q12 9 24 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`, "0 0 124 124"),
+  glowy: () => svgWrap(`
+    <path d="M30 98c0-38 14-66 32-66s32 28 32 66l-10 10-11-9-11 9-11-9-11 9z" fill="#a3e635" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="52" cy="62" r="7" fill="#0f172a"/><circle cx="72" cy="62" r="7" fill="#0f172a"/>
+    <circle cx="50" cy="60" r="2.2" fill="#22d3ee"/><circle cx="70" cy="60" r="2.2" fill="#22d3ee"/>
+    <path d="M54 78q8 6 16 0" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="96" cy="78" r="11" fill="#22d3ee" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="96" cy="78" r="5" fill="#fde047"/>`, "0 0 124 124"),
+  hoots: () => svgWrap(`
+    <ellipse cx="62" cy="72" rx="34" ry="38" fill="#4c1d95" stroke="${INK}" stroke-width="4.5"/>
+    <polygon points="36,42 30,22 50,36" fill="#7e22ce" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="88,42 94,22 74,36" fill="#7e22ce" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="48" cy="60" r="12" fill="#090418" stroke="#22d3ee" stroke-width="3.5"/>
+    <circle cx="76" cy="60" r="12" fill="#090418" stroke="#22d3ee" stroke-width="3.5"/>
+    <circle cx="48" cy="60" r="5" fill="#a3e635"/><circle cx="76" cy="60" r="5" fill="#a3e635"/>
+    <polygon points="62,68 56,78 68,78" fill="#fde047" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`, "0 0 124 124"),
 };
 const crewArt = id => (CREW_ART[id] || CREW_ART.barnacles)();
 
@@ -1045,6 +1129,8 @@ const CREW = [
   { id: "turbomax",  name: "Turbo Max",         job: "Turbo Max tunes racing engines, fills pit-stop fuel & jumps giant stunt ramps!", surprise: true },
   { id: "blippi",    name: "Blippi",            job: "Blippi wears bright orange glasses and loves excavators, sink or float experiments, dinosaurs & music!", blippi: true },
   { id: "meekah",    name: "Meekah",            job: "Meekah explores Dino Park, playground ball pits & colorful musical beats with Blippi!", blippi: true },
+  { id: "glowy",     name: "Glowy the Ghost",   job: "Glowy the Ghost is super friendly! Turn out the lights in the Spooky House to see his neon glow and meet every shy night friend!", glow: true },
+  { id: "hoots",     name: "Hoots the Owl",     job: "Hoots the Neon Owl shines his bright glow lantern in the belfry, weaving glowing webs and playing midnight bone xylophones!", glow: true },
 ];
 
 const XMAS_KEEPSAKES = [
@@ -1132,6 +1218,20 @@ const BLIPPI_KEEPSAKES = [
   { id: "blippiphone",     name: "Magic Walkie Phone",  fact: "Answered Blippi's call, dug through pit balls & slid down!", gold: true, hint: "Play Blippi Level 5: Blippi Call & Ball Pit!" },
 ];
 const blippiById = id => BLIPPI_KEEPSAKES.find(b => b.id === id);
+
+const GLOW_KEEPSAKES = [
+  { id: "glowlamp",     name: "Neon Flashlight",   fact: "Charged in light and swept across the dark attic to wake night friends!", gold: true, hint: "Play Glow Level 1: UV Flashlight Attic!" },
+  { id: "glowowl",      name: "Hoots Owl",         fact: "Spotted blinking glowing eye pairs peeking out from dark closet doors!", hint: "Play Glow Level 2: Glowing Eyes Closet!" },
+  { id: "glowghost",    name: "Glowy Ghost",       fact: "Followed glowing green footprints in the parlor when lights went out!", gold: true, hint: "Play Glow Level 3: Friendly Ghost Peek!" },
+  { id: "glowspider",   name: "Neon Spider",       fact: "Connected every sparkling dewdrop from one up to spin a rainbow web!", hint: "Play Glow Level 4: Neon Spiderweb!" },
+  { id: "glowpumpkin",  name: "Glow Pumpkin",      fact: "Carved silly glowing faces and dropped a porch candle in the dark!", hint: "Play Glow Level 5: Glow Pumpkin Studio!" },
+  { id: "glowcauldron", name: "Neon Cauldron",     fact: "Mixed bubbling violet, lime & cyan glow drops cleanly into magic stew!", hint: "Play Glow Level 6: Glowing Cauldron Lab!" },
+  { id: "glowskelly",   name: "Dancing Skeleton",  fact: "Played Skelly's glowing bone xylophone rhythm so everyone danced!", gold: true, hint: "Play Glow Level 7: Bone Xylophone!" },
+  { id: "glowbat",      name: "Moonbeam Bat",      fact: "Glided star-lantern beams high up to guide baby bats and fireflies!", hint: "Play Glow Level 8: Moonbeam Bat Glide!" },
+  { id: "glowclock",    name: "Midnight Clock",    fact: "Set glowing neon hands cleanly and rang midnight belfry chimes!", hint: "Play Glow Level 9: Midnight Chime Clock!" },
+  { id: "glowmanor",    name: "Haunted Manor",     fact: "Flipped every Spooky House switch to Lights Out and revealed all secrets!", gold: true, hint: "Play Glow Level 10: Manor Lights Out!" },
+];
+const glowById = id => GLOW_KEEPSAKES.find(g => g.id === id);
 
 const GAMES = [
   { id: "dive",       title: "Deep Dive Rescue",    skill: "Driving & steering", host: "barnacles", hostName: "Captain Barnacles",
@@ -1407,10 +1507,40 @@ const GAMES = [
   { id: "bphoneplay",  tab: "blippi", title: "Blippi Call & Ball Pit!",  skill: "Call & playground",host:"blippi", hostName: "Blippi",
     art: "blippiphone",     keepsake: "blippiphone",     time: "3 min", thumb: "thumb-bphoneplay",
     say: "Bring bring! Blippi is calling on your play phone! Answer his call, toss rainbow pit balls aside to find his glasses and hat, and zoom down the slide!" },
+  { id: "gflashlight", tab: "glow",   title: "UV Flashlight Attic",      skill: "Charge & seek",    host: "glowy",  hostName: "Glowy the Ghost",
+    art: "glowlamp",        keepsake: "glowlamp",        time: "2 min", thumb: "thumb-gflashlight",
+    say: "Step into the dark Glow Attic! Charge up your neon UV lamp, flip Lights Out, and sweep your flashlight beam to find glowing friends!" },
+  { id: "geyes",       tab: "glow",   title: "Glowing Eyes Closet",      skill: "Match neon eyes",  host: "hoots",  hostName: "Hoots the Owl",
+    art: "glowowl",         keepsake: "glowowl",         time: "2 min", thumb: "thumb-geyes",
+    say: "Ooh, blinking glowing eyes in the bedroom closets! Look at the clue card and tap the matching pair of neon eyes in the dark!" },
+  { id: "gghost",      tab: "glow",   title: "Friendly Ghost Peek",      skill: "Lights-out hunt",  host: "glowy",  hostName: "Glowy the Ghost",
+    art: "glowghost",       keepsake: "glowghost",       time: "2 min", thumb: "thumb-gghost",
+    say: "Time for friendly ghost hide and seek! Turn out the parlor lights to spot neon glow clues and say Boo to Glowy!" },
+  { id: "gspider",     tab: "glow",   title: "Neon Spiderweb",           skill: "Counting connect", host: "hoots",  hostName: "Hoots the Owl",
+    art: "glowspider",      keepsake: "glowspider",      time: "2 min", thumb: "thumb-gspider",
+    say: "Help Sammy Spider weave his glowing neon cobweb! Tap each sparkling dewdrop in number order from one up!" },
+  { id: "gpumpkin",    tab: "glow",   title: "Glow Pumpkin Studio",      skill: "Carve & light",    host: "glowy",  hostName: "Glowy the Ghost",
+    art: "glowpumpkin",     keepsake: "glowpumpkin",     time: "3 min", thumb: "thumb-gpumpkin",
+    say: "Welcome to the Glow Jack-o'-Lantern porch! Carve silly glowing eyes and a grin, drop in a candle, and turn out the lights!" },
+  { id: "gpotions",    tab: "glow",   title: "Glowing Cauldron Lab",     skill: "Recipe counting",  host: "glowy",  hostName: "Glowy the Ghost",
+    art: "glowcauldron",    keepsake: "glowcauldron",    time: "3 min", thumb: "thumb-gpotions",
+    say: "Bubble, bubble, neon glow! Check the glowing potion scroll, drop in the exact ingredients, and stir the witch's cauldron!" },
+  { id: "gskelly",     tab: "glow",   title: "Bone Xylophone",           skill: "Rhythm memory",    host: "hoots",  hostName: "Hoots the Owl",
+    art: "glowskelly",      keepsake: "glowskelly",      time: "3 min", thumb: "thumb-gskelly",
+    say: "Down in the glow cellar, watch Skelly's neon bone xylophone chime and repeat the pattern to make him dance!" },
+  { id: "gbatfly",     tab: "glow",   title: "Moonbeam Bat Glide",       skill: "Lantern steering", host: "hoots",  hostName: "Hoots the Owl",
+    art: "glowbat",         keepsake: "glowbat",         time: "3 min", thumb: "thumb-gbatfly",
+    say: "Steer your glowing star lantern through the dark rafters! Catch flapping baby bats and neon fireflies past the cobwebs!" },
+  { id: "gclock",      tab: "glow",   title: "Midnight Chime Clock",     skill: "Clock & chimes",   host: "hoots",  hostName: "Hoots the Owl",
+    art: "glowclock",       keepsake: "glowclock",       time: "3 min", thumb: "thumb-gclock",
+    say: "Ding dong! Help Hoots the Owl set the glowing grandfather clock and ring the midnight brass bell in the belfry!" },
+  { id: "gmanor",      tab: "glow",   title: "Manor Lights Out!",        skill: "Full house finale",host: "glowy",  hostName: "Glowy the Ghost",
+    art: "glowmanor",       keepsake: "glowmanor",       time: "3 min", thumb: "thumb-gmanor",
+    say: "Spooky House grand finale! Flip every room switch to Lights Out and tap all the glowing friends inside!" },
 ];
-const _tabCounts = { ocean: 0, xmas: 0, family: 0, surprise: 0, blippi: 0 };
+const _tabCounts = { ocean: 0, xmas: 0, family: 0, surprise: 0, blippi: 0, glow: 0 };
 const _subCounts = { lego: 0, peppa: 0, cars: 0 };
-const normalizeTab = t => (t === "xmas" || t === "family" || t === "ocean" || t === "surprise" || t === "blippi") ? t : "xmas";
+const normalizeTab = t => (t === "xmas" || t === "family" || t === "ocean" || t === "surprise" || t === "blippi" || t === "glow") ? t : "xmas";
 const normalizeSub = s => (s === "lego" || s === "peppa" || s === "cars") ? s : "lego";
 GAMES.forEach(g => {
   g.tab = normalizeTab(g.tab || "ocean");
@@ -1440,7 +1570,7 @@ const gameById = id => GAMES.find(g => g.id === id);
    ============================================================ */
 const SAVE_KEY = "octonauts-mini-adventure-v1";            // legacy single-profile save (migrated once)
 const PROFILE_KEY = "octonauts-mini-profiles-v2";
-let state = { stickers: [], xmas: [], family: [], surprise: [], blippi: [], done: {}, muted: false, level: "little", sequential: false, tab: "xmas", albumTab: "xmas", surpriseSub: "lego" };
+let state = { stickers: [], xmas: [], family: [], surprise: [], blippi: [], glow: [], done: {}, muted: false, level: "little", sequential: false, tab: "xmas", albumTab: "xmas", surpriseSub: "lego" };
 let profiles = {}, currentProfile = "explorer", prefs = { muted: false, level: "little", sequential: false, tab: "xmas", surpriseSub: "lego", homeVersion: "xmas-default-v1" };
 
 function sanitizeProfileName(name){
@@ -1449,7 +1579,7 @@ function sanitizeProfileName(name){
 }
 function displayName(name){ return name ? name.charAt(0).toUpperCase() + name.slice(1) : "Explorer"; }
 function encodeState(s){
-  const json = JSON.stringify({ stickers: s.stickers, xmas: s.xmas || [], family: s.family || [], surprise: s.surprise || [], blippi: s.blippi || [], done: s.done });
+  const json = JSON.stringify({ stickers: s.stickers, xmas: s.xmas || [], family: s.family || [], surprise: s.surprise || [], blippi: s.blippi || [], glow: s.glow || [], done: s.done });
   return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 const validStickerSet = () => new Set(SEA_FRIENDS.map(f => f.id));
@@ -1457,6 +1587,7 @@ const validXmasSet = () => new Set(XMAS_KEEPSAKES.map(k => k.id));
 const validFamilySet = () => new Set(FAMILY_KEEPSAKES.map(f => f.id));
 const validSurpriseSet = () => new Set(SURPRISE_KEEPSAKES.map(s => s.id));
 const validBlippiSet = () => new Set(BLIPPI_KEEPSAKES.map(b => b.id));
+const validGlowSet = () => new Set(GLOW_KEEPSAKES.map(g => g.id));
 function decodeState(str){
   try {
     const b64 = str.replace(/-/g, "+").replace(/_/g, "/");
@@ -1467,6 +1598,7 @@ function decodeState(str){
     const validFamily = validFamilySet();
     const validSurprise = validSurpriseSet();
     const validBlippi = validBlippiSet();
+    const validGlow = validGlowSet();
     const validGames = new Set(GAMES.map(g => g.id));
     return {
       stickers: (obj.stickers || []).filter(id => validStickers.has(id)),
@@ -1474,6 +1606,7 @@ function decodeState(str){
       family: (obj.family || []).filter(id => validFamily.has(id)),
       surprise: (obj.surprise || []).filter(id => validSurprise.has(id)),
       blippi: (obj.blippi || []).filter(id => validBlippi.has(id)),
+      glow: (obj.glow || []).filter(id => validGlow.has(id)),
       done: Object.fromEntries(Object.entries(obj.done || {}).filter(([k, v]) => validGames.has(k) && v)),
     };
   } catch (e) { return null; }
@@ -1482,15 +1615,15 @@ function persistAll(){
   try { localStorage.setItem(PROFILE_KEY, JSON.stringify({ current: currentProfile, profiles, prefs })); } catch (e) {}
 }
 function save(){
-  profiles[currentProfile] = { stickers: state.stickers, xmas: state.xmas, family: state.family, surprise: state.surprise, blippi: state.blippi, done: state.done };
+  profiles[currentProfile] = { stickers: state.stickers, xmas: state.xmas, family: state.family, surprise: state.surprise, blippi: state.blippi, glow: state.glow, done: state.done };
   prefs = { muted: state.muted, level: state.level, sequential: !!state.sequential, tab: normalizeTab(state.tab), surpriseSub: normalizeSub(state.surpriseSub), homeVersion: prefs.homeVersion || "xmas-default-v1" };
   persistAll();
 }
 function applyProfile(name, imported){
   currentProfile = name;
-  if (imported) profiles[name] = { stickers: imported.stickers, xmas: imported.xmas || [], family: imported.family || [], surprise: imported.surprise || [], blippi: imported.blippi || [], done: imported.done };
-  else if (!profiles[name]) profiles[name] = { stickers: [], xmas: [], family: [], surprise: [], blippi: [], done: {} };
-  const validStickers = validStickerSet(), validXmas = validXmasSet(), validFamily = validFamilySet(), validSurprise = validSurpriseSet(), validBlippi = validBlippiSet();
+  if (imported) profiles[name] = { stickers: imported.stickers, xmas: imported.xmas || [], family: imported.family || [], surprise: imported.surprise || [], blippi: imported.blippi || [], glow: imported.glow || [], done: imported.done };
+  else if (!profiles[name]) profiles[name] = { stickers: [], xmas: [], family: [], surprise: [], blippi: [], glow: [], done: {} };
+  const validStickers = validStickerSet(), validXmas = validXmasSet(), validFamily = validFamilySet(), validSurprise = validSurpriseSet(), validBlippi = validBlippiSet(), validGlow = validGlowSet();
   const defaultTab = normalizeTab(prefs.tab);
   const defaultSub = normalizeSub(prefs.surpriseSub);
   state = {
@@ -1499,6 +1632,7 @@ function applyProfile(name, imported){
     family: [...new Set((profiles[name].family || []).filter(id => validFamily.has(id)))],
     surprise: [...new Set((profiles[name].surprise || []).filter(id => validSurprise.has(id)))],
     blippi: [...new Set((profiles[name].blippi || []).filter(id => validBlippi.has(id)))],
+    glow: [...new Set((profiles[name].glow || []).filter(id => validGlow.has(id)))],
     done: { ...(profiles[name].done || {}) },
     muted: prefs.muted, level: prefs.level, sequential: !!prefs.sequential,
     tab: defaultTab,
@@ -1524,14 +1658,14 @@ function loadProfiles(){
       const legacy = localStorage.getItem(SAVE_KEY);
       if (legacy){
         const old = JSON.parse(legacy);
-        profiles.explorer = { stickers: old.stickers || [], xmas: [], family: [], surprise: [], done: old.done || {} };
+        profiles.explorer = { stickers: old.stickers || [], xmas: [], family: [], surprise: [], blippi: [], glow: [], done: old.done || {} };
         prefs = { muted: !!old.muted, level: old.level === "big" ? "big" : "little", tab: "xmas", surpriseSub: "lego", homeVersion: "xmas-default-v1" };
       }
     }
   } catch (e) { /* private mode: play unsaved */ }
   const params = new URLSearchParams(location.search);
   const urlTab = params.get("tab");
-  if (urlTab === "xmas" || urlTab === "ocean" || urlTab === "family" || urlTab === "surprise" || urlTab === "blippi") prefs.tab = urlTab;
+  if (urlTab === "xmas" || urlTab === "ocean" || urlTab === "family" || urlTab === "surprise" || urlTab === "blippi" || urlTab === "glow") prefs.tab = urlTab;
   const urlSub = params.get("sub");
   if (urlSub === "lego" || urlSub === "peppa" || urlSub === "cars") prefs.surpriseSub = urlSub;
   const urlProfile = sanitizeProfileName(params.get("profile"));
@@ -1550,7 +1684,7 @@ loadProfiles();
 function profileShareUrl(){
   const u = new URL(location.href);
   u.searchParams.set("profile", currentProfile);
-  u.searchParams.set("s", encodeState({ stickers: state.stickers, xmas: state.xmas, family: state.family, surprise: state.surprise, blippi: state.blippi, done: state.done }));
+  u.searchParams.set("s", encodeState({ stickers: state.stickers, xmas: state.xmas, family: state.family, surprise: state.surprise, blippi: state.blippi, glow: state.glow, done: state.done }));
   return u.toString();
 }
 function renderProfileChip(){
@@ -1986,6 +2120,40 @@ const VOICE_CLIPS = {
   "blp-music-jam": "audio/blp-music-jam.mp3",
   "blp-phone-ring": "audio/blp-phone-ring.mp3",
   "blp-phone-pit": "audio/blp-phone-pit.mp3",
+  "crew-glowy": "audio/crew-glowy.mp3",
+  "crew-hoots": "audio/crew-hoots.mp3",
+  "inst-gflashlight": "audio/inst-gflashlight.mp3",
+  "inst-geyes": "audio/inst-geyes.mp3",
+  "inst-gghost": "audio/inst-gghost.mp3",
+  "inst-gspider": "audio/inst-gspider.mp3",
+  "inst-gpumpkin": "audio/inst-gpumpkin.mp3",
+  "inst-gpotions": "audio/inst-gpotions.mp3",
+  "inst-gskelly": "audio/inst-gskelly.mp3",
+  "inst-gbatfly": "audio/inst-gbatfly.mp3",
+  "inst-gclock": "audio/inst-gclock.mp3",
+  "inst-gmanor": "audio/inst-gmanor.mp3",
+  "gwin-gflashlight": "audio/gwin-gflashlight.mp3",
+  "gwin-geyes": "audio/gwin-geyes.mp3",
+  "gwin-gghost": "audio/gwin-gghost.mp3",
+  "gwin-gspider": "audio/gwin-gspider.mp3",
+  "gwin-gpumpkin": "audio/gwin-gpumpkin.mp3",
+  "gwin-gpotions": "audio/gwin-gpotions.mp3",
+  "gwin-gskelly": "audio/gwin-gskelly.mp3",
+  "gwin-gbatfly": "audio/gwin-gbatfly.mp3",
+  "gwin-gclock": "audio/gwin-gclock.mp3",
+  "gwin-gmanor": "audio/gwin-gmanor.mp3",
+  "glow-charge": "audio/glow-charge.mp3",
+  "glow-sweep": "audio/glow-sweep.mp3",
+  "glow-eyes": "audio/glow-eyes.mp3",
+  "glow-lightsout": "audio/glow-lightsout.mp3",
+  "glow-ghostpeek": "audio/glow-ghostpeek.mp3",
+  "glow-web": "audio/glow-web.mp3",
+  "glow-pumpkin": "audio/glow-pumpkin.mp3",
+  "glow-potion": "audio/glow-potion.mp3",
+  "glow-bones": "audio/glow-bones.mp3",
+  "glow-bat": "audio/glow-bat.mp3",
+  "glow-clock": "audio/glow-clock.mp3",
+  "glow-manor": "audio/glow-manor.mp3",
 };
 const voiceEl = new Audio();
 voiceEl.preload = "auto";
@@ -2148,11 +2316,12 @@ let activeCrewId = "inkling";
 function renderHub(){
   const tab = normalizeTab(state.tab);
   const sub = normalizeSub(state.surpriseSub);
-  const isXmas = tab === "xmas", isFamily = tab === "family", isSurprise = tab === "surprise", isBlippi = tab === "blippi";
+  const isXmas = tab === "xmas", isFamily = tab === "family", isSurprise = tab === "surprise", isBlippi = tab === "blippi", isGlow = tab === "glow";
   document.body.classList.toggle("is-xmas", isXmas);
   document.body.classList.toggle("is-family", isFamily);
   document.body.classList.toggle("is-surprise", isSurprise);
   document.body.classList.toggle("is-blippi", isBlippi);
+  document.body.classList.toggle("is-glow", isGlow);
   $$(".mode-btn").forEach(b => {
     const on = b.dataset.tab === tab;
     b.classList.toggle("is-active", on);
@@ -2182,21 +2351,25 @@ function renderHub(){
   const familyCount = FAMILY_KEEPSAKES.filter(k => (state.family || []).includes(k.id)).length;
   const surpriseCount = SURPRISE_KEEPSAKES.filter(s => (state.surprise || []).includes(s.id)).length;
   const blippiCount = BLIPPI_KEEPSAKES.filter(b => (state.blippi || []).includes(b.id)).length;
+  const glowCount = GLOW_KEEPSAKES.filter(g => (state.glow || []).includes(g.id)).length;
 
-  $("#stickerCount").textContent = isBlippi ? blippiCount : isSurprise ? surpriseCount : isFamily ? familyCount : isXmas ? keepsakeCount : state.stickers.length;
-  $("#stickerCountBtn")?.setAttribute("aria-label", isBlippi ? "Open Blippi sticker album" : isSurprise ? "Open Surprise sticker album" : isFamily ? "Open Family sticker album" : isXmas ? "Open Christmas sticker album" : "Open sticker album");
-  $("#brandBadge").innerHTML = isBlippi ? crewArt("blippi") : isSurprise ? crewArt(subHostMap[sub]) : isFamily ? crewArt("avyan") : isXmas ? crewArt("santa") : crewArt("inkling");
-  $("#missionArt").innerHTML = isBlippi ? crewArt("blippi") : isSurprise ? crewArt(subHostMap[sub]) : isFamily ? crewArt("avyan") : isXmas ? crewArt("santa") : missionArt();
-  const scOcean = $("#sceneOcean"), scXmas = $("#sceneXmas"), scFamily = $("#sceneFamily"), scSurprise = $("#sceneSurprise"), scBlippi = $("#sceneBlippi");
+  $("#stickerCount").textContent = isGlow ? glowCount : isBlippi ? blippiCount : isSurprise ? surpriseCount : isFamily ? familyCount : isXmas ? keepsakeCount : state.stickers.length;
+  $("#stickerCountBtn")?.setAttribute("aria-label", isGlow ? "Open Glow sticker album" : isBlippi ? "Open Blippi sticker album" : isSurprise ? "Open Surprise sticker album" : isFamily ? "Open Family sticker album" : isXmas ? "Open Christmas sticker album" : "Open sticker album");
+  $("#brandBadge").innerHTML = isGlow ? crewArt("glowy") : isBlippi ? crewArt("blippi") : isSurprise ? crewArt(subHostMap[sub]) : isFamily ? crewArt("avyan") : isXmas ? crewArt("santa") : crewArt("inkling");
+  $("#missionArt").innerHTML = isGlow ? crewArt("glowy") : isBlippi ? crewArt("blippi") : isSurprise ? crewArt(subHostMap[sub]) : isFamily ? crewArt("avyan") : isXmas ? crewArt("santa") : missionArt();
+  const scOcean = $("#sceneOcean"), scXmas = $("#sceneXmas"), scFamily = $("#sceneFamily"), scSurprise = $("#sceneSurprise"), scBlippi = $("#sceneBlippi"), scGlow = $("#sceneGlow");
   if (scOcean) scOcean.toggleAttribute("hidden", tab !== "ocean");
   if (scXmas) scXmas.toggleAttribute("hidden", !isXmas);
   if (scFamily) scFamily.toggleAttribute("hidden", !isFamily);
   if (scSurprise) scSurprise.toggleAttribute("hidden", !isSurprise);
   if (scBlippi) scBlippi.toggleAttribute("hidden", !isBlippi);
-  if ($("#missionSceneLabel")) $("#missionSceneLabel").textContent = isBlippi ? "BLIPPI'S CURIOSITY CLUB" : isSurprise ? `SURPRISE · ${subLabelMap[sub].toUpperCase()}` : isFamily ? "LONDON & INDIA HOME" : isXmas ? "CHRISTMAS SURPRISE" : "OCEAN ADVENTURE";
-  if ($("#missionEyebrow")) $("#missionEyebrow").textContent = isBlippi ? "Blippi Fun" : isSurprise ? `${subLabelMap[sub]} Challenge` : isFamily ? "Avyan's Family Life" : isXmas ? "Holiday mission" : "Today's mission";
-  if ($("#missionTitle")) $("#missionTitle").textContent = isBlippi ? "Explore, Dig, Splash & Play!" : isSurprise ? `${subLabelMap[sub]}: Build, Play & Race!` : isFamily ? "Avyan's Family, Habits & Culture!" : isXmas ? "Help Santa's Christmas Surprise!" : "Find Irving the Giant Squid!";
-  if ($("#missionSubtitle")) $("#missionSubtitle").textContent = isBlippi
+  if (scGlow) scGlow.toggleAttribute("hidden", !isGlow);
+  if ($("#missionSceneLabel")) $("#missionSceneLabel").textContent = isGlow ? "GLOW SPOOKY HOUSE" : isBlippi ? "BLIPPI'S CURIOSITY CLUB" : isSurprise ? `SURPRISE · ${subLabelMap[sub].toUpperCase()}` : isFamily ? "LONDON & INDIA HOME" : isXmas ? "CHRISTMAS SURPRISE" : "OCEAN ADVENTURE";
+  if ($("#missionEyebrow")) $("#missionEyebrow").textContent = isGlow ? "Glow in the Dark" : isBlippi ? "Blippi Fun" : isSurprise ? `${subLabelMap[sub]} Challenge` : isFamily ? "Avyan's Family Life" : isXmas ? "Holiday mission" : "Today's mission";
+  if ($("#missionTitle")) $("#missionTitle").textContent = isGlow ? "Explore the Glow Spooky House!" : isBlippi ? "Explore, Dig, Splash & Play!" : isSurprise ? `${subLabelMap[sub]}: Build, Play & Race!` : isFamily ? "Avyan's Family, Habits & Culture!" : isXmas ? "Help Santa's Christmas Surprise!" : "Find Irving the Giant Squid!";
+  if ($("#missionSubtitle")) $("#missionSubtitle").textContent = isGlow
+    ? "Turn out the lights, shine your UV beam, find friendly ghosts & weave glowing webs across 10 night rooms!"
+    : isBlippi
     ? "Scoop dirt in the excavator, test Sink or Float toys, brush Dino fossils & mix silly beats!"
     : isSurprise
     ? "Snap LEGO machines together, jump Peppa's puddles, tune engines, fuel up & race!"
@@ -2212,7 +2385,13 @@ function renderHub(){
         ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
         : `<span class="dot-num">${g.level}</span>`}
     </span>`).join("");
-  $("#missionStatus").textContent = isBlippi
+  $("#missionStatus").textContent = isGlow
+    ? (doneCount >= list.length
+        ? "Glow-tastic!! All 10 Spooky House rooms cleared and all 10 Glow stickers unlocked!"
+        : doneCount === 0
+        ? "10 friendly glow-in-the-dark rooms await — turn out the lights and shine!"
+        : `${doneCount} of ${list.length} Glow House levels cleared · ${glowCount} of ${GLOW_KEEPSAKES.length} Glow stickers!`)
+    : isBlippi
     ? (doneCount >= list.length
         ? "Whoa, awesome job! All 5 Blippi Fun games cleared and all 5 Blippi stickers unlocked!"
         : doneCount === 0
@@ -2247,8 +2426,8 @@ function renderHub(){
     nextPill.textContent = doneCount >= list.length ? "Play Level 1 again" : `Play Level ${nextGame.level}: ${nextGame.title}`;
     nextPill.dataset.game = nextGame.id;
   }
-  if ($("#gamesTitle")) $("#gamesTitle").textContent = isBlippi ? "Blippi Fun adventures" : isSurprise ? `${subLabelMap[sub]} adventures` : isFamily ? "Avyan's Family adventures" : isXmas ? "Christmas Surprise adventures" : "Choose an adventure";
-  if ($("#gamesHint")) $("#gamesHint").textContent = isBlippi ? "5 playful Curiosity Club games & surprises" : isSurprise ? `${list.length} creative, hands-on & action games (${surpriseCount}/${SURPRISE_KEEPSAKES.length} stickers)` : isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
+  if ($("#gamesTitle")) $("#gamesTitle").textContent = isGlow ? "Glow in the Dark adventures" : isBlippi ? "Blippi Fun adventures" : isSurprise ? `${subLabelMap[sub]} adventures` : isFamily ? "Avyan's Family adventures" : isXmas ? "Christmas Surprise adventures" : "Choose an adventure";
+  if ($("#gamesHint")) $("#gamesHint").textContent = isGlow ? "10 friendly spooky glow rooms & UV games" : isBlippi ? "5 playful Curiosity Club games & surprises" : isSurprise ? `${list.length} creative, hands-on & action games (${surpriseCount}/${SURPRISE_KEEPSAKES.length} stickers)` : isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
 
   // game cards for active tab
   $("#gameGrid").innerHTML = list.map(g => {
@@ -2288,13 +2467,37 @@ function renderHub(){
   if ($("#albumTabFamilyCount")) $("#albumTabFamilyCount").textContent = `${familyCount}/${FAMILY_KEEPSAKES.length}`;
   if ($("#albumTabSurpriseCount")) $("#albumTabSurpriseCount").textContent = `${surpriseCount}/${SURPRISE_KEEPSAKES.length}`;
   if ($("#albumTabBlippiCount")) $("#albumTabBlippiCount").textContent = `${blippiCount}/${BLIPPI_KEEPSAKES.length}`;
+  if ($("#albumTabGlowCount")) $("#albumTabGlowCount").textContent = `${glowCount}/${GLOW_KEEPSAKES.length}`;
   $$(".album-tab").forEach(b => {
     const on = b.dataset.album === albumTab;
     b.classList.toggle("is-active", on);
     b.setAttribute("aria-selected", String(on));
   });
 
-  if (albumTab === "blippi"){
+  if (albumTab === "glow"){
+    if ($("#albumTitle")) $("#albumTitle").textContent = "My sticker album";
+    $("#albumHint").textContent = `${glowCount} of ${GLOW_KEEPSAKES.length} Glow stickers found`;
+    $("#albumGrid").innerHTML = GLOW_KEEPSAKES.map(k => {
+      const owned = (state.glow || []).includes(k.id);
+      if (owned){
+        const gid = (GAMES.find(g => g.keepsake === k.id && g.tab === "glow") || {}).id;
+        return `<button type="button" class="sticker owned ${k.gold ? "gold" : ""}" data-gwin="${gid || ""}" aria-label="Celebrate ${k.name}">
+          ${creature(k.id)}
+          <span class="s-name">${k.name}</span>
+          <span class="s-fact">${k.fact}</span>
+        </button>`;
+      }
+      return `<div class="sticker locked">
+        ${creature(k.id)}
+        <span class="s-name">???</span>
+        <span class="s-fact">${k.hint}</span>
+      </div>`;
+    }).join("");
+    $$("#albumGrid button.sticker.owned").forEach(btn => btn.addEventListener("click", () => {
+      sfxBell(880);
+      if (btn.dataset.gwin) speak("", "gwin-" + btn.dataset.gwin);
+    }));
+  } else if (albumTab === "blippi"){
     if ($("#albumTitle")) $("#albumTitle").textContent = "My sticker album";
     $("#albumHint").textContent = `${blippiCount} of ${BLIPPI_KEEPSAKES.length} Blippi stickers found`;
     $("#albumGrid").innerHTML = BLIPPI_KEEPSAKES.map(k => {
@@ -2410,32 +2613,35 @@ function renderHub(){
     $("#albumHint").textContent = `${state.stickers.length} of ${SEA_FRIENDS.length} General stickers found`;
   }
 
-  // crew strip (Surprise builders in Surprise mode; Family in Family mode; Santa + Octonauts in Xmas; Octonauts in Ocean)
-  if ($("#crewTitle")) $("#crewTitle").textContent = isBlippi ? "Meet Blippi & Meekah" : isSurprise ? "Meet the Surprise Builders" : isFamily ? "Meet Avyan's Family" : "Meet the crew";
-  if ($("#crewHint")) $("#crewHint").textContent = isBlippi ? "Tap Blippi or Meekah to hear all about their curious world!" : isSurprise ? "Tap Leo, Pip, or Max to hear about their Surprise worlds!" : isFamily ? "Tap a family member to say Namaste & hear their story!" : "Tap a friend to hear their job";
-  const crewList = isBlippi
+  // crew strip (Glow guides in Glow mode; Blippi/Surprise/Family in their modes; Santa + Octonauts in Xmas; Octonauts in Ocean)
+  if ($("#crewTitle")) $("#crewTitle").textContent = isGlow ? "Meet Glowy & Hoots" : isBlippi ? "Meet Blippi & Meekah" : isSurprise ? "Meet the Surprise Builders" : isFamily ? "Meet Avyan's Family" : "Meet the crew";
+  if ($("#crewHint")) $("#crewHint").textContent = isGlow ? "Tap Glowy or Hoots to hear about the Glow Spooky House!" : isBlippi ? "Tap Blippi or Meekah to hear all about their curious world!" : isSurprise ? "Tap Leo, Pip, or Max to hear about their Surprise worlds!" : isFamily ? "Tap a family member to say Namaste & hear their story!" : "Tap a friend to hear their job";
+  const crewList = isGlow
+    ? CREW.filter(c => c.glow)
+    : isBlippi
     ? CREW.filter(c => c.blippi)
     : isSurprise
     ? CREW.filter(c => c.surprise)
     : isFamily
     ? CREW.filter(c => c.family)
     : isXmas
-    ? [CREW.find(c => c.xmas), ...CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi)]
-    : CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi);
+    ? [CREW.find(c => c.xmas), ...CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow)]
+    : CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow);
+  if (isGlow && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "glowy";
   if (isBlippi && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "blippi";
   if (isSurprise && !crewList.some(c => c.id === activeCrewId)) activeCrewId = subHostMap[sub];
   if (isFamily && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "avyan";
   if (isXmas && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "santa";
   $("#crewRow").innerHTML = crewList.map(c => `
     <button type="button" class="crew-btn" data-crew="${c.id}" aria-label="${c.name}">
-      ${crewArt(c.id)}<span>${c.id === "santa" ? "Santa" : (c.family || c.surprise || c.blippi) ? c.name : c.name.split(" ").pop()}</span>
+      ${crewArt(c.id)}<span>${c.id === "santa" ? "Santa" : (c.family || c.surprise || c.blippi || c.glow) ? c.name : c.name.split(" ").pop()}</span>
     </button>`).join("");
   $$("#crewRow .crew-btn").forEach(btn => btn.addEventListener("click", () => {
     const c = CREW.find(x => x.id === btn.dataset.crew);
     activeCrewId = c.id;
     $("#crewFact").textContent = c.job;
     const cb = $("#crewBuddyBtn");
-    if (cb) cb.textContent = (c.id === "santa" || c.family || c.surprise || c.blippi) ? "Ask the Octonauts Crew for a Story!" : `Ask ${c.name} for a Story or Riddle!`;
+    if (cb) cb.textContent = (c.id === "santa" || c.family || c.surprise || c.blippi || c.glow) ? "Ask the Octonauts Crew for a Story!" : `Ask ${c.name} for a Story or Riddle!`;
     if (c.id === "santa") sfxSleigh(); else sfxPop(randInt(0, 3));
     speak(c.job, "crew-" + c.id);
     btn.animate?.([{ transform: "scale(1)" }, { transform: "scale(.92)" }, { transform: "scale(1)" }], { duration: 250 });
@@ -2536,6 +2742,27 @@ function finishGame(){
   const g = currentGame; if (!g) return;
   const list = gamesForTab(g.tab, g.sub);
   const stage = $("#gameStage"), r = stage.getBoundingClientRect();
+  if (g.tab === "glow"){
+    const ksId = g.keepsake;
+    if (!state.glow) state.glow = [];
+    const isNew = !!ksId && !state.glow.includes(ksId);
+    if (isNew) state.glow.push(ksId);
+    state.done[g.id] = true; save();
+    const ks = glowById(ksId);
+    $("#winSticker").innerHTML = creature(ksId || g.art);
+    $("#winTitle").textContent = isNew ? "Glow-tastic, Explorer!" : "Spooky-cute replay!";
+    $("#winText").textContent = ks
+      ? (isNew ? `Glow Sticker unlocked: ${ks.name}! ${ks.fact}` : `You already earned the ${ks.name} Glow sticker. Explore another room!`)
+      : "Glow Spooky House level complete!";
+    $("#winPanel").hidden = false;
+    $("#nextBtn").textContent = g.level < list.length ? `Next: Level ${g.level + 1}` : "Replay Level 1";
+    requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
+    sfxBell(880, 0); sfxGood();
+    speak("Glow-tastic, explorer!", "gwin-" + g.id);
+    burst(stage, r.width / 2, r.height / 2.4);
+    $("#playAgainBtn").focus({ preventScroll: true });
+    return;
+  }
   if (g.tab === "blippi"){
     const ksId = g.keepsake;
     if (!state.blippi) state.blippi = [];
@@ -6048,6 +6275,18 @@ const FAM_VOICE_COPY = {
   "blp-music-jam": "Tap any instrument pads to add silly sounds to your Blippi song, then tap Play Song!",
   "blp-phone-ring": "Ring ring! Tap the green Answer button to talk to Blippi!",
   "blp-phone-pit": "Tap colored balls to clear the rainbow ball pit and collect Blippi's hidden props!",
+  "glow-charge": "Tap Charge UV Lamp until it reaches one hundred percent, then tap Lights Out!",
+  "glow-sweep": "Drag or tap your UV flashlight beam across the dark attic to spot every glowing friend!",
+  "glow-eyes": "Look closely at the eye shape and neon color on the clue card, then tap the matching blinking eyes!",
+  "glow-lightsout": "Tap Turn Out Lights first so the neon ghost aura begins to shine in the dark!",
+  "glow-ghostpeek": "Look for the glowing neon clue and tap where the friendly ghost is hiding!",
+  "glow-web": "Tap the glowing dewdrops in counting order from one up to spin the rainbow cobweb!",
+  "glow-pumpkin": "Pick silly glowing eyes, mouth, and neon color, drop in your candle, and flip Lights Out!",
+  "glow-potion": "Count each glowing ingredient on the recipe scroll, drop them in the cauldron, and stir!",
+  "glow-bones": "Watch and listen to Skelly's glowing bone xylophone, then tap the matching bones!",
+  "glow-bat": "Steer your glowing star lantern to catch baby bats and fireflies across the starry rafters!",
+  "glow-clock": "Match the glowing hour on the belfry clock and ring the midnight brass bell!",
+  "glow-manor": "Flip each room light switch to Lights Out and tap all the glowing surprises inside!",
 };
 
 function famBanner(html, clipKey){
@@ -10059,6 +10298,833 @@ function startBphoneplay(stage, { finish }){
   onCleanup(() => { alive = false; });
 }
 
+/* ---- GLOW 1: UV Flashlight Attic (Charge + Lights-Out Beam Sweep) ---- */
+function startGflashlight(stage, { finish }){
+  const need = TUNING.glowFindTargets[level()];
+  const friends = [
+    { id: 0, x: 20, y: 30, ico: "👻", lbl: "Glowy",   col: "#a3e635" },
+    { id: 1, x: 78, y: 28, ico: "🦉", lbl: "Hoots",   col: "#22d3ee" },
+    { id: 2, x: 48, y: 66, ico: "🦇", lbl: "Bat",     col: "#c084fc" },
+    { id: 3, x: 22, y: 74, ico: "🕷️", lbl: "Sammy",   col: "#fde047" },
+    { id: 4, x: 80, y: 72, ico: "🐱", lbl: "Kitty",   col: "#f472b6" },
+  ].slice(0, need);
+  let phase = "charge", charge = 0, found = [], bx = 50, by = 50, alive = true;
+  setDots(0, need + 1);
+
+  function render(isInit = false){
+    if (!alive) return;
+    if (phase === "charge"){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Step 1: Charge your UV Glow Lamp (${charge}% / 100%), then flip Lights Out!`, "glow-charge")}
+        <div class="glow-room is-lit" style="min-height:176px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px;">
+          <div style="width:96px;height:78px;">${creature("glowlamp")}</div>
+          <div class="glow-meter"><div class="glow-meter-fill" style="width:${charge}%;"></div></div>
+          <div style="font-weight:900;color:#1e1b4b;font-size:.95rem;">UV Charge: ${charge}%</div>
+        </div>
+        <div class="xstem-controls">
+          <button type="button" class="big-btn primary" data-chargeuv="1" style="background:#7e22ce;box-shadow:0 6px 0 #4c1d95;">⚡ CHARGE UV LAMP</button>
+          <button type="button" class="big-btn primary" data-lightsout="1" ${charge < 100 ? "disabled" : ""} style="background:#0891b2;box-shadow:0 6px 0 #164e63;">🌙 FLIP LIGHTS OUT!</button>
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      if (isInit) famSayStep("glow-charge", true);
+      $("[data-chargeuv]", stage)?.addEventListener("click", () => {
+        if (!alive) return;
+        charge = Math.min(100, charge + 34);
+        sfxPop(Math.floor(charge / 28));
+        render(false);
+      });
+      $("[data-lightsout]", stage)?.addEventListener("click", () => {
+        if (!alive || charge < 100) return;
+        phase = "search"; setDots(1, need + 1); sfxBell(784); famSayStep("glow-sweep"); render(false);
+      });
+      return;
+    }
+
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Attic Dark! Sweep your UV beam & tap all <strong>${need}</strong> glowing friends (${found.length}/${need})`, "glow-sweep")}
+      <div class="glow-room" data-atticroom="1" style="touch-action:none;">
+        <div class="glow-uv-beam" data-beam="1" style="left:${bx}%;top:${by}%;"></div>
+        ${friends.map(fr => {
+          const hit = found.includes(fr.id);
+          const lit = hit || Math.hypot(fr.x - bx, fr.y - by) < 26;
+          return `<button type="button" class="glow-spot-btn ${hit ? "is-found" : lit ? "is-glowing" : ""}" data-attic="${fr.id}" ${hit ? "disabled" : ""}
+            style="left:${fr.x}%;top:${fr.y}%;color:${lit ? fr.col : "rgba(255,255,255,.35)"};">${hit ? "✅" : lit ? fr.ico : "❓"}</button>`;
+        }).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    const room = $("[data-atticroom]", stage), beamEl = $("[data-beam]", stage);
+    const updateBeam = (cx, cy) => {
+      if (!room || !beamEl) return;
+      const r = room.getBoundingClientRect();
+      bx = Math.max(5, Math.min(95, ((cx - r.left) / Math.max(1, r.width)) * 100));
+      by = Math.max(8, Math.min(92, ((cy - r.top) / Math.max(1, r.height)) * 100));
+      beamEl.style.left = bx + "%";
+      beamEl.style.top = by + "%";
+      friends.forEach(fr => {
+        const b = $(`[data-attic="${fr.id}"]`, stage);
+        if (!b || found.includes(fr.id)) return;
+        const lit = Math.hypot(fr.x - bx, fr.y - by) < 28;
+        b.classList.toggle("is-glowing", lit);
+        b.style.color = lit ? fr.col : "rgba(255,255,255,.35)";
+        b.textContent = lit ? fr.ico : "❓";
+      });
+    };
+    if (room){
+      room.addEventListener("pointermove", e => updateBeam(e.clientX, e.clientY));
+      room.addEventListener("pointerdown", e => updateBeam(e.clientX, e.clientY));
+    }
+    $$("[data-attic]", stage).forEach(b => b.addEventListener("click", e => {
+      e.stopPropagation();
+      if (!alive) return;
+      const fid = Number(b.dataset.attic);
+      const fr = friends.find(x => x.id === fid);
+      if (!fr || found.includes(fid)) return;
+      bx = fr.x; by = fr.y;
+      found.push(fid);
+      setDots(1 + found.length, need + 1);
+      sfxBell(620 + found.length * 90);
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width * (fr.x / 100), r.height * .55);
+      feedback(`Found ${fr.lbl}!`);
+      render(false);
+      if (found.length >= need){
+        alive = false; sfxGood();
+        feedback("Flash-tastic! Your UV beam found every glowing friend in the attic!");
+        gameTimeout(finish, 760);
+      }
+    }));
+  }
+  render(true);
+  feedback("Tap Charge UV Lamp to 100%, flip Lights Out, and sweep your beam!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 2: Glowing Eyes in the Closet ---- */
+function startGeyes(stage, { finish }){
+  const total = TUNING.glowEyeRounds[level()];
+  const eyeDefs = [
+    { id: "star",    label: "Star Eyes · Lime Glow",    col: "#a3e635", pet: "🦉 Hoots Owl",   shape: "star" },
+    { id: "moon",    label: "Moon Eyes · Cyan Glow",    col: "#22d3ee", pet: "🐱 Night Kitty", shape: "moon" },
+    { id: "heart",   label: "Heart Eyes · Violet Glow", col: "#c084fc", pet: "🦇 Batty",       shape: "heart" },
+    { id: "diamond", label: "Diamond Eyes · Gold Glow", col: "#fde047", pet: "👻 Glowy",       shape: "diamond" },
+    { id: "cat",     label: "Cat Eyes · Pink Glow",     col: "#f472b6", pet: "🦊 Moon Fox",    shape: "cat" },
+  ];
+  const eyeSvg = (def, w = 86, h = 40) => {
+    const pair = cx => def.shape === "star"
+      ? `<polygon points="${cx},6 ${cx + 4},16 ${cx + 14},17 ${cx + 6},24 ${cx + 9},34 ${cx},28 ${cx - 9},34 ${cx - 6},24 ${cx - 14},17 ${cx - 4},16" fill="${def.col}"/>`
+      : def.shape === "moon"
+      ? `<circle cx="${cx}" cy="20" r="12" fill="${def.col}"/><circle cx="${cx + 5}" cy="17" r="10" fill="#090418"/>`
+      : def.shape === "heart"
+      ? `<path d="M${cx} 32S${cx - 13} 23 ${cx - 13} 15a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 8-13 17-13 17z" fill="${def.col}"/>`
+      : def.shape === "diamond"
+      ? `<polygon points="${cx},5 ${cx + 12},20 ${cx},35 ${cx - 12},20" fill="${def.col}"/>`
+      : `<ellipse cx="${cx}" cy="20" rx="12" ry="8" fill="${def.col}"/><ellipse cx="${cx}" cy="20" rx="3.5" ry="7" fill="#090418"/>`;
+    return `<svg viewBox="0 0 96 40" width="${w}" height="${h}" aria-hidden="true">${pair(26)}${pair(70)}</svg>`;
+  };
+  const targets = shuffle([...eyeDefs]).slice(0, total);
+  let rIdx = 0, locked = false, alive = true;
+  setDots(0, total);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const t = targets[rIdx];
+    const pool = shuffle([t, ...shuffle(eyeDefs.filter(d => d.id !== t.id)).slice(0, 3)]);
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Closet ${rIdx + 1}/${total}: Find <strong>${t.label}</strong> peeking in the dark!`, "glow-eyes")}
+      <div style="background:#090418;border:3px solid ${t.col};border-radius:18px;padding:8px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 0 18px ${t.col};">
+        ${eyeSvg(t, 82, 36)}
+        <span style="font-weight:900;color:#ecfeff;font-size:.95rem;">Target Clue!</span>
+      </div>
+      <div class="glow-eyes-grid">
+        ${pool.map(d => `<button type="button" class="glow-closet-btn" data-eye="${d.id}" aria-label="Door with ${d.label}">
+          ${eyeSvg(d)}
+          <span style="color:${d.col};">${d.shape.toUpperCase()} EYES</span>
+        </button>`).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-eyes", true);
+
+    $$("[data-eye]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      if (b.dataset.eye !== t.id){
+        xWiggle(b); sfxGentle();
+        feedback(`Not quite! Look closely for ${t.label}!`);
+        return;
+      }
+      locked = true;
+      b.classList.add("is-matched");
+      b.innerHTML = `<span style="font-size:1.5rem;">✨</span><span>${t.pet}</span>`;
+      rIdx++; setDots(rIdx, total);
+      sfxBell(740 + rIdx * 60);
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .5);
+      if (rIdx >= total){
+        alive = false; sfxGood();
+        feedback("Eagle eyes in the dark! Every closet friend matched!");
+        gameTimeout(finish, 820);
+        return;
+      }
+      gameTimeout(() => { locked = false; render(false); }, 680);
+    }));
+  }
+  render(true);
+  feedback("Match the glowing clue eyes peeking out from the dark closets!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 3: Friendly Ghost Hide & Peek ---- */
+function startGghost(stage, { finish }){
+  const total = TUNING.glowGhostRounds[level()];
+  const spots = [
+    { id: 0, name: "Velvet Curtain", x: 18, y: 34, ic: "🪟" },
+    { id: 1, name: "Creaky Chest",   x: 80, y: 34, ic: "🧳" },
+    { id: 2, name: "Bookcase",       x: 22, y: 74, ic: "📚" },
+    { id: 3, name: "Comfy Sofa",     x: 78, y: 74, ic: "🛋️" },
+    ...(level() === "big" ? [{ id: 4, name: "Grand Clock", x: 50, y: 48, ic: "🕰️" }] : []),
+  ];
+  let rIdx = 0, lightsOn = true, ghostAt = randInt(0, spots.length - 1), popped = false, alive = true;
+  setDots(0, total);
+
+  function render(isInit = false){
+    if (!alive) return;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(lightsOn
+        ? `Hide & Peek ${rIdx + 1}/${total}: Tap <strong>Turn Out Lights!</strong> to see neon footprints!`
+        : `Lights Out!! Follow the green glow footprints and tap Glowy!`, lightsOn ? "glow-lightsout" : "glow-ghostpeek")}
+      <div class="glow-room ${lightsOn ? "is-lit" : ""}" style="min-height:208px;">
+        ${spots.map(s => {
+          const isTarget = !lightsOn && s.id === ghostAt;
+          const isHit = popped && s.id === ghostAt;
+          return `<button type="button" class="glow-spot-btn ${isHit ? "is-found" : isTarget ? "is-glowing" : ""}" data-gspot="${s.id}"
+            style="left:${s.x}%;top:${s.y}%;width:82px;height:72px;margin:-36px 0 0 -41px;border-radius:20px;font-size:1.35rem;">
+            <span>${isHit ? "👻 Boo!" : isTarget ? `${s.ic}👣` : s.ic}</span>
+            <span style="font-size:.66rem;font-weight:900;">${s.name.split(" ")[1] || s.name}</span>
+          </button>`;
+        }).join("")}
+      </div>
+      <button type="button" class="big-btn primary" data-lightswitch="1" style="background:${lightsOn ? "#7e22ce" : "#f59e0b"};box-shadow:0 6px 0 ${lightsOn ? "#4c1d95" : "#b45309"};">
+        ${lightsOn ? "🌙 TURN OUT LIGHTS!" : "💡 LIGHTS BACK ON"}
+      </button>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-lightsout", true);
+
+    $("[data-lightswitch]", stage)?.addEventListener("click", () => {
+      if (!alive || popped) return;
+      lightsOn = !lightsOn;
+      sfxPop(lightsOn ? 1 : 3);
+      if (!lightsOn) famSayStep("glow-ghostpeek");
+      render(false);
+    });
+    $$("[data-gspot]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || popped) return;
+      if (lightsOn){
+        xWiggle($("[data-lightswitch]", stage)); sfxGentle();
+        feedback("Tap Turn Out Lights first so the neon footprints glow!");
+        return;
+      }
+      const sid = Number(b.dataset.gspot);
+      if (sid !== ghostAt){
+        xWiggle(b); sfxGentle();
+        feedback("Peek for the glowing green footprints 👣!");
+        return;
+      }
+      popped = true;
+      rIdx++; setDots(rIdx, total);
+      sfxBell(880);
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .48);
+      feedback("BOO-HOO-HOO! Friendly Glowy popped out smiling!");
+      render(false);
+      if (rIdx >= total){
+        alive = false; sfxGood();
+        gameTimeout(finish, 820);
+        return;
+      }
+      gameTimeout(() => {
+        popped = false; lightsOn = true;
+        ghostAt = (ghostAt + randInt(1, spots.length - 1)) % spots.length;
+        render(false);
+      }, 760);
+    }));
+  }
+  render(true);
+  feedback("Turn out the parlor lights, spot green neon footprints & find Glowy!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 4: Neon Spiderweb Counting Connect ---- */
+function startGspider(stage, { finish }){
+  const totalDots = TUNING.glowWebCount[level()];
+  const nodes = Array.from({ length: totalDots }, (_, i) => {
+    const ang = -Math.PI / 2 + (i / totalDots) * Math.PI * 2;
+    const rad = i % 2 === 0 ? 94 : 66;
+    return { n: i + 1, x: Math.round(150 + Math.cos(ang) * rad), y: Math.round(120 + Math.sin(ang) * (rad * .85)) };
+  });
+  const cols = ["#22d3ee", "#a3e635", "#c084fc", "#fde047", "#f472b6"];
+  let connected = 0, alive = true;
+  setDots(0, totalDots);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const lines = [];
+    for (let i = 1; i < connected; i++){
+      lines.push(`<line x1="${nodes[i - 1].x}" y1="${nodes[i - 1].y}" x2="${nodes[i].x}" y2="${nodes[i].y}" stroke="${cols[(i - 1) % cols.length]}" stroke-width="5" stroke-linecap="round"/>`);
+    }
+    if (connected >= totalDots){
+      lines.push(`<line x1="${nodes[totalDots - 1].x}" y1="${nodes[totalDots - 1].y}" x2="${nodes[0].x}" y2="${nodes[0].y}" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>`);
+    }
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(connected >= totalDots
+        ? "Rainbow Neon Web COMPLETE! Sammy Spider sparkles!"
+        : `Tap dewdrop <strong>#${connected + 1}</strong> of ${totalDots} in counting order!`, "glow-web")}
+      <div class="glow-web-board">
+        <svg viewBox="0 0 300 240" aria-hidden="true">
+          ${nodes.map(nd => `<line x1="150" y1="120" x2="${nd.x}" y2="${nd.y}" stroke="rgba(192,132,252,.25)" stroke-width="2" stroke-dasharray="4 4"/>`).join("")}
+          ${lines.join("")}
+          <circle cx="150" cy="120" r="18" fill="${connected >= totalDots ? "#a3e635" : "#4c1d95"}" stroke="#22d3ee" stroke-width="3"/>
+          <text x="150" y="126" text-anchor="middle" font-size="20">🕷️</text>
+        </svg>
+        ${nodes.map(nd => `<button type="button" class="glow-dew-btn ${nd.n <= connected ? "is-done" : ""}" data-dew="${nd.n}" ${nd.n <= connected ? "disabled" : ""}
+          style="left:${(nd.x / 300) * 100}%;top:${(nd.y / 240) * 100}%;">${nd.n}</button>`).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-web", true);
+
+    $$("[data-dew]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive) return;
+      const n = Number(b.dataset.dew);
+      if (n !== connected + 1){
+        xWiggle(b); sfxGentle();
+        feedback(`Count next! Tap glowing dewdrop #${connected + 1}!`);
+        return;
+      }
+      connected = n;
+      setDots(connected, totalDots);
+      speak(String(n), "num-" + n);
+      sfxBell(480 + n * 48);
+      render(false);
+      if (connected >= totalDots){
+        alive = false; sfxGood();
+        const r = stage.getBoundingClientRect();
+        burst(stage, r.width / 2, r.height * .48);
+        feedback("Spin-tacular! Sammy's rainbow neon cobweb glows bright!");
+        gameTimeout(finish, 820);
+      }
+    }));
+  }
+  render(true);
+  feedback("Tap neon dewdrops 1, 2, 3 in counting order to spin Sammy's web!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 5: Glow Jack-o'-Lantern Studio ---- */
+function startGpumpkin(stage, { finish }){
+  const totalLanterns = level() === "big" ? 2 : 1;
+  const cols = [
+    { id: "#a3e635", lbl: "Neon Lime" },
+    { id: "#22d3ee", lbl: "Electric Cyan" },
+    { id: "#c084fc", lbl: "UV Violet" },
+    { id: "#fde047", lbl: "Solar Gold" },
+  ];
+  const eyeStyles = [{ id: "star", lbl: "⭐ Star" }, { id: "wink", lbl: "😉 Wink" }, { id: "tri", lbl: "🔺 Classic" }];
+  const mouthStyles = [{ id: "grin", lbl: "😄 Grin" }, { id: "zig", lbl: "🎃 Zigzag" }, { id: "cat", lbl: "😺 Smile" }];
+  let doneCnt = 0, eyes = "tri", mouth = "grin", glowCol = "#a3e635", candle = false, dark = false, alive = true;
+  setDots(0, totalLanterns * 2);
+
+  function pumpkinSvg(){
+    const cFill = dark ? glowCol : "#334155";
+    const eyeEl = eyes === "star"
+      ? `<polygon points="74,64 78,74 88,75 80,82 82,91 74,86 66,91 68,82 60,75 70,74" fill="${cFill}"/><polygon points="126,64 130,74 140,75 132,82 134,91 126,86 118,91 120,82 112,75 122,74" fill="${cFill}"/>`
+      : eyes === "wink"
+      ? `<circle cx="74" cy="76" r="11" fill="${cFill}"/><path d="M114 78q12-10 24 0" fill="none" stroke="${cFill}" stroke-width="6" stroke-linecap="round"/>`
+      : `<polygon points="74,64 62,86 86,86" fill="${cFill}"/><polygon points="126,64 114,86 138,86" fill="${cFill}"/>`;
+    const mouthEl = mouth === "zig"
+      ? `<path d="M68 106l12 12 12-10 16 10 12-12 12 10" fill="none" stroke="${cFill}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`
+      : mouth === "cat"
+      ? `<path d="M72 106q14 14 28 2q14 12 28-2" fill="none" stroke="${cFill}" stroke-width="7" stroke-linecap="round"/>`
+      : `<path d="M68 104q32 24 64 0l-10 16h-44z" fill="${cFill}"/>`;
+    return `<svg viewBox="0 0 200 156" width="185" height="144" aria-hidden="true">
+      <path d="M95 24c0-10 8-16 14-14" stroke="#22c55e" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <ellipse cx="100" cy="88" rx="64" ry="50" fill="${dark ? "#1e1b4b" : "#ea580c"}" stroke="${dark ? glowCol : INK}" stroke-width="5"/>
+      <ellipse cx="100" cy="88" rx="30" ry="50" fill="${dark ? "#311042" : "#f97316"}" stroke="${dark ? glowCol : INK}" stroke-width="3"/>
+      ${eyeEl}${mouthEl}
+      ${candle ? `<circle cx="100" cy="126" r="7" fill="#fde047"/>` : ""}
+    </svg>`;
+  }
+
+  function render(isInit = false){
+    if (!alive) return;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Jack-o'-Lantern ${doneCnt + 1}/${totalLanterns}: Carve eyes & mouth, add candle & flip Lights Out!`, "glow-pumpkin")}
+      <div class="glow-pumpkin-stage ${dark ? "is-dark" : ""}">${pumpkinSvg()}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+        ${eyeStyles.map(e => `<button type="button" class="chip-btn ${eyes === e.id ? "is-selected" : ""}" data-peye="${e.id}" style="min-height:40px;padding:4px 10px;font-size:.82rem;${eyes === e.id ? "background:#a3e635;" : ""}">${e.lbl}</button>`).join("")}
+        ${mouthStyles.map(m => `<button type="button" class="chip-btn" data-pmouth="${m.id}" style="min-height:40px;padding:4px 10px;font-size:.82rem;${mouth === m.id ? "background:#22d3ee;" : ""}">${m.lbl}</button>`).join("")}
+        ${cols.map(c => `<button type="button" class="chip-btn" data-pcol="${c.id}" style="min-height:40px;padding:4px 10px;font-size:.82rem;background:${c.id};border:${glowCol === c.id ? "3px solid #090418" : "2px solid #fff"};">${c.lbl.split(" ")[1]}</button>`).join("")}
+      </div>
+      <div class="xstem-controls">
+        <button type="button" class="big-btn primary" data-candle="1" ${candle ? "disabled" : ""} style="background:#f59e0b;box-shadow:0 6px 0 #b45309;">🕯️ ${candle ? "CANDLE INSIDE!" : "DROP GLOW CANDLE"}</button>
+        <button type="button" class="big-btn primary" data-pdark="1" ${dark ? "disabled" : ""} style="background:#7e22ce;box-shadow:0 6px 0 #4c1d95;">🌙 FLIP PORCH DARK!</button>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-pumpkin", true);
+
+    $$("[data-peye]", stage).forEach(b => b.addEventListener("click", () => { if (!alive || dark) return; eyes = b.dataset.peye; sfxPop(1); render(false); }));
+    $$("[data-pmouth]", stage).forEach(b => b.addEventListener("click", () => { if (!alive || dark) return; mouth = b.dataset.pmouth; sfxPop(2); render(false); }));
+    $$("[data-pcol]", stage).forEach(b => b.addEventListener("click", () => { if (!alive || dark) return; glowCol = b.dataset.pcol; sfxPop(3); render(false); }));
+    $("[data-candle]", stage)?.addEventListener("click", () => {
+      if (!alive || candle) return;
+      candle = true; setDots(doneCnt * 2 + 1, totalLanterns * 2); sfxBell(784); render(false);
+    });
+    $("[data-pdark]", stage)?.addEventListener("click", () => {
+      if (!alive || dark) return;
+      if (!candle){ xWiggle($("[data-candle]", stage)); sfxGentle(); feedback("Drop the glowing candle inside first!"); return; }
+      dark = true; doneCnt++; setDots(doneCnt * 2, totalLanterns * 2);
+      sfxBell(988);
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .4);
+      render(false);
+      if (doneCnt >= totalLanterns){
+        alive = false; sfxGood();
+        feedback("Spook-tacular glowing lantern! It lights up the dark porch!");
+        gameTimeout(finish, 880);
+        return;
+      }
+      gameTimeout(() => { candle = false; dark = false; render(false); }, 820);
+    });
+  }
+  render(true);
+  feedback("Pick glowing eyes, mouth & color, drop your candle, and flip the porch dark!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 6: Glowing Witch's Cauldron Lab ---- */
+function startGpotions(stage, { finish }){
+  const rounds = TUNING.glowPotionRounds[level()];
+  const jars = [
+    { id: "cyan",   name: "Moon Drop",     ic: "💧", col: "#22d3ee" },
+    { id: "lime",   name: "Star Berry",    ic: "🍏", col: "#a3e635" },
+    { id: "violet", name: "Spark Crystal", ic: "🔮", col: "#c084fc" },
+  ];
+  const recipes = level() === "big"
+    ? [{ cyan: 2, lime: 2, violet: 1 }, { cyan: 1, lime: 3, violet: 2 }, { cyan: 2, lime: 2, violet: 2 }]
+    : [{ cyan: 2, lime: 1, violet: 0 }, { cyan: 1, lime: 2, violet: 1 }, { cyan: 2, lime: 2, violet: 0 }];
+  let rIdx = 0, added = { cyan: 0, lime: 0, violet: 0 }, stirred = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    const rec = recipes[Math.min(rIdx, recipes.length - 1)];
+    if (!rec) return;
+    const ready = jars.every(j => added[j.id] === rec[j.id]);
+    const mixColor = ready ? "#a3e635" : "#22d3ee";
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(rIdx >= rounds
+        ? `Potion ${rounds}/${rounds}: Sparkling Glow Magic Complete!`
+        : `Potion ${rIdx + 1}/${rounds}: Match the Glowing Recipe! ${jars.filter(j => rec[j.id] > 0).map(j => `${rec[j.id]}× ${j.ic} ${j.name}`).join(" + ")}`, "glow-potion")}
+      <div style="display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <svg viewBox="0 0 180 120" width="166" height="110" aria-hidden="true">
+          ${ready ? `<circle cx="72" cy="24" r="10" fill="#a3e635"/><circle cx="108" cy="18" r="12" fill="#22d3ee"/><circle cx="92" cy="34" r="8" fill="#c084fc"/>` : ""}
+          <path d="M40 50h100c4 40-16 62-50 62s-54-22-50-62z" fill="#1e293b" stroke="${stirred ? "#fde047" : "#c084fc"}" stroke-width="4.5"/>
+          <rect x="34" y="42" width="112" height="12" rx="6" fill="#334155"/>
+          <path d="M56 50c14-10 54-10 68 0" fill="${mixColor}"/>
+        </svg>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          ${jars.filter(j => rec[j.id] > 0).map(j => {
+            const ok = added[j.id] === rec[j.id];
+            return `<div style="background:${ok ? "#052e16" : "#1e1b4b"};border:2.5px solid ${ok ? "#a3e635" : j.col};border-radius:12px;padding:4px 12px;font-weight:900;font-size:.86rem;color:#ecfeff;">
+              ${j.ic} ${j.name}: ${added[j.id]} / ${rec[j.id]} ${ok ? "✅" : ""}
+            </div>`;
+          }).join("")}
+        </div>
+      </div>
+      <div class="glow-potion-grid">
+        ${jars.map(j => `<button type="button" class="glow-jar-btn" data-jar="${j.id}" style="border-color:${j.col};">
+          <span style="font-size:1.5rem;">${j.ic}</span>
+          <span>+ ${j.name}</span>
+        </button>`).join("")}
+      </div>
+      <button type="button" class="big-btn primary" data-stir="1" ${!ready || stirred || rIdx >= rounds ? "disabled" : ""} style="background:#a3e635;color:#090418;box-shadow:0 6px 0 #4d7c0f;">🪄 STIR GLOW WAND!</button>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-potion", true);
+
+    $$("[data-jar]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || stirred || rIdx >= rounds) return;
+      const id = b.dataset.jar;
+      if (added[id] >= rec[id]){
+        xWiggle(b); sfxGentle();
+        feedback(rec[id] === 0 ? `No ${jars.find(j => j.id === id).name} needed in this potion!` : "That ingredient is already full!");
+        return;
+      }
+      added[id]++; sfxPop(added[id]); render(false);
+    }));
+    $("[data-stir]", stage)?.addEventListener("click", () => {
+      if (!alive || stirred || !ready || rIdx >= rounds) return;
+      stirred = true; rIdx++; setDots(rIdx, rounds);
+      sfxBell(880);
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .4);
+      render(false);
+      if (rIdx >= rounds){
+        alive = false; sfxGood();
+        feedback("Bubble-licious glow magic! Cauldron complete!");
+        gameTimeout(finish, 820);
+        return;
+      }
+      gameTimeout(() => { if (!alive) return; stirred = false; added = { cyan: 0, lime: 0, violet: 0 }; render(false); }, 750);
+    });
+  }
+  render(true);
+  feedback("Add the exact glow drops from the recipe, then stir the cauldron!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 7: Skeleton Neon Bone Xylophone ---- */
+function startGskelly(stage, { finish }){
+  const keys = [
+    { id: 0, note: "C", col: "#22d3ee", freq: 523.25 },
+    { id: 1, note: "D", col: "#a3e635", freq: 587.33 },
+    { id: 2, note: "E", col: "#fde047", freq: 659.25 },
+    { id: 3, note: "G", col: "#c084fc", freq: 783.99 },
+    { id: 4, note: "A", col: "#f472b6", freq: 880.00 },
+  ];
+  const seqLens = level() === "big" ? [3, 4, 5] : [2, 3, 4];
+  let round = 0, seq = [], userIdx = 0, playing = true, litKey = -1, dancing = false, alive = true;
+  setDots(0, seqLens.length);
+
+  function buildSeq(){
+    seq = Array.from({ length: seqLens[round] }, () => randInt(0, keys.length - 1));
+    userIdx = 0;
+  }
+  function updateUI(){
+    $$("[data-bone]", stage).forEach(b => {
+      b.classList.toggle("is-lit", Number(b.dataset.bone) === litKey);
+    });
+    const sk = $("[data-skelly]", stage);
+    if (sk) sk.style.transform = dancing ? "rotate(-8deg) scale(1.06)" : litKey >= 0 ? "rotate(6deg)" : "none";
+  }
+  function playPattern(){
+    if (!alive) return;
+    playing = true; userIdx = 0; litKey = -1; updateUI();
+    feedback(`Listen closely (${seq.length} glowing bones)...`);
+    seq.forEach((ki, idx) => {
+      gameTimeout(() => {
+        if (!alive) return;
+        litKey = ki; updateUI(); sfxBell(keys[ki].freq);
+        gameTimeout(() => { if (!alive) return; litKey = -1; updateUI(); }, 280);
+      }, 360 + idx * 520);
+    });
+    gameTimeout(() => {
+      if (!alive) return;
+      playing = false;
+      feedback(`Your turn! Tap ${seq.length} glowing bones in order!`);
+    }, 360 + seq.length * 520);
+  }
+  function render(isInit = false){
+    if (!alive) return;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Tune ${round + 1}/${seqLens.length}: Listen to Skelly's glowing bone melody (${seq.length} notes)!`, "glow-bones")}
+      <div data-skelly="1" style="width:110px;height:94px;transition:transform .16s ease;">${creature("glowskelly")}</div>
+      <div class="glow-bones-row">
+        ${keys.map(k => `<button type="button" class="glow-bone-key" data-bone="${k.id}" style="background:${k.col};">
+          <span>🦴</span><span>${k.note}</span>
+        </button>`).join("")}
+      </div>
+      <button type="button" class="chip-btn" data-replay="1" style="min-height:44px;font-size:.9rem;">🔊 Replay Melody</button>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-bones", true);
+    $("[data-replay]", stage)?.addEventListener("click", () => { if (!playing) playPattern(); });
+    $$("[data-bone]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || playing || dancing) return;
+      const ki = Number(b.dataset.bone);
+      litKey = ki; updateUI(); sfxBell(keys[ki].freq);
+      gameTimeout(() => { if (alive){ litKey = -1; updateUI(); } }, 220);
+      if (ki !== seq[userIdx]){
+        xWiggle(b); sfxGentle();
+        feedback("Oops, listen once more and tap the matching bones!");
+        playPattern();
+        return;
+      }
+      userIdx++;
+      if (userIdx >= seq.length){
+        dancing = true; updateUI(); round++; setDots(round, seqLens.length);
+        const r = stage.getBoundingClientRect();
+        burst(stage, r.width / 2, r.height * .45);
+        if (round >= seqLens.length){
+          alive = false; sfxGood();
+          feedback("Clickety-clack! Skelly rocked the Halloween dance floor!");
+          gameTimeout(finish, 820);
+          return;
+        }
+        feedback("Awesome tune! Get ready for the next glowing melody!");
+        gameTimeout(() => { dancing = false; buildSeq(); render(false); playPattern(); }, 760);
+      }
+    }));
+  }
+  buildSeq();
+  render(true);
+  gameTimeout(playPattern, 320);
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 8: Moonbeam Bat Glide ---- */
+function startGbatfly(stage, { finish }){
+  const need = TUNING.glowBatTargets[level()];
+  const laneY = [20, 50, 80];
+  let lane = 1, caught = 0, spawnIn = 0.05, alive = true;
+  const items = [];
+  setDots(0, need);
+
+  stage.innerHTML = `<div class="xstem-wrap">
+    ${famBanner(`Catch <strong>${need}</strong> glowing baby bats & fireflies (${caught}/${need})!`, "glow-bat")}
+    <div class="glow-room" data-rafters="1" style="height:208px;touch-action:none;">
+      <div data-lantern="1" style="position:absolute;left:12%;top:50%;transform:translate(-50%,-50%);font-size:2.3rem;filter:drop-shadow(0 0 12px #fde047);transition:top .12s ease;z-index:4;">🏮</div>
+      <div data-batlayer="1" style="position:absolute;inset:0;pointer-events:none;"></div>
+    </div>
+    <div class="xstem-controls">
+      <button type="button" class="big-btn secondary" data-batup="1">▲ FLY UP</button>
+      <button type="button" class="big-btn primary" data-batdown="1" style="background:#7e22ce;box-shadow:0 6px 0 #4c1d95;">▼ FLY DOWN</button>
+    </div>
+  </div>`;
+  famBindSpeak(stage);
+  famSayStep("glow-bat", true);
+
+  const rafters = $("[data-rafters]", stage), lanternEl = $("[data-lantern]", stage), layerEl = $("[data-batlayer]", stage);
+  const setLane = next => {
+    lane = Math.max(0, Math.min(2, next));
+    if (lanternEl) lanternEl.style.top = laneY[lane] + "%";
+  };
+  $("[data-batup]", stage)?.addEventListener("click", () => { sfxPop(2); setLane(lane - 1); });
+  $("[data-batdown]", stage)?.addEventListener("click", () => { sfxPop(1); setLane(lane + 1); });
+  if (rafters){
+    const pickLane = e => {
+      const r = rafters.getBoundingClientRect();
+      const rel = (e.clientY - r.top) / Math.max(1, r.height);
+      setLane(rel < 0.36 ? 0 : rel < 0.68 ? 1 : 2);
+    };
+    rafters.addEventListener("pointerdown", pickLane);
+    rafters.addEventListener("pointermove", e => { if (e.buttons) pickLane(e); });
+  }
+
+  const dt = 0.033;
+  const iv = setInterval(() => {
+    if (!alive) return;
+    spawnIn -= dt;
+    if (spawnIn <= 0){
+      spawnIn = level() === "big" ? 0.68 : 0.78;
+      const isWeb = items.filter(x => x.web).length === 0 && items.length > 0 && Math.random() < 0.2;
+      const ln = randInt(0, 2);
+      const el = document.createElement("div");
+      el.style.cssText = `position:absolute;left:98%;top:${laneY[ln]}%;transform:translate(-50%,-50%);font-size:1.85rem;filter:drop-shadow(0 0 8px ${isWeb ? "#c084fc" : "#a3e635"});`;
+      el.textContent = isWeb ? "🕸️" : (Math.random() < 0.55 ? "🦇" : "✨");
+      layerEl?.appendChild(el);
+      items.push({ x: 98, lane: ln, web: isWeb, el, hit: false });
+    }
+    const speed = level() === "big" ? 42 : 34;
+    for (let i = items.length - 1; i >= 0; i--){
+      const it = items[i];
+      it.x -= speed * dt;
+      it.el.style.left = it.x + "%";
+      if (!it.hit && it.x <= 20 && it.x >= 5 && it.lane === lane){
+        it.hit = true; it.el.remove(); items.splice(i, 1);
+        if (it.web){
+          sfxGentle();
+          feedback("Oops, sticky web! Keep gliding for baby bats & fireflies!");
+        } else {
+          caught++; setDots(caught, need); sfxBell(680 + caught * 55);
+          const bTxt = $(".fam-banner-text", stage);
+          if (bTxt) bTxt.innerHTML = `Catch <strong>${need}</strong> glowing baby bats & fireflies (${caught}/${need})!`;
+          const r = stage.getBoundingClientRect();
+          burst(stage, r.width * .16, r.height * .45);
+          if (caught >= need){
+            alive = false; clearInterval(iv); sfxGood();
+            feedback("Flap, glide, sparkle! Every baby bat is safe in the rafters!");
+            gameTimeout(finish, 760);
+            return;
+          }
+        }
+      } else if (it.x < -8){
+        it.el.remove(); items.splice(i, 1);
+      }
+    }
+  }, 33);
+  onCleanup(() => { alive = false; clearInterval(iv); });
+}
+
+/* ---- GLOW 9: Midnight Chime Clock ---- */
+function startGclock(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.glowClockRounds[level()];
+  const hours = shuffle([3, 6, 9, 12, 2, 4, 8, 10]).slice(0, rounds);
+  let rIdx = 0, curHour = 12, chimesLeft = 0, phase = "set", alive = true;
+  setDots(0, rounds);
+
+  function clockSvg(hr){
+    const ang = (hr % 12) * 30;
+    return `<svg viewBox="0 0 160 160" width="142" height="142" aria-hidden="true">
+      <circle cx="80" cy="80" r="68" fill="#090418" stroke="#22d3ee" stroke-width="5"/>
+      <circle cx="80" cy="80" r="56" fill="none" stroke="#c084fc" stroke-width="2" stroke-dasharray="4 7"/>
+      <text x="80" y="31" text-anchor="middle" font-size="14" font-weight="900" fill="#fde047">12</text>
+      <text x="128" y="85" text-anchor="middle" font-size="14" font-weight="900" fill="#fde047">3</text>
+      <text x="80" y="140" text-anchor="middle" font-size="14" font-weight="900" fill="#fde047">6</text>
+      <text x="32" y="85" text-anchor="middle" font-size="14" font-weight="900" fill="#fde047">9</text>
+      <line x1="80" y1="80" x2="80" y2="34" stroke="#a3e635" stroke-width="4" stroke-linecap="round"/>
+      <line x1="80" y1="80" x2="80" y2="46" stroke="#22d3ee" stroke-width="6.5" stroke-linecap="round" transform="rotate(${ang} 80 80)"/>
+      <circle cx="80" cy="80" r="6" fill="#fde047"/>
+    </svg>`;
+  }
+
+  function startRound(){
+    const tgt = hours[rIdx];
+    curHour = ((tgt + 3) % 12) || 12;
+    chimesLeft = big ? Math.min(3, (tgt % 3) + 1) : 1;
+    phase = "set";
+  }
+  startRound();
+
+  function render(isInit = false){
+    if (!alive) return;
+    const tgt = hours[rIdx];
+    const choices = shuffle([tgt, ...shuffle([1, 2, 3, 4, 6, 8, 9, 10, 12].filter(h => h !== tgt)).slice(0, 3)]);
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(phase === "set"
+        ? `Clock ${rIdx + 1}/${rounds}: Set Hoots' glowing clock to <strong>${tgt}:00</strong>!`
+        : `Great! Clock says <strong>${tgt}:00</strong> — tap Ring Bell (${chimesLeft} left)!`, "glow-clock")}
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;">
+        ${clockSvg(phase === "bell" ? tgt : curHour)}
+        <div style="background:#1e1b4b;border:3px solid #fde047;border-radius:18px;padding:10px 16px;color:#ecfeff;font-weight:900;text-align:center;">
+          <div style="font-size:.78rem;color:#a3e635;">NOW SHOWING</div>
+          <div style="font-size:1.75rem;">${phase === "bell" ? tgt : curHour}:00</div>
+        </div>
+      </div>
+      ${phase === "set"
+        ? (big
+            ? `<div class="xstem-controls">
+                 <button type="button" class="big-btn secondary" data-turn="1">+1 HOUR</button>
+                 <button type="button" class="big-btn primary" data-turn="3" style="background:#7e22ce;box-shadow:0 6px 0 #4c1d95;">+3 HOURS</button>
+               </div>`
+            : `<div class="xstem-controls">
+                 ${choices.map(h => `<button type="button" class="chip-btn" data-pickhr="${h}" style="min-height:58px;min-width:84px;font-size:1.1rem;">${h}:00</button>`).join("")}
+               </div>`)
+        : `<button type="button" class="big-btn primary" data-bell="1" style="background:#f59e0b;color:#090418;box-shadow:0 6px 0 #b45309;">🔔 RING BRASS BELL (${chimesLeft})</button>`}
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-clock", true);
+
+    $$("[data-pickhr]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || phase !== "set") return;
+      const h = Number(b.dataset.pickhr);
+      if (h !== tgt){ xWiggle(b); sfxGentle(); feedback(`Look for ${tgt}:00!`); return; }
+      curHour = tgt; phase = "bell"; sfxBell(880); render(false);
+    }));
+    $$("[data-turn]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || phase !== "set") return;
+      curHour = ((curHour + Number(b.dataset.turn) - 1) % 12) + 1;
+      sfxPop(2);
+      if (curHour === tgt){ phase = "bell"; sfxBell(880); }
+      render(false);
+    }));
+    $("[data-bell]", stage)?.addEventListener("click", () => {
+      if (!alive || phase !== "bell") return;
+      chimesLeft--; sfxBell(660 + chimesLeft * 90);
+      if (chimesLeft > 0){ render(false); return; }
+      rIdx++; setDots(rIdx, rounds);
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .4);
+      if (rIdx >= rounds){
+        alive = false; sfxGood();
+        feedback("Dong, dong! Every belfry midnight chime sparkled brightly!");
+        gameTimeout(finish, 820);
+        return;
+      }
+      startRound(); render(false);
+    });
+  }
+  render(true);
+  feedback("Set Hoots' neon clock hour, then ring the midnight brass bell!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 10: Haunted Manor Lights-Out Finale ---- */
+function startGmanor(stage, { finish }){
+  const big = level() === "big";
+  const allRooms = [
+    { id: 0, name: "Bell Tower",  items: ["🦉", "⭐", "🔔"] },
+    { id: 1, name: "Glow Attic",  items: ["👻", "🔦", "🕷️"] },
+    { id: 2, name: "Parlor",      items: ["🦇", "🕯️", "🐱"] },
+    { id: 3, name: "Cauldron",    items: ["🧪", "🔮", "✨"] },
+    { id: 4, name: "Front Porch", items: ["🎃", "🌙", "🦊"] },
+    ...(big ? [{ id: 5, name: "Cellar", items: ["🦴", "🎶", "👻"] }] : []),
+  ].map(r => ({
+    ...r,
+    dark: false,
+    items: r.items.slice(0, big ? 3 : 2).map((ic, idx) => ({ id: `${r.id}-${idx}`, ic, found: false })),
+  }));
+  const totalItems = allRooms.reduce((sum, r) => sum + r.items.length, 0);
+  let alive = true;
+  setDots(0, allRooms.length);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const foundItems = allRooms.reduce((sum, r) => sum + r.items.filter(x => x.found).length, 0);
+    const doneRooms = allRooms.filter(r => r.items.every(x => x.found)).length;
+    const pct = Math.round((foundItems / totalItems) * 100);
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Manor Glow: <strong>${pct}%</strong> (${foundItems}/${totalItems}) — Flip each room dark &amp; tap glowing friends!`, "glow-manor")}
+      <div class="glow-meter"><div class="glow-meter-fill" style="width:${pct}%;"></div></div>
+      <div class="glow-manor-grid">
+        ${allRooms.map(rm => {
+          const allHit = rm.items.every(x => x.found);
+          return `<div class="glow-manor-room ${rm.dark ? "is-dark" : ""}">
+            <div style="font-weight:900;font-size:.86rem;">${rm.name} ${allHit ? "🌟" : ""}</div>
+            ${!rm.dark
+              ? `<button type="button" class="chip-btn" data-roomoff="${rm.id}" style="min-height:48px;background:#7e22ce;color:#fff;font-size:.82rem;">🌙 Lights Out!</button>`
+              : `<div class="glow-room-items">${rm.items.map(it =>
+                  `<button type="button" class="glow-mini-item ${it.found ? "is-done" : ""}" data-mitem="${it.id}" ${it.found ? "disabled" : ""}>${it.found ? "✅" : it.ic}</button>`
+                ).join("")}</div>`}
+          </div>`;
+        }).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-manor", true);
+
+    $$("[data-roomoff]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive) return;
+      const rm = allRooms.find(r => r.id === Number(b.dataset.roomoff));
+      if (rm){ rm.dark = true; sfxPop(3); render(false); }
+    }));
+    $$("[data-mitem]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive) return;
+      const key = b.dataset.mitem;
+      let hit = null;
+      allRooms.forEach(r => r.items.forEach(x => { if (x.id === key && !x.found){ x.found = true; hit = x; } }));
+      if (!hit) return;
+      const nextDone = allRooms.filter(r => r.items.every(x => x.found)).length;
+      setDots(nextDone, allRooms.length);
+      sfxBell(660 + nextDone * 65);
+      const r = stage.getBoundingClientRect();
+      burst(stage, r.width / 2, r.height * .45);
+      render(false);
+      if (allRooms.every(r => r.items.every(x => x.found))){
+        alive = false; sfxGood();
+        feedback("GLOW-TASTIC!! Every room in the Spooky House shines neon bright!");
+        gameTimeout(finish, 860);
+      }
+    }));
+  }
+  render(true);
+  feedback("Flip every room switch to Lights Out and tap all glowing friends inside!");
+  onCleanup(() => { alive = false; });
+}
+
 const GAME_STARTERS = {
   hello: startStarter, colors: startStarter, bubblesort: startStarter, shapes: startStarter, matching: startStarter,
   bigsmall: startStarter, patterns: startStarter, rescue: startStarter, moreless: startStarter, sequence: startStarter,
@@ -10080,6 +11146,8 @@ const GAME_STARTERS = {
   scarbuild: startScarbuild, scarfuel: startScarfuel, scarrace: startScarrace, scarwash: startScarwash, scarramp: startScarramp,
   scarpaint: startScarpaint, scarpolice: startScarpolice, scartow: startScartow, scarpizza: startScarpizza, scarmud: startScarmud,
   bexcavator: startBexcavator, bsinkfloat: startBsinkfloat, bdinopark: startBdinopark, bmusicstudio: startBmusicstudio, bphoneplay: startBphoneplay,
+  gflashlight: startGflashlight, geyes: startGeyes, gghost: startGghost, gspider: startGspider, gpumpkin: startGpumpkin,
+  gpotions: startGpotions, gskelly: startGskelly, gbatfly: startGbatfly, gclock: startGclock, gmanor: startGmanor,
 };
 
 /* ============================================================
@@ -10123,6 +11191,10 @@ $$(".mode-btn").forEach(b => b.addEventListener("click", () => {
     stopHolidayMusic();
     sfxGood();
     toast("Blippi Fun! Dig, float, brush dinos & make music!");
+  } else if (nextTab === "glow"){
+    stopHolidayMusic();
+    sfxBell(880);
+    toast("Glow House! Turn out the lights for 10 spooky glow adventures!");
   } else if (nextTab === "surprise"){
     stopHolidayMusic();
     sfxGood();
@@ -10163,7 +11235,7 @@ $("#missionArt")?.addEventListener("click", () => {
 $$(".album-tab").forEach(b => b.addEventListener("click", () => {
   state.albumTab = normalizeTab(b.dataset.album);
   renderHub();
-  sfxPop(state.albumTab === "xmas" ? 3 : state.albumTab === "family" ? 2 : state.albumTab === "blippi" ? 5 : state.albumTab === "surprise" ? 4 : 1);
+  sfxPop(state.albumTab === "xmas" ? 3 : state.albumTab === "family" ? 2 : state.albumTab === "glow" ? 6 : state.albumTab === "blippi" ? 5 : state.albumTab === "surprise" ? 4 : 1);
 }));
 $("#seqBtn")?.addEventListener("click", () => {
   state.sequential = !state.sequential; save(); renderHub();
@@ -10200,7 +11272,7 @@ function bindTwoTapReset({ btn, defaultLabel, armedLabel, armToast, onConfirmed 
       return;
     }
     disarm();
-    state.stickers = []; state.xmas = []; state.family = []; state.surprise = []; state.blippi = []; state.done = {}; save();
+    state.stickers = []; state.xmas = []; state.family = []; state.surprise = []; state.blippi = []; state.glow = []; state.done = {}; save();
     renderHub(); sfxGentle();
     onConfirmed();
   });
@@ -10301,7 +11373,7 @@ function renderBuddySheet(){
   if (!buddySheet) return;
   const friends = availableBuddyFriends();
   if (!friends.some(f => f.id === buddyState.creatureId)) buddyState.creatureId = friends[0].id;
-  const oceanCrew = CREW.filter(c => !c.xmas && !c.family);
+  const oceanCrew = CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow);
   if (!oceanCrew.some(c => c.id === buddyState.crewId)) buddyState.crewId = "inkling";
   const crew = oceanCrew.find(c => c.id === buddyState.crewId) || oceanCrew[0];
   $("#buddyCrewAvatar").innerHTML = crewArt(crew.id);
@@ -10318,7 +11390,7 @@ function renderBuddySheet(){
     badge.classList.remove("is-ai");
   }
 
-  $("#buddyCrewPills").innerHTML = CREW.filter(c => !c.xmas && !c.family).map(c =>
+  $("#buddyCrewPills").innerHTML = CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow).map(c =>
     `<button type="button" class="buddy-pill ${c.id === buddyState.crewId ? "is-active" : ""}" data-crew="${c.id}">
        ${crewArt(c.id)}<span>${c.name.split(" ").pop()}</span>
      </button>`).join("");
@@ -10455,7 +11527,7 @@ async function askCrewBuddy(mode){
 function openBuddy(opts = {}){
   if (!buddySheet) return;
   const activeObj = CREW.find(c => c.id === activeCrewId);
-  const usableActive = activeObj && !activeObj.xmas && !activeObj.family && !activeObj.surprise && !activeObj.blippi ? activeObj.id : "inkling";
+  const usableActive = activeObj && !activeObj.xmas && !activeObj.family && !activeObj.surprise && !activeObj.blippi && !activeObj.glow ? activeObj.id : "inkling";
   if (opts.crewId && opts.crewId !== "santa") buddyState.crewId = opts.crewId;
   else buddyState.crewId = usableActive;
   if (opts.creatureId) buddyState.creatureId = opts.creatureId;
@@ -10499,7 +11571,7 @@ function renderProfileSheet(){
   const disp = displayName(currentProfile);
   $("#profileSheetName").textContent = disp;
   $("#profileSheetAvatar").textContent = disp.charAt(0) || "E";
-  $("#profileSheetCount").textContent = `${state.stickers.length}/${SEA_FRIENDS.length} General · ${(state.xmas || []).length}/${XMAS_KEEPSAKES.length} Christmas · ${(state.family || []).length}/${FAMILY_KEEPSAKES.length} Family · ${(state.surprise || []).length}/${SURPRISE_KEEPSAKES.length} Surprise · ${(state.blippi || []).length}/${BLIPPI_KEEPSAKES.length} Blippi`;
+  $("#profileSheetCount").textContent = `${state.stickers.length}/${SEA_FRIENDS.length} General · ${(state.xmas || []).length}/${XMAS_KEEPSAKES.length} Christmas · ${(state.family || []).length}/${FAMILY_KEEPSAKES.length} Family · ${(state.surprise || []).length}/${SURPRISE_KEEPSAKES.length} Surprise · ${(state.blippi || []).length}/${BLIPPI_KEEPSAKES.length} Blippi · ${(state.glow || []).length}/${GLOW_KEEPSAKES.length} Glow`;
   $("#profileInput").value = "";
   const list = $("#profileList");
   list.innerHTML = Object.keys(profiles).sort().map(n =>

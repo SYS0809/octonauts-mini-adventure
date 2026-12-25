@@ -2719,7 +2719,245 @@
       "durationSec": 5.724,
       "bytes": 23319,
       "text": "Tap colored balls to clear the rainbow ball pit and collect Blippi's hidden props!"
+    },
+    {
+      "id": "crew-glowy",
+      "file": "audio/crew-glowy.mp3",
+      "durationSec": 8.845,
+      "bytes": 35754,
+      "text": "Glowy the Ghost is super friendly! Turn out the lights in the Spooky House to see his neon glow and meet every shy night friend!"
+    },
+    {
+      "id": "crew-hoots",
+      "file": "audio/crew-hoots.mp3",
+      "durationSec": 8.369,
+      "bytes": 33873,
+      "text": "Hoots the Neon Owl shines his bright glow lantern in the belfry, weaving glowing webs and playing midnight bone xylophones!"
+    },
+    {
+      "id": "inst-gflashlight",
+      "file": "audio/inst-gflashlight.mp3",
+      "durationSec": 9.881,
+      "bytes": 39933,
+      "text": "Step into the dark Glow Attic! Charge up your neon UV lamp, flip Lights Out, and sweep your flashlight beam to find glowing friends!"
+    },
+    {
+      "id": "inst-geyes",
+      "file": "audio/inst-geyes.mp3",
+      "durationSec": 8.648,
+      "bytes": 35022,
+      "text": "Ooh, blinking glowing eyes in the bedroom closets! Look at the clue card and tap the matching pair of neon eyes in the dark!"
+    },
+    {
+      "id": "inst-gghost",
+      "file": "audio/inst-gghost.mp3",
+      "durationSec": 7.887,
+      "bytes": 31992,
+      "text": "Time for friendly ghost hide and seek! Turn out the parlor lights to spot neon glow clues and say Boo to Glowy!"
+    },
+    {
+      "id": "inst-gspider",
+      "file": "audio/inst-gspider.mp3",
+      "durationSec": 7.433,
+      "bytes": 30111,
+      "text": "Help Sammy Spider weave his glowing neon cobweb! Tap each sparkling dewdrop in number order from one up!"
+    },
+    {
+      "id": "inst-gpumpkin",
+      "file": "audio/inst-gpumpkin.mp3",
+      "durationSec": 8.36,
+      "bytes": 33873,
+      "text": "Welcome to the Glow Jack-o'-Lantern porch! Carve silly glowing eyes and a grin, drop in a candle, and turn out the lights!"
+    },
+    {
+      "id": "inst-gpotions",
+      "file": "audio/inst-gpotions.mp3",
+      "durationSec": 9.057,
+      "bytes": 36589,
+      "text": "Bubble, bubble, neon glow! Check the glowing potion scroll, drop in the exact ingredients, and stir the witch's cauldron!"
+    },
+    {
+      "id": "inst-gskelly",
+      "file": "audio/inst-gskelly.mp3",
+      "durationSec": 7.672,
+      "bytes": 31051,
+      "text": "Down in the glow cellar, watch Skelly's neon bone xylophone chime and repeat the pattern to make him dance!"
+    },
+    {
+      "id": "inst-gbatfly",
+      "file": "audio/inst-gbatfly.mp3",
+      "durationSec": 8.766,
+      "bytes": 35440,
+      "text": "Steer your glowing star lantern through the dark rafters! Catch flapping baby bats and neon fireflies past the cobwebs!"
+    },
+    {
+      "id": "inst-gclock",
+      "file": "audio/inst-gclock.mp3",
+      "durationSec": 7.863,
+      "bytes": 31887,
+      "text": "Ding dong! Help Hoots the Owl set the glowing grandfather clock and ring the midnight brass bell in the belfry!"
+    },
+    {
+      "id": "inst-gmanor",
+      "file": "audio/inst-gmanor.mp3",
+      "durationSec": 7.422,
+      "bytes": 30111,
+      "text": "Spooky House grand finale! Flip every room switch to Lights Out and tap all the glowing friends inside!"
+    },
+    {
+      "id": "gwin-gflashlight",
+      "file": "audio/gwin-gflashlight.mp3",
+      "durationSec": 7.669,
+      "bytes": 31051,
+      "text": "Flash-tastic! Your UV flashlight found every glowing night friend! You earned the Neon Flashlight sticker!"
+    },
+    {
+      "id": "gwin-geyes",
+      "file": "audio/gwin-geyes.mp3",
+      "durationSec": 6.488,
+      "bytes": 26349,
+      "text": "Eagle eyes in the dark! You matched every pair of glowing eyes and earned the Hoots Owl sticker!"
+    },
+    {
+      "id": "gwin-gghost",
+      "file": "audio/gwin-gghost.mp3",
+      "durationSec": 7.33,
+      "bytes": 29693,
+      "text": "Boo-hoo-hoo, what fun! You found every friendly ghost in the parlor and earned the Glowy Ghost sticker!"
+    },
+    {
+      "id": "gwin-gspider",
+      "file": "audio/gwin-gspider.mp3",
+      "durationSec": 7.629,
+      "bytes": 30947,
+      "text": "Spin-tacular cobweb! Sammy's rainbow neon web shines brightly! You earned the Neon Spider sticker!"
+    },
+    {
+      "id": "gwin-gpumpkin",
+      "file": "audio/gwin-gpumpkin.mp3",
+      "durationSec": 7.957,
+      "bytes": 32201,
+      "text": "Spook-tacular glowing lantern! Your neon pumpkin lights up the whole porch! You earned the Glow Pumpkin sticker!"
+    },
+    {
+      "id": "gwin-gpotions",
+      "file": "audio/gwin-gpotions.mp3",
+      "durationSec": 7.5,
+      "bytes": 30425,
+      "text": "Bubble-licious glow magic! That potion shimmered in violet and lime! You earned the Neon Cauldron sticker!"
+    },
+    {
+      "id": "gwin-gskelly",
+      "file": "audio/gwin-gskelly.mp3",
+      "durationSec": 5.748,
+      "bytes": 23424,
+      "text": "Clickety-clack, Skelly's got the rhythm! You earned the Dancing Skeleton sticker!"
+    },
+    {
+      "id": "gwin-gbatfly",
+      "file": "audio/gwin-gbatfly.mp3",
+      "durationSec": 8.324,
+      "bytes": 33664,
+      "text": "Flap, glide, sparkle! Every baby bat is home safe in the rafters! You earned the Moonbeam Bat sticker!"
+    },
+    {
+      "id": "gwin-gclock",
+      "file": "audio/gwin-gclock.mp3",
+      "durationSec": 8.409,
+      "bytes": 33977,
+      "text": "Dong, dong, midnight chime! The belfry clock sparkles bright! You earned the Midnight Clock sticker!"
+    },
+    {
+      "id": "gwin-gmanor",
+      "file": "audio/gwin-gmanor.mp3",
+      "durationSec": 7.87,
+      "bytes": 31887,
+      "text": "Glow-in-the-dark champion! Every room in the Spooky House shines neon bright! You earned the Haunted Manor sticker!"
+    },
+    {
+      "id": "glow-charge",
+      "file": "audio/glow-charge.mp3",
+      "durationSec": 6.102,
+      "bytes": 24782,
+      "text": "Tap Charge UV Lamp until it reaches one hundred percent, then tap Lights Out!"
+    },
+    {
+      "id": "glow-sweep",
+      "file": "audio/glow-sweep.mp3",
+      "durationSec": 6.567,
+      "bytes": 26663,
+      "text": "Drag or tap your UV flashlight beam across the dark attic to spot every glowing friend!"
+    },
+    {
+      "id": "glow-eyes",
+      "file": "audio/glow-eyes.mp3",
+      "durationSec": 6.794,
+      "bytes": 27603,
+      "text": "Look closely at the eye shape and neon color on the clue card, then tap the matching blinking eyes!"
+    },
+    {
+      "id": "glow-lightsout",
+      "file": "audio/glow-lightsout.mp3",
+      "durationSec": 5.296,
+      "bytes": 21543,
+      "text": "Tap Turn Out Lights first so the neon ghost aura begins to shine in the dark!"
+    },
+    {
+      "id": "glow-ghostpeek",
+      "file": "audio/glow-ghostpeek.mp3",
+      "durationSec": 4.824,
+      "bytes": 19662,
+      "text": "Look for the glowing neon clue and tap where the friendly ghost is hiding!"
+    },
+    {
+      "id": "glow-web",
+      "file": "audio/glow-web.mp3",
+      "durationSec": 5.343,
+      "bytes": 21752,
+      "text": "Tap the glowing dewdrops in counting order from one up to spin the rainbow cobweb!"
+    },
+    {
+      "id": "glow-pumpkin",
+      "file": "audio/glow-pumpkin.mp3",
+      "durationSec": 6.562,
+      "bytes": 26663,
+      "text": "Pick silly glowing eyes, mouth, and neon color, drop in your candle, and flip Lights Out!"
+    },
+    {
+      "id": "glow-potion",
+      "file": "audio/glow-potion.mp3",
+      "durationSec": 6.236,
+      "bytes": 25305,
+      "text": "Count each glowing ingredient on the recipe scroll, drop them in the cauldron, and stir!"
+    },
+    {
+      "id": "glow-bones",
+      "file": "audio/glow-bones.mp3",
+      "durationSec": 5.638,
+      "bytes": 22901,
+      "text": "Watch and listen to Skelly's glowing bone xylophone, then tap the matching bones!"
+    },
+    {
+      "id": "glow-bat",
+      "file": "audio/glow-bat.mp3",
+      "durationSec": 6.932,
+      "bytes": 28126,
+      "text": "Steer your glowing star lantern to catch baby bats and fireflies across the starry rafters!"
+    },
+    {
+      "id": "glow-clock",
+      "file": "audio/glow-clock.mp3",
+      "durationSec": 5.195,
+      "bytes": 21125,
+      "text": "Match the glowing hour on the belfry clock and ring the midnight brass bell!"
+    },
+    {
+      "id": "glow-manor",
+      "file": "audio/glow-manor.mp3",
+      "durationSec": 5.75,
+      "bytes": 23424,
+      "text": "Flip each room light switch to Lights Out and tap all the glowing surprises inside!"
     }
   ],
-  "totalBytes": 8953057
+  "totalBytes": 9951860
 }
