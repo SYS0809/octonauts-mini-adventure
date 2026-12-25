@@ -822,6 +822,18 @@ body.is-glow .game-card:hover .thumb svg{animation:glowFloat 1.6s ease-in-out in
   transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;}
 .glow-mirror-cell.is-lit{border-color:#a3e635; background:rgba(5,46,22,.85); box-shadow:0 0 14px rgba(163,230,53,.65);}
 .glow-mirror-cell.is-fixed{border-color:#fde047; background:#1e1b4b;}
+.glow-pipe-wrap{display:inline-flex; flex-direction:column; align-items:stretch; gap:4px; margin:0 auto; max-width:100%;}
+.glow-pipe-io{display:grid; grid-template-columns:repeat(3,64px); gap:5px; padding:0 11px; box-sizing:border-box;}
+.glow-pipe-tag{display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0;
+  font-weight:900; font-size:.82rem; line-height:1.1; white-space:nowrap; overflow:visible;}
+.glow-pipe-arrow{font-size:1rem; line-height:1;}
+.glow-pipe-board{grid-template-columns:repeat(3,64px); gap:5px; padding:8px; width:fit-content;}
+.glow-pipe-cell{width:64px; height:64px; min-width:0; min-height:0; padding:0; box-sizing:border-box;
+  border-radius:14px; border:2.5px solid rgba(34,211,238,.35); background:rgba(15,23,42,.82);
+  display:grid; place-items:center; overflow:hidden; cursor:pointer;
+  transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;}
+.glow-pipe-cell.is-lit{border-color:#a3e635; background:rgba(5,46,22,.85); box-shadow:0 0 14px rgba(163,230,53,.65);}
+.glow-pipe-cell svg{width:100%; height:100%; display:block;}
 
 .glow-maze-grid{display:grid; grid-template-columns:repeat(5,50px); gap:4px; background:#090418; border:3px solid #22d3ee;
   border-radius:18px; padding:8px; box-shadow:0 0 18px rgba(34,211,238,.25);}
@@ -864,6 +876,10 @@ body.is-glow .game-card:hover .thumb svg{animation:glowFloat 1.6s ease-in-out in
 
 @media (max-width:480px){
   .glow-mirror-cell{width:54px; height:54px; min-width:48px; min-height:48px; font-size:1.15rem;}
+  .glow-pipe-io{grid-template-columns:repeat(3,54px); gap:4px; padding:0 11px;}
+  .glow-pipe-board{grid-template-columns:repeat(3,54px); gap:4px; padding:8px;}
+  .glow-pipe-cell{width:54px; height:54px;}
+  .glow-pipe-tag{font-size:.76rem;}
   .glow-maze-grid{grid-template-columns:repeat(5,44px); gap:3px;}
   .glow-maze-tile{width:44px; height:44px; font-size:1.05rem;}
   .glow-organ-keys{gap:3px;}

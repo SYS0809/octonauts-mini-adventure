@@ -11726,7 +11726,7 @@ function startGpipes(stage, { finish }){
       const [dr, dc] = delta[d];
       return `<line x1="32" y1="32" x2="${32 + dc * 32}" y2="${32 + dr * 32}" stroke="${col}" stroke-width="14" stroke-linecap="round"/>`;
     }).join("");
-    return `<svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">${lines}<circle cx="32" cy="32" r="8" fill="${isLit ? "#fde047" : "#7e22ce"}"/></svg>`;
+    return `<svg viewBox="0 0 64 64" aria-hidden="true">${lines}<circle cx="32" cy="32" r="8" fill="${isLit ? "#fde047" : "#7e22ce"}"/></svg>`;
   }
 
   let rIdx = 0, locked = false, alive = true;
@@ -11738,12 +11738,16 @@ function startGpipes(stage, { finish }){
     const { lit, solved } = traceFlow(grid);
     stage.innerHTML = `<div class="xstem-wrap">
       ${famBanner(`Potion Pipes ${rIdx + 1}/${rounds}: Rotate pipes so green potion flows Top-Left 🧪 → Bottom-Right ⚗️!`, "glow-pipes")}
-      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
-        <div style="align-self:flex-start;margin-left:18px;font-weight:900;color:#a3e635;font-size:.9rem;">🧪 INLET ↓</div>
-        <div class="glow-grid-board" style="grid-template-columns:repeat(3,1fr);">
-          ${grid.map((t, idx) => `<button type="button" class="glow-mirror-cell ${lit.has(idx) ? "is-lit" : ""}" data-pipe="${idx}" aria-label="Rotate pipe ${idx + 1}">${pipeSvg(t, lit.has(idx))}</button>`).join("")}
+      <div class="glow-pipe-wrap">
+        <div class="glow-pipe-io" aria-hidden="true">
+          <div class="glow-pipe-tag" style="grid-column:1;color:#a3e635;"><span>🧪 INLET</span><span class="glow-pipe-arrow">↓</span></div>
         </div>
-        <div style="align-self:flex-end;margin-right:18px;font-weight:900;color:${solved ? "#a3e635" : "#22d3ee"};font-size:.9rem;">↓ ⚗️ FLASK ${solved ? "FULL!" : ""}</div>
+        <div class="glow-grid-board glow-pipe-board">
+          ${grid.map((t, idx) => `<button type="button" class="glow-pipe-cell ${lit.has(idx) ? "is-lit" : ""}" data-pipe="${idx}" aria-label="Rotate pipe ${idx + 1}">${pipeSvg(t, lit.has(idx))}</button>`).join("")}
+        </div>
+        <div class="glow-pipe-io" aria-hidden="true">
+          <div class="glow-pipe-tag" style="grid-column:3;color:${solved ? "#a3e635" : "#22d3ee"};"><span class="glow-pipe-arrow">↓</span><span>⚗️ ${solved ? "FULL!" : "FLASK"}</span></div>
+        </div>
       </div>
     </div>`;
     famBindSpeak(stage);
