@@ -80,6 +80,18 @@ const TUNING = {
   glowPotionRounds:{ little: 2, big: 3 },
   glowBatTargets: { little: 5, big: 8 },
   glowClockRounds:{ little: 3, big: 4 },
+  // Glow in the Dark Spooky House Levels 11-25 (7-8yo STEM & logic challenges)
+  glowMirrorRounds:{ little: 2, big: 3 },
+  glowMazeRounds:  { little: 2, big: 3 },
+  glowScaleRounds: { little: 2, big: 3 },
+  glowCipherRounds:{ little: 2, big: 3 },
+  glowPipeRounds:  { little: 2, big: 3 },
+  glowGateRounds:  { little: 2, big: 3 },
+  glowVaultRounds: { little: 2, big: 3 },
+  glowGearRounds:  { little: 2, big: 3 },
+  glowBridgeRounds:{ little: 3, big: 4 },
+  glowSortCount:   { little: 4, big: 6 },
+  glowOrganRounds: { little: 2, big: 3 },
 };
 
 /* ---------- tiny utils ---------- */
@@ -902,6 +914,72 @@ const CREATURE_ART = {
     <rect x="114" y="72" width="22" height="24" rx="4" fill="#a3e635" stroke="${INK}" stroke-width="3"/>
     <path d="M88 130v-26c0-10 24-10 24 0v26z" fill="#fde047" stroke="${INK}" stroke-width="3.5"/>
     <circle cx="152" cy="36" r="14" fill="#c084fc" stroke="${INK}" stroke-width="4"/>`),
+  glowprism: () => svgWrap(`
+    <polygon points="100,20 156,126 44,126" fill="#22d3ee" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M18 82h52M130 74l56-22M130 90l56 26" stroke="#a3e635" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="100" cy="86" r="12" fill="#fde047"/>`),
+  glowcompass: () => svgWrap(`
+    <circle cx="100" cy="82" r="54" fill="#1e1b4b" stroke="#22d3ee" stroke-width="6"/>
+    <polygon points="100,36 114,82 100,128 86,82" fill="#c084fc" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="100,36 114,82 86,82" fill="#a3e635"/>
+    <circle cx="100" cy="82" r="9" fill="#fde047" stroke="${INK}" stroke-width="3"/>`),
+  glowscale: () => svgWrap(`
+    <rect x="94" y="34" width="12" height="92" rx="4" fill="#c084fc" stroke="${INK}" stroke-width="4"/>
+    <rect x="46" y="42" width="108" height="10" rx="5" fill="#22d3ee" stroke="${INK}" stroke-width="4"/>
+    <circle cx="56" cy="94" r="22" fill="#a3e635" stroke="${INK}" stroke-width="4"/>
+    <circle cx="144" cy="94" r="22" fill="#fde047" stroke="${INK}" stroke-width="4"/>`),
+  glowscroll: () => svgWrap(`
+    <rect x="48" y="32" width="104" height="96" rx="14" fill="#312e81" stroke="#c084fc" stroke-width="5"/>
+    <path d="M68 58h64M68 80h46M68 102h56" stroke="#22d3ee" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="140" cy="108" r="14" fill="#a3e635" stroke="${INK}" stroke-width="3"/>`),
+  glowpipe: () => svgWrap(`
+    <path d="M40 50h60v54h60" fill="none" stroke="#22d3ee" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M40 50h60v54h60" fill="none" stroke="#a3e635" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="40" cy="50" r="16" fill="#7e22ce" stroke="${INK}" stroke-width="4"/>`),
+  glowbulb: () => svgWrap(`
+    <circle cx="100" cy="64" r="38" fill="#fde047" stroke="${INK}" stroke-width="5"/>
+    <path d="M84 98h32v22H84z" fill="#64748b" stroke="${INK}" stroke-width="4"/>
+    <path d="M86 64q14-18 28 0" fill="none" stroke="#7e22ce" stroke-width="6" stroke-linecap="round"/>
+    <path d="M44 48l16 8M156 48l-16 8M100 10v14" stroke="#a3e635" stroke-width="5" stroke-linecap="round"/>`),
+  glowkey: () => svgWrap(`
+    <circle cx="64" cy="80" r="28" fill="#fde047" stroke="${INK}" stroke-width="5"/>
+    <circle cx="64" cy="80" r="10" fill="#1e1b4b"/>
+    <path d="M92 80h74M140 80v22M160 80v26" stroke="#fde047" stroke-width="12" stroke-linecap="round"/>`),
+  glowmoon: () => svgWrap(`
+    <circle cx="100" cy="80" r="46" fill="#1e1b4b" stroke="#22d3ee" stroke-width="5"/>
+    <circle cx="96" cy="80" r="34" fill="#fde047"/>
+    <circle cx="114" cy="70" r="30" fill="#1e1b4b"/>
+    <circle cx="44" cy="40" r="6" fill="#a3e635"/><circle cx="158" cy="112" r="7" fill="#c084fc"/>`),
+  glowgear: () => svgWrap(`
+    <circle cx="100" cy="80" r="44" fill="#22d3ee" stroke="${INK}" stroke-width="5"/>
+    <circle cx="100" cy="80" r="18" fill="#090418" stroke="#a3e635" stroke-width="5"/>
+    <circle cx="100" cy="24" r="10" fill="#c084fc"/><circle cx="100" cy="136" r="10" fill="#c084fc"/>
+    <circle cx="44" cy="80" r="10" fill="#a3e635"/><circle cx="156" cy="80" r="10" fill="#a3e635"/>`),
+  glowcrystal: () => svgWrap(`
+    <polygon points="100,16 146,64 128,138 72,138 54,64" fill="#c084fc" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="100,16 128,138 72,138" fill="#22d3ee" opacity=".7"/>
+    <circle cx="100" cy="76" r="10" fill="#fff"/>`),
+  glowplank: () => svgWrap(`
+    <rect x="28" y="64" width="144" height="32" rx="10" fill="#a3e635" stroke="${INK}" stroke-width="5"/>
+    <path d="M52 64v32M100 64v32M148 64v32" stroke="#1e1b4b" stroke-width="4"/>
+    <circle cx="68" cy="42" r="8" fill="#22d3ee"/><circle cx="132" cy="42" r="8" fill="#fde047"/>`),
+  glowjar: () => svgWrap(`
+    <rect x="64" y="42" width="72" height="86" rx="16" fill="#083344" stroke="#22d3ee" stroke-width="5"/>
+    <rect x="72" y="24" width="56" height="18" rx="6" fill="#c084fc" stroke="${INK}" stroke-width="4"/>
+    <circle cx="88" cy="82" r="9" fill="#a3e635"/><circle cx="112" cy="96" r="11" fill="#fde047"/><circle cx="104" cy="64" r="7" fill="#f472b6"/>`),
+  gloworgan: () => svgWrap(`
+    <rect x="52" y="34" width="16" height="72" rx="5" fill="#22d3ee" stroke="${INK}" stroke-width="3.5"/>
+    <rect x="78" y="22" width="16" height="84" rx="5" fill="#a3e635" stroke="${INK}" stroke-width="3.5"/>
+    <rect x="104" y="22" width="16" height="84" rx="5" fill="#c084fc" stroke="${INK}" stroke-width="3.5"/>
+    <rect x="130" y="34" width="16" height="72" rx="5" fill="#f472b6" stroke="${INK}" stroke-width="3.5"/>
+    <rect x="40" y="100" width="120" height="28" rx="8" fill="#1e293b" stroke="${INK}" stroke-width="4.5"/>`),
+  glowgem: () => svgWrap(`
+    <polygon points="62,42 138,42 164,76 100,136 36,76" fill="#f43f5e" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="62,42 138,42 100,76" fill="#fda4af"/>
+    <circle cx="100" cy="86" r="8" fill="#fde047"/>`),
+  glowcrown: () => svgWrap(`
+    <polygon points="34,116 44,44 74,78 100,30 126,78 156,44 166,116" fill="#fde047" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="100" cy="84" r="11" fill="#22d3ee"/><circle cx="64" cy="92" r="8" fill="#a3e635"/><circle cx="136" cy="92" r="8" fill="#c084fc"/>`),
 };
 function familyFaceSvg({ skin, hair, style, shirt, trim, glasses, bindi, mustache, beard, flower }){
   const hairBack = style === "woman"
@@ -1057,6 +1135,13 @@ const CREW_ART = {
     <circle cx="76" cy="60" r="12" fill="#090418" stroke="#22d3ee" stroke-width="3.5"/>
     <circle cx="48" cy="60" r="5" fill="#a3e635"/><circle cx="76" cy="60" r="5" fill="#a3e635"/>
     <polygon points="62,68 56,78 68,78" fill="#fde047" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`, "0 0 124 124"),
+  skelly: () => svgWrap(`
+    <circle cx="62" cy="52" r="28" fill="#ecfeff" stroke="${INK}" stroke-width="4.5"/>
+    <rect x="46" y="74" width="32" height="18" rx="6" fill="#ecfeff" stroke="${INK}" stroke-width="4"/>
+    <circle cx="52" cy="50" r="7" fill="#0f172a"/><circle cx="72" cy="50" r="7" fill="#0f172a"/>
+    <circle cx="52" cy="50" r="3" fill="#22d3ee"/><circle cx="72" cy="50" r="3" fill="#a3e635"/>
+    <path d="M52 82h18M56 76v14M66 76v14" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+    <rect x="28" y="96" width="68" height="12" rx="6" fill="#c084fc" stroke="${INK}" stroke-width="3.5"/>`, "0 0 124 124"),
 };
 const crewArt = id => (CREW_ART[id] || CREW_ART.barnacles)();
 
@@ -1131,6 +1216,7 @@ const CREW = [
   { id: "meekah",    name: "Meekah",            job: "Meekah explores Dino Park, playground ball pits & colorful musical beats with Blippi!", blippi: true },
   { id: "glowy",     name: "Glowy the Ghost",   job: "Glowy the Ghost is super friendly! Turn out the lights in the Spooky House to see his neon glow and meet every shy night friend!", glow: true },
   { id: "hoots",     name: "Hoots the Owl",     job: "Hoots the Neon Owl shines his bright glow lantern in the belfry, weaving glowing webs and playing midnight bone xylophones!", glow: true },
+  { id: "skelly",    name: "Skelly",            job: "Skelly the Skeleton guards the secret belfry gears and haunted pipe organ! He loves tricky number puzzles and glow-in-the-dark music!", glow: true },
 ];
 
 const XMAS_KEEPSAKES = [
@@ -1230,6 +1316,21 @@ const GLOW_KEEPSAKES = [
   { id: "glowbat",      name: "Moonbeam Bat",      fact: "Glided star-lantern beams high up to guide baby bats and fireflies!", hint: "Play Glow Level 8: Moonbeam Bat Glide!" },
   { id: "glowclock",    name: "Midnight Clock",    fact: "Set glowing neon hands cleanly and rang midnight belfry chimes!", hint: "Play Glow Level 9: Midnight Chime Clock!" },
   { id: "glowmanor",    name: "Haunted Manor",     fact: "Flipped every Spooky House switch to Lights Out and revealed all secrets!", gold: true, hint: "Play Glow Level 10: Manor Lights Out!" },
+  { id: "glowprism",    name: "UV Laser Prism",    fact: "Bounced cyan UV beams cleanly across tilted mirrors straight into the crystal!", hint: "Play Glow Level 11: UV Mirror Laser!" },
+  { id: "glowcompass",  name: "Neon Maze Compass", fact: "Coded an entire step-by-step arrow route past cobwebs to unlock the portal!", hint: "Play Glow Level 12: Phantom D-Pad Maze!" },
+  { id: "glowscale",    name: "Phantom Scale",     fact: "Calculated exact two-digit potion jars to balance both sides to zero!", hint: "Play Glow Level 13: Ghost Balance Scale!" },
+  { id: "glowscroll",   name: "UV Secret Scroll",  fact: "Cracked invisible neon rune passwords with the ultraviolet symbol key!", gold: true, hint: "Play Glow Level 14: UV Secret Decoder!" },
+  { id: "glowpipe",     name: "Alchemist Pipe",    fact: "Twisted elbow and straight neon pipes so glowing liquid reached the flask!", hint: "Play Glow Level 15: Neon Potion Pipes!" },
+  { id: "glowbulb",     name: "Ultraviolet Bulb",  fact: "Solved AND, OR, and NOT logic gates to power the spooky chandelier!", hint: "Play Glow Level 16: Cellar Fuse Box!" },
+  { id: "glowkey",      name: "Skeleton Key",      fact: "Cracked skip-counting patterns and two-digit safe dials cleanly!", gold: true, hint: "Play Glow Level 17: Haunted Lock Cracker!" },
+  { id: "glowmoon",     name: "Eclipse Moon",      fact: "Locked three spinning observatory constellation rings onto top alignment!", hint: "Play Glow Level 18: Attic Planetarium!" },
+  { id: "glowgear",     name: "Neon Clockwork",    fact: "Matched tooth-ratio gears to spin the belfry machine smoothly!", hint: "Play Glow Level 19: Belfry Clockwork!" },
+  { id: "glowcrystal",  name: "Memory Crystal",    fact: "Memorized shimmering rune positions before shadows fell to match every pair!", hint: "Play Glow Level 20: Neon Rune Pairs!" },
+  { id: "glowplank",    name: "Spectral Bridge",   fact: "Calculated expressions mid-air to hop safely across the phantom chasm!", hint: "Play Glow Level 21: Phantom Chasm Bridge!" },
+  { id: "glowjar",      name: "Neon Specimen Jar", fact: "Applied dual leg-and-color sorting rules to classify every night creature!", hint: "Play Glow Level 22: Glow Lab Classifier!" },
+  { id: "gloworgan",    name: "Phantom Organ",     fact: "Echoed multi-note haunted melodies across all seven glowing pipes!", gold: true, hint: "Play Glow Level 23: Haunted Pipe Organ!" },
+  { id: "glowgem",      name: "Midnight Diamond",  fact: "Timed moving vault lasers with cool nerve to snatch star shards & the gem!", hint: "Play Glow Level 24: Attic Laser Vault!" },
+  { id: "glowcrown",    name: "Neon Eclipse Crown",fact: "Conquered all four enchanted mansion boss wings in one grand glow finale!", gold: true, hint: "Play Glow Level 25: Grand Eclipse Showdown!" },
 ];
 const glowById = id => GLOW_KEEPSAKES.find(g => g.id === id);
 
@@ -1537,6 +1638,51 @@ const GAMES = [
   { id: "gmanor",      tab: "glow",   title: "Manor Lights Out!",        skill: "Full house finale",host: "glowy",  hostName: "Glowy the Ghost",
     art: "glowmanor",       keepsake: "glowmanor",       time: "3 min", thumb: "thumb-gmanor",
     say: "Spooky House grand finale! Flip every room switch to Lights Out and tap all the glowing friends inside!" },
+  { id: "gmirror",     tab: "glow",   title: "UV Mirror Laser",          skill: "Beam reflections", host: "hoots",  hostName: "Hoots the Owl",
+    art: "glowprism",       keepsake: "glowprism",       time: "3 min", thumb: "thumb-gmirror",
+    say: "Step into the UV Laser Attic! Tap to rotate the glowing crystal mirrors so the cyan laser beam bounces straight into the prism!" },
+  { id: "gmaze",       tab: "glow",   title: "Phantom D-Pad Maze",       skill: "Program a path",   host: "glowy",  hostName: "Glowy the Ghost",
+    art: "glowcompass",     keepsake: "glowcompass",     time: "3 min", thumb: "thumb-gmaze",
+    say: "Oh no, Phantom Maze! Plan a full path of Up, Down, Left, and Right arrows around the glowing cobwebs, then press Run Code to guide Glowy out!" },
+  { id: "gscale",      tab: "glow",   title: "Ghost Balance Scale",      skill: "2-digit weights",  host: "hoots",  hostName: "Hoots the Owl",
+    art: "glowscale",       keepsake: "glowscale",       time: "3 min", thumb: "thumb-gscale",
+    say: "Balance Skelly's Ghost Scale! Calculate the heavy glowing cauldron weight and load the exact combination of potion jars to balance at zero!" },
+  { id: "gcipher",     tab: "glow",   title: "UV Secret Decoder",        skill: "Symbol cipher",    host: "glowy",  hostName: "Glowy the Ghost",
+    art: "glowscroll",      keepsake: "glowscroll",      time: "3 min", thumb: "thumb-gcipher",
+    say: "Secret UV Cipher! Shine your ultraviolet beam across the decoder runes and crack the hidden neon password letter by letter!" },
+  { id: "gpipes",      tab: "glow",   title: "Neon Potion Pipes",        skill: "Pipe spatial flow",host: "skelly", hostName: "Skelly",
+    art: "glowpipe",        keepsake: "glowpipe",        time: "3 min", thumb: "thumb-gpipes",
+    say: "Down in the potion cellar, twist the glowing elbow and straight neon pipes until luminous potion flows from tank to crystal flask!" },
+  { id: "gcircuits",   tab: "glow",   title: "Cellar Fuse Box",          skill: "AND / OR logic",   host: "skelly", hostName: "Skelly",
+    art: "glowbulb",        keepsake: "glowbulb",        time: "3 min", thumb: "thumb-gcircuits",
+    say: "Time for logic gates in the fuse box! Toggle switches A, B, and C cleanly across AND, OR, and NOT gates to light the giant chandelier!" },
+  { id: "gvault",      tab: "glow",   title: "Haunted Lock Cracker",     skill: "Number sequences", host: "glowy",  hostName: "Glowy the Ghost",
+    art: "glowkey",         keepsake: "glowkey",         time: "3 min", thumb: "thumb-gvault",
+    say: "Crack the Haunted Vault! Solve the glowing number pattern clues and dial the exact two-digit code to pop open each spooky lock!" },
+  { id: "gplanets",    tab: "glow",   title: "Attic Planetarium",        skill: "Orbit ring timing",host: "hoots",  hostName: "Hoots the Owl",
+    art: "glowmoon",        keepsake: "glowmoon",        time: "3 min", thumb: "thumb-gplanets",
+    say: "Up in the observatory, align all three spinning neon constellation rings inside the golden crosshair when their glowing stars pass top center!" },
+  { id: "ggears",      tab: "glow",   title: "Belfry Clockwork",         skill: "Gear tooth math",  host: "hoots",  hostName: "Hoots the Owl",
+    art: "glowgear",        keepsake: "glowgear",        time: "3 min", thumb: "thumb-ggears",
+    say: "Fix the Belfry Clockwork! Figure out the right gear tooth count to double or halve the speed, snap it onto the axle, and start the clock!" },
+  { id: "gmemory",     tab: "glow",   title: "Neon Rune Pairs",          skill: "Dark flash memory",host: "glowy",  hostName: "Glowy the Ghost",
+    art: "glowcrystal",     keepsake: "glowcrystal",     time: "3 min", thumb: "thumb-gmemory",
+    say: "Study the flashing neon runes before midnight covers them up, then flip matching pairs cleanly with sharp memory!" },
+  { id: "gbridge",     tab: "glow",   title: "Phantom Chasm Bridge",     skill: "Mental equations", host: "skelly", hostName: "Skelly",
+    art: "glowplank",       keepsake: "glowplank",       time: "3 min", thumb: "thumb-gbridge",
+    say: "Cross the Phantom Chasm! Solve each mental math target and step only on the floating glowing stones whose expression equals the lock!" },
+  { id: "gsorting",    tab: "glow",   title: "Glow Lab Classifier",      skill: "Dual-rule logic",  host: "hoots",  hostName: "Hoots the Owl",
+    art: "glowjar",         keepsake: "glowjar",         time: "3 min", thumb: "thumb-gsorting",
+    say: "Help Hoots classify glowing night creatures! Check both rules carefully, legs and glow color, to sort every specimen into the right chamber!" },
+  { id: "gorgan",      tab: "glow",   title: "Haunted Pipe Organ",       skill: "7-key echo music", host: "skelly", hostName: "Skelly",
+    art: "gloworgan",       keepsake: "gloworgan",       time: "3 min", thumb: "thumb-gorgan",
+    say: "Unlock the Haunted Pipe Organ! Listen carefully to the longer glowing echo phrases on the seven neon keys and play back the exact melody!" },
+  { id: "glaser",      tab: "glow",   title: "Attic Laser Vault",        skill: "Timed grid stealth",host:"glowy",  hostName: "Glowy the Ghost",
+    art: "glowgem",         keepsake: "glowgem",         time: "3 min", thumb: "thumb-glaser",
+    say: "Sneak through the Attic Laser Vault! Wait for pulsing red lasers to switch off before stepping Glowy onto the glowing star shards and diamond!" },
+  { id: "gmansion",    tab: "glow",   title: "Grand Eclipse Showdown!",  skill: "4-wing boss",      host: "glowy",  hostName: "Glowy the Ghost",
+    art: "glowcrown",       keepsake: "glowcrown",       time: "4 min", thumb: "thumb-gmansion",
+    say: "Grand Eclipse Showdown! Unlock the math wing, reflect the twin mirror beam, wire the logic gate, and tap orbiting sparks for ultimate glow glory!" },
 ];
 const _tabCounts = { ocean: 0, xmas: 0, family: 0, surprise: 0, blippi: 0, glow: 0 };
 const _subCounts = { lego: 0, peppa: 0, cars: 0 };
@@ -2154,6 +2300,52 @@ const VOICE_CLIPS = {
   "glow-bat": "audio/glow-bat.mp3",
   "glow-clock": "audio/glow-clock.mp3",
   "glow-manor": "audio/glow-manor.mp3",
+  "crew-skelly": "audio/crew-skelly.mp3",
+  "inst-gmirror": "audio/inst-gmirror.mp3",
+  "inst-gmaze": "audio/inst-gmaze.mp3",
+  "inst-gscale": "audio/inst-gscale.mp3",
+  "inst-gcipher": "audio/inst-gcipher.mp3",
+  "inst-gpipes": "audio/inst-gpipes.mp3",
+  "inst-gcircuits": "audio/inst-gcircuits.mp3",
+  "inst-gvault": "audio/inst-gvault.mp3",
+  "inst-gplanets": "audio/inst-gplanets.mp3",
+  "inst-ggears": "audio/inst-ggears.mp3",
+  "inst-gmemory": "audio/inst-gmemory.mp3",
+  "inst-gbridge": "audio/inst-gbridge.mp3",
+  "inst-gsorting": "audio/inst-gsorting.mp3",
+  "inst-gorgan": "audio/inst-gorgan.mp3",
+  "inst-glaser": "audio/inst-glaser.mp3",
+  "inst-gmansion": "audio/inst-gmansion.mp3",
+  "gwin-gmirror": "audio/gwin-gmirror.mp3",
+  "gwin-gmaze": "audio/gwin-gmaze.mp3",
+  "gwin-gscale": "audio/gwin-gscale.mp3",
+  "gwin-gcipher": "audio/gwin-gcipher.mp3",
+  "gwin-gpipes": "audio/gwin-gpipes.mp3",
+  "gwin-gcircuits": "audio/gwin-gcircuits.mp3",
+  "gwin-gvault": "audio/gwin-gvault.mp3",
+  "gwin-gplanets": "audio/gwin-gplanets.mp3",
+  "gwin-ggears": "audio/gwin-ggears.mp3",
+  "gwin-gmemory": "audio/gwin-gmemory.mp3",
+  "gwin-gbridge": "audio/gwin-gbridge.mp3",
+  "gwin-gsorting": "audio/gwin-gsorting.mp3",
+  "gwin-gorgan": "audio/gwin-gorgan.mp3",
+  "gwin-glaser": "audio/gwin-glaser.mp3",
+  "gwin-gmansion": "audio/gwin-gmansion.mp3",
+  "glow-mirror": "audio/glow-mirror.mp3",
+  "glow-maze": "audio/glow-maze.mp3",
+  "glow-scale": "audio/glow-scale.mp3",
+  "glow-cipher": "audio/glow-cipher.mp3",
+  "glow-pipes": "audio/glow-pipes.mp3",
+  "glow-circuits": "audio/glow-circuits.mp3",
+  "glow-vault": "audio/glow-vault.mp3",
+  "glow-planets": "audio/glow-planets.mp3",
+  "glow-gears": "audio/glow-gears.mp3",
+  "glow-memory": "audio/glow-memory.mp3",
+  "glow-bridge": "audio/glow-bridge.mp3",
+  "glow-sorting": "audio/glow-sorting.mp3",
+  "glow-organ": "audio/glow-organ.mp3",
+  "glow-laser": "audio/glow-laser.mp3",
+  "glow-mansion": "audio/glow-mansion.mp3",
 };
 const voiceEl = new Audio();
 voiceEl.preload = "auto";
@@ -2368,7 +2560,7 @@ function renderHub(){
   if ($("#missionEyebrow")) $("#missionEyebrow").textContent = isGlow ? "Glow in the Dark" : isBlippi ? "Blippi Fun" : isSurprise ? `${subLabelMap[sub]} Challenge` : isFamily ? "Avyan's Family Life" : isXmas ? "Holiday mission" : "Today's mission";
   if ($("#missionTitle")) $("#missionTitle").textContent = isGlow ? "Explore the Glow Spooky House!" : isBlippi ? "Explore, Dig, Splash & Play!" : isSurprise ? `${subLabelMap[sub]}: Build, Play & Race!` : isFamily ? "Avyan's Family, Habits & Culture!" : isXmas ? "Help Santa's Christmas Surprise!" : "Find Irving the Giant Squid!";
   if ($("#missionSubtitle")) $("#missionSubtitle").textContent = isGlow
-    ? "Turn out the lights, shine your UV beam, find friendly ghosts & weave glowing webs across 10 night rooms!"
+    ? "Turn out the lights, bounce UV lasers, crack ciphers, wire logic gates & conquer all 25 Spooky House levels!"
     : isBlippi
     ? "Scoop dirt in the excavator, test Sink or Float toys, brush Dino fossils & mix silly beats!"
     : isSurprise
@@ -2387,9 +2579,9 @@ function renderHub(){
     </span>`).join("");
   $("#missionStatus").textContent = isGlow
     ? (doneCount >= list.length
-        ? "Glow-tastic!! All 10 Spooky House rooms cleared and all 10 Glow stickers unlocked!"
+        ? "Glow-tastic!! All 25 Spooky House levels cleared and all 25 Glow stickers unlocked!"
         : doneCount === 0
-        ? "10 friendly glow-in-the-dark rooms await — turn out the lights and shine!"
+        ? "25 glow-in-the-dark rooms & 7–8yo brainteasers await — turn out the lights and shine!"
         : `${doneCount} of ${list.length} Glow House levels cleared · ${glowCount} of ${GLOW_KEEPSAKES.length} Glow stickers!`)
     : isBlippi
     ? (doneCount >= list.length
@@ -2427,7 +2619,7 @@ function renderHub(){
     nextPill.dataset.game = nextGame.id;
   }
   if ($("#gamesTitle")) $("#gamesTitle").textContent = isGlow ? "Glow in the Dark adventures" : isBlippi ? "Blippi Fun adventures" : isSurprise ? `${subLabelMap[sub]} adventures` : isFamily ? "Avyan's Family adventures" : isXmas ? "Christmas Surprise adventures" : "Choose an adventure";
-  if ($("#gamesHint")) $("#gamesHint").textContent = isGlow ? "10 friendly spooky glow rooms & UV games" : isBlippi ? "5 playful Curiosity Club games & surprises" : isSurprise ? `${list.length} creative, hands-on & action games (${surpriseCount}/${SURPRISE_KEEPSAKES.length} stickers)` : isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
+  if ($("#gamesHint")) $("#gamesHint").textContent = isGlow ? "25 spooky glow rooms, logic brainteasers & animated adventures" : isBlippi ? "5 playful Curiosity Club games & surprises" : isSurprise ? `${list.length} creative, hands-on & action games (${surpriseCount}/${SURPRISE_KEEPSAKES.length} stickers)` : isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
 
   // game cards for active tab
   $("#gameGrid").innerHTML = list.map(g => {
@@ -2614,8 +2806,8 @@ function renderHub(){
   }
 
   // crew strip (Glow guides in Glow mode; Blippi/Surprise/Family in their modes; Santa + Octonauts in Xmas; Octonauts in Ocean)
-  if ($("#crewTitle")) $("#crewTitle").textContent = isGlow ? "Meet Glowy & Hoots" : isBlippi ? "Meet Blippi & Meekah" : isSurprise ? "Meet the Surprise Builders" : isFamily ? "Meet Avyan's Family" : "Meet the crew";
-  if ($("#crewHint")) $("#crewHint").textContent = isGlow ? "Tap Glowy or Hoots to hear about the Glow Spooky House!" : isBlippi ? "Tap Blippi or Meekah to hear all about their curious world!" : isSurprise ? "Tap Leo, Pip, or Max to hear about their Surprise worlds!" : isFamily ? "Tap a family member to say Namaste & hear their story!" : "Tap a friend to hear their job";
+  if ($("#crewTitle")) $("#crewTitle").textContent = isGlow ? "Meet Glowy, Hoots & Skelly" : isBlippi ? "Meet Blippi & Meekah" : isSurprise ? "Meet the Surprise Builders" : isFamily ? "Meet Avyan's Family" : "Meet the crew";
+  if ($("#crewHint")) $("#crewHint").textContent = isGlow ? "Tap Glowy, Hoots, or Skelly to hear about the Glow Spooky House!" : isBlippi ? "Tap Blippi or Meekah to hear all about their curious world!" : isSurprise ? "Tap Leo, Pip, or Max to hear about their Surprise worlds!" : isFamily ? "Tap a family member to say Namaste & hear their story!" : "Tap a friend to hear their job";
   const crewList = isGlow
     ? CREW.filter(c => c.glow)
     : isBlippi
@@ -6287,6 +6479,21 @@ const FAM_VOICE_COPY = {
   "glow-bat": "Steer your glowing star lantern to catch baby bats and fireflies across the starry rafters!",
   "glow-clock": "Match the glowing hour on the belfry clock and ring the midnight brass bell!",
   "glow-manor": "Flip each room light switch to Lights Out and tap all the glowing surprises inside!",
+  "glow-mirror": "Tap a mirror tile to spin its angle until the glowing laser beam reaches the sparkling prism!",
+  "glow-maze": "Build your arrow sequence to grab the Key first and then reach the Portal, then press Run Code!",
+  "glow-scale": "Look at the heavy weight on the left and tap potion weights until both sides balance evenly at zero!",
+  "glow-cipher": "Check each neon symbol in the UV Decoder key below and tap the matching letters to spell the secret word!",
+  "glow-pipes": "Tap glowing pipe segments to rotate them until continuous green potion connects the tank to the bottle!",
+  "glow-circuits": "Check whether the gate says AND or OR, then toggle the glowing switches so the chandelier powers on!",
+  "glow-vault": "Read the pattern clue, adjust the Tens and Ones buttons to the secret number, and tap Unlock Dial!",
+  "glow-planets": "Watch each spinning ring star enter the glowing top zone and tap Lock Ring to snap it in place!",
+  "glow-gears": "Read the gear tooth rule carefully, pick the matching neon cog, and hit Start Machine!",
+  "glow-memory": "Peek while the neon runes glow bright, then remember where matching symbols hide to pair them all!",
+  "glow-bridge": "Solve the glowing target number on the archway, then tap the floating expression stone with the exact match!",
+  "glow-sorting": "Read both Chamber rules closely before tapping Left Chamber or Right Chamber for each creature!",
+  "glow-organ": "Watch the seven glowing organ pipes flash and echo the full melody sequence back in order!",
+  "glow-laser": "Use the step arrows while the red vault lasers are off to grab every star and reach the exit diamond!",
+  "glow-mansion": "Complete each enchanted mansion challenge step by step to crown the Spooky House in eclipse neon!",
 };
 
 function famBanner(html, clipKey){
@@ -11125,6 +11332,1168 @@ function startGmanor(stage, { finish }){
   onCleanup(() => { alive = false; });
 }
 
+/* ---- GLOW 11: UV Mirror Laser (Rotational Optics) ---- */
+function startGmirror(stage, { finish }){
+  const rounds = TUNING.glowMirrorRounds[level()];
+  // rot: 0 = none/pass, 1 = "/", 2 = "\"
+  const boards = [
+    { start: [0, 0], dir: [0, 1], target: [2, 3], blocks: [[1, 3], [2, 0]],
+      mirrors: [{ r: 0, c: 2, rot: 0 }, { r: 2, c: 2, rot: 1 }, { r: 2, c: 1, rot: 2 }] },
+    { start: [0, 0], dir: [0, 1], target: [1, 1], blocks: [[1, 2], [2, 2]],
+      mirrors: [{ r: 0, c: 3, rot: 1 }, { r: 3, c: 3, rot: 2 }, { r: 3, c: 1, rot: 0 }] },
+    { start: [3, 0], dir: [-1, 0], target: [0, 3], blocks: [[2, 1], [0, 1]],
+      mirrors: [{ r: 1, c: 0, rot: 2 }, { r: 1, c: 2, rot: 1 }, { r: 2, c: 2, rot: 0 }, { r: 2, c: 3, rot: 2 }] },
+  ].slice(0, rounds);
+  let rIdx = 0, locked = false, alive = true;
+  setDots(0, rounds);
+
+  function traceLaser(b){
+    const pts = [];
+    const litSet = new Set();
+    let r = b.start[0], c = b.start[1], dr = b.dir[0], dc = b.dir[1];
+    pts.push([c * 64 + 32, r * 64 + 32]);
+    let hitTarget = false;
+    for (let step = 0; step < 24; step++){
+      litSet.add(`${r},${c}`);
+      const mir = b.mirrors.find(m => m.r === r && m.c === c);
+      if (mir && mir.rot > 0){
+        if (mir.rot === 1){ const ndr = -dc, ndc = -dr; dr = ndr; dc = ndc; } // "/"
+        else { const ndr = dc, ndc = dr; dr = ndr; dc = ndc; } // "\"
+      }
+      const nr = r + dr, nc = c + dc;
+      if (nr < 0 || nr >= 4 || nc < 0 || nc >= 4 || b.blocks.some(([br, bc]) => br === nr && bc === nc)){
+        pts.push([c * 64 + 32 + dc * 28, r * 64 + 32 + dr * 28]);
+        break;
+      }
+      r = nr; c = nc;
+      pts.push([c * 64 + 32, r * 64 + 32]);
+      litSet.add(`${r},${c}`);
+      if (r === b.target[0] && c === b.target[1]){ hitTarget = true; break; }
+    }
+    return { pts, litSet, hitTarget };
+  }
+
+  function render(isInit = false){
+    if (!alive) return;
+    const b = boards[rIdx];
+    const { pts, litSet, hitTarget } = traceLaser(b);
+    const ptStr = pts.map(p => p.join(",")).join(" ");
+    const sym = rot => rot === 1 ? "／" : rot === 2 ? "＼" : "—";
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Laser Lab ${rIdx + 1}/${rounds}: Rotate crystal mirrors to hit the Neon Prism 💎!`, "glow-mirror")}
+      <div style="position:relative;display:inline-block;">
+        <div class="glow-grid-board" style="grid-template-columns:repeat(4,1fr);">
+          ${Array.from({ length: 16 }, (_, idx) => {
+            const rr = Math.floor(idx / 4), cc = idx % 4;
+            const isStart = rr === b.start[0] && cc === b.start[1];
+            const isTgt = rr === b.target[0] && cc === b.target[1];
+            const isBlk = b.blocks.some(([br, bc]) => br === rr && bc === cc);
+            const mir = b.mirrors.find(m => m.r === rr && m.c === cc);
+            const lit = litSet.has(`${rr},${cc}`);
+            if (mir){
+              return `<button type="button" class="glow-mirror-cell ${lit ? "is-lit" : ""}" data-mir="${rr}-${cc}" aria-label="Rotate mirror row ${rr + 1} col ${cc + 1}">${sym(mir.rot)}</button>`;
+            }
+            return `<div class="glow-mirror-cell ${isStart || isTgt ? "is-fixed" : ""} ${lit ? "is-lit" : ""}" style="${isBlk ? "background:#020617;border-color:#4c1d95;" : ""}">
+              ${isStart ? (b.dir[1] > 0 ? "🔦→" : "🔦↑") : isTgt ? (hitTarget ? "✨💎" : "💎") : isBlk ? "🪨" : ""}
+            </div>`;
+          }).join("")}
+        </div>
+        <svg viewBox="0 0 256 256" style="position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);pointer-events:none;z-index:2;" aria-hidden="true">
+          <polyline points="${ptStr}" fill="none" stroke="${hitTarget ? "#a3e635" : "#22d3ee"}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="glow-anim-dash"/>
+        </svg>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-mirror", true);
+
+    $$("[data-mir]", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const [rr, cc] = btn.dataset.mir.split("-").map(Number);
+      const mir = b.mirrors.find(m => m.r === rr && m.c === cc);
+      if (!mir) return;
+      mir.rot = (mir.rot + 1) % 3;
+      sfxPop(mir.rot + 1);
+      const res = traceLaser(b);
+      if (res.hitTarget){
+        locked = true; setDots(rIdx + 1, rounds);
+        sfxBell(920);
+        const rect = stage.getBoundingClientRect();
+        burst(stage, rect.width / 2, rect.height * .45);
+        render(false);
+        rIdx++;
+        if (rIdx >= rounds){
+          alive = false; sfxGood();
+          feedback("Laser sharp genius! UV beam bounced cleanly into every prism!");
+          gameTimeout(finish, 820);
+          return;
+        }
+        gameTimeout(() => { locked = false; render(false); }, 820);
+      } else render(false);
+    }));
+  }
+  render(true);
+  feedback("Tap glowing mirror tiles to bounce the cyan UV laser into the diamond prism!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 12: Phantom D-Pad Maze (Program Sequence to Key & Portal) ---- */
+function startGmaze(stage, { finish }){
+  const rounds = TUNING.glowMazeRounds[level()];
+  const mazes = [
+    { start: [4, 0], key: [0, 1], portal: [4, 4], walls: [[1, 1], [2, 1], [3, 2], [1, 3]] },
+    { start: [2, 0], key: [4, 0], portal: [0, 4], walls: [[0, 2], [1, 2], [3, 1], [3, 2], [3, 3]] },
+    { start: [0, 0], key: [2, 2], portal: [4, 4], walls: [[1, 0], [1, 1], [1, 3], [3, 1], [3, 3]] },
+  ].slice(0, rounds);
+  const dirs = { U: [-1, 0, "↑"], D: [1, 0, "↓"], L: [0, -1, "←"], R: [0, 1, "→"] };
+  let rIdx = 0, code = [], pos = [...mazes[0].start], hasKey = false, running = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const m = mazes[rIdx];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Phantom Maze ${rIdx + 1}/${rounds}: Code a path to Grab 🗝️ FIRST, then 🌀 Portal!`, "glow-maze")}
+      <div class="glow-maze-grid">
+        ${Array.from({ length: 25 }, (_, i) => {
+          const r = Math.floor(i / 5), c = i % 5;
+          const isH = pos[0] === r && pos[1] === c;
+          const isW = m.walls.some(([wr, wc]) => wr === r && wc === c);
+          const isK = !hasKey && m.key[0] === r && m.key[1] === c;
+          const isP = m.portal[0] === r && m.portal[1] === c;
+          return `<div class="glow-maze-tile ${isW ? "is-wall" : ""} ${isH ? "is-hero" : ""} ${isP ? "is-portal" : ""}">
+            ${isH ? "👻" : isW ? "🕸️" : isK ? "🗝️" : isP ? (hasKey ? "🌀" : "🔒") : ""}
+          </div>`;
+        }).join("")}
+      </div>
+      <div class="glow-code-bar">
+        ${code.length ? code.map(d => `<span class="glow-step-pill">${dirs[d][2]}</span>`).join("") : `<span style="color:#a5f3fc;font-size:.82rem;font-weight:800;">Tap arrows to queue steps (max 16)</span>`}
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+        ${["L", "U", "D", "R"].map(k => `<button type="button" class="chip-btn" data-madd="${k}" ${running ? "disabled" : ""} style="min-height:48px;min-width:54px;font-size:1.25rem;">${dirs[k][2]}</button>`).join("")}
+        <button type="button" class="chip-btn" data-mundo="1" ${running ? "disabled" : ""} style="min-height:48px;font-size:.86rem;">⌫ Undo</button>
+        <button type="button" class="chip-btn" data-mclr="1" ${running ? "disabled" : ""} style="min-height:48px;font-size:.86rem;">Clear</button>
+      </div>
+      <button type="button" class="big-btn primary" data-mrun="1" ${running || !code.length ? "disabled" : ""} style="background:#a3e635;color:#090418;box-shadow:0 6px 0 #4d7c0f;">▶ RUN CODE</button>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-maze", true);
+
+    $$("[data-madd]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || running || code.length >= 16) return;
+      code.push(b.dataset.madd); sfxPop(1); render(false);
+    }));
+    $("[data-mundo]", stage)?.addEventListener("click", () => { if (!alive || running) return; code.pop(); sfxPop(0); render(false); });
+    $("[data-mclr]", stage)?.addEventListener("click", () => { if (!alive || running) return; code = []; pos = [...m.start]; hasKey = false; sfxPop(0); render(false); });
+    $("[data-mrun]", stage)?.addEventListener("click", () => {
+      if (!alive || running || !code.length) return;
+      running = true; pos = [...m.start]; hasKey = false; render(false);
+      let step = 0;
+      const runStep = () => {
+        if (!alive) return;
+        if (step >= code.length){
+          if (pos[0] === m.portal[0] && pos[1] === m.portal[1] && hasKey){
+            rIdx++; setDots(rIdx, rounds); sfxBell(900);
+            const rect = stage.getBoundingClientRect();
+            burst(stage, rect.width / 2, rect.height * .4);
+            if (rIdx >= rounds){
+              alive = false; sfxGood();
+              feedback("Master navigator! Every Phantom Maze solved cleanly!");
+              gameTimeout(finish, 820);
+              return;
+            }
+            gameTimeout(() => { running = false; code = []; pos = [...mazes[rIdx].start]; hasKey = false; render(false); }, 700);
+            return;
+          }
+          sfxGentle();
+          feedback(hasKey ? "Almost! Adjust your arrows to reach the glowing 🌀 Portal!" : "Remember to visit the 🗝️ Key BEFORE the Portal!");
+          running = false; pos = [...m.start]; hasKey = false; render(false);
+          return;
+        }
+        const [dr, dc] = dirs[code[step]];
+        const nr = pos[0] + dr, nc = pos[1] + dc;
+        if (nr < 0 || nr >= 5 || nc < 0 || nc >= 5 || m.walls.some(([wr, wc]) => wr === nr && wc === nc)){
+          sfxGentle();
+          feedback("Bumped a glowing cobweb wall! Tweak your arrow sequence.");
+          running = false; pos = [...m.start]; hasKey = false; render(false);
+          return;
+        }
+        pos = [nr, nc]; sfxPop(2);
+        if (!hasKey && nr === m.key[0] && nc === m.key[1]){ hasKey = true; sfxBell(780); }
+        render(false);
+        step++;
+        if (pos[0] === m.portal[0] && pos[1] === m.portal[1] && hasKey) step = code.length;
+        gameTimeout(runStep, 190);
+      };
+      gameTimeout(runStep, 120);
+    });
+  }
+  render(true);
+  feedback("Queue Up/Down/Left/Right arrows to collect Key first, then reach Portal!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 13: Ghost Balance Scale (Multi-Weight Arithmetic) ---- */
+function startGscale(stage, { finish }){
+  const rounds = TUNING.glowScaleRounds[level()];
+  const puzzles = level() === "big"
+    ? [{ target: 17, jars: [4, 6, 8, 9, 11] }, { target: 23, jars: [5, 6, 8, 9, 12] }, { target: 29, jars: [6, 8, 9, 12, 14] }]
+    : [{ target: 12, jars: [3, 4, 5, 7, 9] }, { target: 16, jars: [4, 5, 7, 9, 11] }];
+  let rIdx = 0, pan = [], locked = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const p = puzzles[rIdx];
+    const sum = pan.reduce((s, idx) => s + p.jars[idx], 0);
+    const diff = sum - p.target;
+    const tilt = Math.max(-16, Math.min(16, diff * 2.2));
+    const bal = diff === 0;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Scale ${rIdx + 1}/${rounds}: Balance <strong>${p.target}g</strong>! Current Right Pan: <strong>${sum}g</strong> (${diff === 0 ? "0g BALANCED!" : diff < 0 ? `${diff}g light` : `+${diff}g heavy`})`, "glow-scale")}
+      <svg viewBox="0 0 300 130" width="290" height="126" aria-hidden="true">
+        <rect x="142" y="54" width="16" height="68" rx="6" fill="#c084fc" stroke="#090418" stroke-width="3"/>
+        <rect x="96" y="114" width="108" height="12" rx="6" fill="#7e22ce"/>
+        <g class="glow-scale-beam" style="transform:rotate(${tilt}deg);">
+          <rect x="34" y="48" width="232" height="10" rx="5" fill="${bal ? "#a3e635" : "#22d3ee"}"/>
+          <line x1="56" y1="54" x2="56" y2="86" stroke="#fde047" stroke-width="3"/>
+          <circle cx="56" cy="92" r="26" fill="#312e81" stroke="#fde047" stroke-width="3.5"/>
+          <text x="56" y="97" text-anchor="middle" font-size="14" font-weight="900" fill="#fde047">${p.target}g</text>
+          <line x1="244" y1="54" x2="244" y2="86" stroke="#a3e635" stroke-width="3"/>
+          <circle cx="244" cy="92" r="26" fill="${bal ? "#052e16" : "#1e1b4b"}" stroke="${bal ? "#a3e635" : "#22d3ee"}" stroke-width="3.5"/>
+          <text x="244" y="97" text-anchor="middle" font-size="14" font-weight="900" fill="#ecfeff">${sum}g</text>
+        </g>
+        <circle cx="150" cy="54" r="9" fill="#fde047"/>
+      </svg>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        ${p.jars.map((wt, i) => {
+          const onPan = pan.includes(i);
+          return `<button type="button" class="chip-btn" data-sjar="${i}" style="min-height:58px;min-width:66px;border:3px solid ${onPan ? "#a3e635" : "#c084fc"};background:${onPan ? "#a3e635" : "#fff"};color:#090418;">
+            ${onPan ? `✓ ${wt}g` : `+ ${wt}g`}
+          </button>`;
+        }).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-scale", true);
+
+    $$("[data-sjar]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const idx = Number(b.dataset.sjar);
+      if (pan.includes(idx)) pan = pan.filter(x => x !== idx);
+      else pan.push(idx);
+      const nextSum = pan.reduce((s, k) => s + p.jars[k], 0);
+      sfxPop(pan.length);
+      if (nextSum === p.target){
+        locked = true; setDots(rIdx + 1, rounds); sfxBell(920);
+        const rect = stage.getBoundingClientRect();
+        burst(stage, rect.width / 2, rect.height * .4);
+        render(false);
+        rIdx++;
+        if (rIdx >= rounds){
+          alive = false; sfxGood();
+          feedback("Perfectly balanced down to zero grams!");
+          gameTimeout(finish, 820);
+          return;
+        }
+        gameTimeout(() => { locked = false; pan = []; render(false); }, 760);
+      } else {
+        if (nextSum > p.target) feedback("A bit too heavy! Tap a green jar to take weight off!");
+        render(false);
+      }
+    }));
+  }
+  render(true);
+  feedback("Tap neon potion jars to match the left weight cleanly at 0g!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 14: UV Secret Decoder (Symbol Cryptography) ---- */
+function startGcipher(stage, { finish }){
+  const rounds = TUNING.glowCipherRounds[level()];
+  const symPool = ["🌙", "⭐", "🦇", "🕷️", "🕯️", "👻", "🔮", "🦉"];
+  const words = level() === "big" ? ["BATS", "HOWL", "DARK"] : ["GLOW", "MOON"];
+  let rIdx = 0, typed = "", locked = false, alive = true;
+  setDots(0, rounds);
+
+  const wordKeys = words.map((w, wi) => {
+    const uniq = [...new Set([...w.split(""), ...(wi % 2 ? ["X", "P"] : ["Z", "K"])])].slice(0, 6);
+    const shuffledSyms = shuffle([...symPool]).slice(0, uniq.length);
+    const map = Object.fromEntries(uniq.map((ch, idx) => [ch, shuffledSyms[idx]]));
+    return { word: w, letters: shuffle([...uniq]), map };
+  });
+
+  function render(isInit = false){
+    if (!alive) return;
+    const wk = wordKeys[rIdx];
+    const encoded = wk.word.split("").map(ch => wk.map[ch]);
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Cipher ${rIdx + 1}/${rounds}: Decode the glowing runes in order (${typed.length}/${wk.word.length})!`, "glow-cipher")}
+      <div style="display:flex;gap:10px;justify-content:center;">
+        ${encoded.map((s, idx) => `<div style="width:58px;height:66px;border-radius:16px;border:3px solid ${idx < typed.length ? "#a3e635" : "#22d3ee"};background:#090418;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ecfeff;font-weight:900;box-shadow:0 0 14px rgba(34,211,238,.4);">
+          <span style="font-size:1.45rem;">${s}</span>
+          <span style="font-size:.9rem;color:#a3e635;">${typed[idx] || "?"}</span>
+        </div>`).join("")}
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:min(360px,100%);background:rgba(15,23,42,.85);border:2px solid #c084fc;border-radius:16px;padding:8px;">
+        ${wk.letters.map(ch => `<div style="text-align:center;font-weight:900;color:#ecfeff;font-size:.95rem;">${wk.map[ch]} = <span style="color:#fde047;">${ch}</span></div>`).join("")}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        ${wk.letters.map(ch => `<button type="button" class="chip-btn" data-cchar="${ch}" style="min-height:56px;min-width:56px;font-size:1.25rem;justify-content:center;">${ch}</button>`).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-cipher", true);
+
+    $$("[data-cchar]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const ch = b.dataset.cchar;
+      const need = wk.word[typed.length];
+      if (ch !== need){
+        xWiggle(b); sfxGentle();
+        feedback(`Check symbol ${wk.map[need]} in the UV Decoder Key!`);
+        return;
+      }
+      typed += ch; sfxPop(typed.length);
+      if (typed === wk.word){
+        locked = true; setDots(rIdx + 1, rounds); sfxBell(900);
+        const rect = stage.getBoundingClientRect();
+        burst(stage, rect.width / 2, rect.height * .45);
+        render(false);
+        rIdx++;
+        if (rIdx >= rounds){
+          alive = false; sfxGood();
+          feedback("Super codebreaker! You decoded every ultraviolet secret!");
+          gameTimeout(finish, 820);
+          return;
+        }
+        gameTimeout(() => { locked = false; typed = ""; render(false); }, 760);
+      } else render(false);
+    }));
+  }
+  render(true);
+  feedback("Use the UV Symbol Key to decode the glowing 4-letter password!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 15: Neon Potion Pipes (3x3 Rotatable Spatial Flow) ---- */
+function startGpipes(stage, { finish }){
+  const rounds = TUNING.glowPipeRounds[level()];
+  // dirs bitmask: N=0, E=1, S=2, W=3. types: "I" ([N,S] at rot 0), "L" ([N,E] at rot 0), "T" ([N,E,W] at rot 0)
+  const boards = [
+    [
+      { type: "I", rot: 1 }, { type: "L", rot: 1 }, { type: "L", rot: 2 },
+      { type: "L", rot: 1 }, { type: "L", rot: 3 }, { type: "I", rot: 0 },
+      { type: "I", rot: 1 }, { type: "L", rot: 0 }, { type: "L", rot: 0 },
+    ],
+    [
+      { type: "L", rot: 2 }, { type: "T", rot: 0 }, { type: "L", rot: 1 },
+      { type: "L", rot: 0 }, { type: "L", rot: 1 }, { type: "I", rot: 1 },
+      { type: "L", rot: 0 }, { type: "T", rot: 1 }, { type: "L", rot: 1 },
+    ],
+    [
+      { type: "I", rot: 1 }, { type: "L", rot: 0 }, { type: "L", rot: 3 },
+      { type: "L", rot: 0 }, { type: "T", rot: 2 }, { type: "L", rot: 2 },
+      { type: "I", rot: 1 }, { type: "L", rot: 1 }, { type: "L", rot: 0 },
+    ],
+  ].slice(0, rounds).map(grid => grid.map(t => ({ ...t })));
+  const opp = [2, 3, 0, 1];
+  const delta = [[-1, 0], [0, 1], [1, 0], [0, -1]];
+  function openings(t){
+    const base = t.type === "I" ? [0, 2] : t.type === "L" ? [0, 1] : [0, 1, 3];
+    return base.map(d => (d + t.rot) % 4);
+  }
+  function traceFlow(grid){
+    const lit = new Set();
+    if (!openings(grid[0]).includes(0)) return { lit, solved: false };
+    const q = [0]; lit.add(0);
+    while (q.length){
+      const cur = q.shift();
+      const r = Math.floor(cur / 3), c = cur % 3;
+      openings(grid[cur]).forEach(d => {
+        const nr = r + delta[d][0], nc = c + delta[d][1];
+        if (nr < 0 || nr >= 3 || nc < 0 || nc >= 3) return;
+        const ni = nr * 3 + nc;
+        if (!lit.has(ni) && openings(grid[ni]).includes(opp[d])){ lit.add(ni); q.push(ni); }
+      });
+    }
+    const solved = lit.has(8) && openings(grid[8]).includes(2);
+    return { lit, solved };
+  }
+  function pipeSvg(t, isLit){
+    const ops = openings(t);
+    const col = isLit ? "#a3e635" : "#22d3ee";
+    const lines = ops.map(d => {
+      const [dr, dc] = delta[d];
+      return `<line x1="32" y1="32" x2="${32 + dc * 32}" y2="${32 + dr * 32}" stroke="${col}" stroke-width="14" stroke-linecap="round"/>`;
+    }).join("");
+    return `<svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">${lines}<circle cx="32" cy="32" r="8" fill="${isLit ? "#fde047" : "#7e22ce"}"/></svg>`;
+  }
+
+  let rIdx = 0, locked = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const grid = boards[rIdx];
+    const { lit, solved } = traceFlow(grid);
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Potion Pipes ${rIdx + 1}/${rounds}: Rotate pipes so green potion flows Top-Left 🧪 → Bottom-Right ⚗️!`, "glow-pipes")}
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+        <div style="align-self:flex-start;margin-left:18px;font-weight:900;color:#a3e635;font-size:.9rem;">🧪 INLET ↓</div>
+        <div class="glow-grid-board" style="grid-template-columns:repeat(3,1fr);">
+          ${grid.map((t, idx) => `<button type="button" class="glow-mirror-cell ${lit.has(idx) ? "is-lit" : ""}" data-pipe="${idx}" aria-label="Rotate pipe ${idx + 1}">${pipeSvg(t, lit.has(idx))}</button>`).join("")}
+        </div>
+        <div style="align-self:flex-end;margin-right:18px;font-weight:900;color:${solved ? "#a3e635" : "#22d3ee"};font-size:.9rem;">↓ ⚗️ FLASK ${solved ? "FULL!" : ""}</div>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-pipes", true);
+
+    $$("[data-pipe]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const idx = Number(b.dataset.pipe);
+      grid[idx].rot = (grid[idx].rot + 1) % 4;
+      sfxPop(grid[idx].rot);
+      const { solved: ok } = traceFlow(grid);
+      if (ok){
+        locked = true; setDots(rIdx + 1, rounds); sfxBell(880);
+        const rect = stage.getBoundingClientRect();
+        burst(stage, rect.width / 2, rect.height * .45);
+        render(false);
+        rIdx++;
+        if (rIdx >= rounds){
+          alive = false; sfxGood();
+          feedback("Smooth glowing alchemy! Every pipe circuit connected cleanly!");
+          gameTimeout(finish, 820);
+          return;
+        }
+        gameTimeout(() => { locked = false; render(false); }, 760);
+      } else render(false);
+    }));
+  }
+  render(true);
+  feedback("Tap glowing pipes to connect Top-Left Tank down to Bottom-Right Flask!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 16: Cellar Fuse Box (AND / OR / NOT Logic Gates) ---- */
+function startGcircuits(stage, { finish }){
+  const rounds = TUNING.glowGateRounds[level()];
+  const cases = level() === "big"
+    ? [
+        { desc: "Rule: (A AND NOT B) must be ON! (A=ON, B=OFF)", evalFn: s => s.a && !s.b, start: { a: false, b: true, c: false }, useC: false },
+        { desc: "Rule: (A AND B) AND (NOT C) must be ON!", evalFn: s => s.a && s.b && !s.c, start: { a: false, b: false, c: true }, useC: true },
+        { desc: "Rule: (A XOR B) AND C! (A & B different, plus C=ON)", evalFn: s => (s.a !== s.b) && s.c, start: { a: true, b: true, c: false }, useC: true },
+      ]
+    : [
+        { desc: "Rule: (A AND B) must BOTH be ON!", evalFn: s => s.a && s.b, start: { a: false, b: false, c: false }, useC: false },
+        { desc: "Rule: A AND (B OR C) must be ON!", evalFn: s => s.a && (s.b || s.c), start: { a: false, b: false, c: false }, useC: true },
+      ];
+  let rIdx = 0, sw = { ...cases[0].start }, locked = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const cs = cases[rIdx];
+    const lit = cs.evalFn(sw);
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Fuse Box ${rIdx + 1}/${rounds}: ${cs.desc}`, "glow-circuits")}
+      <div class="glow-room" style="min-height:152px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;">
+        <div style="font-size:2.4rem;filter:drop-shadow(0 0 ${lit ? "18px #fde047" : "4px #334155"});">${lit ? "💡 CHANDELIER ON!" : "🌑 Power Off"}</div>
+        <div style="font-weight:900;color:${lit ? "#a3e635" : "#c084fc"};font-size:.9rem;">${cs.desc}</div>
+      </div>
+      <div class="xstem-controls">
+        ${["a", "b", ...(cs.useC ? ["c"] : [])].map(k => `<button type="button" class="chip-btn" data-gsw="${k}"
+          style="min-height:58px;min-width:96px;border:3px solid ${sw[k] ? "#a3e635" : "#64748b"};background:${sw[k] ? "#a3e635" : "#1e1b4b"};color:${sw[k] ? "#090418" : "#ecfeff"};">
+          Switch ${k.toUpperCase()}: ${sw[k] ? "ON" : "OFF"}
+        </button>`).join("")}
+      </div>
+      <button type="button" class="big-btn primary" data-gtest="1" style="background:#7e22ce;box-shadow:0 6px 0 #4c1d95;">⚡ TEST FUSE GATE!</button>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-circuits", true);
+
+    $$("[data-gsw]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const k = b.dataset.gsw;
+      sw[k] = !sw[k]; sfxPop(sw[k] ? 3 : 1); render(false);
+    }));
+    $("[data-gtest]", stage)?.addEventListener("click", () => {
+      if (!alive || locked) return;
+      if (!cs.evalFn(sw)){
+        xWiggle($("[data-gtest]", stage)); sfxGentle();
+        feedback(`Not quite! Check: ${cs.desc}`);
+        return;
+      }
+      locked = true; setDots(rIdx + 1, rounds); sfxBell(920);
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .4);
+      render(false);
+      rIdx++;
+      if (rIdx >= rounds){
+        alive = false; sfxGood();
+        feedback("Electric logic master! Chandelier powers bright!");
+        gameTimeout(finish, 820);
+        return;
+      }
+      gameTimeout(() => { locked = false; sw = { ...cases[rIdx].start }; render(false); }, 760);
+    });
+  }
+  render(true);
+  feedback("Flip the A/B/C logic switches to satisfy the gate rule, then test!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 17: Haunted Lock Cracker (Skip-Count & 2-Digit Safe) ---- */
+function startGvault(stage, { finish }){
+  const rounds = TUNING.glowVaultRounds[level()];
+  const safes = level() === "big"
+    ? [
+        { clue: "4, 8, 12, 16, ?", ans: 20 },
+        { clue: "35, 30, 25, 20, ?", ans: 15 },
+        { clue: "2, 4, 8, 16, ?", ans: 32 },
+      ]
+    : [
+        { clue: "5, 10, 15, 20, ?", ans: 25 },
+        { clue: "18, 16, 14, 12, ?", ans: 10 },
+      ];
+  let rIdx = 0, tens = 0, ones = 0, locked = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const sf = safes[rIdx];
+    const dialVal = tens * 10 + ones;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Safe ${rIdx + 1}/${rounds}: Crack Pattern <strong>${sf.clue}</strong> using Tens &amp; Ones dials!`, "glow-vault")}
+      <div style="background:#090418;border:4px solid #fde047;border-radius:22px;padding:12px 24px;text-align:center;box-shadow:0 0 22px rgba(253,224,71,.35);">
+        <div style="font-weight:900;color:#22d3ee;font-size:.82rem;">PATTERN CLUE: ${sf.clue}</div>
+        <div style="font-size:2.4rem;font-weight:900;color:#a3e635;letter-spacing:.12em;">${tens}${ones}</div>
+      </div>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+          <span style="color:#ecfeff;font-weight:800;font-size:.8rem;">TENS</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="chip-btn" data-vt="-10" style="min-height:48px;">-10</button>
+            <button type="button" class="chip-btn" data-vt="10" style="min-height:48px;">+10</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+          <span style="color:#ecfeff;font-weight:800;font-size:.8rem;">ONES</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="chip-btn" data-vo="-1" style="min-height:48px;">-1</button>
+            <button type="button" class="chip-btn" data-vo="1" style="min-height:48px;">+1</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="big-btn primary" data-vopen="1" style="background:#f59e0b;color:#090418;box-shadow:0 6px 0 #b45309;">🔑 UNLOCK SAFE (${dialVal})</button>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-vault", true);
+
+    $$("[data-vt]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      tens = (tens + (Number(b.dataset.vt) > 0 ? 1 : 9)) % 10; sfxPop(2); render(false);
+    }));
+    $$("[data-vo]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      ones = (ones + (Number(b.dataset.vo) > 0 ? 1 : 9)) % 10; sfxPop(1); render(false);
+    }));
+    $("[data-vopen]", stage)?.addEventListener("click", () => {
+      if (!alive || locked) return;
+      if (dialVal !== sf.ans){
+        xWiggle($("[data-vopen]", stage)); sfxGentle();
+        feedback(`Not ${dialVal}! Check pattern: ${sf.clue}`);
+        return;
+      }
+      locked = true; rIdx++; setDots(rIdx, rounds); sfxBell(940);
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .4);
+      if (rIdx >= rounds){
+        alive = false; sfxGood();
+        feedback("Vault cracked wide open! Skeleton Key unlocked!");
+        gameTimeout(finish, 800);
+        return;
+      }
+      gameTimeout(() => { locked = false; tens = 0; ones = 0; render(false); }, 720);
+    });
+  }
+  render(true);
+  feedback("Solve the number pattern and set Tens/Ones dials to crack the safe!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 18: Attic Planetarium (Concentric Ring Orbit Timing) ---- */
+function startGplanets(stage, { finish }){
+  const big = level() === "big";
+  const rings = [
+    { name: "Outer Ring",  r: 82, deg: 140, spd: big ? 68 : 48, col: "#22d3ee", locked: false },
+    { name: "Middle Ring", r: 58, deg: 250, spd: big ? -88 : -64, col: "#a3e635", locked: false },
+    { name: "Inner Ring",  r: 34, deg: 70,  spd: big ? 104 : 76, col: "#c084fc", locked: false },
+  ];
+  let alive = true;
+  setDots(0, rings.length);
+  const inZone = deg => { const d = ((deg % 360) + 360) % 360; return d <= 32 || d >= 328; };
+
+  stage.innerHTML = `<div class="xstem-wrap">
+    ${famBanner("Observatory: Tap <strong>LOCK RING</strong> right when each glowing star enters the golden Top Gate!", "glow-planets")}
+    <svg viewBox="0 0 220 206" width="210" height="198" aria-hidden="true">
+      <rect x="82" y="4" width="56" height="22" rx="10" fill="rgba(253,224,71,.22)" stroke="#fde047" stroke-width="2.5"/>
+      <circle cx="110" cy="108" r="16" fill="#fde047"/>
+      ${rings.map((rg, i) => `<circle cx="110" cy="108" r="${rg.r}" fill="none" stroke="${rg.col}" stroke-width="2.5" stroke-dasharray="6 5" opacity=".6"/>
+        <circle data-orb="${i}" cx="110" cy="${108 - rg.r}" r="11" fill="${rg.col}" stroke="#fff" stroke-width="2.5"/>`).join("")}
+    </svg>
+    <div class="xstem-controls">
+      ${rings.map((rg, i) => `<button type="button" class="chip-btn" data-lockring="${i}" style="min-height:54px;border:3px solid ${rg.col};">${rg.name}</button>`).join("")}
+    </div>
+  </div>`;
+  famBindSpeak(stage);
+  famSayStep("glow-planets", true);
+
+  const iv = setInterval(() => {
+    if (!alive) return;
+    rings.forEach((rg, i) => {
+      if (!rg.locked) rg.deg = (rg.deg + rg.spd * 0.033 + 360) % 360;
+      const orb = $(`[data-orb="${i}"]`, stage);
+      if (orb){
+        const rad = ((rg.deg - 90) * Math.PI) / 180;
+        orb.setAttribute("cx", (110 + Math.cos(rad) * rg.r).toFixed(1));
+        orb.setAttribute("cy", (108 + Math.sin(rad) * rg.r).toFixed(1));
+        orb.setAttribute("fill", rg.locked || inZone(rg.deg) ? "#fde047" : rg.col);
+      }
+    });
+  }, 33);
+
+  $$("[data-lockring]", stage).forEach(b => b.addEventListener("click", () => {
+    if (!alive) return;
+    const i = Number(b.dataset.lockring), rg = rings[i];
+    if (rg.locked) return;
+    if (!inZone(rg.deg)){
+      xWiggle(b); sfxGentle();
+      feedback(`Wait until ${rg.name}'s star glows yellow inside the golden Top Gate!`);
+      return;
+    }
+    rg.locked = true; rg.deg = 0;
+    b.disabled = true; b.textContent = `${rg.name} ✓`; b.style.background = "#a3e635";
+    const done = rings.filter(r => r.locked).length;
+    setDots(done, rings.length); sfxBell(720 + done * 90);
+    const rect = stage.getBoundingClientRect();
+    burst(stage, rect.width / 2, rect.height * .35);
+    if (done >= rings.length){
+      alive = false; clearInterval(iv); sfxGood();
+      feedback("Cosmic eclipse alignment! All 3 neon constellation rings locked!");
+      gameTimeout(finish, 820);
+    }
+  }));
+  onCleanup(() => { alive = false; clearInterval(iv); });
+}
+
+/* ---- GLOW 19: Belfry Clockwork (Gear Ratios & Teeth Math) ---- */
+function startGgears(stage, { finish }){
+  const rounds = TUNING.glowGearRounds[level()];
+  const cases = [
+    { driver: 12, rule: "Pick a HALF-size gear (spins 2× fast!)", ans: 6, opts: [4, 6, 8, 10] },
+    { driver: 8,  rule: "Pick a DOUBLE-size gear for strong torque!", ans: 16, opts: [10, 12, 16, 20] },
+    { driver: 9,  rule: "Pick a gear so Driver (9) + New = 21 teeth!", ans: 12, opts: [9, 11, 12, 15] },
+  ].slice(0, rounds);
+  let rIdx = 0, locked = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const cs = cases[rIdx];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Clockwork ${rIdx + 1}/${rounds}: Driver = <strong>${cs.driver} teeth</strong> · ${cs.rule}`, "glow-gears")}
+      <div style="display:flex;align-items:center;gap:14px;justify-content:center;">
+        <svg viewBox="0 0 110 110" width="98" height="98" class="glow-spin" aria-hidden="true">
+          <circle cx="55" cy="55" r="38" fill="#22d3ee" stroke="#090418" stroke-width="4"/>
+          <circle cx="55" cy="55" r="14" fill="#090418"/>
+          <text x="55" y="60" text-anchor="middle" font-size="13" font-weight="900" fill="#fde047">${cs.driver}T</text>
+        </svg>
+        <div style="width:92px;height:92px;border-radius:50%;border:4px dashed #a3e635;display:grid;place-items:center;color:#a3e635;font-weight:900;font-size:1.1rem;">
+          ${locked ? `⚙️ ${cs.ans}T` : "? Teeth"}
+        </div>
+      </div>
+      <div class="xstem-controls">
+        ${cs.opts.map(t => `<button type="button" class="chip-btn" data-gear="${t}" style="min-height:58px;min-width:86px;font-size:1.05rem;">⚙️ ${t}T</button>`).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-gears", true);
+
+    $$("[data-gear]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const t = Number(b.dataset.gear);
+      if (t !== cs.ans){
+        xWiggle(b); sfxGentle();
+        feedback(`Not ${t} teeth! Re-read: ${cs.rule}`);
+        return;
+      }
+      locked = true; setDots(rIdx + 1, rounds); sfxBell(880);
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .45);
+      render(false);
+      rIdx++;
+      if (rIdx >= rounds){
+        alive = false; sfxGood();
+        feedback("Belfry clockwork spinning in perfect neon harmony!");
+        gameTimeout(finish, 820);
+        return;
+      }
+      gameTimeout(() => { locked = false; render(false); }, 760);
+    }));
+  }
+  render(true);
+  feedback("Solve each gear tooth rule and snap the matching neon cog into place!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 20: Neon Rune Pairs (Flash Memory Challenge) ---- */
+function startGmemory(stage, { finish }){
+  const big = level() === "big";
+  const pairsCount = big ? 6 : 4;
+  const icons = ["👻", "🦉", "🦇", "🎃", "🔮", "🗝️"].slice(0, pairsCount);
+  const deck = shuffle([...icons, ...icons]).map((ic, id) => ({ id, ic, matched: false }));
+  let preview = true, openIds = [], locked = false, alive = true;
+  setDots(0, pairsCount);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const matchedCnt = deck.filter(c => c.matched).length / 2;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(preview ? "Memorize glowing pairs before dark covers fall!" : `Memory Pairs (${matchedCnt}/${pairsCount}): Flip matching runes!`, "glow-memory")}
+      <div class="glow-card-grid">
+        ${deck.map(cd => {
+          const shown = preview || cd.matched || openIds.includes(cd.id);
+          return `<button type="button" class="glow-flip-card ${cd.matched ? "is-matched" : shown ? "is-open" : ""}" data-mcard="${cd.id}" ${cd.matched ? "disabled" : ""}>
+            ${shown ? cd.ic : "✦"}
+          </button>`;
+        }).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-memory", true);
+
+    $$("[data-mcard]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || preview || locked) return;
+      const id = Number(b.dataset.mcard);
+      if (openIds.includes(id)) return;
+      openIds.push(id); sfxPop(openIds.length); render(false);
+      if (openIds.length === 2){
+        locked = true;
+        const [a, bCard] = openIds.map(x => deck.find(c => c.id === x));
+        if (a.ic === bCard.ic){
+          a.matched = bCard.matched = true; openIds = []; locked = false;
+          const mNow = deck.filter(c => c.matched).length / 2;
+          setDots(mNow, pairsCount); sfxBell(720 + mNow * 70);
+          const rect = stage.getBoundingClientRect();
+          burst(stage, rect.width / 2, rect.height * .48);
+          render(false);
+          if (mNow >= pairsCount){
+            alive = false; sfxGood();
+            feedback("Photographic night vision! Every neon rune pair matched!");
+            gameTimeout(finish, 820);
+          }
+        } else {
+          sfxGentle();
+          gameTimeout(() => { if (!alive) return; openIds = []; locked = false; render(false); }, 560);
+        }
+      }
+    }));
+  }
+  render(true);
+  gameTimeout(() => { if (!alive) return; preview = false; sfxPop(1); render(false); }, big ? 2000 : 1700);
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 21: Phantom Chasm Bridge (Floating Mental Equations) ---- */
+function startGbridge(stage, { finish }){
+  const rounds = TUNING.glowBridgeRounds[level()];
+  const spans = [
+    { tgt: 16, ok: "9 + 7",   bad: ["8 + 9", "20 - 5", "6 + 8"] },
+    { tgt: 24, ok: "3 × 8",   bad: ["4 × 5", "15 + 7", "30 - 8"] },
+    { tgt: 19, ok: "28 - 9",  bad: ["27 - 7", "11 + 9", "25 - 8"] },
+    { tgt: 30, ok: "14 + 16", bad: ["12 + 16", "40 - 12", "5 × 7"] },
+  ].slice(0, rounds);
+  let rIdx = 0, locked = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const sp = spans[rIdx];
+    const stones = shuffle([sp.ok, ...sp.bad]);
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Bridge Span ${rIdx + 1}/${rounds}: Step on the floating equation matching <strong>${sp.tgt}</strong>!`, "glow-bridge")}
+      <div class="glow-chasm-box">
+        <div style="background:#090418;border:3px solid #fde047;border-radius:16px;padding:6px 20px;color:#fde047;font-weight:900;font-size:1.35rem;">TARGET: ${sp.tgt}</div>
+        <div class="glow-stone-row">
+          ${stones.map(expr => `<button type="button" class="glow-stone-btn" data-bstone="${expr === sp.ok ? "1" : "0"}">${expr}</button>`).join("")}
+        </div>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-bridge", true);
+
+    $$("[data-bstone]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      if (b.dataset.bstone !== "1"){
+        xWiggle(b); sfxGentle();
+        feedback(`Oops! Solve ${b.textContent} carefully — we need ${sp.tgt}!`);
+        return;
+      }
+      locked = true; rIdx++; setDots(rIdx, rounds); sfxBell(860);
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .45);
+      if (rIdx >= rounds){
+        alive = false; sfxGood();
+        feedback("Brave bridge calculator! You crossed the glowing Phantom Chasm!");
+        gameTimeout(finish, 800);
+        return;
+      }
+      gameTimeout(() => { locked = false; render(false); }, 700);
+    }));
+  }
+  render(true);
+  feedback("Solve the floating math expressions and tap the stone matching the bridge number!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 22: Glow Lab Classifier (Dual-Rule Sorting) ---- */
+function startGsorting(stage, { finish }){
+  const total = TUNING.glowSortCount[level()];
+  const deck = shuffle([
+    { ic: "🦇", name: "Violet Bat",     col: "Purple Glow", wings: true,  left: true },
+    { ic: "🦉", name: "Cosmic Owl",     col: "Purple Glow", wings: true,  left: true },
+    { ic: "🪲", name: "Amethyst Moth",  col: "Purple Glow", wings: true,  left: true },
+    { ic: "🕷️", name: "Violet Spider",  col: "Purple Glow", wings: false, left: false },
+    { ic: "🐛", name: "Lime Firefly",   col: "Green Glow",  wings: true,  left: false },
+    { ic: "🐸", name: "Neon Frog",      col: "Green Glow",  wings: false, left: false },
+  ]).slice(0, total);
+  let idx = 0, locked = false, alive = true;
+  setDots(0, total);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const item = deck[idx];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Lab ${idx + 1}/${total}: Sort Left Pod ONLY if <strong>PURPLE GLOW + HAS WINGS</strong>!`, "glow-sorting")}
+      <div class="glow-room glow-pulse" style="min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;">
+        <div class="glow-float" style="font-size:2.6rem;">${item.ic}</div>
+        <div style="font-weight:900;color:#ecfeff;font-size:1.05rem;">${item.name}</div>
+        <div style="color:#fde047;font-weight:800;font-size:.86rem;">${item.col} · ${item.wings ? "Has Wings" : "No Wings"}</div>
+      </div>
+      <div class="xstem-controls">
+        <button type="button" class="big-btn primary" data-sortside="left" style="background:#7e22ce;box-shadow:0 6px 0 #4c1d95;">💜🪽 PURPLE + WINGS</button>
+        <button type="button" class="big-btn primary" data-sortside="right" style="background:#0891b2;box-shadow:0 6px 0 #164e63;">🧪 ALL OTHERS</button>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-sorting", true);
+
+    $$("[data-sortside]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const chosenLeft = b.dataset.sortside === "left";
+      if (chosenLeft !== item.left){
+        xWiggle(b); sfxGentle();
+        feedback(`Check BOTH traits: ${item.name} is ${item.col} & ${item.wings ? "Has Wings" : "No Wings"}!`);
+        return;
+      }
+      locked = true; idx++; setDots(idx, total); sfxBell(840 + idx * 45);
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .45);
+      if (idx >= total){
+        alive = false; sfxGood();
+        feedback("Sharp night scientist! Every specimen sorted into its chamber!");
+        gameTimeout(finish, 800);
+        return;
+      }
+      gameTimeout(() => { locked = false; render(false); }, 580);
+    }));
+  }
+  render(true);
+  feedback("Read both traits closely before choosing Purple + Wings vs All Others!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 23: Haunted Pipe Organ (7-Key Echo Challenge) ---- */
+function startGorgan(stage, { finish }){
+  const pipes = [
+    { id: 0, note: "C", col: "#22d3ee", freq: 261.63 },
+    { id: 1, note: "D", col: "#a3e635", freq: 293.66 },
+    { id: 2, note: "E", col: "#fde047", freq: 329.63 },
+    { id: 3, note: "F", col: "#fb923c", freq: 349.23 },
+    { id: 4, note: "G", col: "#c084fc", freq: 392.00 },
+    { id: 5, note: "A", col: "#f472b6", freq: 440.00 },
+    { id: 6, note: "B", col: "#38bdf8", freq: 493.88 },
+  ];
+  const lens = level() === "big" ? [4, 5, 6] : [3, 4];
+  let rIdx = 0, seq = [], uIdx = 0, playing = true, lit = -1, alive = true;
+  setDots(0, lens.length);
+
+  function genSeq(){ seq = Array.from({ length: lens[rIdx] }, () => randInt(0, 6)); uIdx = 0; }
+  function updateLit(){ $$("[data-opipe]", stage).forEach(p => p.classList.toggle("is-lit", Number(p.dataset.opipe) === lit)); }
+  function playEcho(){
+    if (!alive) return;
+    playing = true; uIdx = 0; lit = -1; updateLit();
+    feedback(`Listen carefully (${seq.length} organ notes)...`);
+    seq.forEach((pi, k) => {
+      gameTimeout(() => {
+        if (!alive) return;
+        lit = pi; updateLit(); sfxBell(pipes[pi].freq);
+        gameTimeout(() => { if (alive){ lit = -1; updateLit(); } }, 240);
+      }, 320 + k * 460);
+    });
+    gameTimeout(() => {
+      if (!alive) return;
+      playing = false;
+      feedback(`Your turn! Echo all ${seq.length} haunted organ notes!`);
+    }, 320 + seq.length * 460);
+  }
+
+  function render(isInit = false){
+    if (!alive) return;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Haunted Organ ${rIdx + 1}/${lens.length}: Echo the ${seq.length}-note glow melody!`, "glow-organ")}
+      <div class="glow-organ-keys">
+        ${pipes.map(p => `<button type="button" class="glow-organ-pipe" data-opipe="${p.id}" style="background:${p.col};">
+          <span>🎶</span><span>${p.note}</span>
+        </button>`).join("")}
+      </div>
+      <button type="button" class="chip-btn" data-oreplay="1" style="min-height:44px;font-size:.9rem;">🔊 Replay Organ Tune</button>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-organ", true);
+
+    $("[data-oreplay]", stage)?.addEventListener("click", () => { if (!playing) playEcho(); });
+    $$("[data-opipe]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || playing) return;
+      const pi = Number(b.dataset.opipe);
+      lit = pi; updateLit(); sfxBell(pipes[pi].freq);
+      gameTimeout(() => { if (alive){ lit = -1; updateLit(); } }, 200);
+      if (pi !== seq[uIdx]){
+        xWiggle(b); sfxGentle();
+        feedback("Wrong note! Listen closely to the echo again!");
+        playEcho();
+        return;
+      }
+      uIdx++;
+      if (uIdx >= seq.length){
+        playing = true; rIdx++; setDots(rIdx, lens.length);
+        const rect = stage.getBoundingClientRect();
+        burst(stage, rect.width / 2, rect.height * .45);
+        if (rIdx >= lens.length){
+          alive = false; sfxGood();
+          feedback("Maestro of midnight! Haunted Pipe Organ unlocked!");
+          gameTimeout(finish, 820);
+          return;
+        }
+        feedback("Bravo! Next longer haunted echo coming up!");
+        gameTimeout(() => { genSeq(); render(false); playEcho(); }, 740);
+      }
+    }));
+  }
+  genSeq();
+  render(true);
+  gameTimeout(playEcho, 300);
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- GLOW 24: Attic Laser Vault (Timed Grid Stealth) ---- */
+function startGlaser(stage, { finish }){
+  const big = level() === "big";
+  const shards = big ? [[2, 1], [1, 3], [0, 0]] : [[1, 1], [2, 3]];
+  const exit = [0, 3];
+  let hero = [3, 0], got = [], phase = 0, alive = true;
+  setDots(0, shards.length + 1);
+
+  function isLaserTile(r, c){
+    // Phase 0 blinks horizontal row 1; phase 1 blinks vertical col 2 (except safe spots where needed)
+    if (phase === 0) return r === 1 && c !== 0;
+    return c === 2 && r !== 3;
+  }
+
+  function render(isInit = false){
+    if (!alive) return;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Laser Vault: Collect ${shards.length} ⭐ Shards (${got.length}/${shards.length}) & reach 💎 while red lasers blink OFF!`, "glow-laser")}
+      <div class="glow-grid-board" style="grid-template-columns:repeat(4,1fr);">
+        ${Array.from({ length: 16 }, (_, idx) => {
+          const r = Math.floor(idx / 4), c = idx % 4;
+          const isH = hero[0] === r && hero[1] === c;
+          const isEx = exit[0] === r && exit[1] === c;
+          const shIdx = shards.findIndex(([sr, sc]) => sr === r && sc === c);
+          const hasSh = shIdx >= 0 && !got.includes(shIdx);
+          const isLas = isLaserTile(r, c);
+          return `<button type="button" class="glow-laser-tile ${isLas ? "is-laser-on" : ""} ${isH ? "is-hero" : ""}" data-ltile="${r}-${c}">
+            ${isH ? "👻" : hasSh ? "⭐" : isEx ? (got.length >= shards.length ? "💎" : "🔒") : isLas ? "⚡" : ""}
+          </button>`;
+        }).join("")}
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button type="button" class="chip-btn" data-lstep="-1,0" style="min-height:48px;">↑</button>
+        <button type="button" class="chip-btn" data-lstep="1,0" style="min-height:48px;">↓</button>
+        <button type="button" class="chip-btn" data-lstep="0,-1" style="min-height:48px;">←</button>
+        <button type="button" class="chip-btn" data-lstep="0,1" style="min-height:48px;">→</button>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("glow-laser", true);
+
+    const tryMove = (nr, nc) => {
+      if (!alive || nr < 0 || nr >= 4 || nc < 0 || nc >= 4) return;
+      if (Math.abs(nr - hero[0]) + Math.abs(nc - hero[1]) !== 1) return;
+      if (isLaserTile(nr, nc)){
+        sfxGentle(); feedback("Zap! Wait a second until that red vault laser blinks OFF!");
+        return;
+      }
+      hero = [nr, nc]; sfxPop(2);
+      const sHit = shards.findIndex(([sr, sc], i) => sr === nr && sc === nc && !got.includes(i));
+      if (sHit >= 0){ got.push(sHit); setDots(got.length, shards.length + 1); sfxBell(840); }
+      if (nr === exit[0] && nc === exit[1] && got.length >= shards.length){
+        alive = false; clearInterval(iv); setDots(shards.length + 1, shards.length + 1);
+        const rect = stage.getBoundingClientRect();
+        burst(stage, rect.width / 2, rect.height * .4);
+        sfxGood(); feedback("Stealth ninja! You grabbed every Star Shard & Midnight Diamond!");
+        gameTimeout(finish, 780);
+        return;
+      }
+      render(false);
+    };
+
+    $$("[data-ltile]", stage).forEach(b => b.addEventListener("click", () => {
+      const [nr, nc] = b.dataset.ltile.split("-").map(Number);
+      tryMove(nr, nc);
+    }));
+    $$("[data-lstep]", stage).forEach(b => b.addEventListener("click", () => {
+      const [dr, dc] = b.dataset.lstep.split(",").map(Number);
+      tryMove(hero[0] + dr, hero[1] + dc);
+    }));
+  }
+
+  const iv = setInterval(() => {
+    if (!alive) return;
+    phase = 1 - phase;
+    render(false);
+  }, 1900);
+  render(true);
+  feedback("Tap an adjacent tile or arrow to move safely past blinking vault lasers!");
+  onCleanup(() => { alive = false; clearInterval(iv); });
+}
+
+/* ---- GLOW 25: Grand Eclipse Showdown! (4-Wing Boss Finale) ---- */
+function startGmansion(stage, { finish }){
+  const big = level() === "big";
+  let wing = 0, sw = { a: false, b: false, c: true }, sparks = big ? 8 : 6, mirRot = [0, 1], alive = true;
+  setDots(0, 4);
+
+  function render(isInit = false){
+    if (!alive) return;
+    if (wing === 0){
+      const ans = big ? 16 : 12;
+      const clue = big ? "(12 + 9) - 5 = ?" : "(8 + 7) - 3 = ?";
+      const opts = big ? [14, 15, 16, 17, 18] : [10, 11, 12, 13, 14];
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Wing 1/4 — Gate Lock: Solve <strong>${clue}</strong>`, "glow-mansion")}
+        <div class="glow-room" style="min-height:130px;display:grid;place-items:center;padding:12px;">
+          <div style="font-size:1.85rem;font-weight:900;color:#fde047;">🔐 ${clue}</div>
+        </div>
+        <div class="xstem-controls">
+          ${opts.map(n => `<button type="button" class="chip-btn" data-w1="${n}" style="min-height:56px;min-width:64px;">${n}</button>`).join("")}
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      if (isInit) famSayStep("glow-mansion", true);
+      $$("[data-w1]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        if (Number(b.dataset.w1) !== ans){ xWiggle(b); sfxGentle(); feedback(`Calculate carefully: ${clue}`); return; }
+        wing = 1; setDots(1, 4); sfxBell(840); render(false);
+      }));
+      return;
+    }
+
+    if (wing === 1){
+      // Twin mirror angle: target both mirrors to "\" (rot === 2) to reflect E -> S -> E
+      const sym = r => r === 1 ? "／" : r === 2 ? "＼" : "—";
+      const ok = mirRot[0] === 2 && mirRot[1] === 2;
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner("Wing 2/4 — Mirror Hall: Align BOTH mirrors to <strong>＼</strong> to bounce UV beam!", "glow-mansion")}
+        <div class="glow-grid-board" style="grid-template-columns:repeat(3,1fr);">
+          <div class="glow-mirror-cell is-fixed is-lit">🔦→</div>
+          <button type="button" class="glow-mirror-cell ${mirRot[0] === 2 ? "is-lit" : ""}" data-w2="0">${sym(mirRot[0])}</button>
+          <div class="glow-mirror-cell">🪨</div>
+          <div class="glow-mirror-cell"></div>
+          <button type="button" class="glow-mirror-cell ${mirRot[1] === 2 ? "is-lit" : ""}" data-w2="1">${sym(mirRot[1])}</button>
+          <div class="glow-mirror-cell is-fixed ${ok ? "is-lit" : ""}">💎</div>
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      $$("[data-w2]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        const i = Number(b.dataset.w2);
+        mirRot[i] = (mirRot[i] + 1) % 3; sfxPop(mirRot[i] + 1);
+        if (mirRot[0] === 2 && mirRot[1] === 2){
+          wing = 2; setDots(2, 4); sfxBell(900);
+          const rect = stage.getBoundingClientRect();
+          burst(stage, rect.width / 2, rect.height * .45);
+        }
+        render(false);
+      }));
+      return;
+    }
+
+    if (wing === 2){
+      const ok = sw.a && sw.b && !sw.c;
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner("Wing 3/4 — Eclipse Core: Power (A AND B) AND (NOT C)!", "glow-mansion")}
+        <div class="xstem-controls">
+          ${["a", "b", "c"].map(k => `<button type="button" class="chip-btn" data-w3="${k}" style="min-height:58px;background:${sw[k] ? "#a3e635" : "#1e1b4b"};color:${sw[k] ? "#090418" : "#ecfeff"};border:3px solid #22d3ee;">
+            ${k.toUpperCase()}: ${sw[k] ? "ON" : "OFF"}
+          </button>`).join("")}
+        </div>
+        <button type="button" class="big-btn primary" data-w3go="1" style="background:#7e22ce;box-shadow:0 6px 0 #4c1d95;">⚡ FIRE ECLIPSE CORE!</button>
+      </div>`;
+      famBindSpeak(stage);
+      $$("[data-w3]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive) return;
+        const k = b.dataset.w3; sw[k] = !sw[k]; sfxPop(2); render(false);
+      }));
+      $("[data-w3go]", stage)?.addEventListener("click", () => {
+        if (!alive) return;
+        if (!ok){ xWiggle($("[data-w3go]", stage)); sfxGentle(); feedback("Need A=ON, B=ON, and C=OFF!"); return; }
+        wing = 3; setDots(3, 4); sfxBell(940); render(false);
+      });
+      return;
+    }
+
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Wing 4/4 — Crown Sky: Tap all <strong>${sparks}</strong> remaining Eclipse Sparks!`, "glow-mansion")}
+      <div class="glow-room" style="min-height:190px;">
+        ${Array.from({ length: sparks }, (_, i) => {
+          const x = 16 + ((i * 23) % 72), y = 24 + ((i * 31) % 58);
+          return `<button type="button" class="glow-spot-btn is-glowing glow-float" data-w4="${i}" style="left:${x}%;top:${y}%;width:58px;height:58px;margin:-29px 0 0 -29px;">✨</button>`;
+        }).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    $$("[data-w4]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive) return;
+      sparks--; sfxBell(720 + (8 - sparks) * 45);
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .45);
+      if (sparks <= 0){
+        alive = false; setDots(4, 4); sfxGood();
+        feedback("SUPREME GLOW LEGEND!! Neon Eclipse Crown unlocked across all 25 levels!");
+        gameTimeout(finish, 820);
+        return;
+      }
+      render(false);
+    }));
+  }
+  render(true);
+  feedback("Conquer all 4 enchanted Spooky Mansion wings to unlock the Eclipse Crown!");
+  onCleanup(() => { alive = false; });
+}
+
 const GAME_STARTERS = {
   hello: startStarter, colors: startStarter, bubblesort: startStarter, shapes: startStarter, matching: startStarter,
   bigsmall: startStarter, patterns: startStarter, rescue: startStarter, moreless: startStarter, sequence: startStarter,
@@ -11148,6 +12517,9 @@ const GAME_STARTERS = {
   bexcavator: startBexcavator, bsinkfloat: startBsinkfloat, bdinopark: startBdinopark, bmusicstudio: startBmusicstudio, bphoneplay: startBphoneplay,
   gflashlight: startGflashlight, geyes: startGeyes, gghost: startGghost, gspider: startGspider, gpumpkin: startGpumpkin,
   gpotions: startGpotions, gskelly: startGskelly, gbatfly: startGbatfly, gclock: startGclock, gmanor: startGmanor,
+  gmirror: startGmirror, gmaze: startGmaze, gscale: startGscale, gcipher: startGcipher, gpipes: startGpipes,
+  gcircuits: startGcircuits, gvault: startGvault, gplanets: startGplanets, ggears: startGgears, gmemory: startGmemory,
+  gbridge: startGbridge, gsorting: startGsorting, gorgan: startGorgan, glaser: startGlaser, gmansion: startGmansion,
 };
 
 /* ============================================================
@@ -11194,7 +12566,7 @@ $$(".mode-btn").forEach(b => b.addEventListener("click", () => {
   } else if (nextTab === "glow"){
     stopHolidayMusic();
     sfxBell(880);
-    toast("Glow House! Turn out the lights for 10 spooky glow adventures!");
+    toast("Glow House! Explore 25 spooky glow rooms & 7–8yo puzzles!");
   } else if (nextTab === "surprise"){
     stopHolidayMusic();
     sfxGood();
