@@ -2957,7 +2957,329 @@
       "durationSec": 5.75,
       "bytes": 23424,
       "text": "Flip each room light switch to Lights Out and tap all the glowing surprises inside!"
+    },
+    {
+      "id": "crew-skelly",
+      "file": "audio/crew-skelly.mp3",
+      "durationSec": 9.354,
+      "bytes": 37843,
+      "text": "Skelly the Skeleton guards the secret belfry gears and haunted pipe organ! He loves tricky number puzzles and glow-in-the-dark music!"
+    },
+    {
+      "id": "inst-gmirror",
+      "file": "audio/inst-gmirror.mp3",
+      "durationSec": 8.88,
+      "bytes": 35963,
+      "text": "Step into the UV Laser Attic! Tap to rotate the glowing crystal mirrors so the cyan laser beam bounces straight into the prism!"
+    },
+    {
+      "id": "inst-gmaze",
+      "file": "audio/inst-gmaze.mp3",
+      "durationSec": 11.555,
+      "bytes": 46620,
+      "text": "Oh no, Phantom Maze! Plan a full path of Up, Down, Left, and Right arrows around the glowing cobwebs, then press Run Code to guide Glowy out!"
+    },
+    {
+      "id": "inst-gscale",
+      "file": "audio/inst-gscale.mp3",
+      "durationSec": 9.935,
+      "bytes": 40142,
+      "text": "Balance Skelly's Ghost Scale! Calculate the heavy glowing cauldron weight and load the exact combination of potion jars to balance at zero!"
+    },
+    {
+      "id": "inst-gcipher",
+      "file": "audio/inst-gcipher.mp3",
+      "durationSec": 9.21,
+      "bytes": 37216,
+      "text": "Secret UV Cipher! Shine your ultraviolet beam across the decoder runes and crack the hidden neon password letter by letter!"
+    },
+    {
+      "id": "inst-gpipes",
+      "file": "audio/inst-gpipes.mp3",
+      "durationSec": 9.226,
+      "bytes": 37321,
+      "text": "Down in the potion cellar, twist the glowing elbow and straight neon pipes until luminous potion flows from tank to crystal flask!"
+    },
+    {
+      "id": "inst-gcircuits",
+      "file": "audio/inst-gcircuits.mp3",
+      "durationSec": 11.43,
+      "bytes": 46098,
+      "text": "Time for logic gates in the fuse box! Toggle switches A, B, and C cleanly across AND, OR, and NOT gates to light the giant chandelier!"
+    },
+    {
+      "id": "inst-gvault",
+      "file": "audio/inst-gvault.mp3",
+      "durationSec": 9.0,
+      "bytes": 36380,
+      "text": "Crack the Haunted Vault! Solve the glowing number pattern clues and dial the exact two-digit code to pop open each spooky lock!"
+    },
+    {
+      "id": "inst-gplanets",
+      "file": "audio/inst-gplanets.mp3",
+      "durationSec": 9.804,
+      "bytes": 39620,
+      "text": "Up in the observatory, align all three spinning neon constellation rings inside the golden crosshair when their glowing stars pass top center!"
+    },
+    {
+      "id": "inst-ggears",
+      "file": "audio/inst-ggears.mp3",
+      "durationSec": 10.004,
+      "bytes": 40456,
+      "text": "Fix the Belfry Clockwork! Figure out the right gear tooth count to double or halve the speed, snap it onto the axle, and start the clock!"
+    },
+    {
+      "id": "inst-gmemory",
+      "file": "audio/inst-gmemory.mp3",
+      "durationSec": 8.025,
+      "bytes": 32514,
+      "text": "Study the flashing neon runes before midnight covers them up, then flip matching pairs cleanly with sharp memory!"
+    },
+    {
+      "id": "inst-gbridge",
+      "file": "audio/inst-gbridge.mp3",
+      "durationSec": 9.589,
+      "bytes": 38784,
+      "text": "Cross the Phantom Chasm! Solve each mental math target and step only on the floating glowing stones whose expression equals the lock!"
+    },
+    {
+      "id": "inst-gsorting",
+      "file": "audio/inst-gsorting.mp3",
+      "durationSec": 10.191,
+      "bytes": 41187,
+      "text": "Help Hoots classify glowing night creatures! Check both rules carefully, legs and glow color, to sort every specimen into the right chamber!"
+    },
+    {
+      "id": "inst-gorgan",
+      "file": "audio/inst-gorgan.mp3",
+      "durationSec": 9.835,
+      "bytes": 39724,
+      "text": "Unlock the Haunted Pipe Organ! Listen carefully to the longer glowing echo phrases on the seven neon keys and play back the exact melody!"
+    },
+    {
+      "id": "inst-glaser",
+      "file": "audio/inst-glaser.mp3",
+      "durationSec": 9.771,
+      "bytes": 39515,
+      "text": "Sneak through the Attic Laser Vault! Wait for pulsing red lasers to switch off before stepping Glowy onto the glowing star shards and diamond!"
+    },
+    {
+      "id": "inst-gmansion",
+      "file": "audio/inst-gmansion.mp3",
+      "durationSec": 11.034,
+      "bytes": 44531,
+      "text": "Grand Eclipse Showdown! Unlock the math wing, reflect the twin mirror beam, wire the logic gate, and tap orbiting sparks for ultimate glow glory!"
+    },
+    {
+      "id": "gwin-gmirror",
+      "file": "audio/gwin-gmirror.mp3",
+      "durationSec": 7.881,
+      "bytes": 31887,
+      "text": "Laser sharp genius! You bounced the UV beam around every corner and earned the UV Laser Prism sticker!"
+    },
+    {
+      "id": "gwin-gmaze",
+      "file": "audio/gwin-gmaze.mp3",
+      "durationSec": 8.286,
+      "bytes": 33559,
+      "text": "Master navigator! Your coded path dodged every dark web cleanly! You earned the Neon Maze Compass sticker!"
+    },
+    {
+      "id": "gwin-gscale",
+      "file": "audio/gwin-gscale.mp3",
+      "durationSec": 7.737,
+      "bytes": 31365,
+      "text": "Perfectly balanced! Your potion weights matched down to zero grams! You earned the Phantom Scale sticker!"
+    },
+    {
+      "id": "gwin-gcipher",
+      "file": "audio/gwin-gcipher.mp3",
+      "durationSec": 8.114,
+      "bytes": 32828,
+      "text": "Super codebreaker! You cracked the invisible ultraviolet password! You earned the UV Secret Scroll sticker!"
+    },
+    {
+      "id": "gwin-gpipes",
+      "file": "audio/gwin-gpipes.mp3",
+      "durationSec": 7.072,
+      "bytes": 28648,
+      "text": "Smooth flowing alchemy! Not a single neon drop spilled! You earned the Alchemist Pipe sticker!"
+    },
+    {
+      "id": "gwin-gcircuits",
+      "file": "audio/gwin-gcircuits.mp3",
+      "durationSec": 7.46,
+      "bytes": 30216,
+      "text": "Electric logic master! Every fuse gate lit up bright! You earned the Ultraviolet Bulb sticker!"
+    },
+    {
+      "id": "gwin-gvault",
+      "file": "audio/gwin-gvault.mp3",
+      "durationSec": 7.356,
+      "bytes": 29798,
+      "text": "Vault cracked wide open! Those pattern locks stood no chance! You earned the Skeleton Key sticker!"
+    },
+    {
+      "id": "gwin-gplanets",
+      "file": "audio/gwin-gplanets.mp3",
+      "durationSec": 7.364,
+      "bytes": 29798,
+      "text": "Cosmic alignment! All three glowing rings sparkled in tune! You earned the Eclipse Moon sticker!"
+    },
+    {
+      "id": "gwin-ggears",
+      "file": "audio/gwin-ggears.mp3",
+      "durationSec": 7.419,
+      "bytes": 30111,
+      "text": "Clockwork champion! The belfry gears spin in perfect harmony! You earned the Neon Clockwork sticker!"
+    },
+    {
+      "id": "gwin-gmemory",
+      "file": "audio/gwin-gmemory.mp3",
+      "durationSec": 7.148,
+      "bytes": 28962,
+      "text": "Photographic night vision! Every glowing rune pair matched! You earned the Memory Crystal sticker!"
+    },
+    {
+      "id": "gwin-gbridge",
+      "file": "audio/gwin-gbridge.mp3",
+      "durationSec": 7.488,
+      "bytes": 30320,
+      "text": "Brave bridge calculator! Every floating chasm stone held strong! You earned the Spectral Bridge sticker!"
+    },
+    {
+      "id": "gwin-gsorting",
+      "file": "audio/gwin-gsorting.mp3",
+      "durationSec": 8.134,
+      "bytes": 32932,
+      "text": "Sharp night scientist! Every creature sorted into its glowing habitat! You earned the Neon Specimen Jar sticker!"
+    },
+    {
+      "id": "gwin-gorgan",
+      "file": "audio/gwin-gorgan.mp3",
+      "durationSec": 8.244,
+      "bytes": 33350,
+      "text": "Maestro of midnight! That hauntingly cool organ melody rocked the manor! You earned the Phantom Organ sticker!"
+    },
+    {
+      "id": "gwin-glaser",
+      "file": "audio/gwin-glaser.mp3",
+      "durationSec": 7.001,
+      "bytes": 28439,
+      "text": "Stealth ninja! You timed the pulsing vault lasers cleanly and earned the Midnight Diamond sticker!"
+    },
+    {
+      "id": "gwin-gmansion",
+      "file": "audio/gwin-gmansion.mp3",
+      "durationSec": 7.704,
+      "bytes": 31260,
+      "text": "Supreme Glow Legend! All four enchanted wings of the Spooky Mansion sparkle with your Neon Eclipse Crown!"
+    },
+    {
+      "id": "glow-mirror",
+      "file": "audio/glow-mirror.mp3",
+      "durationSec": 6.41,
+      "bytes": 26036,
+      "text": "Tap a mirror tile to spin its angle until the glowing laser beam reaches the sparkling prism!"
+    },
+    {
+      "id": "glow-maze",
+      "file": "audio/glow-maze.mp3",
+      "durationSec": 6.54,
+      "bytes": 26558,
+      "text": "Build your arrow sequence to grab the Key first and then reach the Portal, then press Run Code!"
+    },
+    {
+      "id": "glow-scale",
+      "file": "audio/glow-scale.mp3",
+      "durationSec": 6.731,
+      "bytes": 27290,
+      "text": "Look at the heavy weight on the left and tap potion weights until both sides balance evenly at zero!"
+    },
+    {
+      "id": "glow-cipher",
+      "file": "audio/glow-cipher.mp3",
+      "durationSec": 7.282,
+      "bytes": 29484,
+      "text": "Check each neon symbol in the UV Decoder key below and tap the matching letters to spell the secret word!"
+    },
+    {
+      "id": "glow-pipes",
+      "file": "audio/glow-pipes.mp3",
+      "durationSec": 6.94,
+      "bytes": 28126,
+      "text": "Tap glowing pipe segments to rotate them until continuous green potion connects the tank to the bottle!"
+    },
+    {
+      "id": "glow-circuits",
+      "file": "audio/glow-circuits.mp3",
+      "durationSec": 6.909,
+      "bytes": 28021,
+      "text": "Check whether the gate says AND or OR, then toggle the glowing switches so the chandelier powers on!"
+    },
+    {
+      "id": "glow-vault",
+      "file": "audio/glow-vault.mp3",
+      "durationSec": 7.39,
+      "bytes": 29902,
+      "text": "Read the pattern clue, adjust the Tens and Ones buttons to the secret number, and tap Unlock Dial!"
+    },
+    {
+      "id": "glow-planets",
+      "file": "audio/glow-planets.mp3",
+      "durationSec": 6.451,
+      "bytes": 26245,
+      "text": "Watch each spinning ring star enter the glowing top zone and tap Lock Ring to snap it in place!"
+    },
+    {
+      "id": "glow-gears",
+      "file": "audio/glow-gears.mp3",
+      "durationSec": 6.041,
+      "bytes": 24573,
+      "text": "Read the gear tooth rule carefully, pick the matching neon cog, and hit Start Machine!"
+    },
+    {
+      "id": "glow-memory",
+      "file": "audio/glow-memory.mp3",
+      "durationSec": 6.685,
+      "bytes": 27081,
+      "text": "Peek while the neon runes glow bright, then remember where matching symbols hide to pair them all!"
+    },
+    {
+      "id": "glow-bridge",
+      "file": "audio/glow-bridge.mp3",
+      "durationSec": 7.579,
+      "bytes": 30738,
+      "text": "Solve the glowing target number on the archway, then tap the floating expression stone with the exact match!"
+    },
+    {
+      "id": "glow-sorting",
+      "file": "audio/glow-sorting.mp3",
+      "durationSec": 6.524,
+      "bytes": 26454,
+      "text": "Read both Chamber rules closely before tapping Left Chamber or Right Chamber for each creature!"
+    },
+    {
+      "id": "glow-organ",
+      "file": "audio/glow-organ.mp3",
+      "durationSec": 6.155,
+      "bytes": 24991,
+      "text": "Watch the seven glowing organ pipes flash and echo the full melody sequence back in order!"
+    },
+    {
+      "id": "glow-laser",
+      "file": "audio/glow-laser.mp3",
+      "durationSec": 7.326,
+      "bytes": 29693,
+      "text": "Use the step arrows while the red vault lasers are off to grab every star and reach the exit diamond!"
+    },
+    {
+      "id": "glow-mansion",
+      "file": "audio/glow-mansion.mp3",
+      "durationSec": 7.012,
+      "bytes": 28439,
+      "text": "Complete each enchanted mansion challenge step by step to crown the Spooky House in eclipse neon!"
     }
   ],
-  "totalBytes": 9951860
+  "totalBytes": 11462878
 }

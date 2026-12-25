@@ -1,6 +1,6 @@
 # Octonauts Mini Adventure
 
-A mobile-friendly collection of mini-games for young children ages 4–8. Switch between 25 **Christmas Surprise** (holiday, STEM & A–Z / Terra-Gup) levels with Santa, 25 **Ocean Adventures** with the Octonauts crew, 10 **Avyan's Family** levels (good habits, family relations, London life & Indian culture), 30 **Surprise World** missions across **LEGO Bricks**, **Peppa Pig World**, and **Car Garage & Race**, 5 playful **Blippi Fun** curiosity adventures, and 10 **Glow House** spooky glow-in-the-dark rooms!
+A mobile-friendly collection of mini-games for young children ages 4–8. Switch between 25 **Christmas Surprise** (holiday, STEM & A–Z / Terra-Gup) levels with Santa, 25 **Ocean Adventures** with the Octonauts crew, 10 **Avyan's Family** levels (good habits, family relations, London life & Indian culture), 30 **Surprise World** missions across **LEGO Bricks**, **Peppa Pig World**, and **Car Garage & Race**, 5 playful **Blippi Fun** curiosity adventures, and 25 **Glow House** spooky glow-in-the-dark rooms & 7–8yo STEM/logic brainteasers!
 
 **[Play the game](https://octonauts-mini-adventure.vercel.app/)**
 
@@ -8,11 +8,11 @@ This is an unofficial fan project inspired by Octonauts. It is not affiliated wi
 
 ## Features
 
-- Opens on **Christmas Surprise** (`25` holiday, STEM & Gup levels) by default alongside **Ocean Adventures** (`25` levels), **Avyan's Family** (`10` levels), **Surprise World** (`30` creative & action levels across 3 sub-tabs: **LEGO Bricks**, **Peppa Pig World**, and **Car Garage & Race**), **Blippi Fun** (`5` playful sandbox & discovery levels), and **Glow House** (`10` glow-in-the-dark friendly spooky rooms with UV flashlight, glowing eyes, neon spiderwebs, potions, bone xylophone & full house finale).
-- Optional **Order** sequential unlock toggle (**Order 1–25** on Ocean & Christmas, **Order 1–10** on Avyan's Family, Glow House & each Surprise sub-tab, **Order 1–5** on Blippi Fun) alongside open-play mode.
-- Two age settings (`Ages 4–5` and `Ages 6–8`), matching `en-IN-NeerjaNeural` spoken instructions, in-stage Listen cues, and celebrations across all **105 levels**, plus an audio mute control.
+- Opens on **Christmas Surprise** (`25` holiday, STEM & Gup levels) by default alongside **Ocean Adventures** (`25` levels), **Avyan's Family** (`10` levels), **Surprise World** (`30` creative & action levels across 3 sub-tabs: **LEGO Bricks**, **Peppa Pig World**, and **Car Garage & Race**), **Blippi Fun** (`5` playful sandbox & discovery levels), and **Glow House** (`25` animated glow-in-the-dark rooms, UV lasers, maze programming, ciphers, logic gates, scales & midnight challenges tailored up to ages 7–8).
+- Optional **Order** sequential unlock toggle (**Order 1–25** on Ocean, Christmas & Glow House, **Order 1–10** on Avyan's Family & each Surprise sub-tab, **Order 1–5** on Blippi Fun) alongside open-play mode.
+- Two age settings (`Ages 4–5` and `Ages 6–8`), matching `en-IN-NeerjaNeural` spoken instructions, in-stage Listen cues, and celebrations across all **120 levels**, plus an audio mute control.
 - **Ask the Crew!** AI buddy & ocean riddles powered by Groq free tier (`openai/gpt-oss-20b` with automatic model fallback) via `api/crew-buddy.js`, with browser voice and automatic offline fallback.
-- Six sticker albums (**25 General**, **25 Christmas**, **10 Family**, **30 Surprise**, **5 Blippi**, and **10 Glow** stickers), plus locally saved player profiles with shareable links.
+- Six sticker albums (**25 General**, **25 Christmas**, **10 Family**, **30 Surprise**, **5 Blippi**, and **25 Glow** stickers), plus locally saved player profiles with shareable links.
 - Responsive layout, keyboard-accessible controls, and reduced-motion support.
 
 ## Levels 1–25
@@ -137,7 +137,7 @@ All 25 ocean levels award their own collectible General sea-friend sticker; exis
 | 4 | Blippi's Silly Song Mixer! | Multi-track drum, piano, horn & guitar jam | Blippi Boombox |
 | 5 | Blippi Call & Ball Pit Play! | Answer Blippi's call, ball-pit dig & slide | Magic Walkie Phone |
 
-## Glow House Levels 1–10
+## Glow House Levels 1–25
 
 | Level | Game | Guide | Focus | Sticker |
 |---|---|---|---|---|
@@ -151,6 +151,21 @@ All 25 ocean levels award their own collectible General sea-friend sticker; exis
 | 8 | Moonbeam Bat Glide | Hoots the Owl | Star-lantern steering in dark rafters | Moonbeam Bat |
 | 9 | Midnight Chime Clock | Hoots the Owl | Belfry clock setting & chimes | Midnight Clock |
 | 10 | Manor Lights Out! | Glowy the Ghost | Multi-room lights-out spooky finale | Haunted Manor |
+| 11 | UV Mirror Laser | Hoots the Owl | Rotatable mirror optics & reflection | UV Laser Prism |
+| 12 | Phantom D-Pad Maze | Glowy the Ghost | Multi-step path programming | Neon Maze Compass |
+| 13 | Ghost Balance Scale | Hoots the Owl | 2-digit equation weight balancing | Phantom Scale |
+| 14 | UV Secret Decoder | Glowy the Ghost | Symbol-to-letter cipher decoding | UV Secret Scroll |
+| 15 | Neon Potion Pipes | Skelly | 3×3 spatial pipe flow rotation | Alchemist Pipe |
+| 16 | Cellar Fuse Box | Skelly | AND / OR / NOT logic gates | Ultraviolet Bulb |
+| 17 | Haunted Lock Cracker | Glowy the Ghost | Skip-counting & dual-dial safe | Skeleton Key |
+| 18 | Attic Planetarium | Hoots the Owl | Spinning constellation ring timing | Eclipse Moon |
+| 19 | Belfry Clockwork | Hoots the Owl | Gear ratio & tooth calculation | Neon Clockwork |
+| 20 | Neon Rune Pairs | Glowy the Ghost | Dark-cover flash memory pairs | Memory Crystal |
+| 21 | Phantom Chasm Bridge | Skelly | Mental arithmetic chasm crossing | Spectral Bridge |
+| 22 | Glow Lab Classifier | Hoots the Owl | Dual-rule scientific classification | Neon Specimen Jar |
+| 23 | Haunted Pipe Organ | Skelly | 7-key longer midnight echo melody | Phantom Organ |
+| 24 | Attic Laser Vault | Glowy the Ghost | Timed grid stealth past lasers | Midnight Diamond |
+| 25 | Grand Eclipse Showdown! | Glowy the Ghost | 4-wing animated boss finale | Neon Eclipse Crown |
 
 ## Run locally
 
