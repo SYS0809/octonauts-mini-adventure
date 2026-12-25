@@ -1,5 +1,5 @@
 // Change this version when the cached game assets change.
-const CACHE = "octonauts-offline-v14";
+const CACHE = "octonauts-offline-v15";
 const ASSETS = [
   "./",
   "index.html",
@@ -398,6 +398,40 @@ const ASSETS = [
   "audio/blp-music-jam.mp3",
   "audio/blp-phone-ring.mp3",
   "audio/blp-phone-pit.mp3",
+  "audio/crew-glowy.mp3",
+  "audio/crew-hoots.mp3",
+  "audio/inst-gflashlight.mp3",
+  "audio/inst-geyes.mp3",
+  "audio/inst-gghost.mp3",
+  "audio/inst-gspider.mp3",
+  "audio/inst-gpumpkin.mp3",
+  "audio/inst-gpotions.mp3",
+  "audio/inst-gskelly.mp3",
+  "audio/inst-gbatfly.mp3",
+  "audio/inst-gclock.mp3",
+  "audio/inst-gmanor.mp3",
+  "audio/gwin-gflashlight.mp3",
+  "audio/gwin-geyes.mp3",
+  "audio/gwin-gghost.mp3",
+  "audio/gwin-gspider.mp3",
+  "audio/gwin-gpumpkin.mp3",
+  "audio/gwin-gpotions.mp3",
+  "audio/gwin-gskelly.mp3",
+  "audio/gwin-gbatfly.mp3",
+  "audio/gwin-gclock.mp3",
+  "audio/gwin-gmanor.mp3",
+  "audio/glow-charge.mp3",
+  "audio/glow-sweep.mp3",
+  "audio/glow-eyes.mp3",
+  "audio/glow-lightsout.mp3",
+  "audio/glow-ghostpeek.mp3",
+  "audio/glow-web.mp3",
+  "audio/glow-pumpkin.mp3",
+  "audio/glow-potion.mp3",
+  "audio/glow-bones.mp3",
+  "audio/glow-bat.mp3",
+  "audio/glow-clock.mp3",
+  "audio/glow-manor.mp3",
 ];
 
 self.addEventListener("install", event => {

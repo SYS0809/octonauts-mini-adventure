@@ -1,7 +1,7 @@
 {
   "name": "Octonauts Mini Adventure",
   "short_name": "Octo Mini",
-  "description": "A friendly mobile-web Octonauts mini-game adventure for ages 4-8. Play 25 gentle ocean levels plus 10 Christmas Surprise levels with Santa.",
+  "description": "A friendly mobile-web Octonauts mini-game adventure for ages 4-8 across Christmas Surprise, Ocean Adventures, Avyan's Family, Surprise World, Blippi Fun, and Glow House.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
