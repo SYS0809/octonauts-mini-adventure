@@ -3003,16 +3003,16 @@
     {
       "id": "inst-gcircuits",
       "file": "audio/inst-gcircuits.mp3",
-      "durationSec": 11.43,
-      "bytes": 46098,
-      "text": "Time for logic gates in the fuse box! Toggle switches A, B, and C cleanly across AND, OR, and NOT gates to light the giant chandelier!"
+      "durationSec": 7.349,
+      "bytes": 29798,
+      "text": "Look at the glowing chandelier bulbs in the cellar! Pick the bright neon color bulb that comes next in the pattern!"
     },
     {
       "id": "inst-gvault",
       "file": "audio/inst-gvault.mp3",
-      "durationSec": 9.0,
-      "bytes": 36380,
-      "text": "Crack the Haunted Vault! Solve the glowing number pattern clues and dial the exact two-digit code to pop open each spooky lock!"
+      "durationSec": 7.068,
+      "bytes": 28648,
+      "text": "Crack the Haunted Vault! Count along with the glowing numbers and tap the missing number to open each lock!"
     },
     {
       "id": "inst-gplanets",
@@ -3024,9 +3024,9 @@
     {
       "id": "inst-ggears",
       "file": "audio/inst-ggears.mp3",
-      "durationSec": 10.004,
-      "bytes": 40456,
-      "text": "Fix the Belfry Clockwork! Figure out the right gear tooth count to double or halve the speed, snap it onto the axle, and start the clock!"
+      "durationSec": 9.868,
+      "bytes": 39829,
+      "text": "Fix the Belfry Clockwork! Look at the empty circle size and snap the matching Small, Medium, or Large neon gear into place!"
     },
     {
       "id": "inst-gmemory",
@@ -3045,16 +3045,16 @@
     {
       "id": "inst-gsorting",
       "file": "audio/inst-gsorting.mp3",
-      "durationSec": 10.191,
-      "bytes": 41187,
-      "text": "Help Hoots classify glowing night creatures! Check both rules carefully, legs and glow color, to sort every specimen into the right chamber!"
+      "durationSec": 8.424,
+      "bytes": 34082,
+      "text": "Help Hoots sort glowing night creatures! Does each friend have wings to fly, or no wings? Pick the right chamber!"
     },
     {
       "id": "inst-gorgan",
       "file": "audio/inst-gorgan.mp3",
-      "durationSec": 9.835,
-      "bytes": 39724,
-      "text": "Unlock the Haunted Pipe Organ! Listen carefully to the longer glowing echo phrases on the seven neon keys and play back the exact melody!"
+      "durationSec": 8.233,
+      "bytes": 33350,
+      "text": "Unlock the Haunted Pipe Organ! Listen and watch the four bright glowing pipes, then play back the short neon tune!"
     },
     {
       "id": "inst-glaser",
@@ -3066,9 +3066,9 @@
     {
       "id": "inst-gmansion",
       "file": "audio/inst-gmansion.mp3",
-      "durationSec": 11.034,
-      "bytes": 44531,
-      "text": "Grand Eclipse Showdown! Unlock the math wing, reflect the twin mirror beam, wire the logic gate, and tap orbiting sparks for ultimate glow glory!"
+      "durationSec": 10.351,
+      "bytes": 41814,
+      "text": "Grand Eclipse Showdown! Solve the easy gate sum, turn two shiny mirrors, tap the three glowing gems in order, and catch floating sparks!"
     },
     {
       "id": "gwin-gmirror",
@@ -3108,9 +3108,9 @@
     {
       "id": "gwin-gcircuits",
       "file": "audio/gwin-gcircuits.mp3",
-      "durationSec": 7.46,
-      "bytes": 30216,
-      "text": "Electric logic master! Every fuse gate lit up bright! You earned the Ultraviolet Bulb sticker!"
+      "durationSec": 7.125,
+      "bytes": 28857,
+      "text": "Sparkly glowing pattern! You lit the whole cellar chandelier and earned the Ultraviolet Bulb sticker!"
     },
     {
       "id": "gwin-gvault",
@@ -3129,9 +3129,9 @@
     {
       "id": "gwin-ggears",
       "file": "audio/gwin-ggears.mp3",
-      "durationSec": 7.419,
-      "bytes": 30111,
-      "text": "Clockwork champion! The belfry gears spin in perfect harmony! You earned the Neon Clockwork sticker!"
+      "durationSec": 7.011,
+      "bytes": 28439,
+      "text": "Clockwork champion! All the belfry gears spin together! You earned the Neon Clockwork sticker!"
     },
     {
       "id": "gwin-gmemory",
@@ -3213,16 +3213,16 @@
     {
       "id": "glow-circuits",
       "file": "audio/glow-circuits.mp3",
-      "durationSec": 6.909,
-      "bytes": 28021,
-      "text": "Check whether the gate says AND or OR, then toggle the glowing switches so the chandelier powers on!"
+      "durationSec": 6.595,
+      "bytes": 26767,
+      "text": "Look closely at the repeating colors on the chandelier and tap the matching neon bulb to light it up!"
     },
     {
       "id": "glow-vault",
       "file": "audio/glow-vault.mp3",
-      "durationSec": 7.39,
-      "bytes": 29902,
-      "text": "Read the pattern clue, adjust the Tens and Ones buttons to the secret number, and tap Unlock Dial!"
+      "durationSec": 5.917,
+      "bytes": 24051,
+      "text": "Look at the glowing number clue and tap the missing number button to pop open the vault lock!"
     },
     {
       "id": "glow-planets",
@@ -3234,9 +3234,9 @@
     {
       "id": "glow-gears",
       "file": "audio/glow-gears.mp3",
-      "durationSec": 6.041,
-      "bytes": 24573,
-      "text": "Read the gear tooth rule carefully, pick the matching neon cog, and hit Start Machine!"
+      "durationSec": 5.266,
+      "bytes": 21438,
+      "text": "Check the size of the glowing circle and tap the neon gear that fits just right!"
     },
     {
       "id": "glow-memory",
@@ -3255,16 +3255,16 @@
     {
       "id": "glow-sorting",
       "file": "audio/glow-sorting.mp3",
-      "durationSec": 6.524,
-      "bytes": 26454,
-      "text": "Read both Chamber rules closely before tapping Left Chamber or Right Chamber for each creature!"
+      "durationSec": 5.28,
+      "bytes": 21543,
+      "text": "Look at the glowing creature card and tap Has Wings or No Wings to sort it home!"
     },
     {
       "id": "glow-organ",
       "file": "audio/glow-organ.mp3",
-      "durationSec": 6.155,
-      "bytes": 24991,
-      "text": "Watch the seven glowing organ pipes flash and echo the full melody sequence back in order!"
+      "durationSec": 5.636,
+      "bytes": 22901,
+      "text": "Watch the four glowing organ pipes flash and tap the matching colors back in order!"
     },
     {
       "id": "glow-laser",
@@ -3498,5 +3498,5 @@
       "text": "Crack the Grand Prix shadow emblem, country flag pick, and trunk letter challenge!"
     }
   ],
-  "totalBytes": 12325166
+  "totalBytes": 12264039
 }

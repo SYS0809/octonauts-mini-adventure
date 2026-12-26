@@ -156,15 +156,15 @@ All 25 ocean levels award their own collectible General sea-friend sticker; exis
 | 13 | Ghost Balance Scale | Hoots the Owl | 2-digit equation weight balancing | Phantom Scale |
 | 14 | UV Secret Decoder | Glowy the Ghost | Symbol-to-letter cipher decoding | UV Secret Scroll |
 | 15 | Neon Potion Pipes | Skelly | 3×3 spatial pipe flow rotation | Alchemist Pipe |
-| 16 | Cellar Fuse Box | Skelly | AND / OR / NOT logic gates | Ultraviolet Bulb |
-| 17 | Haunted Lock Cracker | Glowy the Ghost | Skip-counting & dual-dial safe | Skeleton Key |
-| 18 | Attic Planetarium | Hoots the Owl | Spinning constellation ring timing | Eclipse Moon |
-| 19 | Belfry Clockwork | Hoots the Owl | Gear ratio & tooth calculation | Neon Clockwork |
-| 20 | Neon Rune Pairs | Glowy the Ghost | Dark-cover flash memory pairs | Memory Crystal |
-| 21 | Phantom Chasm Bridge | Skelly | Mental arithmetic chasm crossing | Spectral Bridge |
-| 22 | Glow Lab Classifier | Hoots the Owl | Dual-rule scientific classification | Neon Specimen Jar |
-| 23 | Haunted Pipe Organ | Skelly | 7-key longer midnight echo melody | Phantom Organ |
-| 24 | Attic Laser Vault | Glowy the Ghost | Timed grid stealth past lasers | Midnight Diamond |
+| 16 | Cellar Glow Bulbs | Skelly | Color pattern chandelier | Ultraviolet Bulb |
+| 17 | Haunted Lock Cracker | Glowy the Ghost | Simple counting trail | Skeleton Key |
+| 18 | Attic Planetarium | Hoots the Owl | Gentle orbit ring timing | Eclipse Moon |
+| 19 | Belfry Clockwork | Hoots the Owl | Small, medium & big gear match | Neon Clockwork |
+| 20 | Neon Rune Pairs | Glowy the Ghost | Easy dark-cover flash memory | Memory Crystal |
+| 21 | Phantom Chasm Bridge | Skelly | Easy sums & differences to 10 | Spectral Bridge |
+| 22 | Glow Lab Classifier | Hoots the Owl | Wings vs no-wings sorting | Neon Specimen Jar |
+| 23 | Haunted Pipe Organ | Skelly | 4-key bright midnight echo | Phantom Organ |
+| 24 | Attic Laser Vault | Glowy the Ghost | Friendly laser dodge vault | Midnight Diamond |
 | 25 | Grand Eclipse Showdown! | Glowy the Ghost | 4-wing animated boss finale | Neon Eclipse Crown |
 
 ## Run locally
