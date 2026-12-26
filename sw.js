@@ -1,5 +1,5 @@
 // Change this version when the cached game assets change.
-const CACHE = "octonauts-offline-v17";
+const CACHE = "octonauts-offline-v18";
 const ASSETS = [
   "./",
   "index.html",
@@ -478,6 +478,37 @@ const ASSETS = [
   "audio/glow-organ.mp3",
   "audio/glow-laser.mp3",
   "audio/glow-mansion.mp3",
+  "audio/crew-rally.mp3",
+  "audio/inst-clwarmup.mp3",
+  "audio/inst-clmatch.mp3",
+  "audio/inst-clscratch.mp3",
+  "audio/inst-clcountry.mp3",
+  "audio/inst-clparts.mp3",
+  "audio/inst-clzoom.mp3",
+  "audio/inst-clspell.mp3",
+  "audio/inst-clsort.mp3",
+  "audio/inst-clblitz.mp3",
+  "audio/inst-clchamp.mp3",
+  "audio/cwin-clwarmup.mp3",
+  "audio/cwin-clmatch.mp3",
+  "audio/cwin-clscratch.mp3",
+  "audio/cwin-clcountry.mp3",
+  "audio/cwin-clparts.mp3",
+  "audio/cwin-clzoom.mp3",
+  "audio/cwin-clspell.mp3",
+  "audio/cwin-clsort.mp3",
+  "audio/cwin-clblitz.mp3",
+  "audio/cwin-clchamp.mp3",
+  "audio/car-warmup.mp3",
+  "audio/car-match.mp3",
+  "audio/car-scratch.mp3",
+  "audio/car-country.mp3",
+  "audio/car-parts.mp3",
+  "audio/car-zoom.mp3",
+  "audio/car-spell.mp3",
+  "audio/car-sort.mp3",
+  "audio/car-blitz.mp3",
+  "audio/car-champ.mp3",
 ];
 
 self.addEventListener("install", event => {
