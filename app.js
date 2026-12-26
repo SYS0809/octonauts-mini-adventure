@@ -92,6 +92,14 @@ const TUNING = {
   glowBridgeRounds:{ little: 2, big: 3 },
   glowSortCount:   { little: 4, big: 5 },
   glowOrganRounds: { little: 2, big: 3 },
+  // Car Logos (10 car brand badge quiz levels)
+  carQuizRounds:   { little: 3, big: 4 },
+  carMatchPairs:   { little: 3, big: 4 },
+  carScratchRounds:{ little: 2, big: 3 },
+  carCountryRounds:{ little: 2, big: 3 },
+  carSpellRounds:  { little: 2, big: 3 },
+  carSortCount:    { little: 4, big: 6 },
+  carBlitzRounds:  { little: 4, big: 5 },
 };
 
 /* ---------- tiny utils ---------- */
@@ -980,6 +988,21 @@ const CREATURE_ART = {
   glowcrown: () => svgWrap(`
     <polygon points="34,116 44,44 74,78 100,30 126,78 156,44 166,116" fill="#fde047" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
     <circle cx="100" cy="84" r="11" fill="#22d3ee"/><circle cx="64" cy="92" r="8" fill="#a3e635"/><circle cx="136" cy="92" r="8" fill="#c084fc"/>`),
+  badgeaudi: () => carLogoSvg("audi"),
+  badgeferrari: () => carLogoSvg("ferrari"),
+  badgesubaru: () => carLogoSvg("subaru"),
+  badgebmw: () => carLogoSvg("bmw"),
+  badgemitsubishi: () => carLogoSvg("mitsubishi"),
+  badgebentley: () => carLogoSvg("bentley"),
+  badgetesla: () => carLogoSvg("tesla"),
+  badgelambo: () => carLogoSvg("lambo"),
+  badgemercedes: () => carLogoSvg("mercedes"),
+  badgechamp: () => svgWrap(`
+    <path d="M56 34h88l-10 46c-4 18-18 28-34 28s-30-10-34-28z" fill="#facc15" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M56 44H36c0 22 10 34 26 36M144 44h20c0 22-10 34-26 36" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
+    <rect x="88" y="108" width="24" height="20" fill="#f59e0b" stroke="${INK}" stroke-width="4"/>
+    <rect x="64" y="126" width="72" height="18" rx="6" fill="#dc2626" stroke="${INK}" stroke-width="4"/>
+    <polygon points="100,48 106,62 120,64 110,74 112,88 100,81 88,88 90,74 80,64 94,62" fill="#fff"/>`),
 };
 function familyFaceSvg({ skin, hair, style, shirt, trim, glasses, bindi, mustache, beard, flower }){
   const hairBack = style === "woman"
@@ -1142,6 +1165,15 @@ const CREW_ART = {
     <circle cx="52" cy="50" r="3" fill="#22d3ee"/><circle cx="72" cy="50" r="3" fill="#a3e635"/>
     <path d="M52 82h18M56 76v14M66 76v14" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
     <rect x="28" y="96" width="68" height="12" rx="6" fill="#c084fc" stroke="${INK}" stroke-width="3.5"/>`, "0 0 124 124"),
+  rally: () => svgWrap(`
+    <path d="M26 62a36 34 0 0 1 72 0v14H26z" fill="#dc2626" stroke="${INK}" stroke-width="4.5"/>
+    <rect x="34" y="42" width="56" height="14" rx="5" fill="#fff" stroke="${INK}" stroke-width="3"/>
+    <rect x="42" y="44" width="10" height="10" fill="#0f172a"/><rect x="62" y="44" width="10" height="10" fill="#0f172a"/>
+    <circle cx="62" cy="78" r="24" fill="#fde68a" stroke="${INK}" stroke-width="4.5"/>
+    <circle cx="52" cy="76" r="4" fill="${INK}"/><circle cx="72" cy="76" r="4" fill="${INK}"/>
+    <path d="M52 88q10 7 20 0" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
+    <path d="M30 98h64l6 18H24z" fill="#1e293b" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="96" cy="96" r="10" fill="#facc15" stroke="${INK}" stroke-width="3"/>`, "0 0 124 124"),
 };
 const crewArt = id => (CREW_ART[id] || CREW_ART.barnacles)();
 
@@ -1211,7 +1243,8 @@ const CREW = [
   { id: "dada",      name: "Dada",              job: "Dada is Daddy Abhi's loving dad who teaches tidy habits and reads bedtime stories!", family: true },
   { id: "legobuilder",name: "Brick Builder Leo",job: "Brick Builder Leo snaps colorful bricks into trains, bots & space rockets!", surprise: true },
   { id: "peppapal",  name: "Piggy Pal Pip",     job: "Piggy Pal Pip loves muddy puddles, counting orchard fruit & river boat races!", surprise: true },
-  { id: "turbomax",  name: "Turbo Max",         job: "Turbo Max tunes racing engines, fills pit-stop fuel & jumps giant stunt ramps!", surprise: true },
+  { id: "turbomax",  name: "Turbo Max",         job: "Turbo Max tunes racing engines, fills pit-stop fuel & jumps giant stunt ramps!", surprise: true, carlogos: true },
+  { id: "rally",     name: "Rally Ruby",        job: "Rally Ruby knows every famous car brand emblem on Earth — from four silver rings and roaring horses to triple stars!", carlogos: true },
   { id: "blippi",    name: "Blippi",            job: "Blippi wears bright orange glasses and loves excavators, sink or float experiments, dinosaurs & music!", blippi: true },
   { id: "meekah",    name: "Meekah",            job: "Meekah explores Dino Park, playground ball pits & colorful musical beats with Blippi!", blippi: true },
   { id: "glowy",     name: "Glowy the Ghost",   job: "Glowy the Ghost is super friendly! Turn out the lights in the Spooky House to see his neon glow and meet every shy night friend!", glow: true },
@@ -1333,6 +1366,195 @@ const GLOW_KEEPSAKES = [
   { id: "glowcrown",    name: "Neon Eclipse Crown",fact: "Conquered all four enchanted mansion boss wings in one grand glow finale!", gold: true, hint: "Play Glow Level 25: Grand Eclipse Showdown!" },
 ];
 const glowById = id => GLOW_KEEPSAKES.find(g => g.id === id);
+
+const CARLOGOS_KEEPSAKES = [
+  { id: "badgeaudi",       name: "Four Chrome Rings", fact: "Audi's four linked rings honor four historic German car makers joining together!", hint: "Play Car Logos Level 1: Emblem Spotlight!" },
+  { id: "badgeferrari",    name: "Prancing Stallion", fact: "Ferrari's black prancing horse rides on bright yellow racing Modena shields!", gold: true, hint: "Play Car Logos Level 2: Garage Badge Match!" },
+  { id: "badgesubaru",     name: "Six Pleiades Stars",fact: "Subaru's royal blue badge shines with a cluster of six bright stars!", hint: "Play Car Logos Level 3: Scratch & Wipe Mud!" },
+  { id: "badgebmw",        name: "Bavarian Roundel",  fact: "BMW's crisp blue and white quarters honor the checkered flag of Bavaria!", hint: "Play Car Logos Level 4: World Car Flags!" },
+  { id: "badgemitsubishi", name: "Three Diamonds",    fact: "Mitsubishi literally translates to Three Diamonds in Japanese!", hint: "Play Car Logos Level 5: Badge Shape Builder!" },
+  { id: "badgebentley",    name: "Silver Wings",      fact: "Bentley's feathered silver wings fly cleanly across British grand tourers!", gold: true, hint: "Play Car Logos Level 6: Macro Lens Close-Up!" },
+  { id: "badgetesla",      name: "Electric Shield",   fact: "Tesla's sleek red T crest represents a cross-section of an electric motor!", hint: "Play Car Logos Level 7: Chrome Letter Tiles!" },
+  { id: "badgelambo",      name: "Charging Bull",     fact: "Lamborghini's golden charging bull bursts across fierce Italian supercars!", gold: true, hint: "Play Car Logos Level 8: Pit Lane Trait Sort!" },
+  { id: "badgemercedes",   name: "Three-Point Star",  fact: "Mercedes-Benz's three points stand for travel by land, sea, and sky!", hint: "Play Car Logos Level 9: 50/50 Logo Blitz!" },
+  { id: "badgechamp",      name: "Grand Prix Trophy", fact: "Master car logo spotter across rings, stars, wings, and flags worldwide!", gold: true, hint: "Play Car Logos Level 10: Grand Prix Finale!" },
+];
+const carlogosById = id => CARLOGOS_KEEPSAKES.find(c => c.id === id);
+
+const CAR_BRANDS = {
+  audi: {
+    name: "Audi", word: "AUDI", country: "Germany", flag: "🇩🇪", trait: "geometry",
+    clue: "Count the 4 interlocking silver rings!", zoom: "42 52 78 56",
+    art: () => `<rect x="18" y="34" width="164" height="92" rx="22" fill="#0f172a" stroke="#64748b" stroke-width="4"/>
+      <g fill="none" stroke="#e2e8f0" stroke-width="7.5"><circle cx="58" cy="80" r="22"/><circle cx="86" cy="80" r="22"/><circle cx="114" cy="80" r="22"/><circle cx="142" cy="80" r="22"/></g>
+      <g fill="none" stroke="#fff" stroke-width="2.2" opacity=".7"><circle cx="58" cy="79" r="22"/><circle cx="86" cy="79" r="22"/><circle cx="114" cy="79" r="22"/><circle cx="142" cy="79" r="22"/></g>`,
+  },
+  mercedes: {
+    name: "Mercedes-Benz", word: "MERCEDES", country: "Germany", flag: "🇩🇪", trait: "geometry",
+    clue: "Three-pointed silver star inside a circle!", zoom: "64 42 72 72",
+    art: () => `<circle cx="100" cy="80" r="56" fill="#0f172a" stroke="#cbd5e1" stroke-width="5"/>
+      <circle cx="100" cy="80" r="46" fill="none" stroke="#e2e8f0" stroke-width="7"/>
+      <polygon points="100,32 108,74 100,80 92,74" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+      <polygon points="140,104 100,87 100,80 107,75" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+      <polygon points="60,104 93,75 100,80 100,87" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>`,
+  },
+  bmw: {
+    name: "BMW", word: "BMW", country: "Germany", flag: "🇩🇪", trait: "geometry",
+    clue: "Black circle framing blue & white sky quarters!", zoom: "64 44 72 72",
+    art: () => `<circle cx="100" cy="80" r="56" fill="#0f172a" stroke="#e2e8f0" stroke-width="5"/>
+      <circle cx="100" cy="80" r="36" fill="#fff" stroke="#cbd5e1" stroke-width="3.5"/>
+      <path d="M100 80V44A36 36 0 0 0 64 80Z" fill="#0284c7"/>
+      <path d="M100 80H136A36 36 0 0 1 100 116Z" fill="#0284c7"/>
+      <path d="M64 80h72M100 44v72" stroke="#94a3b8" stroke-width="3"/>`,
+  },
+  toyota: {
+    name: "Toyota", word: "TOYOTA", country: "Japan", flag: "🇯🇵", trait: "geometry",
+    clue: "Three interlocking ovals making a T shape!", zoom: "58 38 84 68",
+    art: () => `<rect x="24" y="26" width="152" height="108" rx="22" fill="#1e293b" stroke="#64748b" stroke-width="4"/>
+      <ellipse cx="100" cy="80" rx="60" ry="40" fill="none" stroke="#ef4444" stroke-width="8"/>
+      <ellipse cx="100" cy="64" rx="38" ry="15" fill="none" stroke="#f8fafc" stroke-width="6.5"/>
+      <ellipse cx="100" cy="80" rx="16" ry="38" fill="none" stroke="#f8fafc" stroke-width="6.5"/>`,
+  },
+  tesla: {
+    name: "Tesla", word: "TESLA", country: "USA", flag: "🇺🇸", trait: "geometry",
+    clue: "Sleek crimson shield T with curved crossbar!", zoom: "56 36 88 68",
+    art: () => `<path d="M46 30h108v62c0 28-54 50-54 50S46 120 46 92z" fill="#dc2626" stroke="#e2e8f0" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M60 52q40-14 80 0l-4 7q-36-11-72 0z" fill="#fff"/>
+      <path d="M66 64q34-10 68 0l-9 10h-17l-8 52-8-52H75z" fill="#fff"/>`,
+  },
+  vw: {
+    name: "Volkswagen", word: "VW", country: "Germany", flag: "🇩🇪", trait: "geometry",
+    clue: "Blue circle with stacked V over W chevrons!", zoom: "58 38 84 72",
+    art: () => `<circle cx="100" cy="80" r="56" fill="#1d4ed8" stroke="#e2e8f0" stroke-width="6"/>
+      <path d="M74 42l26 42 26-42" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M62 70l20 48 18-32 18 32 20-48" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`,
+  },
+  ferrari: {
+    name: "Ferrari", word: "FERRARI", country: "Italy", flag: "🇮🇹", trait: "animal",
+    clue: "Yellow shield with black prancing horse & Italian flag top!", zoom: "64 48 72 64",
+    art: () => `<path d="M52 24h96v62c0 30-48 54-48 54S52 116 52 86z" fill="#facc15" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="57" y="29" width="29" height="12" fill="#16a34a"/><rect x="86" y="29" width="28" height="12" fill="#fff"/><rect x="114" y="29" width="29" height="12" fill="#dc2626"/>
+      <path d="M104 114l-2-22-18 10-6-10 18-14-16-14 6-8 20 8 8-14 10 4-6 18 14 20-12 22z" fill="#111827"/>
+      <path d="M114 78q16-14 14-30" fill="none" stroke="#111827" stroke-width="6" stroke-linecap="round"/>`,
+  },
+  lambo: {
+    name: "Lamborghini", word: "LAMBO", country: "Italy", flag: "🇮🇹", trait: "animal",
+    clue: "Gold-rimmed black shield with charging bull!", zoom: "64 50 74 62",
+    art: () => `<path d="M50 28h100l-8 64-42 46-42-46z" fill="#0f172a" stroke="#eab308" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M68 92l12-22 22-8 24 8 10 22-12 12-10-16-24 2-12 14z" fill="#facc15"/>
+      <path d="M74 64q-10-14 4-20M90 62q-4-14 10-16" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>`,
+  },
+  porsche: {
+    name: "Porsche", word: "PORSCHE", country: "Germany", flag: "🇩🇪", trait: "animal",
+    clue: "Golden shield with red & black stripes + antlers!", zoom: "60 40 80 68",
+    art: () => `<path d="M52 26h96v62c0 28-48 50-48 50S52 116 52 88z" fill="#facc15" stroke="#b45309" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M100 44h42v36h-42zM58 80h42v30H58z" fill="#dc2626"/>
+      <path d="M100 54h42M100 68h42M58 92h42M58 104h42" stroke="#111827" stroke-width="5"/>
+      <path d="M64 52h30M68 62h24M106 94h28M110 104h22" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+      <rect x="86" y="64" width="28" height="32" rx="6" fill="#fde047" stroke="#111827" stroke-width="3.5"/>`,
+  },
+  honda: {
+    name: "Honda", word: "HONDA", country: "Japan", flag: "🇯🇵", trait: "geometry",
+    clue: "Bold wide silver H inside a square badge!", zoom: "56 36 88 76",
+    art: () => `<path d="M48 30h104c8 0 12 6 10 16l-8 72c-2 10-8 14-18 14H64c-10 0-16-4-18-14L38 46c-2-10 2-16 10-16z" fill="#1e293b" stroke="#e2e8f0" stroke-width="6"/>
+      <path d="M66 46l8 68h16l3-28h14l3 28h16l8-68h-17l-4 26H87l-4-26z" fill="#f8fafc"/>`,
+  },
+  hyundai: {
+    name: "Hyundai", word: "HYUNDAI", country: "South Korea", flag: "🇰🇷", trait: "geometry",
+    clue: "Slanted silver handshake H inside an oval!", zoom: "56 38 88 68",
+    art: () => `<ellipse cx="100" cy="80" rx="70" ry="44" fill="#1e3a8a" stroke="#e2e8f0" stroke-width="6"/>
+      <g transform="skewX(-16) translate(22 0)" stroke="#f8fafc" stroke-width="11" stroke-linecap="round">
+        <line x1="76" y1="48" x2="76" y2="112"/><line x1="124" y1="48" x2="124" y2="112"/><path d="M76 82q24-10 48 0" fill="none"/>
+      </g>`,
+  },
+  chevy: {
+    name: "Chevrolet", word: "CHEVY", country: "USA", flag: "🇺🇸", trait: "geometry",
+    clue: "Shining gold cross-bowtie emblem!", zoom: "52 46 96 68",
+    art: () => `<polygon points="24,62 72,62 72,44 128,44 128,62 176,62 162,98 128,98 128,116 72,116 72,98 38,98" fill="#eab308" stroke="#f8fafc" stroke-width="6" stroke-linejoin="round"/>
+      <polygon points="36,68 78,68 78,52 122,52 122,68 164,68 154,92 122,92 122,108 78,108 78,92 46,92" fill="#facc15"/>`,
+  },
+  renault: {
+    name: "Renault", word: "RENAULT", country: "France", flag: "🇫🇷", trait: "geometry",
+    clue: "Glowing silver hollow geometric diamond!", zoom: "60 32 80 86",
+    art: () => `<circle cx="100" cy="80" r="56" fill="#0f172a" stroke="#64748b" stroke-width="4"/>
+      <polygon points="100,28 140,80 100,132 60,80" fill="none" stroke="#f8fafc" stroke-width="11" stroke-linejoin="round"/>
+      <polygon points="100,48 124,80 100,112 76,80" fill="none" stroke="#94a3b8" stroke-width="5"/>`,
+  },
+  mitsubishi: {
+    name: "Mitsubishi", word: "MITSUBISHI", country: "Japan", flag: "🇯🇵", trait: "geometry",
+    clue: "Three bright red diamonds meeting together!", zoom: "62 32 76 74",
+    art: () => `<circle cx="100" cy="80" r="56" fill="#0f172a" stroke="#64748b" stroke-width="4"/>
+      <polygon points="100,26 118,58 100,90 82,58" fill="#dc2626" stroke="#fff" stroke-width="2.5"/>
+      <polygon points="100,90 134,90 152,120 118,120" fill="#dc2626" stroke="#fff" stroke-width="2.5"/>
+      <polygon points="100,90 66,90 48,120 82,120" fill="#dc2626" stroke="#fff" stroke-width="2.5"/>`,
+  },
+  subaru: {
+    name: "Subaru", word: "SUBARU", country: "Japan", flag: "🇯🇵", trait: "geometry",
+    clue: "Six silver stars shining inside a blue oval!", zoom: "92 42 78 62",
+    art: () => `<ellipse cx="100" cy="80" rx="70" ry="44" fill="#1d4ed8" stroke="#e2e8f0" stroke-width="6"/>
+      <polygon points="68,48 73,68 92,73 73,78 68,98 63,78 44,73 63,68" fill="#f8fafc"/>
+      <g fill="#f8fafc">
+        <polygon points="116,46 119,55 128,58 119,61 116,70 113,61 104,58 113,55"/>
+        <polygon points="140,60 143,68 151,71 143,74 140,82 137,74 129,71 137,68"/>
+        <polygon points="112,74 115,82 123,85 115,88 112,96 109,88 101,85 109,82"/>
+        <polygon points="136,88 139,96 147,99 139,102 136,110 133,102 125,99 133,96"/>
+      </g>`,
+  },
+  mazda: {
+    name: "Mazda", word: "MAZDA", country: "Japan", flag: "🇯🇵", trait: "wings",
+    clue: "Silver oval cradling wide gull-wings!", zoom: "58 42 84 68",
+    art: () => `<ellipse cx="100" cy="80" rx="68" ry="46" fill="#0f172a" stroke="#e2e8f0" stroke-width="7"/>
+      <path d="M40 62q60 14 60 54q0-40 60-54" fill="none" stroke="#f8fafc" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`,
+  },
+  bentley: {
+    name: "Bentley", word: "BENTLEY", country: "UK", flag: "🇬🇧", trait: "wings",
+    clue: "Big feathered silver wings around a dark badge!", zoom: "24 46 84 64",
+    art: () => `<path d="M18 62h54l10 30H34zM182 62h-54l-10 30h48z" fill="#e2e8f0" stroke="#475569" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M26 72h38M32 82h34M136 72h38M134 82h34" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="100" cy="80" rx="28" ry="34" fill="#14532d" stroke="#f8fafc" stroke-width="5"/>
+      <path d="M88 62h15c8 0 11 10 2 14c10 4 8 18-3 18H88z" fill="none" stroke="#fde047" stroke-width="5" stroke-linejoin="round"/>`,
+  },
+  jaguar: {
+    name: "Jaguar", word: "JAGUAR", country: "UK", flag: "🇬🇧", trait: "animal",
+    clue: "Sleek silver big cat leaping forward!", zoom: "44 42 104 68",
+    art: () => `<rect x="20" y="34" width="160" height="92" rx="24" fill="#0f172a" stroke="#94a3b8" stroke-width="4"/>
+      <path d="M40 86l24-12 18-20 34-4 28 22 22-8-14 20-26 2-18-8-18 14-14-4-20 12z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="48" cy="78" r="3" fill="#0f172a"/>`,
+  },
+  peugeot: {
+    name: "Peugeot", word: "PEUGEOT", country: "France", flag: "🇫🇷", trait: "animal",
+    clue: "Roaring golden lion standing inside a dark shield!", zoom: "58 40 84 72",
+    art: () => `<path d="M48 26h104v60c0 30-52 52-52 52S48 116 48 86z" fill="#1e293b" stroke="#facc15" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M88 46l18-10 12 14-10 14 14 20-10 26-14-8-14 8 4-22-14-14 14-12z" fill="#facc15"/>
+      <circle cx="102" cy="48" r="3.5" fill="#1e293b"/>`,
+  },
+  tata: {
+    name: "Tata", word: "TATA", country: "India", flag: "🇮🇳", trait: "geometry",
+    clue: "Royal blue oval with curved twin silver arms!", zoom: "54 38 92 70",
+    art: () => `<ellipse cx="100" cy="80" rx="68" ry="44" fill="#2563eb" stroke="#e2e8f0" stroke-width="6"/>
+      <path d="M52 72q48-28 96 0M100 58v54" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>`,
+  },
+  ford: {
+    name: "Ford", word: "FORD", country: "USA", flag: "🇺🇸", trait: "geometry",
+    clue: "Classic royal blue oval with silver wave ribbon!", zoom: "50 40 100 72",
+    art: () => `<ellipse cx="100" cy="80" rx="72" ry="44" fill="#1e40af" stroke="#e2e8f0" stroke-width="6"/>
+      <ellipse cx="100" cy="80" rx="62" ry="34" fill="none" stroke="#93c5fd" stroke-width="3"/>
+      <path d="M52 84q22-24 44-4t52-6" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>`,
+  },
+  mini: {
+    name: "Mini", word: "MINI", country: "UK", flag: "🇬🇧", trait: "wings",
+    clue: "Black circle flanked by wide silver racing wings!", zoom: "24 48 80 62",
+    art: () => `<rect x="20" y="64" width="160" height="32" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3.5"/>
+      <path d="M26 74h32M30 86h28M142 74h32M142 86h28" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="100" cy="80" r="32" fill="#0f172a" stroke="#f8fafc" stroke-width="6"/>
+      <circle cx="100" cy="80" r="14" fill="none" stroke="#e2e8f0" stroke-width="4"/>`,
+  },
+};
+function carLogoSvg(id, opts = {}){
+  const br = CAR_BRANDS[id] || CAR_BRANDS.audi;
+  const vb = opts.zoom ? br.zoom : "0 0 200 160";
+  return `<svg viewBox="${vb}" class="${opts.silhouette ? "car-silhouette-svg" : ""}" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">${br.art()}</svg>`;
+}
 
 const GAMES = [
   { id: "dive",       title: "Deep Dive Rescue",    skill: "Driving & steering", host: "barnacles", hostName: "Captain Barnacles",
@@ -1683,10 +1905,41 @@ const GAMES = [
   { id: "gmansion",    tab: "glow",   title: "Grand Eclipse Showdown!",  skill: "4-wing boss",      host: "glowy",  hostName: "Glowy the Ghost",
     art: "glowcrown",       keepsake: "glowcrown",       time: "4 min", thumb: "thumb-gmansion",
     say: "Grand Eclipse Showdown! Unlock the math wing, reflect the twin mirror beam, wire the logic gate, and tap orbiting sparks for ultimate glow glory!" },
+  // --- Car Logos Tab (10 World Car Brand Logo Quiz Levels) ---
+  { id: "clwarmup",  tab: "carlogos", title: "Emblem Spotlight Quiz",   skill: "Classic 4-choice", host: "rally",    hostName: "Rally Ruby",
+    art: "badgeaudi",       keepsake: "badgeaudi",       time: "2 min", thumb: "thumb-clwarmup",
+    say: "Welcome to Car Logos! Look closely at each famous car emblem and tap the matching brand name!" },
+  { id: "clmatch",   tab: "carlogos", title: "Garage Badge Match",      skill: "Logo-to-brand",    host: "turbomax", hostName: "Turbo Max",
+    art: "badgeferrari",    keepsake: "badgeferrari",    time: "2 min", thumb: "thumb-clmatch",
+    say: "Match every shiny car badge to its garage bay! Tap a car logo, then tap the matching brand card!" },
+  { id: "clscratch", tab: "carlogos", title: "Scratch & Wipe Reveal",   skill: "Wipe & guess",     host: "rally",    hostName: "Rally Ruby",
+    art: "badgesubaru",     keepsake: "badgesubaru",     time: "2 min", thumb: "thumb-clscratch",
+    say: "Dusty garage! Tap the tiles to wipe away the mud and guess which car brand logo hides underneath!" },
+  { id: "clcountry", tab: "carlogos", title: "World Car Flags!",        skill: "Brand & country",  host: "rally",    hostName: "Rally Ruby",
+    art: "badgebmw",        keepsake: "badgebmw",        time: "3 min", thumb: "thumb-clcountry",
+    say: "Name each car logo first, then park it under its home country flag!" },
+  { id: "clparts",   tab: "carlogos", title: "Badge Shape Builder",     skill: "Spot emblem shape",host: "turbomax", hostName: "Turbo Max",
+    art: "badgemitsubishi", keepsake: "badgemitsubishi", time: "2 min", thumb: "thumb-clparts",
+    say: "Read the brand clue and pick the exact geometric badge shape that belongs on the front grille!" },
+  { id: "clzoom",    tab: "carlogos", title: "Macro Lens Close-Up",     skill: "Zoom detail quiz", host: "rally",    hostName: "Rally Ruby",
+    art: "badgebentley",    keepsake: "badgebentley",    time: "3 min", thumb: "thumb-clzoom",
+    say: "Zoom camera mode! Check the close-up emblem detail and tap Zoom Out anytime if you want a wider look!" },
+  { id: "clspell",   tab: "carlogos", title: "Chrome Trunk Tiles",      skill: "Spell the brand",  host: "turbomax", hostName: "Turbo Max",
+    art: "badgetesla",      keepsake: "badgetesla",      time: "3 min", thumb: "thumb-clspell",
+    say: "Spell the car brand from the logo! Tap the chrome trunk letters in order, or use a letter hint!" },
+  { id: "clsort",    tab: "carlogos", title: "Pit Lane Trait Sort",     skill: "Wings vs shapes",  host: "rally",    hostName: "Rally Ruby",
+    art: "badgelambo",      keepsake: "badgelambo",      time: "2 min", thumb: "thumb-clsort",
+    say: "Sort every car badge into the right pit bay! Check whether the emblem shows an animal or wings, or pure geometric shapes!" },
+  { id: "clblitz",   tab: "carlogos", title: "Pit-Stop 50/50 Blitz",    skill: "50/50 lifelines",  host: "turbomax", hostName: "Turbo Max",
+    art: "badgemercedes",   keepsake: "badgemercedes",   time: "3 min", thumb: "thumb-clblitz",
+    say: "Pit-stop blitz! Spot a streak of famous car badges fast, and tap 50/50 Lifeline whenever you want two wrong options cleared!" },
+  { id: "clchamp",   tab: "carlogos", title: "Grand Prix Badge Boss!",  skill: "3-stage finale",   host: "rally",    hostName: "Rally Ruby",
+    art: "badgechamp",      keepsake: "badgechamp",      time: "3 min", thumb: "thumb-clchamp",
+    say: "Grand Prix Showdown! Crack the shadow silhouette, pick the country logo, and spell the championship badge!" },
 ];
-const _tabCounts = { ocean: 0, xmas: 0, family: 0, surprise: 0, blippi: 0, glow: 0 };
+const _tabCounts = { ocean: 0, xmas: 0, family: 0, surprise: 0, blippi: 0, glow: 0, carlogos: 0 };
 const _subCounts = { lego: 0, peppa: 0, cars: 0 };
-const normalizeTab = t => (t === "xmas" || t === "family" || t === "ocean" || t === "surprise" || t === "blippi" || t === "glow") ? t : "xmas";
+const normalizeTab = t => (t === "xmas" || t === "family" || t === "ocean" || t === "surprise" || t === "blippi" || t === "glow" || t === "carlogos") ? t : "xmas";
 const normalizeSub = s => (s === "lego" || s === "peppa" || s === "cars") ? s : "lego";
 GAMES.forEach(g => {
   g.tab = normalizeTab(g.tab || "ocean");
@@ -1716,7 +1969,7 @@ const gameById = id => GAMES.find(g => g.id === id);
    ============================================================ */
 const SAVE_KEY = "octonauts-mini-adventure-v1";            // legacy single-profile save (migrated once)
 const PROFILE_KEY = "octonauts-mini-profiles-v2";
-let state = { stickers: [], xmas: [], family: [], surprise: [], blippi: [], glow: [], done: {}, muted: false, level: "little", sequential: false, tab: "xmas", albumTab: "xmas", surpriseSub: "lego" };
+let state = { stickers: [], xmas: [], family: [], surprise: [], blippi: [], glow: [], carlogos: [], done: {}, muted: false, level: "little", sequential: false, tab: "xmas", albumTab: "xmas", surpriseSub: "lego" };
 let profiles = {}, currentProfile = "explorer", prefs = { muted: false, level: "little", sequential: false, tab: "xmas", surpriseSub: "lego", homeVersion: "xmas-default-v1" };
 
 function sanitizeProfileName(name){
@@ -1725,7 +1978,7 @@ function sanitizeProfileName(name){
 }
 function displayName(name){ return name ? name.charAt(0).toUpperCase() + name.slice(1) : "Explorer"; }
 function encodeState(s){
-  const json = JSON.stringify({ stickers: s.stickers, xmas: s.xmas || [], family: s.family || [], surprise: s.surprise || [], blippi: s.blippi || [], glow: s.glow || [], done: s.done });
+  const json = JSON.stringify({ stickers: s.stickers, xmas: s.xmas || [], family: s.family || [], surprise: s.surprise || [], blippi: s.blippi || [], glow: s.glow || [], carlogos: s.carlogos || [], done: s.done });
   return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 const validStickerSet = () => new Set(SEA_FRIENDS.map(f => f.id));
@@ -1734,6 +1987,7 @@ const validFamilySet = () => new Set(FAMILY_KEEPSAKES.map(f => f.id));
 const validSurpriseSet = () => new Set(SURPRISE_KEEPSAKES.map(s => s.id));
 const validBlippiSet = () => new Set(BLIPPI_KEEPSAKES.map(b => b.id));
 const validGlowSet = () => new Set(GLOW_KEEPSAKES.map(g => g.id));
+const validCarlogosSet = () => new Set(CARLOGOS_KEEPSAKES.map(c => c.id));
 function decodeState(str){
   try {
     const b64 = str.replace(/-/g, "+").replace(/_/g, "/");
@@ -1745,6 +1999,7 @@ function decodeState(str){
     const validSurprise = validSurpriseSet();
     const validBlippi = validBlippiSet();
     const validGlow = validGlowSet();
+    const validCarlogos = validCarlogosSet();
     const validGames = new Set(GAMES.map(g => g.id));
     return {
       stickers: (obj.stickers || []).filter(id => validStickers.has(id)),
@@ -1753,6 +2008,7 @@ function decodeState(str){
       surprise: (obj.surprise || []).filter(id => validSurprise.has(id)),
       blippi: (obj.blippi || []).filter(id => validBlippi.has(id)),
       glow: (obj.glow || []).filter(id => validGlow.has(id)),
+      carlogos: (obj.carlogos || []).filter(id => validCarlogos.has(id)),
       done: Object.fromEntries(Object.entries(obj.done || {}).filter(([k, v]) => validGames.has(k) && v)),
     };
   } catch (e) { return null; }
@@ -1761,15 +2017,15 @@ function persistAll(){
   try { localStorage.setItem(PROFILE_KEY, JSON.stringify({ current: currentProfile, profiles, prefs })); } catch (e) {}
 }
 function save(){
-  profiles[currentProfile] = { stickers: state.stickers, xmas: state.xmas, family: state.family, surprise: state.surprise, blippi: state.blippi, glow: state.glow, done: state.done };
+  profiles[currentProfile] = { stickers: state.stickers, xmas: state.xmas, family: state.family, surprise: state.surprise, blippi: state.blippi, glow: state.glow, carlogos: state.carlogos, done: state.done };
   prefs = { muted: state.muted, level: state.level, sequential: !!state.sequential, tab: normalizeTab(state.tab), surpriseSub: normalizeSub(state.surpriseSub), homeVersion: prefs.homeVersion || "xmas-default-v1" };
   persistAll();
 }
 function applyProfile(name, imported){
   currentProfile = name;
-  if (imported) profiles[name] = { stickers: imported.stickers, xmas: imported.xmas || [], family: imported.family || [], surprise: imported.surprise || [], blippi: imported.blippi || [], glow: imported.glow || [], done: imported.done };
-  else if (!profiles[name]) profiles[name] = { stickers: [], xmas: [], family: [], surprise: [], blippi: [], glow: [], done: {} };
-  const validStickers = validStickerSet(), validXmas = validXmasSet(), validFamily = validFamilySet(), validSurprise = validSurpriseSet(), validBlippi = validBlippiSet(), validGlow = validGlowSet();
+  if (imported) profiles[name] = { stickers: imported.stickers, xmas: imported.xmas || [], family: imported.family || [], surprise: imported.surprise || [], blippi: imported.blippi || [], glow: imported.glow || [], carlogos: imported.carlogos || [], done: imported.done };
+  else if (!profiles[name]) profiles[name] = { stickers: [], xmas: [], family: [], surprise: [], blippi: [], glow: [], carlogos: [], done: {} };
+  const validStickers = validStickerSet(), validXmas = validXmasSet(), validFamily = validFamilySet(), validSurprise = validSurpriseSet(), validBlippi = validBlippiSet(), validGlow = validGlowSet(), validCarlogos = validCarlogosSet();
   const defaultTab = normalizeTab(prefs.tab);
   const defaultSub = normalizeSub(prefs.surpriseSub);
   state = {
@@ -1779,6 +2035,7 @@ function applyProfile(name, imported){
     surprise: [...new Set((profiles[name].surprise || []).filter(id => validSurprise.has(id)))],
     blippi: [...new Set((profiles[name].blippi || []).filter(id => validBlippi.has(id)))],
     glow: [...new Set((profiles[name].glow || []).filter(id => validGlow.has(id)))],
+    carlogos: [...new Set((profiles[name].carlogos || []).filter(id => validCarlogos.has(id)))],
     done: { ...(profiles[name].done || {}) },
     muted: prefs.muted, level: prefs.level, sequential: !!prefs.sequential,
     tab: defaultTab,
@@ -1804,14 +2061,14 @@ function loadProfiles(){
       const legacy = localStorage.getItem(SAVE_KEY);
       if (legacy){
         const old = JSON.parse(legacy);
-        profiles.explorer = { stickers: old.stickers || [], xmas: [], family: [], surprise: [], blippi: [], glow: [], done: old.done || {} };
+        profiles.explorer = { stickers: old.stickers || [], xmas: [], family: [], surprise: [], blippi: [], glow: [], carlogos: [], done: old.done || {} };
         prefs = { muted: !!old.muted, level: old.level === "big" ? "big" : "little", tab: "xmas", surpriseSub: "lego", homeVersion: "xmas-default-v1" };
       }
     }
   } catch (e) { /* private mode: play unsaved */ }
   const params = new URLSearchParams(location.search);
   const urlTab = params.get("tab");
-  if (urlTab === "xmas" || urlTab === "ocean" || urlTab === "family" || urlTab === "surprise" || urlTab === "blippi" || urlTab === "glow") prefs.tab = urlTab;
+  if (urlTab === "xmas" || urlTab === "ocean" || urlTab === "family" || urlTab === "surprise" || urlTab === "blippi" || urlTab === "glow" || urlTab === "carlogos") prefs.tab = urlTab;
   const urlSub = params.get("sub");
   if (urlSub === "lego" || urlSub === "peppa" || urlSub === "cars") prefs.surpriseSub = urlSub;
   const urlProfile = sanitizeProfileName(params.get("profile"));
@@ -1830,7 +2087,7 @@ loadProfiles();
 function profileShareUrl(){
   const u = new URL(location.href);
   u.searchParams.set("profile", currentProfile);
-  u.searchParams.set("s", encodeState({ stickers: state.stickers, xmas: state.xmas, family: state.family, surprise: state.surprise, blippi: state.blippi, glow: state.glow, done: state.done }));
+  u.searchParams.set("s", encodeState({ stickers: state.stickers, xmas: state.xmas, family: state.family, surprise: state.surprise, blippi: state.blippi, glow: state.glow, carlogos: state.carlogos, done: state.done }));
   return u.toString();
 }
 function renderProfileChip(){
@@ -2346,6 +2603,37 @@ const VOICE_CLIPS = {
   "glow-organ": "audio/glow-organ.mp3",
   "glow-laser": "audio/glow-laser.mp3",
   "glow-mansion": "audio/glow-mansion.mp3",
+  "crew-rally": "audio/crew-rally.mp3",
+  "inst-clwarmup": "audio/inst-clwarmup.mp3",
+  "inst-clmatch": "audio/inst-clmatch.mp3",
+  "inst-clscratch": "audio/inst-clscratch.mp3",
+  "inst-clcountry": "audio/inst-clcountry.mp3",
+  "inst-clparts": "audio/inst-clparts.mp3",
+  "inst-clzoom": "audio/inst-clzoom.mp3",
+  "inst-clspell": "audio/inst-clspell.mp3",
+  "inst-clsort": "audio/inst-clsort.mp3",
+  "inst-clblitz": "audio/inst-clblitz.mp3",
+  "inst-clchamp": "audio/inst-clchamp.mp3",
+  "cwin-clwarmup": "audio/cwin-clwarmup.mp3",
+  "cwin-clmatch": "audio/cwin-clmatch.mp3",
+  "cwin-clscratch": "audio/cwin-clscratch.mp3",
+  "cwin-clcountry": "audio/cwin-clcountry.mp3",
+  "cwin-clparts": "audio/cwin-clparts.mp3",
+  "cwin-clzoom": "audio/cwin-clzoom.mp3",
+  "cwin-clspell": "audio/cwin-clspell.mp3",
+  "cwin-clsort": "audio/cwin-clsort.mp3",
+  "cwin-clblitz": "audio/cwin-clblitz.mp3",
+  "cwin-clchamp": "audio/cwin-clchamp.mp3",
+  "car-warmup": "audio/car-warmup.mp3",
+  "car-match": "audio/car-match.mp3",
+  "car-scratch": "audio/car-scratch.mp3",
+  "car-country": "audio/car-country.mp3",
+  "car-parts": "audio/car-parts.mp3",
+  "car-zoom": "audio/car-zoom.mp3",
+  "car-spell": "audio/car-spell.mp3",
+  "car-sort": "audio/car-sort.mp3",
+  "car-blitz": "audio/car-blitz.mp3",
+  "car-champ": "audio/car-champ.mp3",
 };
 const voiceEl = new Audio();
 voiceEl.preload = "auto";
@@ -2508,12 +2796,13 @@ let activeCrewId = "inkling";
 function renderHub(){
   const tab = normalizeTab(state.tab);
   const sub = normalizeSub(state.surpriseSub);
-  const isXmas = tab === "xmas", isFamily = tab === "family", isSurprise = tab === "surprise", isBlippi = tab === "blippi", isGlow = tab === "glow";
+  const isXmas = tab === "xmas", isFamily = tab === "family", isSurprise = tab === "surprise", isBlippi = tab === "blippi", isGlow = tab === "glow", isCarlogos = tab === "carlogos";
   document.body.classList.toggle("is-xmas", isXmas);
   document.body.classList.toggle("is-family", isFamily);
   document.body.classList.toggle("is-surprise", isSurprise);
   document.body.classList.toggle("is-blippi", isBlippi);
   document.body.classList.toggle("is-glow", isGlow);
+  document.body.classList.toggle("is-carlogos", isCarlogos);
   $$(".mode-btn").forEach(b => {
     const on = b.dataset.tab === tab;
     b.classList.toggle("is-active", on);
@@ -2544,22 +2833,26 @@ function renderHub(){
   const surpriseCount = SURPRISE_KEEPSAKES.filter(s => (state.surprise || []).includes(s.id)).length;
   const blippiCount = BLIPPI_KEEPSAKES.filter(b => (state.blippi || []).includes(b.id)).length;
   const glowCount = GLOW_KEEPSAKES.filter(g => (state.glow || []).includes(g.id)).length;
+  const carlogosCount = CARLOGOS_KEEPSAKES.filter(c => (state.carlogos || []).includes(c.id)).length;
 
-  $("#stickerCount").textContent = isGlow ? glowCount : isBlippi ? blippiCount : isSurprise ? surpriseCount : isFamily ? familyCount : isXmas ? keepsakeCount : state.stickers.length;
-  $("#stickerCountBtn")?.setAttribute("aria-label", isGlow ? "Open Glow sticker album" : isBlippi ? "Open Blippi sticker album" : isSurprise ? "Open Surprise sticker album" : isFamily ? "Open Family sticker album" : isXmas ? "Open Christmas sticker album" : "Open sticker album");
-  $("#brandBadge").innerHTML = isGlow ? crewArt("glowy") : isBlippi ? crewArt("blippi") : isSurprise ? crewArt(subHostMap[sub]) : isFamily ? crewArt("avyan") : isXmas ? crewArt("santa") : crewArt("inkling");
-  $("#missionArt").innerHTML = isGlow ? crewArt("glowy") : isBlippi ? crewArt("blippi") : isSurprise ? crewArt(subHostMap[sub]) : isFamily ? crewArt("avyan") : isXmas ? crewArt("santa") : missionArt();
-  const scOcean = $("#sceneOcean"), scXmas = $("#sceneXmas"), scFamily = $("#sceneFamily"), scSurprise = $("#sceneSurprise"), scBlippi = $("#sceneBlippi"), scGlow = $("#sceneGlow");
+  $("#stickerCount").textContent = isCarlogos ? carlogosCount : isGlow ? glowCount : isBlippi ? blippiCount : isSurprise ? surpriseCount : isFamily ? familyCount : isXmas ? keepsakeCount : state.stickers.length;
+  $("#stickerCountBtn")?.setAttribute("aria-label", isCarlogos ? "Open Car Logo sticker album" : isGlow ? "Open Glow sticker album" : isBlippi ? "Open Blippi sticker album" : isSurprise ? "Open Surprise sticker album" : isFamily ? "Open Family sticker album" : isXmas ? "Open Christmas sticker album" : "Open sticker album");
+  $("#brandBadge").innerHTML = isCarlogos ? crewArt("rally") : isGlow ? crewArt("glowy") : isBlippi ? crewArt("blippi") : isSurprise ? crewArt(subHostMap[sub]) : isFamily ? crewArt("avyan") : isXmas ? crewArt("santa") : crewArt("inkling");
+  $("#missionArt").innerHTML = isCarlogos ? crewArt("rally") : isGlow ? crewArt("glowy") : isBlippi ? crewArt("blippi") : isSurprise ? crewArt(subHostMap[sub]) : isFamily ? crewArt("avyan") : isXmas ? crewArt("santa") : missionArt();
+  const scOcean = $("#sceneOcean"), scXmas = $("#sceneXmas"), scFamily = $("#sceneFamily"), scSurprise = $("#sceneSurprise"), scBlippi = $("#sceneBlippi"), scGlow = $("#sceneGlow"), scCarlogos = $("#sceneCarlogos");
   if (scOcean) scOcean.toggleAttribute("hidden", tab !== "ocean");
   if (scXmas) scXmas.toggleAttribute("hidden", !isXmas);
   if (scFamily) scFamily.toggleAttribute("hidden", !isFamily);
   if (scSurprise) scSurprise.toggleAttribute("hidden", !isSurprise);
   if (scBlippi) scBlippi.toggleAttribute("hidden", !isBlippi);
   if (scGlow) scGlow.toggleAttribute("hidden", !isGlow);
-  if ($("#missionSceneLabel")) $("#missionSceneLabel").textContent = isGlow ? "GLOW SPOOKY HOUSE" : isBlippi ? "BLIPPI'S CURIOSITY CLUB" : isSurprise ? `SURPRISE · ${subLabelMap[sub].toUpperCase()}` : isFamily ? "LONDON & INDIA HOME" : isXmas ? "CHRISTMAS SURPRISE" : "OCEAN ADVENTURE";
-  if ($("#missionEyebrow")) $("#missionEyebrow").textContent = isGlow ? "Glow in the Dark" : isBlippi ? "Blippi Fun" : isSurprise ? `${subLabelMap[sub]} Challenge` : isFamily ? "Avyan's Family Life" : isXmas ? "Holiday mission" : "Today's mission";
-  if ($("#missionTitle")) $("#missionTitle").textContent = isGlow ? "Explore the Glow Spooky House!" : isBlippi ? "Explore, Dig, Splash & Play!" : isSurprise ? `${subLabelMap[sub]}: Build, Play & Race!` : isFamily ? "Avyan's Family, Habits & Culture!" : isXmas ? "Help Santa's Christmas Surprise!" : "Find Irving the Giant Squid!";
-  if ($("#missionSubtitle")) $("#missionSubtitle").textContent = isGlow
+  if (scCarlogos) scCarlogos.toggleAttribute("hidden", !isCarlogos);
+  if ($("#missionSceneLabel")) $("#missionSceneLabel").textContent = isCarlogos ? "CAR BRAND SHOWROOM" : isGlow ? "GLOW SPOOKY HOUSE" : isBlippi ? "BLIPPI'S CURIOSITY CLUB" : isSurprise ? `SURPRISE · ${subLabelMap[sub].toUpperCase()}` : isFamily ? "LONDON & INDIA HOME" : isXmas ? "CHRISTMAS SURPRISE" : "OCEAN ADVENTURE";
+  if ($("#missionEyebrow")) $("#missionEyebrow").textContent = isCarlogos ? "Car Brand Quiz" : isGlow ? "Glow in the Dark" : isBlippi ? "Blippi Fun" : isSurprise ? `${subLabelMap[sub]} Challenge` : isFamily ? "Avyan's Family Life" : isXmas ? "Holiday mission" : "Today's mission";
+  if ($("#missionTitle")) $("#missionTitle").textContent = isCarlogos ? "Name Every Famous Car Logo!" : isGlow ? "Explore the Glow Spooky House!" : isBlippi ? "Explore, Dig, Splash & Play!" : isSurprise ? `${subLabelMap[sub]}: Build, Play & Race!` : isFamily ? "Avyan's Family, Habits & Culture!" : isXmas ? "Help Santa's Christmas Surprise!" : "Find Irving the Giant Squid!";
+  if ($("#missionSubtitle")) $("#missionSubtitle").textContent = isCarlogos
+    ? "Spot iconic emblems, wipe muddy badges, match car countries, zoom in on details & spell brand tiles!"
+    : isGlow
     ? "Turn out the lights, bounce UV lasers, crack ciphers, wire logic gates & conquer all 25 Spooky House levels!"
     : isBlippi
     ? "Scoop dirt in the excavator, test Sink or Float toys, brush Dino fossils & mix silly beats!"
@@ -2577,7 +2870,13 @@ function renderHub(){
         ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
         : `<span class="dot-num">${g.level}</span>`}
     </span>`).join("");
-  $("#missionStatus").textContent = isGlow
+  $("#missionStatus").textContent = isCarlogos
+    ? (doneCount >= list.length
+        ? "Grand Prix Master!! All 10 Car Logos levels cleared and all 10 brand badge stickers unlocked!"
+        : doneCount === 0
+        ? "10 car brand logo quiz challenges await — from 4-choice spotlights to mud reveal & spelling!"
+        : `${doneCount} of ${list.length} Car Logos quizzes cleared · ${carlogosCount} of ${CARLOGOS_KEEPSAKES.length} Car stickers!`)
+    : isGlow
     ? (doneCount >= list.length
         ? "Glow-tastic!! All 25 Spooky House levels cleared and all 25 Glow stickers unlocked!"
         : doneCount === 0
@@ -2618,8 +2917,8 @@ function renderHub(){
     nextPill.textContent = doneCount >= list.length ? "Play Level 1 again" : `Play Level ${nextGame.level}: ${nextGame.title}`;
     nextPill.dataset.game = nextGame.id;
   }
-  if ($("#gamesTitle")) $("#gamesTitle").textContent = isGlow ? "Glow in the Dark adventures" : isBlippi ? "Blippi Fun adventures" : isSurprise ? `${subLabelMap[sub]} adventures` : isFamily ? "Avyan's Family adventures" : isXmas ? "Christmas Surprise adventures" : "Choose an adventure";
-  if ($("#gamesHint")) $("#gamesHint").textContent = isGlow ? "25 spooky glow rooms, logic brainteasers & animated adventures" : isBlippi ? "5 playful Curiosity Club games & surprises" : isSurprise ? `${list.length} creative, hands-on & action games (${surpriseCount}/${SURPRISE_KEEPSAKES.length} stickers)` : isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
+  if ($("#gamesTitle")) $("#gamesTitle").textContent = isCarlogos ? "Car Brand Logo Quizzes" : isGlow ? "Glow in the Dark adventures" : isBlippi ? "Blippi Fun adventures" : isSurprise ? `${subLabelMap[sub]} adventures` : isFamily ? "Avyan's Family adventures" : isXmas ? "Christmas Surprise adventures" : "Choose an adventure";
+  if ($("#gamesHint")) $("#gamesHint").textContent = isCarlogos ? "10 progressive car emblem quizzes — spot rings, shields, flags & letter tiles" : isGlow ? "25 spooky glow rooms, logic brainteasers & animated adventures" : isBlippi ? "5 playful Curiosity Club games & surprises" : isSurprise ? `${list.length} creative, hands-on & action games (${surpriseCount}/${SURPRISE_KEEPSAKES.length} stickers)` : isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
 
   // game cards for active tab
   $("#gameGrid").innerHTML = list.map(g => {
@@ -2660,13 +2959,37 @@ function renderHub(){
   if ($("#albumTabSurpriseCount")) $("#albumTabSurpriseCount").textContent = `${surpriseCount}/${SURPRISE_KEEPSAKES.length}`;
   if ($("#albumTabBlippiCount")) $("#albumTabBlippiCount").textContent = `${blippiCount}/${BLIPPI_KEEPSAKES.length}`;
   if ($("#albumTabGlowCount")) $("#albumTabGlowCount").textContent = `${glowCount}/${GLOW_KEEPSAKES.length}`;
+  if ($("#albumTabCarlogosCount")) $("#albumTabCarlogosCount").textContent = `${carlogosCount}/${CARLOGOS_KEEPSAKES.length}`;
   $$(".album-tab").forEach(b => {
     const on = b.dataset.album === albumTab;
     b.classList.toggle("is-active", on);
     b.setAttribute("aria-selected", String(on));
   });
 
-  if (albumTab === "glow"){
+  if (albumTab === "carlogos"){
+    if ($("#albumTitle")) $("#albumTitle").textContent = "My sticker album";
+    $("#albumHint").textContent = `${carlogosCount} of ${CARLOGOS_KEEPSAKES.length} Car Logo stickers found`;
+    $("#albumGrid").innerHTML = CARLOGOS_KEEPSAKES.map(k => {
+      const owned = (state.carlogos || []).includes(k.id);
+      if (owned){
+        const gid = (GAMES.find(g => g.keepsake === k.id && g.tab === "carlogos") || {}).id;
+        return `<button type="button" class="sticker owned ${k.gold ? "gold" : ""}" data-cwin="${gid || ""}" aria-label="Celebrate ${k.name}">
+          ${creature(k.id)}
+          <span class="s-name">${k.name}</span>
+          <span class="s-fact">${k.fact}</span>
+        </button>`;
+      }
+      return `<div class="sticker locked">
+        ${creature(k.id)}
+        <span class="s-name">???</span>
+        <span class="s-fact">${k.hint}</span>
+      </div>`;
+    }).join("");
+    $$("#albumGrid button.sticker.owned").forEach(btn => btn.addEventListener("click", () => {
+      sfxGood();
+      if (btn.dataset.cwin) speak("", "cwin-" + btn.dataset.cwin);
+    }));
+  } else if (albumTab === "glow"){
     if ($("#albumTitle")) $("#albumTitle").textContent = "My sticker album";
     $("#albumHint").textContent = `${glowCount} of ${GLOW_KEEPSAKES.length} Glow stickers found`;
     $("#albumGrid").innerHTML = GLOW_KEEPSAKES.map(k => {
@@ -2806,9 +3129,11 @@ function renderHub(){
   }
 
   // crew strip (Glow guides in Glow mode; Blippi/Surprise/Family in their modes; Santa + Octonauts in Xmas; Octonauts in Ocean)
-  if ($("#crewTitle")) $("#crewTitle").textContent = isGlow ? "Meet Glowy, Hoots & Skelly" : isBlippi ? "Meet Blippi & Meekah" : isSurprise ? "Meet the Surprise Builders" : isFamily ? "Meet Avyan's Family" : "Meet the crew";
-  if ($("#crewHint")) $("#crewHint").textContent = isGlow ? "Tap Glowy, Hoots, or Skelly to hear about the Glow Spooky House!" : isBlippi ? "Tap Blippi or Meekah to hear all about their curious world!" : isSurprise ? "Tap Leo, Pip, or Max to hear about their Surprise worlds!" : isFamily ? "Tap a family member to say Namaste & hear their story!" : "Tap a friend to hear their job";
-  const crewList = isGlow
+  if ($("#crewTitle")) $("#crewTitle").textContent = isCarlogos ? "Meet Rally Ruby & Turbo Max" : isGlow ? "Meet Glowy, Hoots & Skelly" : isBlippi ? "Meet Blippi & Meekah" : isSurprise ? "Meet the Surprise Builders" : isFamily ? "Meet Avyan's Family" : "Meet the crew";
+  if ($("#crewHint")) $("#crewHint").textContent = isCarlogos ? "Tap Rally Ruby or Turbo Max to hear about famous car brand emblems!" : isGlow ? "Tap Glowy, Hoots, or Skelly to hear about the Glow Spooky House!" : isBlippi ? "Tap Blippi or Meekah to hear all about their curious world!" : isSurprise ? "Tap Leo, Pip, or Max to hear about their Surprise worlds!" : isFamily ? "Tap a family member to say Namaste & hear their story!" : "Tap a friend to hear their job";
+  const crewList = isCarlogos
+    ? CREW.filter(c => c.carlogos)
+    : isGlow
     ? CREW.filter(c => c.glow)
     : isBlippi
     ? CREW.filter(c => c.blippi)
@@ -2817,8 +3142,9 @@ function renderHub(){
     : isFamily
     ? CREW.filter(c => c.family)
     : isXmas
-    ? [CREW.find(c => c.xmas), ...CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow)]
-    : CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow);
+    ? [CREW.find(c => c.xmas), ...CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow && !c.carlogos)]
+    : CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow && !c.carlogos);
+  if (isCarlogos && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "rally";
   if (isGlow && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "glowy";
   if (isBlippi && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "blippi";
   if (isSurprise && !crewList.some(c => c.id === activeCrewId)) activeCrewId = subHostMap[sub];
@@ -2826,14 +3152,14 @@ function renderHub(){
   if (isXmas && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "santa";
   $("#crewRow").innerHTML = crewList.map(c => `
     <button type="button" class="crew-btn" data-crew="${c.id}" aria-label="${c.name}">
-      ${crewArt(c.id)}<span>${c.id === "santa" ? "Santa" : (c.family || c.surprise || c.blippi || c.glow) ? c.name : c.name.split(" ").pop()}</span>
+      ${crewArt(c.id)}<span>${c.id === "santa" ? "Santa" : (c.family || c.surprise || c.blippi || c.glow || c.carlogos) ? c.name : c.name.split(" ").pop()}</span>
     </button>`).join("");
   $$("#crewRow .crew-btn").forEach(btn => btn.addEventListener("click", () => {
     const c = CREW.find(x => x.id === btn.dataset.crew);
     activeCrewId = c.id;
     $("#crewFact").textContent = c.job;
     const cb = $("#crewBuddyBtn");
-    if (cb) cb.textContent = (c.id === "santa" || c.family || c.surprise || c.blippi || c.glow) ? "Ask the Octonauts Crew for a Story!" : `Ask ${c.name} for a Story or Riddle!`;
+    if (cb) cb.textContent = (c.id === "santa" || c.family || c.surprise || c.blippi || c.glow || c.carlogos) ? "Ask the Octonauts Crew for a Story!" : `Ask ${c.name} for a Story or Riddle!`;
     if (c.id === "santa") sfxSleigh(); else sfxPop(randInt(0, 3));
     speak(c.job, "crew-" + c.id);
     btn.animate?.([{ transform: "scale(1)" }, { transform: "scale(.92)" }, { transform: "scale(1)" }], { duration: 250 });
@@ -2885,6 +3211,7 @@ function openGame(id, opener){
   $("#gameTitle").textContent = currentGame.title;
   const worldLbl = currentGame.tab === "surprise"
     ? (currentGame.sub === "lego" ? "LEGO " : currentGame.sub === "peppa" ? "Peppa World " : "Car Garage ")
+    : currentGame.tab === "carlogos" ? "Car Logos "
     : currentGame.tab === "blippi" ? "Blippi Fun "
     : currentGame.tab === "xmas" ? "Christmas " : currentGame.tab === "family" ? "Family " : "";
   $("#gameSkill").textContent = `${worldLbl}Level ${currentGame.level} · ${currentGame.skill}`;
@@ -2934,6 +3261,27 @@ function finishGame(){
   const g = currentGame; if (!g) return;
   const list = gamesForTab(g.tab, g.sub);
   const stage = $("#gameStage"), r = stage.getBoundingClientRect();
+  if (g.tab === "carlogos"){
+    const ksId = g.keepsake;
+    if (!state.carlogos) state.carlogos = [];
+    const isNew = !!ksId && !state.carlogos.includes(ksId);
+    if (isNew) state.carlogos.push(ksId);
+    state.done[g.id] = true; save();
+    const ks = carlogosById(ksId);
+    $("#winSticker").innerHTML = creature(ksId || g.art);
+    $("#winTitle").textContent = isNew ? "Vroom-tastic, Spotter!" : "Grand Prix Replay!";
+    $("#winText").textContent = ks
+      ? (isNew ? `Car Sticker unlocked: ${ks.name}! ${ks.fact}` : `You already earned the ${ks.name} sticker. Spot more car brands!`)
+      : "Car Logos level complete!";
+    $("#winPanel").hidden = false;
+    $("#nextBtn").textContent = g.level < list.length ? `Next: Level ${g.level + 1}` : "Replay Level 1";
+    requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
+    sfxBell(920, 0); sfxGood();
+    speak("Vroom-tastic, car spotter!", "cwin-" + g.id);
+    burst(stage, r.width / 2, r.height / 2.4);
+    $("#playAgainBtn").focus({ preventScroll: true });
+    return;
+  }
   if (g.tab === "glow"){
     const ksId = g.keepsake;
     if (!state.glow) state.glow = [];
@@ -6494,6 +6842,16 @@ const FAM_VOICE_COPY = {
   "glow-organ": "Watch the seven glowing organ pipes flash and echo the full melody sequence back in order!",
   "glow-laser": "Use the step arrows while the red vault lasers are off to grab every star and reach the exit diamond!",
   "glow-mansion": "Complete each enchanted mansion challenge step by step to crown the Spooky House in eclipse neon!",
+  "car-warmup": "Look closely at the famous car badge and tap the matching brand name!",
+  "car-match": "Tap a shiny car emblem, then tap the matching brand garage card!",
+  "car-scratch": "Tap the muddy garage tiles to reveal the hidden emblem, then pick the matching brand!",
+  "car-country": "Identify the car brand logo first, then choose the country flag where it was born!",
+  "car-parts": "Read the car brand name and clue, then pick the matching geometric logo badge!",
+  "car-zoom": "Inspect the close-up badge inside the zoom lens, or tap Zoom Out to widen your view!",
+  "car-spell": "Tap the chrome letter tiles in order to spell the car brand shown above!",
+  "car-sort": "Check whether the car emblem shows an animal or wings, or pure geometric shapes!",
+  "car-blitz": "Spot each car brand logo cleanly, or tap 50/50 Lifeline to remove two wrong options!",
+  "car-champ": "Crack the Grand Prix shadow emblem, country flag pick, and trunk letter challenge!",
 };
 
 function famBanner(html, clipKey){
@@ -12506,6 +12864,523 @@ function startGmansion(stage, { finish }){
   onCleanup(() => { alive = false; });
 }
 
+/* ============================================================
+   CAR LOGOS TAB (10 World Car Brand Logo Quiz Levels)
+   ============================================================ */
+function carChoiceDeck(ansId, count = 4){
+  const others = shuffle(Object.keys(CAR_BRANDS).filter(k => k !== ansId)).slice(0, count - 1);
+  return shuffle([ansId, ...others]);
+}
+
+function mountCarSpellUI(container, brandId, { onSolved, msg = "" }){
+  const br = CAR_BRANDS[brandId];
+  const word = br.word;
+  const needDecoys = level() === "big" ? 3 : 2;
+  const decoys = shuffle("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").filter(ch => !word.includes(ch))).slice(0, needDecoys);
+  const tray = shuffle([...word.split(""), ...decoys]);
+  let picked = [], done = false;
+
+  function draw(){
+    const typed = picked.map(i => tray[i]);
+    container.innerHTML = `<div class="car-logo-card">${carLogoSvg(brandId)}</div>
+      <div class="car-slots-row" role="group" aria-label="Brand spelling slots">
+        ${word.split("").map((_, i) => `<div class="car-letter-slot ${typed[i] ? "is-filled" : ""}">${typed[i] || ""}</div>`).join("")}
+      </div>
+      <div class="car-tile-tray">
+        ${tray.map((ch, idx) => `<button type="button" class="car-tile-btn" data-cspell="${idx}" ${picked.includes(idx) || done ? "disabled" : ""}>${ch}</button>`).join("")}
+      </div>
+      <div class="xstem-controls">
+        <button type="button" class="chip-btn" data-csundo="1" style="min-height:46px;">⌫ Undo</button>
+        <button type="button" class="chip-btn" data-cshint="1" style="min-height:46px;">💡 Hint Letter</button>
+      </div>`;
+    $$("[data-cspell]", container).forEach(b => b.addEventListener("click", () => {
+      if (done || picked.length >= word.length) return;
+      const idx = Number(b.dataset.cspell);
+      if (picked.includes(idx)) return;
+      picked.push(idx); sfxPop(1);
+      const guess = picked.map(i => tray[i]).join("");
+      if (guess === word){ done = true; draw(); onSolved(); return; }
+      if (picked.length >= word.length){
+        sfxGentle(); feedback(`${msg || "Almost!"} "${guess}" doesn't match — tap Undo!`);
+      }
+      draw();
+    }));
+    $("[data-csundo]", container)?.addEventListener("click", () => {
+      if (done || !picked.length) return;
+      picked.pop(); sfxPop(0); draw();
+    });
+    $("[data-cshint]", container)?.addEventListener("click", () => {
+      if (done) return;
+      while (picked.length && tray[picked[picked.length - 1]] !== word[picked.length - 1]) picked.pop();
+      const targetCh = word[picked.length];
+      const nextIdx = tray.findIndex((ch, idx) => ch === targetCh && !picked.includes(idx));
+      if (nextIdx >= 0){
+        picked.push(nextIdx); sfxPop(2);
+        if (picked.map(i => tray[i]).join("") === word){ done = true; draw(); onSolved(); return; }
+        draw();
+      }
+    });
+  }
+  draw();
+}
+
+function runCarLogoQuiz(stage, finish, { pool, rounds, clipKey, mode = "classic", titlePrefix = "Car Logo" }){
+  const big = level() === "big";
+  const choiceCount = big ? 4 : 3;
+  const qs = shuffle([...pool]).slice(0, rounds).map(ansId => ({
+    ansId,
+    opts: carChoiceDeck(ansId, choiceCount),
+    dimmed: new Set(),
+    wiped: new Set(),
+    clueOn: false,
+    zoomOut: false,
+    fiftyUsed: false,
+  }));
+  let rIdx = 0, locked = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const q = qs[rIdx];
+    const br = CAR_BRANDS[q.ansId];
+    let topHtml = `<div class="car-logo-card">${carLogoSvg(q.ansId)}</div>`;
+    let helpHtml = `<button type="button" class="chip-btn" data-cclue="1" style="min-height:44px;font-size:.92rem;">💡 ${q.clueOn ? br.clue : "Show Hint"}</button>`;
+    if (mode === "scratch"){
+      topHtml = `<div class="car-scratch-wrap">
+        <div class="car-scratch-bg">${carLogoSvg(q.ansId)}</div>
+        <div class="car-scratch-tiles">${Array.from({ length: 6 }, (_, ti) => `<button type="button" class="car-scratch-tile ${q.wiped.has(ti) ? "is-cleared" : ""}" data-cwipe="${ti}" aria-label="Wipe mud tile ${ti + 1}">💨</button>`).join("")}</div>
+      </div>`;
+      helpHtml = `<button type="button" class="chip-btn" data-cwipeall="1" style="min-height:44px;font-size:.92rem;">✨ Wipe All Mud (${q.wiped.size}/6)</button>`;
+    } else if (mode === "zoom"){
+      topHtml = `<div class="car-zoom-lens">${carLogoSvg(q.ansId, { zoom: !q.zoomOut })}</div>`;
+      helpHtml = `<button type="button" class="chip-btn" data-czoomout="1" style="min-height:44px;font-size:.92rem;">🔍 ${q.zoomOut ? "Close-Up Lens" : "Zoom Out"}</button>`;
+    } else if (mode === "blitz"){
+      helpHtml = `<button type="button" class="chip-btn" data-cfifty="1" ${q.fiftyUsed ? "disabled" : ""} style="min-height:44px;font-size:.92rem;">⚡ 50/50 Lifeline</button>`;
+    }
+
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`${titlePrefix} ${rIdx + 1}/${rounds}: Which car brand uses this emblem?`, clipKey)}
+      ${topHtml}
+      <div class="xstem-controls">${helpHtml}</div>
+      <div class="car-choice-grid">
+        ${q.opts.map(id => {
+          const dim = q.dimmed.has(id);
+          return `<button type="button" class="car-choice-btn ${dim ? "is-dim" : ""}" data-cbrand="${id}" ${dim ? "disabled" : ""}>${CAR_BRANDS[id].name}</button>`;
+        }).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep(clipKey, true);
+
+    $$("[data-cwipe]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      q.wiped.add(Number(b.dataset.cwipe)); sfxPop(1); render(false);
+    }));
+    $("[data-cwipeall]", stage)?.addEventListener("click", () => {
+      if (!alive || locked) return;
+      for (let i = 0; i < 6; i++) q.wiped.add(i);
+      sfxPop(2); render(false);
+    });
+    $("[data-cclue]", stage)?.addEventListener("click", () => {
+      if (!alive || locked) return;
+      q.clueOn = true; sfxPop(2); feedback(`Clue: ${br.clue}`); render(false);
+    });
+    $("[data-czoomout]", stage)?.addEventListener("click", () => {
+      if (!alive || locked) return;
+      q.zoomOut = !q.zoomOut; sfxPop(2); render(false);
+    });
+    $("[data-cfifty]", stage)?.addEventListener("click", () => {
+      if (!alive || locked || q.fiftyUsed) return;
+      q.fiftyUsed = true;
+      const rmCount = big ? 2 : 1;
+      shuffle(q.opts.filter(id => id !== q.ansId)).slice(0, rmCount).forEach(id => q.dimmed.add(id));
+      sfxPop(3); feedback("50/50 Lifeline removed wrong brands!"); render(false);
+    });
+    $$("[data-cbrand]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const id = b.dataset.cbrand;
+      if (id !== q.ansId){
+        xWiggle(b); sfxGentle();
+        feedback(`Not ${CAR_BRANDS[id].name}! Hint: ${br.clue}`);
+        return;
+      }
+      locked = true; b.classList.add("is-right"); sfxBell(860);
+      if (mode === "scratch") for (let i = 0; i < 6; i++) q.wiped.add(i);
+      if (mode === "zoom") q.zoomOut = true;
+      setDots(rIdx + 1, rounds);
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .45);
+      feedback(`Spot on! That is ${br.name} (${br.flag} ${br.country})!`);
+      rIdx++;
+      if (rIdx >= rounds){ alive = false; sfxGood(); gameTimeout(finish, 820); return; }
+      gameTimeout(() => { locked = false; render(false); }, 780);
+    }));
+  }
+  render(true);
+  feedback("Look closely at the car brand badge and pick the right name!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 1: Emblem Spotlight Quiz ---- */
+function startClwarmup(stage, { finish }){
+  runCarLogoQuiz(stage, finish, {
+    pool: ["audi", "mercedes", "bmw", "toyota", "tesla", "vw"],
+    rounds: TUNING.carQuizRounds[level()],
+    clipKey: "car-warmup",
+    mode: "classic",
+    titlePrefix: "Spotlight",
+  });
+}
+
+/* ---- CAR 2: Garage Badge Match ---- */
+function startClmatch(stage, { finish }){
+  const pairCount = TUNING.carMatchPairs[level()];
+  const rounds = 2;
+  const deckA = shuffle(["ferrari", "lambo", "porsche", "chevy", "honda", "subaru", "bentley", "jaguar"]);
+  const roundSets = [deckA.slice(0, pairCount), deckA.slice(4 - pairCount > 0 ? 4 : 0, (4 - pairCount > 0 ? 4 : 0) + pairCount)];
+  if (new Set(roundSets[1]).size < pairCount) roundSets[1] = shuffle(["audi", "bmw", "tesla", "toyota", "hyundai"]).slice(0, pairCount);
+  let rIdx = 0, pickLogo = null, matched = [], locked = false, alive = true;
+  let logos = [], names = [];
+  function loadRound(){
+    logos = shuffle([...roundSets[rIdx]]);
+    names = shuffle([...roundSets[rIdx]]);
+    pickLogo = null; matched = [];
+  }
+  loadRound();
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Match Round ${rIdx + 1}/${rounds}: Tap a Car Logo, then tap its Brand Name!`, "car-match")}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(440px,100%);">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${logos.map(id => {
+            const done = matched.includes(id), sel = pickLogo === id;
+            return `<button type="button" class="car-emblem-pick ${done ? "is-hit" : ""}" data-mlogo="${id}" ${done ? "disabled" : ""}
+              style="min-height:84px;${sel ? "border-color:#facc15;box-shadow:0 0 14px rgba(250,204,21,.6);" : ""}">${carLogoSvg(id)}</button>`;
+          }).join("")}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;justify-content:center;">
+          ${names.map(id => {
+            const done = matched.includes(id);
+            return `<button type="button" class="car-choice-btn ${done ? "is-right" : ""}" data-mname="${id}" ${done ? "disabled" : ""} style="min-height:84px;">${CAR_BRANDS[id].name}</button>`;
+          }).join("")}
+        </div>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-match", true);
+
+    $$("[data-mlogo]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      pickLogo = b.dataset.mlogo; sfxPop(1); render(false);
+    }));
+    $$("[data-mname]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked || !pickLogo){ feedback("Tap a car logo badge on the left first!"); return; }
+      const target = b.dataset.mname;
+      if (target !== pickLogo){
+        xWiggle(b); sfxGentle(); feedback("Not that brand — look closely at the selected emblem!");
+        return;
+      }
+      matched.push(target); pickLogo = null; sfxBell(760 + matched.length * 60);
+      if (matched.length >= pairCount){
+        locked = true; rIdx++; setDots(rIdx, rounds);
+        const rect = stage.getBoundingClientRect();
+        burst(stage, rect.width / 2, rect.height * .45);
+        if (rIdx >= rounds){
+          alive = false; sfxGood(); feedback("Garage champion! Every car badge paired!"); gameTimeout(finish, 800); return;
+        }
+        render(false);
+        gameTimeout(() => { locked = false; loadRound(); render(false); }, 720);
+        return;
+      }
+      render(false);
+    }));
+  }
+  render(true);
+  feedback("Pair each car emblem on the left with its matching brand card!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 3: Garage Scratch & Wipe Mud ---- */
+function startClscratch(stage, { finish }){
+  runCarLogoQuiz(stage, finish, {
+    pool: ["subaru", "mitsubishi", "renault", "honda", "vw", "hyundai"],
+    rounds: TUNING.carScratchRounds[level()],
+    clipKey: "car-scratch",
+    mode: "scratch",
+    titlePrefix: "Mud Reveal",
+  });
+}
+
+/* ---- CAR 4: World Car Flags! ---- */
+function startClcountry(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.carCountryRounds[level()];
+  const allCountries = [
+    { name: "Germany", flag: "🇩🇪" }, { name: "Italy", flag: "🇮🇹" },
+    { name: "Japan", flag: "🇯🇵" },   { name: "USA", flag: "🇺🇸" },
+    { name: "South Korea", flag: "🇰🇷" }, { name: "UK", flag: "🇬🇧" },
+    { name: "India", flag: "🇮🇳" },   { name: "France", flag: "🇫🇷" },
+  ];
+  const roundIds = shuffle(["ferrari", "toyota", "bmw", "tesla", "hyundai", "jaguar", "tata", "renault"]).slice(0, rounds);
+  const roundBrandOpts = roundIds.map(id => carChoiceDeck(id, big ? 4 : 3));
+  const roundCountryOpts = roundIds.map(id => {
+    const c = CAR_BRANDS[id].country;
+    const right = allCountries.find(x => x.name === c);
+    const decoys = shuffle(allCountries.filter(x => x.name !== c)).slice(0, big ? 3 : 2);
+    return shuffle([right, ...decoys]);
+  });
+  let rIdx = 0, step = "brand", locked = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const id = roundIds[rIdx], br = CAR_BRANDS[id];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Flag Quiz ${rIdx + 1}/${rounds}: ${step === "brand" ? "Step 1 — Name this car logo!" : `Step 2 — Where is <strong>${br.name}</strong> from?`}`, "car-country")}
+      <div class="car-logo-card">${carLogoSvg(id)}</div>
+      <div class="car-choice-grid">
+        ${step === "brand"
+          ? roundBrandOpts[rIdx].map(bId => `<button type="button" class="car-choice-btn" data-c4brand="${bId}">${CAR_BRANDS[bId].name}</button>`).join("")
+          : roundCountryOpts[rIdx].map(ct => `<button type="button" class="car-choice-btn" data-c4ctry="${ct.name}">${ct.flag} ${ct.name}</button>`).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-country", true);
+
+    $$("[data-c4brand]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      if (b.dataset.c4brand !== id){ xWiggle(b); sfxGentle(); feedback(`Try again! ${br.clue}`); return; }
+      step = "country"; sfxBell(820); feedback(`Yes, ${br.name}! Now pick its home country flag!`); render(false);
+    }));
+    $$("[data-c4ctry]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      if (b.dataset.c4ctry !== br.country){ xWiggle(b); sfxGentle(); feedback(`Not quite! Think where ${br.name} cars began!`); return; }
+      locked = true; b.classList.add("is-right"); rIdx++; setDots(rIdx, rounds); sfxBell(940);
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .45);
+      if (rIdx >= rounds){ alive = false; sfxGood(); feedback(`World champion! ${br.name} belongs to ${br.flag} ${br.country}!`); gameTimeout(finish, 820); return; }
+      gameTimeout(() => { locked = false; step = "brand"; render(false); }, 780);
+    }));
+  }
+  render(true);
+  feedback("Name the car emblem first, then tap its home country flag!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 5: Badge Shape Builder ---- */
+function startClparts(stage, { finish }){
+  const rounds = TUNING.carQuizRounds[level()];
+  const ansList = shuffle(["audi", "mitsubishi", "chevy", "mercedes", "bentley", "subaru"]).slice(0, rounds);
+  const optLists = ansList.map(id => carChoiceDeck(id, 4));
+  let rIdx = 0, locked = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const ansId = ansList[rIdx], br = CAR_BRANDS[ansId];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Badge Builder ${rIdx + 1}/${rounds}: Tap the <strong>${br.name}</strong> badge to mount it!`, "car-parts")}
+      <div style="background:#0f172a;border:3px dashed ${locked ? "#4ade80" : "#facc15"};border-radius:20px;padding:10px 18px;text-align:center;width:min(320px,88vw);">
+        <div style="color:#fde047;font-weight:900;font-size:1.15rem;">${br.name} · Clue: ${br.clue}</div>
+      </div>
+      <div class="car-choice-grid">
+        ${optLists[rIdx].map(id => `<button type="button" class="car-emblem-pick ${locked && id === ansId ? "is-hit" : ""}" data-cpart="${id}">${carLogoSvg(id)}</button>`).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-parts", true);
+
+    $$("[data-cpart]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      if (b.dataset.cpart !== ansId){ xWiggle(b); sfxGentle(); feedback(`Oops! Look for: ${br.clue}`); return; }
+      locked = true; render(false); rIdx++; setDots(rIdx, rounds); sfxBell(900);
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .45);
+      if (rIdx >= rounds){ alive = false; sfxGood(); feedback(`Custom badge builder pro! Mounted ${br.name} cleanly!`); gameTimeout(finish, 820); return; }
+      gameTimeout(() => { locked = false; render(false); }, 780);
+    }));
+  }
+  render(true);
+  feedback("Read the brand name and clue, then pick the matching emblem shape!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 6: Macro Lens Close-Up ---- */
+function startClzoom(stage, { finish }){
+  runCarLogoQuiz(stage, finish, {
+    pool: ["subaru", "ferrari", "bmw", "porsche", "bentley", "lambo", "mitsubishi", "audi"],
+    rounds: TUNING.carQuizRounds[level()],
+    clipKey: "car-zoom",
+    mode: "zoom",
+    titlePrefix: "Zoom Lens",
+  });
+}
+
+/* ---- CAR 7: Chrome Trunk Letter Tiles ---- */
+function startClspell(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.carSpellRounds[level()];
+  const words = shuffle(big ? ["bmw", "audi", "tesla", "honda", "ford"] : ["bmw", "audi", "tata", "mini"]).slice(0, rounds);
+  let rIdx = 0, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const id = words[rIdx], br = CAR_BRANDS[id];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Trunk Spelling ${rIdx + 1}/${rounds}: Spell this ${br.word.length}-letter car brand!`, "car-spell")}
+      <div class="xstem-wrap" data-spellmount="1"></div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-spell", true);
+    mountCarSpellUI($("[data-spellmount]", stage), id, {
+      onSolved: () => {
+        if (!alive) return;
+        rIdx++; setDots(rIdx, rounds); sfxBell(920);
+        const rect = stage.getBoundingClientRect();
+        burst(stage, rect.width / 2, rect.height * .45);
+        feedback(`Spelled ${br.word}! Clean badge mastery!`);
+        if (rIdx >= rounds){ alive = false; sfxGood(); gameTimeout(finish, 820); return; }
+        gameTimeout(() => render(false), 780);
+      },
+    });
+  }
+  render(true);
+  feedback("Tap the chrome letters to spell the car brand shown above!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 8: Pit Lane Trait Sort ---- */
+function startClsort(stage, { finish }){
+  const total = TUNING.carSortCount[level()];
+  const half = Math.floor(total / 2);
+  const deck = shuffle([
+    ...shuffle(["ferrari", "lambo", "bentley", "jaguar", "peugeot", "mazda"]).slice(0, half),
+    ...shuffle(["audi", "bmw", "mercedes", "mitsubishi", "tesla", "renault"]).slice(0, total - half),
+  ]);
+  let idx = 0, locked = false, alive = true;
+  setDots(0, total);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const id = deck[idx], br = CAR_BRANDS[id];
+    const hasWingOrAnimal = br.trait === "animal" || br.trait === "wings";
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Pit Sort ${idx + 1}/${total}: Does <strong>${br.name}</strong> show an Animal/Wings or Shapes/Letters?`, "car-sort")}
+      <div class="car-logo-card">${carLogoSvg(id)}</div>
+      <div class="xstem-controls">
+        <button type="button" class="big-btn primary" data-csort="wing" style="background:#dc2626;box-shadow:0 6px 0 #991b1b;">🐾🪽 ANIMAL / WINGS</button>
+        <button type="button" class="big-btn primary" data-csort="geom" style="background:#0284c7;box-shadow:0 6px 0 #075985;">🔷 SHAPES / LETTERS</button>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-sort", true);
+
+    $$("[data-csort]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const pickWing = b.dataset.csort === "wing";
+      if (pickWing !== hasWingOrAnimal){
+        xWiggle(b); sfxGentle();
+        feedback(`Look closely at ${br.name}: ${br.clue}`);
+        return;
+      }
+      locked = true; idx++; setDots(idx, total); sfxBell(860);
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .45);
+      if (idx >= total){ alive = false; sfxGood(); feedback("Pit-lane sorting ace! Every car emblem parked cleanly!"); gameTimeout(finish, 800); return; }
+      gameTimeout(() => { locked = false; render(false); }, 620);
+    }));
+  }
+  render(true);
+  feedback("Look at each emblem to sort Animals & Wings vs Shapes & Letters!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 9: Pit-Stop 50/50 Logo Blitz ---- */
+function startClblitz(stage, { finish }){
+  runCarLogoQuiz(stage, finish, {
+    pool: ["mercedes", "toyota", "ferrari", "honda", "chevy", "peugeot", "jaguar", "ford"],
+    rounds: TUNING.carBlitzRounds[level()],
+    clipKey: "car-blitz",
+    mode: "blitz",
+    titlePrefix: "Blitz",
+  });
+}
+
+/* ---- CAR 10: Grand Prix Badge Boss! ---- */
+function startClchamp(stage, { finish }){
+  const big = level() === "big";
+  const stage1Ans = big ? "bentley" : "chevy";
+  const stage1Opts = shuffle([stage1Ans, ...shuffle(Object.keys(CAR_BRANDS).filter(k => k !== stage1Ans && k !== "mini")).slice(0, big ? 3 : 2)]);
+  const stage2Target = big ? { country: "Italy", flag: "🇮🇹", ans: "ferrari" } : { country: "Germany", flag: "🇩🇪", ans: "audi" };
+  const stage2Opts = carChoiceDeck(stage2Target.ans, 4);
+  const stage3Ans = big ? "tesla" : "audi";
+  let part = 0, locked = false, alive = true;
+  setDots(0, 3);
+
+  function render(isInit = false){
+    if (!alive) return;
+    if (part === 0){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner("Stage 1/3 — Shadow Garage: Identify this dark silhouette car logo!", "car-champ")}
+        <div class="car-logo-card car-silhouette">${carLogoSvg(stage1Ans, { silhouette: true })}</div>
+        <div class="car-choice-grid">
+          ${stage1Opts.map(id => `<button type="button" class="car-choice-btn" data-c10a="${id}">${CAR_BRANDS[id].name}</button>`).join("")}
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      if (isInit) famSayStep("car-champ", true);
+      $$("[data-c10a]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive || locked) return;
+        if (b.dataset.c10a !== stage1Ans){ xWiggle(b); sfxGentle(); feedback(`Shadow hint: ${CAR_BRANDS[stage1Ans].clue}`); return; }
+        part = 1; setDots(1, 3); sfxBell(860); render(false);
+      }));
+      return;
+    }
+    if (part === 1){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Stage 2/3 — Flag Pick: Tap the car badge born in <strong>${stage2Target.flag} ${stage2Target.country}</strong>!`, "car-champ")}
+        <div class="car-choice-grid">
+          ${stage2Opts.map(id => `<button type="button" class="car-emblem-pick" data-c10b="${id}">${carLogoSvg(id)}</button>`).join("")}
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      $$("[data-c10b]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive || locked) return;
+        const picked = b.dataset.c10b;
+        if (CAR_BRANDS[picked].country !== stage2Target.country){
+          xWiggle(b); sfxGentle();
+          feedback(`${CAR_BRANDS[picked].name} is from ${CAR_BRANDS[picked].flag} ${CAR_BRANDS[picked].country} — find ${stage2Target.flag} ${stage2Target.country}!`);
+          return;
+        }
+        part = 2; setDots(2, 3); sfxBell(920); render(false);
+      }));
+      return;
+    }
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner("Stage 3/3 — Victory Trunk: Spell this final championship car brand!", "car-champ")}
+      <div class="xstem-wrap" data-c10spell="1"></div>
+    </div>`;
+    famBindSpeak(stage);
+    mountCarSpellUI($("[data-c10spell]", stage), stage3Ans, {
+      onSolved: () => {
+        if (!alive) return;
+        alive = false; setDots(3, 3); sfxGood();
+        const rect = stage.getBoundingClientRect();
+        burst(stage, rect.width / 2, rect.height * .45);
+        feedback("GRAND PRIX CAR LOGO LEGEND!! 🏆🏁");
+        gameTimeout(finish, 840);
+      },
+    });
+  }
+  render(true);
+  feedback("Conquer all 3 Grand Prix logo stages — shadow, country & trunk spelling!");
+  onCleanup(() => { alive = false; });
+}
+
 const GAME_STARTERS = {
   hello: startStarter, colors: startStarter, bubblesort: startStarter, shapes: startStarter, matching: startStarter,
   bigsmall: startStarter, patterns: startStarter, rescue: startStarter, moreless: startStarter, sequence: startStarter,
@@ -12532,6 +13407,8 @@ const GAME_STARTERS = {
   gmirror: startGmirror, gmaze: startGmaze, gscale: startGscale, gcipher: startGcipher, gpipes: startGpipes,
   gcircuits: startGcircuits, gvault: startGvault, gplanets: startGplanets, ggears: startGgears, gmemory: startGmemory,
   gbridge: startGbridge, gsorting: startGsorting, gorgan: startGorgan, glaser: startGlaser, gmansion: startGmansion,
+  clwarmup: startClwarmup, clmatch: startClmatch, clscratch: startClscratch, clcountry: startClcountry, clparts: startClparts,
+  clzoom: startClzoom, clspell: startClspell, clsort: startClsort, clblitz: startClblitz, clchamp: startClchamp,
 };
 
 /* ============================================================
@@ -12575,6 +13452,10 @@ $$(".mode-btn").forEach(b => b.addEventListener("click", () => {
     stopHolidayMusic();
     sfxGood();
     toast("Blippi Fun! Dig, float, brush dinos & make music!");
+  } else if (nextTab === "carlogos"){
+    stopHolidayMusic();
+    sfxBell(920);
+    toast("Car Logos! Recognize 10 world car brand badges & collect all stickers!");
   } else if (nextTab === "glow"){
     stopHolidayMusic();
     sfxBell(880);
@@ -12619,7 +13500,7 @@ $("#missionArt")?.addEventListener("click", () => {
 $$(".album-tab").forEach(b => b.addEventListener("click", () => {
   state.albumTab = normalizeTab(b.dataset.album);
   renderHub();
-  sfxPop(state.albumTab === "xmas" ? 3 : state.albumTab === "family" ? 2 : state.albumTab === "glow" ? 6 : state.albumTab === "blippi" ? 5 : state.albumTab === "surprise" ? 4 : 1);
+  sfxPop(state.albumTab === "xmas" ? 3 : state.albumTab === "family" ? 2 : state.albumTab === "carlogos" ? 7 : state.albumTab === "glow" ? 6 : state.albumTab === "blippi" ? 5 : state.albumTab === "surprise" ? 4 : 1);
 }));
 $("#seqBtn")?.addEventListener("click", () => {
   state.sequential = !state.sequential; save(); renderHub();
@@ -12757,7 +13638,7 @@ function renderBuddySheet(){
   if (!buddySheet) return;
   const friends = availableBuddyFriends();
   if (!friends.some(f => f.id === buddyState.creatureId)) buddyState.creatureId = friends[0].id;
-  const oceanCrew = CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow);
+  const oceanCrew = CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow && !c.carlogos);
   if (!oceanCrew.some(c => c.id === buddyState.crewId)) buddyState.crewId = "inkling";
   const crew = oceanCrew.find(c => c.id === buddyState.crewId) || oceanCrew[0];
   $("#buddyCrewAvatar").innerHTML = crewArt(crew.id);
@@ -12774,7 +13655,7 @@ function renderBuddySheet(){
     badge.classList.remove("is-ai");
   }
 
-  $("#buddyCrewPills").innerHTML = CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow).map(c =>
+  $("#buddyCrewPills").innerHTML = CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow && !c.carlogos).map(c =>
     `<button type="button" class="buddy-pill ${c.id === buddyState.crewId ? "is-active" : ""}" data-crew="${c.id}">
        ${crewArt(c.id)}<span>${c.name.split(" ").pop()}</span>
      </button>`).join("");
