@@ -89,8 +89,8 @@ const TUNING = {
   glowGateRounds:  { little: 2, big: 3 },
   glowVaultRounds: { little: 2, big: 3 },
   glowGearRounds:  { little: 2, big: 3 },
-  glowBridgeRounds:{ little: 3, big: 4 },
-  glowSortCount:   { little: 4, big: 6 },
+  glowBridgeRounds:{ little: 2, big: 3 },
+  glowSortCount:   { little: 4, big: 5 },
   glowOrganRounds: { little: 2, big: 3 },
 };
 
@@ -11785,13 +11785,13 @@ function startGcircuits(stage, { finish }){
   const rounds = TUNING.glowGateRounds[level()];
   const cases = level() === "big"
     ? [
-        { desc: "Rule: (A AND NOT B) must be ON! (A=ON, B=OFF)", evalFn: s => s.a && !s.b, start: { a: false, b: true, c: false }, useC: false },
-        { desc: "Rule: (A AND B) AND (NOT C) must be ON!", evalFn: s => s.a && s.b && !s.c, start: { a: false, b: false, c: true }, useC: true },
-        { desc: "Rule: (A XOR B) AND C! (A & B different, plus C=ON)", evalFn: s => (s.a !== s.b) && s.c, start: { a: true, b: true, c: false }, useC: true },
+        { desc: "Rule: Turn A ON AND B OFF!", evalFn: s => s.a && !s.b, start: { a: false, b: true, c: false }, useC: false },
+        { desc: "Rule: Turn A ON AND B ON, with C OFF!", evalFn: s => s.a && s.b && !s.c, start: { a: false, b: false, c: true }, useC: true },
+        { desc: "Rule: Turn C ON, AND turn A OR B ON!", evalFn: s => s.c && (s.a || s.b), start: { a: false, b: false, c: false }, useC: true },
       ]
     : [
-        { desc: "Rule: (A AND B) must BOTH be ON!", evalFn: s => s.a && s.b, start: { a: false, b: false, c: false }, useC: false },
-        { desc: "Rule: A AND (B OR C) must be ON!", evalFn: s => s.a && (s.b || s.c), start: { a: false, b: false, c: false }, useC: true },
+        { desc: "Rule: Turn A ON AND B ON!", evalFn: s => s.a && s.b, start: { a: false, b: false, c: false }, useC: false },
+        { desc: "Rule: Turn A ON, AND either B OR C ON!", evalFn: s => s.a && (s.b || s.c), start: { a: false, b: false, c: false }, useC: true },
       ];
   let rIdx = 0, sw = { ...cases[0].start }, locked = false, alive = true;
   setDots(0, rounds);
@@ -11855,7 +11855,7 @@ function startGvault(stage, { finish }){
     ? [
         { clue: "4, 8, 12, 16, ?", ans: 20 },
         { clue: "35, 30, 25, 20, ?", ans: 15 },
-        { clue: "2, 4, 8, 16, ?", ans: 32 },
+        { clue: "12, 15, 18, 21, ?", ans: 24 },
       ]
     : [
         { clue: "5, 10, 15, 20, ?", ans: 25 },
@@ -11907,7 +11907,7 @@ function startGvault(stage, { finish }){
       if (!alive || locked) return;
       if (dialVal !== sf.ans){
         xWiggle($("[data-vopen]", stage)); sfxGentle();
-        feedback(`Not ${dialVal}! Check pattern: ${sf.clue}`);
+        feedback(`Not ${dialVal}! Count the step jump in: ${sf.clue}`);
         return;
       }
       locked = true; rIdx++; setDots(rIdx, rounds); sfxBell(940);
@@ -11931,18 +11931,18 @@ function startGvault(stage, { finish }){
 function startGplanets(stage, { finish }){
   const big = level() === "big";
   const rings = [
-    { name: "Outer Ring",  r: 82, deg: 140, spd: big ? 68 : 48, col: "#22d3ee", locked: false },
-    { name: "Middle Ring", r: 58, deg: 250, spd: big ? -88 : -64, col: "#a3e635", locked: false },
-    { name: "Inner Ring",  r: 34, deg: 70,  spd: big ? 104 : 76, col: "#c084fc", locked: false },
+    { name: "Outer Ring",  r: 82, deg: 140, spd: big ? 48 : 36, col: "#22d3ee", locked: false },
+    { name: "Middle Ring", r: 58, deg: 250, spd: big ? -60 : -46, col: "#a3e635", locked: false },
+    { name: "Inner Ring",  r: 34, deg: 70,  spd: big ? 72 : 54, col: "#c084fc", locked: false },
   ];
   let alive = true;
   setDots(0, rings.length);
-  const inZone = deg => { const d = ((deg % 360) + 360) % 360; return d <= 32 || d >= 328; };
+  const inZone = deg => { const d = ((deg % 360) + 360) % 360; return d <= 40 || d >= 320; };
 
   stage.innerHTML = `<div class="xstem-wrap">
     ${famBanner("Observatory: Tap <strong>LOCK RING</strong> right when each glowing star enters the golden Top Gate!", "glow-planets")}
     <svg viewBox="0 0 220 206" width="210" height="198" aria-hidden="true">
-      <rect x="82" y="4" width="56" height="22" rx="10" fill="rgba(253,224,71,.22)" stroke="#fde047" stroke-width="2.5"/>
+      <rect x="76" y="4" width="68" height="24" rx="10" fill="rgba(253,224,71,.22)" stroke="#fde047" stroke-width="2.5"/>
       <circle cx="110" cy="108" r="16" fill="#fde047"/>
       ${rings.map((rg, i) => `<circle cx="110" cy="108" r="${rg.r}" fill="none" stroke="${rg.col}" stroke-width="2.5" stroke-dasharray="6 5" opacity=".6"/>
         <circle data-orb="${i}" cx="110" cy="${108 - rg.r}" r="11" fill="${rg.col}" stroke="#fff" stroke-width="2.5"/>`).join("")}
@@ -11996,9 +11996,9 @@ function startGplanets(stage, { finish }){
 function startGgears(stage, { finish }){
   const rounds = TUNING.glowGearRounds[level()];
   const cases = [
-    { driver: 12, rule: "Pick a HALF-size gear (spins 2× fast!)", ans: 6, opts: [4, 6, 8, 10] },
-    { driver: 8,  rule: "Pick a DOUBLE-size gear for strong torque!", ans: 16, opts: [10, 12, 16, 20] },
-    { driver: 9,  rule: "Pick a gear so Driver (9) + New = 21 teeth!", ans: 12, opts: [9, 11, 12, 15] },
+    { driver: 12, rule: "Pick a HALF-size gear (half of 12 teeth!)", ans: 6, opts: [4, 6, 8, 10] },
+    { driver: 8,  rule: "Pick a DOUBLE-size gear (twice 8 teeth!)", ans: 16, opts: [10, 12, 16, 20] },
+    { driver: 8,  rule: "Pick a gear so Driver (8) + New = 20 teeth!", ans: 12, opts: [8, 10, 12, 14] },
   ].slice(0, rounds);
   let rIdx = 0, locked = false, alive = true;
   setDots(0, rounds);
@@ -12100,25 +12100,30 @@ function startGmemory(stage, { finish }){
           }
         } else {
           sfxGentle();
-          gameTimeout(() => { if (!alive) return; openIds = []; locked = false; render(false); }, 560);
+          gameTimeout(() => { if (!alive) return; openIds = []; locked = false; render(false); }, 700);
         }
       }
     }));
   }
   render(true);
-  gameTimeout(() => { if (!alive) return; preview = false; sfxPop(1); render(false); }, big ? 2000 : 1700);
+  gameTimeout(() => { if (!alive) return; preview = false; sfxPop(1); render(false); }, big ? 4500 : 3500);
   onCleanup(() => { alive = false; });
 }
 
 /* ---- GLOW 21: Phantom Chasm Bridge (Floating Mental Equations) ---- */
 function startGbridge(stage, { finish }){
   const rounds = TUNING.glowBridgeRounds[level()];
-  const spans = [
-    { tgt: 16, ok: "9 + 7",   bad: ["8 + 9", "20 - 5", "6 + 8"] },
-    { tgt: 24, ok: "3 × 8",   bad: ["4 × 5", "15 + 7", "30 - 8"] },
-    { tgt: 19, ok: "28 - 9",  bad: ["27 - 7", "11 + 9", "25 - 8"] },
-    { tgt: 30, ok: "14 + 16", bad: ["12 + 16", "40 - 12", "5 × 7"] },
-  ].slice(0, rounds);
+  const spans = (level() === "big"
+    ? [
+        { tgt: 15, ok: "8 + 7",   bad: ["9 + 5", "10 + 6", "18 - 4"] },
+        { tgt: 20, ok: "4 × 5",   bad: ["3 × 5", "12 + 6", "25 - 3"] },
+        { tgt: 18, ok: "24 - 6",  bad: ["24 - 4", "11 + 6", "25 - 5"] },
+      ]
+    : [
+        { tgt: 15, ok: "8 + 7",   bad: ["9 + 5", "10 + 6", "18 - 4"] },
+        { tgt: 18, ok: "24 - 6",  bad: ["24 - 4", "11 + 6", "25 - 5"] },
+      ]
+  ).slice(0, rounds);
   let rIdx = 0, locked = false, alive = true;
   setDots(0, rounds);
 
@@ -12184,7 +12189,7 @@ function startGsorting(stage, { finish }){
       <div class="glow-room glow-pulse" style="min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;">
         <div class="glow-float" style="font-size:2.6rem;">${item.ic}</div>
         <div style="font-weight:900;color:#ecfeff;font-size:1.05rem;">${item.name}</div>
-        <div style="color:#fde047;font-weight:800;font-size:.86rem;">${item.col} · ${item.wings ? "Has Wings" : "No Wings"}</div>
+        <div style="padding:4px 12px;border-radius:999px;background:${item.col.includes("Purple") ? "rgba(192,132,252,.18)" : "rgba(163,230,53,.16)"};color:${item.col.includes("Purple") ? "#c084fc" : "#a3e635"};font-weight:800;font-size:.86rem;">${item.col} · ${item.wings ? "Has Wings" : "No Wings"}</div>
       </div>
       <div class="xstem-controls">
         <button type="button" class="big-btn primary" data-sortside="left" style="background:#7e22ce;box-shadow:0 6px 0 #4c1d95;">💜🪽 PURPLE + WINGS</button>
@@ -12230,7 +12235,7 @@ function startGorgan(stage, { finish }){
     { id: 5, note: "A", col: "#f472b6", freq: 440.00 },
     { id: 6, note: "B", col: "#38bdf8", freq: 493.88 },
   ];
-  const lens = level() === "big" ? [4, 5, 6] : [3, 4];
+  const lens = level() === "big" ? [3, 4, 4] : [2, 3];
   let rIdx = 0, seq = [], uIdx = 0, playing = true, lit = -1, alive = true;
   setDots(0, lens.length);
 
@@ -12244,14 +12249,14 @@ function startGorgan(stage, { finish }){
       gameTimeout(() => {
         if (!alive) return;
         lit = pi; updateLit(); sfxBell(pipes[pi].freq);
-        gameTimeout(() => { if (alive){ lit = -1; updateLit(); } }, 240);
-      }, 320 + k * 460);
+        gameTimeout(() => { if (alive){ lit = -1; updateLit(); } }, 300);
+      }, 360 + k * 560);
     });
     gameTimeout(() => {
       if (!alive) return;
       playing = false;
       feedback(`Your turn! Echo all ${seq.length} haunted organ notes!`);
-    }, 320 + seq.length * 460);
+    }, 360 + seq.length * 560);
   }
 
   function render(isInit = false){
@@ -12320,6 +12325,9 @@ function startGlaser(stage, { finish }){
     if (!alive) return;
     stage.innerHTML = `<div class="xstem-wrap">
       ${famBanner(`Laser Vault: Collect ${shards.length} ⭐ Shards (${got.length}/${shards.length}) & reach 💎 while red lasers blink OFF!`, "glow-laser")}
+      <div style="font-weight:800;font-size:.84rem;color:${phase === 0 ? "#fca5a5" : "#fde047"};background:rgba(15,23,42,.8);border:1.5px solid rgba(248,113,113,.5);border-radius:999px;padding:4px 12px;">
+        ${phase === 0 ? "⚡ Row 2 Lasers ON — Left column is safe!" : "⚡ Column 3 Lasers ON — Bottom row is safe!"}
+      </div>
       <div class="glow-grid-board" style="grid-template-columns:repeat(4,1fr);">
         ${Array.from({ length: 16 }, (_, idx) => {
           const r = Math.floor(idx / 4), c = idx % 4;
@@ -12378,7 +12386,7 @@ function startGlaser(stage, { finish }){
     if (!alive) return;
     phase = 1 - phase;
     render(false);
-  }, 1900);
+  }, 2800);
   render(true);
   feedback("Tap an adjacent tile or arrow to move safely past blinking vault lasers!");
   onCleanup(() => { alive = false; clearInterval(iv); });
@@ -12387,15 +12395,15 @@ function startGlaser(stage, { finish }){
 /* ---- GLOW 25: Grand Eclipse Showdown! (4-Wing Boss Finale) ---- */
 function startGmansion(stage, { finish }){
   const big = level() === "big";
-  let wing = 0, sw = { a: false, b: false, c: true }, sparks = big ? 8 : 6, mirRot = [0, 1], alive = true;
+  let wing = 0, sw = { a: false, b: false, c: true }, sparks = big ? 6 : 4, mirRot = [0, 1], alive = true;
   setDots(0, 4);
 
   function render(isInit = false){
     if (!alive) return;
     if (wing === 0){
-      const ans = big ? 16 : 12;
-      const clue = big ? "(12 + 9) - 5 = ?" : "(8 + 7) - 3 = ?";
-      const opts = big ? [14, 15, 16, 17, 18] : [10, 11, 12, 13, 14];
+      const ans = big ? 17 : 10;
+      const clue = big ? "14 + 6 - 3 = ?" : "8 + 5 - 3 = ?";
+      const opts = big ? [14, 16, 17, 19] : [8, 9, 10, 12];
       stage.innerHTML = `<div class="xstem-wrap">
         ${famBanner(`Wing 1/4 — Gate Lock: Solve <strong>${clue}</strong>`, "glow-mansion")}
         <div class="glow-room" style="min-height:130px;display:grid;place-items:center;padding:12px;">
@@ -12409,7 +12417,7 @@ function startGmansion(stage, { finish }){
       if (isInit) famSayStep("glow-mansion", true);
       $$("[data-w1]", stage).forEach(b => b.addEventListener("click", () => {
         if (!alive) return;
-        if (Number(b.dataset.w1) !== ans){ xWiggle(b); sfxGentle(); feedback(`Calculate carefully: ${clue}`); return; }
+        if (Number(b.dataset.w1) !== ans){ xWiggle(b); sfxGentle(); feedback(`Add first, then subtract: ${clue}`); return; }
         wing = 1; setDots(1, 4); sfxBell(840); render(false);
       }));
       return;
@@ -12448,7 +12456,7 @@ function startGmansion(stage, { finish }){
     if (wing === 2){
       const ok = sw.a && sw.b && !sw.c;
       stage.innerHTML = `<div class="xstem-wrap">
-        ${famBanner("Wing 3/4 — Eclipse Core: Power (A AND B) AND (NOT C)!", "glow-mansion")}
+        ${famBanner("Wing 3/4 — Eclipse Core: Turn A ON AND B ON, with C OFF!", "glow-mansion")}
         <div class="xstem-controls">
           ${["a", "b", "c"].map(k => `<button type="button" class="chip-btn" data-w3="${k}" style="min-height:58px;background:${sw[k] ? "#a3e635" : "#1e1b4b"};color:${sw[k] ? "#090418" : "#ecfeff"};border:3px solid #22d3ee;">
             ${k.toUpperCase()}: ${sw[k] ? "ON" : "OFF"}
