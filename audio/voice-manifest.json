@@ -3311,9 +3311,9 @@
     {
       "id": "inst-clcountry",
       "file": "audio/inst-clcountry.mp3",
-      "durationSec": 5.387,
-      "bytes": 21961,
-      "text": "Name each car logo first, then park it under its home country flag!"
+      "durationSec": 5.67,
+      "bytes": 23110,
+      "text": "Name each famous car logo to unlock fun facts about where it comes from!"
     },
     {
       "id": "inst-clparts",
@@ -3339,9 +3339,9 @@
     {
       "id": "inst-clsort",
       "file": "audio/inst-clsort.mp3",
-      "durationSec": 8.994,
+      "durationSec": 8.992,
       "bytes": 36380,
-      "text": "Sort every car badge into the right pit bay! Check whether the emblem shows an animal or wings, or pure geometric shapes!"
+      "text": "Sort every car badge into the right pit bay! Put Red and Gold badges on the left, and Blue and Silver badges on the right!"
     },
     {
       "id": "inst-clblitz",
@@ -3353,9 +3353,9 @@
     {
       "id": "inst-clchamp",
       "file": "audio/inst-clchamp.mp3",
-      "durationSec": 7.795,
-      "bytes": 31574,
-      "text": "Grand Prix Showdown! Crack the shadow silhouette, pick the country logo, and spell the championship badge!"
+      "durationSec": 8.133,
+      "bytes": 32932,
+      "text": "Grand Prix Showdown! Crack the shadow silhouette, spot the matching car emblem, and spell the championship brand!"
     },
     {
       "id": "cwin-clwarmup",
@@ -3381,9 +3381,9 @@
     {
       "id": "cwin-clcountry",
       "file": "audio/cwin-clcountry.mp3",
-      "durationSec": 7.323,
-      "bytes": 29693,
-      "text": "Global car navigator! Every badge matched its home country! You earned the Bavarian Roundel sticker!"
+      "durationSec": 7.783,
+      "bytes": 31574,
+      "text": "Showroom explorer! Every car badge revealed a cool fun fact! You earned the Bavarian Roundel sticker!"
     },
     {
       "id": "cwin-clparts",
@@ -3409,9 +3409,9 @@
     {
       "id": "cwin-clsort",
       "file": "audio/cwin-clsort.mp3",
-      "durationSec": 6.767,
-      "bytes": 27499,
-      "text": "Pit lane boss! You sorted winged and animal badges cleanly and earned the Charging Bull sticker!"
+      "durationSec": 8.078,
+      "bytes": 32723,
+      "text": "Pit lane boss! You sorted Red, Gold, Blue, and Silver badges cleanly and earned the Charging Bull sticker!"
     },
     {
       "id": "cwin-clblitz",
@@ -3423,9 +3423,9 @@
     {
       "id": "cwin-clchamp",
       "file": "audio/cwin-clchamp.mp3",
-      "durationSec": 8.165,
-      "bytes": 33037,
-      "text": "Grand Prix Car Logo Legend! You beat every shadow, flag, and letter stage to win the Grand Prix Trophy!"
+      "durationSec": 8.231,
+      "bytes": 33350,
+      "text": "Grand Prix Car Logo Legend! You beat every shadow, emblem, and letter stage to win the Grand Prix Trophy!"
     },
     {
       "id": "car-warmup",
@@ -3451,9 +3451,9 @@
     {
       "id": "car-country",
       "file": "audio/car-country.mp3",
-      "durationSec": 6.35,
-      "bytes": 25827,
-      "text": "Identify the car brand logo first, then choose the country flag where it was born!"
+      "durationSec": 5.875,
+      "bytes": 23842,
+      "text": "Name each car brand emblem to unlock a cool fun fact about where it was made!"
     },
     {
       "id": "car-parts",
@@ -3479,9 +3479,9 @@
     {
       "id": "car-sort",
       "file": "audio/car-sort.mp3",
-      "durationSec": 5.916,
-      "bytes": 24051,
-      "text": "Check whether the car emblem shows an animal or wings, or pure geometric shapes!"
+      "durationSec": 6.314,
+      "bytes": 25618,
+      "text": "Check the emblem color! Red or Gold goes left, and Blue or Silver goes right!"
     },
     {
       "id": "car-blitz",
@@ -3493,10 +3493,10 @@
     {
       "id": "car-champ",
       "file": "audio/car-champ.mp3",
-      "durationSec": 5.934,
-      "bytes": 24155,
-      "text": "Crack the Grand Prix shadow emblem, country flag pick, and trunk letter challenge!"
+      "durationSec": 6.891,
+      "bytes": 27917,
+      "text": "Crack the Grand Prix shadow emblem, pick the matching car logo, and spell the championship brand!"
     }
   ],
-  "totalBytes": 12325166
+  "totalBytes": 12338435
 }

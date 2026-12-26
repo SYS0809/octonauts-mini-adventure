@@ -1,5 +1,5 @@
 // Change this version when the cached game assets change.
-const CACHE = "octonauts-offline-v18";
+const CACHE = "octonauts-offline-v19";
 const ASSETS = [
   "./",
   "index.html",
