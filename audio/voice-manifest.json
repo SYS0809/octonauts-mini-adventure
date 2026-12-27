@@ -3496,7 +3496,322 @@
       "durationSec": 6.891,
       "bytes": 27917,
       "text": "Crack the Grand Prix shadow emblem, pick the matching car logo, and spell the championship brand!"
+    },
+    {
+      "id": "inst-clmemory",
+      "file": "audio/inst-clmemory.mp3",
+      "durationSec": 6.436,
+      "bytes": 26140,
+      "text": "Pit-Lane Card Flip! Flip two cards at a time to match every hidden car brand badge pair!"
+    },
+    {
+      "id": "inst-clxray",
+      "file": "audio/inst-clxray.mp3",
+      "durationSec": 8.065,
+      "bytes": 32619,
+      "text": "Dark Garage Headlight! Shine your bright beam across the dark wall to spot the hidden emblem, or tap High Beam!"
+    },
+    {
+      "id": "inst-clslot",
+      "file": "audio/inst-clslot.mp3",
+      "durationSec": 6.586,
+      "bytes": 26767,
+      "text": "Split-Half Logo Spinner! Spin the bottom half until it snaps into place with the top half!"
+    },
+    {
+      "id": "inst-clconvey",
+      "file": "audio/inst-clconvey.mp3",
+      "durationSec": 7.388,
+      "bytes": 29902,
+      "text": "Factory Conveyor Grab! Watch the shiny badges roll across the belt and tap the matching brand emblem!"
+    },
+    {
+      "id": "inst-clspin",
+      "file": "audio/inst-clspin.mp3",
+      "durationSec": 7.479,
+      "bytes": 30320,
+      "text": "Rotate the Crooked Badge! Turn each tilted car emblem upright, then lock it cleanly onto the grille!"
+    },
+    {
+      "id": "inst-clmulti",
+      "file": "audio/inst-clmulti.mp3",
+      "durationSec": 7.218,
+      "bytes": 29275,
+      "text": "Wings, Rings and Stars Hunt! Read the rule and tap all three car emblems that belong together!"
+    },
+    {
+      "id": "inst-clecho",
+      "file": "audio/inst-clecho.mp3",
+      "durationSec": 7.583,
+      "bytes": 30738,
+      "text": "Pit-Stop Signal Echo! Watch the car brand lights flash in order, then tap back the exact same beat!"
+    },
+    {
+      "id": "inst-cljigsaw",
+      "file": "audio/inst-cljigsaw.mp3",
+      "durationSec": 7.967,
+      "bytes": 32305,
+      "text": "Four-Piece Emblem Jigsaw! Tap any two puzzle pieces to swap them until the whole car logo snaps together!"
+    },
+    {
+      "id": "inst-clodd",
+      "file": "audio/inst-clodd.mp3",
+      "durationSec": 7.604,
+      "bytes": 30843,
+      "text": "Look-Alike Odd One Out! Three badges match cleanly \u2014 spot and tap the sneaky look-alike car emblem!"
+    },
+    {
+      "id": "inst-clcount",
+      "file": "audio/inst-clcount.mp3",
+      "durationSec": 6.731,
+      "bytes": 27290,
+      "text": "Ring and Star Counter! Count the shapes on each famous emblem and tap the exact number!"
+    },
+    {
+      "id": "inst-clhighway",
+      "file": "audio/inst-clhighway.mp3",
+      "durationSec": 6.903,
+      "bytes": 28021,
+      "text": "Highway Emblem Dash! Check the overhead brand sign and tap the lane with the matching car logo!"
+    },
+    {
+      "id": "inst-clmascot",
+      "file": "audio/inst-clmascot.mp3",
+      "durationSec": 7.048,
+      "bytes": 28544,
+      "text": "Mascot and Symbol Pair! Connect each fun symbol clue on the left to its real car brand emblem!"
+    },
+    {
+      "id": "inst-clfirstletter",
+      "file": "audio/inst-clfirstletter.mp3",
+      "durationSec": 7.193,
+      "bytes": 29171,
+      "text": "First-Letter Chrome Paddock! Spot the starting chrome alphabet letter for each famous car emblem!"
+    },
+    {
+      "id": "inst-clgarage",
+      "file": "audio/inst-clgarage.mp3",
+      "durationSec": 7.409,
+      "bytes": 30007,
+      "text": "Three-Bay Shape Garage! Sort each badge into the Animal, Circle or Oval, or Sharp Shape bay!"
+    },
+    {
+      "id": "inst-clworldboss",
+      "file": "audio/inst-clworldboss.mp3",
+      "durationSec": 6.637,
+      "bytes": 26976,
+      "text": "World Badge Grand Prix! Beat the four-stage finale to unlock the gleaming World Badge Crown!"
+    },
+    {
+      "id": "cwin-clmemory",
+      "file": "audio/cwin-clmemory.mp3",
+      "durationSec": 6.976,
+      "bytes": 28335,
+      "text": "Pit-lane memory whiz! You matched every badge pair and earned the Three Overlapping Ovals sticker!"
+    },
+    {
+      "id": "cwin-clxray",
+      "file": "audio/cwin-clxray.mp3",
+      "durationSec": 7.356,
+      "bytes": 29798,
+      "text": "Super headlight scout! You spotted every emblem in the dark and earned the Stuttgart Pony Crest sticker!"
+    },
+    {
+      "id": "cwin-clslot",
+      "file": "audio/cwin-clslot.mp3",
+      "durationSec": 8.038,
+      "bytes": 32514,
+      "text": "Perfect grille alignment! Every split emblem snapped tight! You earned the Stacked V and W Circle sticker!"
+    },
+    {
+      "id": "cwin-clconvey",
+      "file": "audio/cwin-clconvey.mp3",
+      "durationSec": 7.739,
+      "bytes": 31365,
+      "text": "Fastest hands in the factory! You grabbed every emblem off the belt and earned the Soaring Gull-Wing Circle sticker!"
+    },
+    {
+      "id": "cwin-clspin",
+      "file": "audio/cwin-clspin.mp3",
+      "durationSec": 7.229,
+      "bytes": 29275,
+      "text": "Level-headed mechanic! Every badge mounted upright cleanly! You earned the Gold Shield Lion sticker!"
+    },
+    {
+      "id": "cwin-clmulti",
+      "file": "audio/cwin-clmulti.mp3",
+      "durationSec": 6.388,
+      "bytes": 25931,
+      "text": "Eagle-eye badge hunter! You spotted every trio and earned the Leaping Silver Jaguar sticker!"
+    },
+    {
+      "id": "cwin-clecho",
+      "file": "audio/cwin-clecho.mp3",
+      "durationSec": 6.963,
+      "bytes": 28230,
+      "text": "Rhythm pit champion! You echoed every signal pattern and earned the Flared Silver H sticker!"
+    },
+    {
+      "id": "cwin-cljigsaw",
+      "file": "audio/cwin-cljigsaw.mp3",
+      "durationSec": 7.706,
+      "bytes": 31260,
+      "text": "Master puzzle builder! Every four-piece badge locked together! You earned the Slanted Handshake Oval sticker!"
+    },
+    {
+      "id": "cwin-clodd",
+      "file": "audio/cwin-clodd.mp3",
+      "durationSec": 6.69,
+      "bytes": 27185,
+      "text": "Sharp detective eye! No look-alike fooled you! You earned the Golden Cross Bowtie sticker!"
+    },
+    {
+      "id": "cwin-clcount",
+      "file": "audio/cwin-clcount.mp3",
+      "durationSec": 6.913,
+      "bytes": 28021,
+      "text": "Super badge counter! You nailed every shape count and earned the Silver Diamond Prism sticker!"
+    },
+    {
+      "id": "cwin-clhighway",
+      "file": "audio/cwin-clhighway.mp3",
+      "durationSec": 6.878,
+      "bytes": 27917,
+      "text": "Turbo highway racer! You steered through every clean gate and earned the Crimson Action S sticker!"
+    },
+    {
+      "id": "cwin-clmascot",
+      "file": "audio/cwin-clmascot.mp3",
+      "durationSec": 7.127,
+      "bytes": 28857,
+      "text": "Symbol superstar! Every mascot found its badge! You earned the Slanted Chrome L sticker!"
+    },
+    {
+      "id": "cwin-clfirstletter",
+      "file": "audio/cwin-clfirstletter.mp3",
+      "durationSec": 7.899,
+      "bytes": 31992,
+      "text": "Alphabet paddock pro! Every starting chrome letter shone bright! You earned the Papaya Speedmark sticker!"
+    },
+    {
+      "id": "cwin-clgarage",
+      "file": "audio/cwin-clgarage.mp3",
+      "durationSec": 7.773,
+      "bytes": 31469,
+      "text": "Tidy master garage! Every badge parked cleanly by shape! You earned the Neptune Silver Trident sticker!"
+    },
+    {
+      "id": "cwin-clworldboss",
+      "file": "audio/cwin-clworldboss.mp3",
+      "durationSec": 6.878,
+      "bytes": 27917,
+      "text": "World Car Logo Champion!! You conquered all twenty-five levels and lifted the World Badge Crown!"
+    },
+    {
+      "id": "car-memory",
+      "file": "audio/car-memory.mp3",
+      "durationSec": 4.653,
+      "bytes": 19035,
+      "text": "Tap two cards to flip and match each famous car emblem pair!"
+    },
+    {
+      "id": "car-xray",
+      "file": "audio/car-xray.mp3",
+      "durationSec": 6.527,
+      "bytes": 26454,
+      "text": "Move your headlight beam across the dark garage to spot the hidden emblem, or tap High Beam!"
+    },
+    {
+      "id": "car-slot",
+      "file": "audio/car-slot.mp3",
+      "durationSec": 6.826,
+      "bytes": 27708,
+      "text": "Use the arrows to spin the bottom badge half until both halves match, then tap Snap Badge!"
+    },
+    {
+      "id": "car-convey",
+      "file": "audio/car-convey.mp3",
+      "durationSec": 6.136,
+      "bytes": 24887,
+      "text": "Watch the conveyor belt roll past and tap the car brand logo named on the sign above!"
+    },
+    {
+      "id": "car-spin",
+      "file": "audio/car-spin.mp3",
+      "durationSec": 6.32,
+      "bytes": 25723,
+      "text": "Tap Turn ninety degrees until the crooked emblem stands upright, then tap Mount Upright!"
+    },
+    {
+      "id": "car-multi",
+      "file": "audio/car-multi.mp3",
+      "durationSec": 5.55,
+      "bytes": 22588,
+      "text": "Read the glowing badge rule and tap all three car emblems that belong together!"
+    },
+    {
+      "id": "car-echo",
+      "file": "audio/car-echo.mp3",
+      "durationSec": 6.438,
+      "bytes": 26140,
+      "text": "Watch and listen as the pit-stop badges flash, then tap the exact same sequence back!"
+    },
+    {
+      "id": "car-jigsaw",
+      "file": "audio/car-jigsaw.mp3",
+      "durationSec": 6.379,
+      "bytes": 25931,
+      "text": "Tap any two puzzle pieces to swap them until the four-piece car badge matches the mini picture!"
+    },
+    {
+      "id": "car-odd",
+      "file": "audio/car-odd.mp3",
+      "durationSec": 5.869,
+      "bytes": 23842,
+      "text": "Look closely at all four car badges and tap the one brand emblem that is different!"
+    },
+    {
+      "id": "car-count",
+      "file": "audio/car-count.mp3",
+      "durationSec": 5.478,
+      "bytes": 22274,
+      "text": "Count the highlighted shapes on this famous car emblem and tap the matching number!"
+    },
+    {
+      "id": "car-highway",
+      "file": "audio/car-highway.mp3",
+      "durationSec": 5.781,
+      "bytes": 23528,
+      "text": "Look at the brand sign above the highway and tap the lane with that matching car badge!"
+    },
+    {
+      "id": "car-mascot",
+      "file": "audio/car-mascot.mp3",
+      "durationSec": 6.754,
+      "bytes": 27394,
+      "text": "Tap a mascot or symbol clue on the left, then tap the matching car brand badge on the right!"
+    },
+    {
+      "id": "car-firstletter",
+      "file": "audio/car-firstletter.mp3",
+      "durationSec": 6.6,
+      "bytes": 26767,
+      "text": "Look closely at this famous car emblem and tap the big starting chrome letter for its brand!"
+    },
+    {
+      "id": "car-garage",
+      "file": "audio/car-garage.mp3",
+      "durationSec": 7.214,
+      "bytes": 29275,
+      "text": "Check the emblem shape and park it in the matching pit bay \u2014 Animals, Circles, or Sharp Shapes!"
+    },
+    {
+      "id": "car-worldboss",
+      "file": "audio/car-worldboss.mp3",
+      "durationSec": 6.264,
+      "bytes": 25409,
+      "text": "Finish all four World Grand Prix challenges step by step to lift the World Badge Crown!"
     }
   ],
-  "totalBytes": 12277308
+  "totalBytes": 13533247
 }

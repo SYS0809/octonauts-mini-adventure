@@ -92,7 +92,7 @@ const TUNING = {
   glowBridgeRounds:{ little: 2, big: 3 },
   glowSortCount:   { little: 4, big: 4 },
   glowOrganRounds: { little: 2, big: 3 },
-  // Car Logos (10 car brand badge quiz levels)
+  // Car Logos (25 car brand badge quiz & interactive levels)
   carQuizRounds:   { little: 3, big: 4 },
   carMatchPairs:   { little: 3, big: 4 },
   carScratchRounds:{ little: 2, big: 3 },
@@ -100,6 +100,20 @@ const TUNING = {
   carSpellRounds:  { little: 2, big: 3 },
   carSortCount:    { little: 4, big: 6 },
   carBlitzRounds:  { little: 4, big: 5 },
+  carMemoryPairs:  { little: 3, big: 4 },
+  carXrayRounds:   { little: 2, big: 3 },
+  carSlotRounds:   { little: 2, big: 3 },
+  carConveyRounds: { little: 3, big: 4 },
+  carSpinRounds:   { little: 3, big: 4 },
+  carMultiRounds:  { little: 2, big: 3 },
+  carEchoRounds:   { little: 2, big: 3 },
+  carJigsawRounds: { little: 2, big: 3 },
+  carOddRounds:    { little: 3, big: 4 },
+  carCountRounds:  { little: 3, big: 4 },
+  carHighwayRounds:{ little: 3, big: 4 },
+  carMascotPairs:  { little: 3, big: 4 },
+  carFirstRounds:  { little: 3, big: 4 },
+  carGarageCount:  { little: 4, big: 6 },
 };
 
 /* ---------- tiny utils ---------- */
@@ -1003,6 +1017,28 @@ const CREATURE_ART = {
     <rect x="88" y="108" width="24" height="20" fill="#f59e0b" stroke="${INK}" stroke-width="4"/>
     <rect x="64" y="126" width="72" height="18" rx="6" fill="#dc2626" stroke="${INK}" stroke-width="4"/>
     <polygon points="100,48 106,62 120,64 110,74 112,88 100,81 88,88 90,74 80,64 94,62" fill="#fff"/>`),
+  badgetoyota: () => carLogoSvg("toyota"),
+  badgeporsche: () => carLogoSvg("porsche"),
+  badgevw: () => carLogoSvg("vw"),
+  badgemazda: () => carLogoSvg("mazda"),
+  badgepeugeot: () => carLogoSvg("peugeot"),
+  badgejaguar: () => carLogoSvg("jaguar"),
+  badgehonda: () => carLogoSvg("honda"),
+  badgehyundai: () => carLogoSvg("hyundai"),
+  badgechevy: () => carLogoSvg("chevy"),
+  badgerenault: () => carLogoSvg("renault"),
+  badgesuzuki: () => carLogoSvg("suzuki"),
+  badgelexus: () => carLogoSvg("lexus"),
+  badgemclaren: () => carLogoSvg("mclaren"),
+  badgemaserati: () => carLogoSvg("maserati"),
+  badgeworldcrown: () => svgWrap(`
+    <circle cx="100" cy="86" r="56" fill="#1e293b" stroke="#facc15" stroke-width="5"/>
+    <path d="M52 104L44 54l32 24 24-36 24 36 32-24-8 50z" fill="#facc15" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="52" y="106" width="96" height="18" rx="7" fill="#dc2626" stroke="${INK}" stroke-width="4"/>
+    <circle cx="44" cy="50" r="7" fill="#38bdf8" stroke="${INK}" stroke-width="3"/>
+    <circle cx="100" cy="38" r="8" fill="#fef08a" stroke="${INK}" stroke-width="3"/>
+    <circle cx="156" cy="50" r="7" fill="#38bdf8" stroke="${INK}" stroke-width="3"/>
+    <polygon points="100,66 105,78 118,80 108,88 110,101 100,94 90,101 92,88 82,80 95,78" fill="#fff"/>`),
 };
 function familyFaceSvg({ skin, hair, style, shirt, trim, glasses, bindi, mustache, beard, flower }){
   const hairBack = style === "woman"
@@ -1378,6 +1414,21 @@ const CARLOGOS_KEEPSAKES = [
   { id: "badgelambo",      name: "Charging Bull",     fact: "Lamborghini's golden charging bull bursts across fierce Italian supercars!", gold: true, hint: "Play Car Logos Level 8: Pit Lane Trait Sort!" },
   { id: "badgemercedes",   name: "Three-Point Star",  fact: "Mercedes-Benz's three points stand for travel by land, sea, and sky!", hint: "Play Car Logos Level 9: 50/50 Logo Blitz!" },
   { id: "badgechamp",      name: "Grand Prix Trophy", fact: "Master car logo spotter across rings, stars, wings, and flags worldwide!", gold: true, hint: "Play Car Logos Level 10: Grand Prix Finale!" },
+  { id: "badgetoyota",     name: "Three Overlapping Ovals", fact: "Toyota's three smooth ovals form a hidden T inside a steering wheel!", hint: "Play Car Logos Level 11: Pit-Lane Card Flip!" },
+  { id: "badgeporsche",    name: "Stuttgart Pony Crest",    fact: "Porsche's golden crest pairs black-and-red stripes with classic antlers!", gold: true, hint: "Play Car Logos Level 12: Dark Garage Headlight!" },
+  { id: "badgevw",         name: "Stacked V & W Circle",    fact: "Volkswagen stacks a crisp letter V right on top of a W inside one circle!", hint: "Play Car Logos Level 13: Split-Half Logo Spinner!" },
+  { id: "badgemazda",      name: "Soaring Gull-Wing Circle",fact: "Mazda's silver V-wings stretch inside an oval like a bird spreading flight!", hint: "Play Car Logos Level 14: Factory Conveyor Grab!" },
+  { id: "badgepeugeot",    name: "Gold Shield Lion",        fact: "Peugeot has used a proud golden lion emblem for over a hundred years!", gold: true, hint: "Play Car Logos Level 15: Rotate the Crooked Badge!" },
+  { id: "badgejaguar",     name: "Leaping Silver Jaguar",   fact: "Jaguar's chrome big cat stretches forward mid-leap across the grille!", hint: "Play Car Logos Level 16: Wings, Rings & Stars Hunt!" },
+  { id: "badgehonda",      name: "Flared Silver H",         fact: "Honda's wide flared silver H stands tall inside a soft rounded square!", hint: "Play Car Logos Level 17: Pit-Stop Signal Echo!" },
+  { id: "badgehyundai",    name: "Slanted Handshake Oval",  fact: "Hyundai's tilted silver H is shaped like two people shaking hands!", hint: "Play Car Logos Level 18: 4-Piece Emblem Jigsaw!" },
+  { id: "badgechevy",      name: "Golden Cross Bowtie",     fact: "Chevrolet's famous golden bowtie cross badge glows right up front!", gold: true, hint: "Play Car Logos Level 19: Look-Alike Odd-One-Out!" },
+  { id: "badgerenault",    name: "Silver Diamond Prism",    fact: "Renault's glowing folded silver diamond was sculpted out of ribbon stripes!", hint: "Play Car Logos Level 20: Ring & Star Counter!" },
+  { id: "badgesuzuki",     name: "Crimson Action S",        fact: "Suzuki's zingy sharp red S looks just like a fast racing turn!", hint: "Play Car Logos Level 21: Highway Emblem Dash!" },
+  { id: "badgelexus",      name: "Slanted Chrome L",        fact: "Lexus places a razor-smooth slanted silver L inside a shiny oval!", gold: true, hint: "Play Car Logos Level 22: Mascot & Symbol Pair!" },
+  { id: "badgemclaren",    name: "Papaya Speedmark",        fact: "McLaren's signature papaya orange swoosh curves like fast race-car airflow!", hint: "Play Car Logos Level 23: First-Letter Chrome Paddock!" },
+  { id: "badgemaserati",   name: "Neptune Silver Trident",  fact: "Maserati's gleaming three-pronged trident sits on a crimson-and-navy shield!", gold: true, hint: "Play Car Logos Level 24: 3-Bay Shape Garage!" },
+  { id: "badgeworldcrown", name: "World Badge Crown",       fact: "You mastered every single Car Logo pit stop, highway race, puzzle & garage bay!", gold: true, hint: "Play Car Logos Level 25: World Badge Grand Prix!" },
 ];
 const carlogosById = id => CARLOGOS_KEEPSAKES.find(c => c.id === id);
 
@@ -1402,6 +1453,10 @@ const CAR_BRANDS = {
   jaguar: { name: "Jaguar", word: "JAGUAR", country: "UK", flag: "\ud83c\uddec\ud83c\udde7", tone: "cool", clue: "Sleek silver jaguar leaping forward!", vb: "0 0 512 512", zoom: "120 140 272 232", art: "<path d=\"M84.6748 195.676C84.8042 195.487 85.3284 193.534 87.9837 193.286C87.9837 193.286 89.3181 193.192 90.8568 193.68C90.8568 193.68 89.9786 196.114 86.3769 196.551L84.3684 196.755L84.6748 195.676ZM439.672 306.855C438.759 309.288 434.885 312.283 430.365 313.938C425.605 315.606 415.57 315.657 410.443 313.857C410.443 313.857 409.347 312.626 405.813 311.467C397.426 308.822 394.689 306.993 390.467 302.752C387.458 299.815 384.129 296.041 380.97 292.492C379.513 290.896 376.054 287.238 369.933 286.101C363.615 284.95 348.017 283.675 342.25 281.452C338.397 280.009 333.753 277.225 328.048 268.022C325.291 263.613 323.187 262.324 319.211 259.627C319.211 259.627 322.254 262.185 323.854 265.304C326.128 269.822 327.258 273.05 328.497 275.477C329.811 277.925 331.241 280.031 333.542 282.006C336.368 284.454 338.226 284.986 341.447 285.708C344.49 286.349 354.982 286.859 363.962 287.201C372.8 287.602 376.592 290.51 379.336 292.987C381.889 295.261 385.919 301.826 388.779 304.523C392.564 308.071 392.66 308.166 397.065 311.066C399.311 312.553 401.272 313.559 403.077 314.236C407.182 316.801 405.493 321.225 405.493 321.225C404.302 324.766 400.115 326.019 395.226 325.298C387.873 324.591 381.507 318.018 376.17 313.311C373.222 310.724 372.126 309.412 366.475 305.208C357.848 298.788 337.457 299.342 337.457 299.342L322.594 299.21C293.611 299.662 282.997 274.733 280.076 269.465C279.068 267.658 278.156 266.171 277.25 264.976C275.916 263.009 268.611 252.858 260.829 249.272C260.829 249.272 268.304 256.195 267.521 259.97C265.962 259.97 264.09 260.05 261.938 260.145C232.717 261.048 226.61 259.292 221.973 258.301C217.35 257.332 209.684 254.869 202.106 251.145C202.106 251.145 202.937 243.487 199.941 237.096C199.941 237.096 224.063 246.168 243.263 243.581C243.263 243.581 212.278 241.985 192.942 225.531C192.942 225.531 197.708 242.918 193.963 250.242C193.963 250.242 188.864 263.482 162.842 254.643C162.842 254.643 150.818 249.637 141.532 249.637C141.532 249.637 134.533 249.957 133.675 253.841C133.675 253.841 133.212 255.7 135.05 256.625C135.05 256.625 137.1 257.237 136.099 258.869C134.533 261.529 132.354 263.54 130.155 264.699C122.884 264.349 123.455 257.98 123.455 257.98C123.592 255.7 124.293 254.126 124.872 252.588C129.481 241.687 145.508 240.076 145.508 240.076C162.604 238.269 180.51 242.67 180.51 242.67C167.696 239.391 163.319 236.994 159.697 233.737C154.726 229.35 150.144 214.521 150.144 214.521C148.184 221.8 150.621 229.117 152.255 232.899C149.845 228.745 146.345 225.247 143.309 222.595C135.37 215.861 123.939 213.668 123.939 213.668C120.657 213.056 119.35 209.398 119.35 209.398C115.081 201.025 110.302 200.668 110.302 200.668C112.671 204.137 112.426 208.866 112.426 208.866C112.426 217.581 101.9 220.481 101.9 220.481C94.0432 228.832 92.6747 228.679 91.1428 228.781C89.5905 228.876 88.4875 227.186 88.4875 227.186C87.9633 226.413 88.7939 225.692 88.7939 225.692C90.1556 224.781 91.3743 223.659 91.3743 223.659C99.0405 217.049 100.116 213.705 99.4899 209.15C98.2644 199.961 91.313 200.639 91.313 200.639C88.0654 200.639 86.4654 203.284 86.4654 203.284C85.2263 204.88 82.4621 209.864 82.4621 209.864C80.0519 214.142 77.8868 213.515 77.8868 213.515C75.2316 213.705 73.298 211.139 73.298 211.139L73.0256 210.855C71.0716 208.596 72.7805 205.842 72.7805 205.842C76.0009 199.699 81.6315 199.109 82.3531 199.036C83.1633 198.999 85.7097 198.824 85.7097 198.824C92.0892 198.307 96.1742 191.843 96.1742 191.843C93.5121 190.474 88.7939 191.195 88.7939 191.195C84.1097 191.501 82.8842 196.806 82.8842 196.806C78.9149 197.403 79.0783 194.117 79.9021 193.243C80.6034 192.412 82.9863 188.258 98.4074 185.788C98.4074 185.788 106.598 184.024 121.107 185.752C121.638 185.81 122.114 186.32 121.454 187.172C119.622 189.49 113.924 194.532 104.732 192.062C104.732 192.062 104.589 196.012 114.598 197.928C114.598 197.928 123.592 200.02 138.291 212.604C138.291 212.604 131.203 198.54 118.846 194.212C118.846 194.212 117.954 193.629 118.744 192.718C118.744 192.718 124.592 187.136 134.887 187.704C134.887 187.704 168.908 189.584 188.067 210.935C188.067 210.935 187.386 207.365 184.486 202.22L184.227 201.164C184.227 201.164 184.486 200.253 187.774 200.952C187.774 200.952 199.941 203.116 228.162 214.142C228.162 214.142 249.275 222.048 260.829 227.171C278.142 234.815 321.553 253.637 348.97 269.88C353.818 272.722 374.243 283.485 374.243 283.485C389.494 293.614 403.546 300.937 403.546 300.937C417.313 307.751 427.382 304.617 427.382 304.617C430.569 303.328 436.683 299.815 439.093 302.3C440.318 303.612 440.346 305.273 439.672 306.855ZM443.083 301.163C441.347 296.667 435.491 297.768 435.491 297.768C432.816 297.921 429.493 300.937 424.789 301.921C414.807 304.144 407.155 300.5 407.155 300.5C392.312 293.439 382.345 285.737 375.836 281.78C369.3 277.757 345.219 264.262 321.165 251.313C321.165 251.313 293.577 236.185 252.733 218.171C252.733 218.171 174.008 180.002 117.355 180.002C117.355 180.002 87.9837 179.565 78.0639 191.683C78.0639 191.683 76.2937 193.221 77.1447 195.123L76.8996 196.012C76.8996 196.012 72.5354 199.072 68.9746 203.474C68.9746 203.474 67.0751 205.558 68.5797 208.676C68.5797 208.676 70.4725 212.203 71.6503 213.705C72.9235 215.213 75.3337 217.836 79.0443 217.45C80.6579 217.275 80.6783 216.845 80.6783 216.845C82.3804 218.682 85.3284 218.82 85.3284 218.82C85.0493 217.647 83.9395 215.439 83.8306 214.142C83.7353 212.713 84.2459 211.314 84.2459 211.314C84.8859 209.777 86.0297 207.766 87.1871 206.796C88.2424 205.944 90.8568 205.011 92.7768 206.476C94.3223 207.613 95.9836 211.314 94.1385 216.291C94.1385 216.291 92.0075 220.146 90.0807 220.598L89.5632 220.634C88.4399 220.598 85.9616 219.119 85.9616 219.119C85.9616 219.119 85.8527 219.41 86.1318 220.758C86.2816 221.509 86.5063 222.362 86.7173 223.017L86.1999 223.484C86.1999 223.484 84.634 224.781 85.3284 226.748C85.3284 226.748 86.8739 232.862 91.0951 232.862C94.8329 232.957 97.9376 229.182 97.9376 229.182C105.999 219.92 117.355 218.645 117.355 218.645C129.923 217.734 147.836 231.499 152.738 235.456C134.131 235.216 126.628 242.896 126.628 242.896C116.191 251.582 120.235 262.098 120.235 262.098C120.95 264.357 123.129 266.047 124.538 266.71C126.478 267.599 128.133 267.658 129.631 267.468C130.761 267.337 131.98 266.9 132.558 266.441C134.015 265.544 136.555 263.766 137.78 261.886C138.584 260.924 139.428 258.622 138.863 256.406C138.863 256.406 138.516 254.643 140.061 254.264C140.061 254.264 144.95 252.916 154.924 257.66C154.924 257.66 165.722 264.357 179.761 265.683C179.761 265.683 195.706 267.468 199.56 258.192C199.56 258.192 208.724 262.214 222.157 263.861C222.157 263.861 235.181 265.304 256.403 263.577C260.59 263.234 265.506 263.628 265.506 263.628C272.253 264.473 276.576 268.248 278.299 271.221C285.216 283.274 293.55 306.927 327.442 305.966L342.849 305.528C352.156 305.528 359.761 305.645 367.203 309.871C370.464 311.715 379.097 320.882 384.415 323.986C400.074 335.274 409.197 330.013 409.197 330.013C414.569 326.682 414.12 320.787 412.806 317.428C411.192 316.896 432.237 320.751 441.278 308.166C443.369 305.317 443.75 302.737 443.083 301.163Z\" fill=\"white\"/>" },
   suzuki: { name: "Suzuki", word: "SUZUKI", country: "Japan", flag: "\ud83c\uddef\ud83c\uddf5", tone: "warm", clue: "Sharp bright crimson geometric S!", vb: "0 0 220.417 220.256", zoom: "40 40 140 140", art: "<path d=\"m86.161 49 46.927 31.517c9.723 6.53 19.678 12.91 36.83 12.91 26.7 0 50.48-19.403 50.48-19.403L110.183 0S98.156 13.223 60.411 36.732C20.781 61.417 0 68.585 0 68.585L142.248 164.2l-9.352 6.125-45.634-30.65c-9.676-6.498-19.668-12.903-36.822-12.903-26.699 0-50.43 19.456-50.43 19.456l110.222 74.028s12.028-13.224 49.773-36.733c39.63-24.685 60.412-31.853 60.412-31.853L76.822 55.133Z\" class=\"st0\" style=\"fill:#de0039;stroke-width:7.98271\"/>" },
   peugeot: { name: "Peugeot", word: "PEUGEOT", country: "France", flag: "\ud83c\uddeb\ud83c\uddf7", tone: "warm", clue: "Golden roaring lion inside a dark shield!", vb: "24 0 124 114", zoom: "42 22 88 76", art: "<path d=\"M86.11 8.79c14.14 0 28.82 1.21 43.72 3.78.22 5.97.47 15.2.05 23.04-.95 17.47-4.79 31.02-12.1 42.67-7.29 11.61-18.57 21.59-31.67 27.52-13.1-5.93-24.38-15.91-31.67-27.52-7.31-11.64-11.15-25.2-12.1-42.67-.43-7.83-.17-17.07.05-23.04C57.29 10 71.97 8.79 86.11 8.79m0 1.68c-13.94 0-28.1 1.19-42.09 3.53-.31 8.86-.31 15.91 0 21.52.93 17.17 4.7 30.47 11.85 41.86s17.87 20.8 30.25 26.56c12.38-5.76 23.1-15.17 30.25-26.56s10.91-24.69 11.85-41.86c.31-5.61.31-12.66 0-21.52-14.01-2.34-28.17-3.53-42.11-3.53m-.12 51.01s.28 1.63.36 2.11c.05.27.06.34-.01.6-.22.85-1.24 5.32-2.05 9.89l-.13.72c-.33 1.93-.62 3.84-.79 5.47-.09.93-.06 1.15.18 1.98.7 2.33 3.27 8.42 3.76 9.53.05.12.09.25.1.38l.19 1.44c-.82-1.25-5.3-9.48-7.06-14.04-.21-.54-.25-.8-.02-1.79 1.23-5.23 4.54-14.14 5.47-16.29m-6.53-12.66s.34 1.12.68 2.33l.12.43c.21.79.4 1.57.46 2.06.06.47.05.6-.11 1.06-.41 1.09-1.16 2.84-1.96 4.63l-.35.77c-.98 2.17-1.98 4.27-2.47 5.18-.24.45-.46.74-.91 1.2-1.02 1.04-2.99 3.02-4.2 4.12-.44.4-.56.74-.65 1.26-.14.83-.29 2.26-.33 2.99-.03.65.07.95.43 1.59 2.14 3.82 9.28 12.61 11.32 14.45.15.13.26.22.57.43.3.2 1.27.83 1.27.83.04.03.07.06.1.1l.35.62s-.03-.02-.09-.05l-.15-.08c-.12-.06-.28-.14-.47-.24l-.45-.23c-.7-.35-1.52-.77-1.96-1-.18-.1-.35-.21-.5-.34-2.38-1.98-9.69-10.53-11.83-14.11-.54-.89-.59-1.18-.52-2.02.13-1.57.34-3.55.53-4.41.11-.52.23-.83.63-1.29 1.34-1.55 2.98-3.59 4.58-5.69l.56-.74c2.42-3.22 4.65-6.44 5.48-8.08.19-.37.21-.5.21-.86.01-1.02-.32-3.01-.4-3.52-.01-.08-.02-.16-.01-.24zm19.93-1.92.62.27c.18.08.35.19.49.34 3.79 3.95 6.81 8.05 7.42 9.14.12.21.2.42.23.65.68 5.77.1 11.88-1.29 17.19-.13.48-.27.72-.73 1.07-1.48 1.12-3.7 2.9-5.9 4.71l-.69.57c-2.65 2.2-5.17 4.35-6.24 5.34q-.405.375-.69.84c-.5.82-1.27 2.22-1.64 2.92l-.1.2c-.08.14-.12.22-.12.22-.5-1.09-1.59-3.75-1.96-4.82-.12-.35-.14-.53-.01-1 .61-2.23 3.48-8.7 4.04-9.88v.48c0 .07-.01.14-.03.2-.25.77-1.8 5.87-2.11 8.08-.07.49-.06.63 0 1.11.14 1.03.76 2.93.76 2.93s.37-.76.71-1.28c.17-.25.27-.38.54-.65 1.38-1.37 3.74-3.48 6.2-5.61l.87-.75c1.89-1.62 3.77-3.2 5.26-4.4.39-.31.53-.52.62-1.12.43-2.93.55-8.19.29-12.02-.05-.72-.28-1.42-.69-2.02-.93-1.38-2.05-2.69-3.74-4.37-.24-.24-.41-.55-.47-.88-.54-2.64-1.64-7.46-1.64-7.46M67.38 53c.24-.08.49-.08.73-.03 1.08.26 3.36.82 5.09 1.26.24.06.54.29.67.5l.38.63c.13.22.14.49.02.72-.31.61-.76 1.43-1.23 2.28l-.36.64a86 86 0 0 1-1.69 2.89c-.25.39-.38.57-.82.72-1.7.6-3.81 1.31-5.06 1.72-.26.08-.34.24-.29.52.09.52.38 2.28.49 2.79.04.19.19.34.47.29.74-.14 2.71-.62 2.71-.62s-.58.54-.93.86c-.06.06-.14.1-.22.13-.54.18-1.85.55-2.26.64-.32.07-.52-.06-.6-.42 0 0-.56-2.38-.76-3.2-.03-.12-.06-.23-.1-.35-.15-.47-.52-1.39-.72-1.88-.02-.06-.04-.12-.03-.18.01-.55.11-1.78.11-1.78s1.21 1.13 1.79 1.54c.13.09.21.11.37.07.8-.21 2.65-.82 3.66-1.2.23-.09.43-.23.59-.42 1.05-1.27 2.36-3.24 3.12-4.73.1-.2.12-.44.06-.66l-.16-.54c-.05-.16-.21-.34-.37-.39-1.79-.68-3.19-1.19-4.85-1.75zm35.33-15.35c.39-.14.82-.13 1.21.03 2.99 1.26 8.03 4.22 10.83 6.3.27.2.38.34.45.67.66 2.99.91 7.62.49 11.51-.03.28-.09.45-.23.75-1.77 3.63-3.77 7.05-5.87 9.68v-.04c.03-.28.18-1.86.19-2.72 0-.1.05-.19.12-.24.39-.3.93-.73 1.23-1 .15-.13.23-.22.31-.35.86-1.38 2.39-4.28 3-6.03.15-.43.21-.88.17-1.33-.2-2.43-.58-5.8-1.15-7.99-.1-.37-.34-.69-.69-.87-.49-.25-1.45-.69-3.64-1.57-.3-.12-.59-.29-.84-.5-1.43-1.21-3.68-3.01-5.07-4.06-.41-.3-.93-.42-1.43-.3-1.02.23-2.31.55-3.04.75-.25.07-.35.07-.6.04-.13-.02-.3-.03-.49-.05l-.27-.02c-.32-.03-.62-.05-.73-.06h-.05c2.39-1.11 4.67-2.07 6.1-2.6M71.05 57.29c-.74 1.22-1.63 2.52-2.3 3.33-.09.11-.2.19-.34.24-.73.27-1.96.69-2.85.96zm-9.8-1.6-.44 3.02-1.49-1.75c.27-.59 1.06-1.14 1.93-1.27m8.02-17.13-.41.5-.07.07c-.36.26-1.87 1.42-2.27 1.74-.12.09-.16.17-.19.32-.09.51-.24 1.48-.29 2.02-.01.16-.08.24-.24.3-.7.28-1.53.58-2.2.85-.14.06-.18.08-.27.14-.07.05-.96.85-.96.85s1.94-.48 2.65-.64c.17-.04.24-.03.4.05.15.07.39.16.52.21.2.07.3.07.52.02.8-.18 2.15-.5 2.86-.69.37-.1.58-.2.89-.42.34-.24 1.21-.89 1.21-.89s-.02.11-.03.18a.3.3 0 0 1-.06.13c-.18.21-.49.56-.64.72-.35.36-.56.49-1 .68-2.03.85-5.51 2.17-8.12 3.07a.8.8 0 0 0-.37.24c-.14.14-.32.34-.32.34s2.13.15 2.78.23c.21.02.36.09.52.23.53.46 2.3 2.28 2.83 2.91 0 0-5.02.84-7.35 1.41-.29.07-.43.25-.5.48-.19.68-.65 2.85-.65 2.85s-.16-.05-.39-.18c-.15-.09-.23-.16-.4-.34-.55-.58-1.46-1.7-1.89-2.34-.13-.19-.18-.43-.02-.63.47-.58 1.42-1.64 1.94-2.19.06-.06.13-.16.2-.31.18-.35.41-1.24.49-1.56l.03-.1v-.01l-.01.01-.1.06c-.13.08-.34.21-.43.27-.13.09-.17.12-.23.24-.08.18-.23.46-.35.65-.04.06-.14.16-.19.2-.67.51-1.4 1.06-1.93 1.43-.04.02-.08.01-.11-.02-.07-.07-.35-.39-.4-.46a.34.34 0 0 1-.06-.2c0-.13.01-.37.02-.54.02-.21.07-.3.33-.56.28-.29.59-.6.91-.91.79-.66 2.77-2.28 6.32-4.81.07-.05.13-.1.18-.17.37-.5 1.43-1.88 1.69-2.2.04-.05.08-.09.12-.13.42-.33.62-.47 1.05-.74 1-.6 2.91-1.73 3.99-2.36m21.62-1.12c.15-.03.3 0 .44.06l1.04.5c.1.05.18.14.2.25.14.59.31 1.38.43 2.05.05.28 0 .56-.15.81-.43.75-1.31 2.09-1.8 2.81-.11.16-.12.36-.09.55.22 1.24 1.16 5.55 1.16 5.55l-.59-.53a.8.8 0 0 1-.24-.37c-.42-1.22-1.2-3.77-1.56-5.01-.06-.2-.01-.42.12-.59.61-.74 1.5-1.93 2.02-2.68.15-.21.19-.45.11-.62-.12-.25-.32-.62-.51-.96a.48.48 0 0 0-.24-.2l-.7-.23a.55.55 0 0 0-.38.01c-1.53.56-3.59 1.36-4.85 1.88-.18.08-.26.08-.48.05-.37-.05-1.43-.24-1.95-.34-.09-.02-.14-.12-.09-.21l.62-1.07c.08-.14.22-.25.39-.28 1.97-.47 4.6-.99 7.1-1.43m-22.01 4.92c.09-.01.18.04.22.13.12.29.09.62-.03.89-.05.11-.19.22-.31.25l-.99.22c-.06.01-.11-.03-.11-.1l.09-1.17a.17.17 0 0 1 .15-.15zm11.3-7.49c.11 0 .19.12.13.22l-2.42 4.17c-.13.25-.36.43-.63.51l-4.54 1.42c-.53.16-.97.25-1.52.29-1.01.08-4 .17-4 .17l.07-.14c.03-.07.09-.12.15-.15l1.41-.6a.6.6 0 0 0 .27-.2l2.18-2.69c.12-.14.27-.28.43-.37 1.44-.76 4.01-1.9 5.81-2.5.17-.06.4-.09.58-.09zm-2.43-4.84c5.01-.44 11.78-.56 18.26-.07.37.03.73.11 1.07.26 2.12.89 5.88 2.85 10.07 5.24.18.11.36.23.52.37 1.11.98 3.92 3.85 3.92 3.85l-.88-.17a.85.85 0 0 1-.34-.14c-1.77-1.19-4.36-2.74-6.53-3.84-.26-.13-.54-.21-.82-.24-1.05-.11-2.48-.21-3.41-.25-.46-.02-.77-.1-1.22-.32-.86-.44-2.94-1.38-3.98-1.78-.44-.17-.67-.21-1.11-.2-1.78.03-5.84.16-7.92.28-.07 0-.14 0-.21-.01l-.99-.15c2.8-.48 9.73-1.1 12.6-1.25l-1.17-.39c-.23-.07-.46-.11-.7-.12-.62-.01-2.01-.04-3.8-.04h-.61c-2.72.01-6.22.07-9.45.32-.28.02-.56.09-.82.2-1.3.57-4.49 2.3-7.68 4.07l-.71.39c-.82.46-1.64.92-2.42 1.35 0 0 .4-.51.47-.61.07-.09.09-.1.18-.16.13-.08.57-.37 1.01-.67l.33-.22c.26-.18.5-.34.63-.43.07-.04.11-.08.19-.14.96-.72 2.48-2 3.38-2.8.2-.18.38-.39.52-.62.29-.47.61-.99.81-1.27.17-.24.45-.41.81-.44\" fill=\"#fde047\"/>" },
+  lexus: { name: "Lexus", word: "LEXUS", country: "Japan", flag: "\ud83c\uddef\ud83c\uddf5", tone: "cool", clue: "Slanted chrome L inside a smooth silver oval!", vb: "0 0 512 512", zoom: "110 105 292 292", art: "<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M260.853 121.614C267.34 121.793 266.651 126.331 265.578 127.896C246.435 157.545 201.202 209.751 168.267 267.03C162.814 276.311 158.754 283.139 158.754 293.324C158.754 307.132 167.412 323.457 184.805 330.463C196.247 335.026 203.45 335.166 215.798 335.344C307.478 338.167 344.231 335.7 426.269 332.929C431.007 332.916 435.412 329.738 436.996 327.818C452.857 311.352 462 281.753 462 255.637C462 197.469 419.922 145.073 354.281 119.873L343.746 133.325C401.277 156.999 431.007 204.284 431.007 254.925C431.007 266.318 429.065 277.354 425.553 287.894C422.949 295.243 419.743 299.464 410.42 299.604C343.567 301.028 305.715 302.07 238.683 300.316C230.037 300.138 227.241 296.998 225.836 290.182C224.763 286.139 225.658 282.782 228.455 277.71C264.007 215.002 325.944 143.331 338.102 126.331C340.413 123.191 339.327 116.859 331.396 114.762C308.192 107.934 282.155 105.162 255.757 105.162C136.239 105.645 51.9406 172.573 50 255.637C54.7891 355.345 141.87 406.838 255.757 406.838C325.446 406.838 389.285 382.311 426.639 343.418L392.133 344.804C360.271 373.017 309.227 388.097 256.434 388.097C160.209 388.097 81.8621 340.455 81.8621 254.925C81.8621 181.36 160.196 121.436 256.434 121.436L260.853 121.614Z\" fill=\"white\"/>" },
+  mclaren: { name: "McLaren", word: "MCLAREN", country: "UK", flag: "\ud83c\uddec\ud83c\udde7", tone: "warm", clue: "Bright papaya-orange speedmark swoosh!", vb: "0 0 512 512", zoom: "120 120 310 230", art: "<path d=\"M334.697 149.166C352.746 145.987 371.086 145.521 389.31 145.229C407.504 145.084 426.457 147.037 442.698 155.989C457.568 162.053 465.761 180.248 460.28 195.585C453.165 219.086 436.312 237.893 419.167 254.746C375.78 299.503 321.955 331.635 270.229 365.633C278.889 353.037 286.003 339.245 291.31 324.987C295.392 313.762 299.358 302.098 299.795 289.94C300.407 277.489 297.812 264.164 289.794 254.309C281.746 245.212 270.229 239.759 258.712 236.552C242.033 231.828 224.422 231.362 207.132 231.362C167.856 231.653 128.872 238.039 90.5002 245.911C77.0001 248.361 63.7916 252.443 50 253.055C61.6923 249.264 71.985 242.442 83.065 236.989C134.791 210.747 188.325 188.004 243.695 170.713C273.407 161.295 303.906 154.472 334.697 149.166Z\" fill=\"#FF3300\"/>" },
+  infiniti: { name: "Infiniti", word: "INFINITI", country: "Japan", flag: "\ud83c\uddef\ud83c\uddf5", tone: "cool", clue: "Open road peak pointing up inside a silver oval!", vb: "0 0 512 512", zoom: "100 130 312 240", art: "<path d=\"M343.751 301.694L256 183.672L168.249 301.694C138.615 298.815 87.6899 279.529 87.6899 245.274C87.6899 202.095 162.494 161.795 256.288 161.795C354.972 161.795 424.885 202.095 424.885 245.274C424.885 279.817 373.673 299.103 344.327 301.406M256 149.129C134.587 149.129 50 196.626 50 257.94C50 286.725 68.4134 318.966 107.542 338.54C144.081 356.675 195.293 363.008 202.486 363.872L256 207.564L309.514 363.872C342.246 360.203 374.247 351.665 404.458 338.54C443.587 318.966 462 286.725 462 257.94C461.712 196.338 377.413 149.129 256 149.129Z\" fill=\"white\"/>" },
+  maserati: { name: "Maserati", word: "MASERATI", country: "Italy", flag: "\ud83c\uddee\ud83c\uddf9", tone: "warm", clue: "Royal navy & crimson shield with silver trident!", vb: "50 50 412 412", zoom: "150 90 212 200", art: "<path d=\"M381.425 256.517C381.425 364.047 324.925 450.46 256.005 450.46C187.057 450.46 130.55 364.047 130.55 256.517C130.55 148.952 187.057 62.5391 256.005 62.5391C324.925 62.5391 381.425 148.952 381.425 256.517Z\" fill=\"#0f2447\" stroke=\"#eab308\" stroke-width=\"10\"/><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M238.262 273.737H275.314V282.852H238.262V273.737Z\" fill=\"#f8fafc\"/><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M242.785 286.436H270.826V296.594H242.785V286.436Z\" fill=\"#f8fafc\"/><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M201.735 231.296H311.879V235.853H201.735V231.296Z\" fill=\"#f8fafc\"/><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M195.869 239.958H317.723V244.515H195.869V239.958Z\" fill=\"#f8fafc\"/><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M195.713 222.773H317.585V227.331H195.713V222.773Z\" fill=\"#f8fafc\"/><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M276.045 254.395C269.922 259.961 269.957 269.98 269.957 269.98H256.806H243.69C243.69 269.98 243.724 259.961 237.601 254.395C233.343 250.499 228.131 249.664 228.131 249.664C224.718 249.003 224.715 248.586 224.715 248.377H288.883C288.883 248.377 288.883 248.968 285.473 249.664C285.473 249.664 280.289 250.499 276.045 254.395Z\" fill=\"#f8fafc\"/><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M202.257 248.377C203.544 248.377 213.672 248.377 215.481 248.377C215.481 256.204 210.412 259.718 202.257 257.979C202.257 252.969 202.257 250.916 202.257 248.377Z\" fill=\"#f8fafc\"/><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M249.116 122.062C254.404 111.625 255.413 95.9707 256.735 95.6924C258.057 95.9707 259.066 111.625 264.355 122.027C269.33 131.872 280.01 140.186 279.384 141.16C278.654 142.378 272.739 139.317 269.747 137.96C264.981 135.699 261.119 133.994 261.119 133.994C261.119 133.994 259.206 158.937 265.294 181.897C270.269 200.717 282.167 217.868 283.246 219.364H268.077C267.59 218.564 267.103 217.798 266.686 216.998C262.545 209.727 259.588 203.431 256.735 192.577C253.848 203.431 250.96 209.727 246.82 216.998C246.368 217.798 245.916 218.564 245.428 219.364H230.235C231.317 217.868 243.237 200.717 248.212 181.897C254.265 158.972 252.387 133.994 252.387 133.994C252.387 133.994 248.49 135.733 243.724 137.96C240.767 139.351 234.852 142.378 234.087 141.16C233.495 140.186 244.176 131.872 249.116 122.062Z\" fill=\"#f8fafc\"/><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M201.729 219.364C201.67 217.52 200.716 192.264 194.792 172.435C188.303 150.692 175.26 137.751 176.137 136.464C176.937 135.246 187.729 137.438 195.821 143.004C204.456 148.953 212.928 158.763 212.305 159.494C211.922 159.946 209.007 157.511 203.754 155.563C198.163 153.475 195.717 153.858 195.717 153.858C195.717 153.858 204.989 169.2 209.585 185.828C213.436 199.778 215.44 217.798 215.544 219.364H201.729Z\" fill=\"#f8fafc\"/><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M311.914 219.364C311.983 217.52 312.922 192.264 318.872 172.435C325.343 150.692 338.389 137.751 337.519 136.464C336.719 135.246 325.934 137.438 317.828 143.004C309.2 148.953 300.711 158.763 301.337 159.494C301.72 159.946 304.642 157.511 309.896 155.563C315.497 153.475 317.932 153.858 317.932 153.858C317.932 153.858 308.643 169.2 304.051 185.828C300.224 199.778 298.206 217.798 298.102 219.364H311.914Z\" fill=\"#f8fafc\"/><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M311.392 248.377C310.105 248.377 299.981 248.377 298.172 248.377C298.172 256.204 303.251 259.718 311.392 257.979C311.392 252.969 311.392 250.916 311.392 248.377Z\" fill=\"#f8fafc\"/><path d=\"M256.005 60C327.222 60 384 148.675 384 256.517C384 364.36 327.222 453 256.005 453C184.75 453 128 364.36 128 256.517C128 148.675 184.75 60 256.005 60ZM256.005 63.1658C187.593 63.1658 131.145 149.023 131.145 256.517C131.145 363.978 187.593 449.869 256.005 449.869C324.404 449.869 380.834 363.978 380.834 256.517C380.834 149.023 324.404 63.1658 256.005 63.1658Z\" fill=\"#f8fafc\"/><path d=\"M143.218 296.628H368.762C368.762 296.628 364.309 356.742 329.901 400.714C305.478 431.953 275.384 441.937 256.249 441.937C234.992 441.937 207.198 432.649 182.552 400.54C148.527 356.255 143.218 296.628 143.218 296.628Z\" fill=\"#b91c1c\"/>" },
 };
 function carLogoSvg(id, opts = {}){
   const br = CAR_BRANDS[id] || CAR_BRANDS.audi;
@@ -1758,7 +1813,7 @@ const GAMES = [
   { id: "gmansion",    tab: "glow",   title: "Grand Eclipse Showdown!",  skill: "4-wing finale",    host: "glowy",  hostName: "Glowy the Ghost",
     art: "glowcrown",       keepsake: "glowcrown",       time: "3 min", thumb: "thumb-gmansion",
     say: "Grand Eclipse Showdown! Solve the easy gate sum, turn two shiny mirrors, tap the three glowing gems in order, and catch floating sparks!" },
-  // --- Car Logos Tab (10 World Car Brand Logo Quiz Levels) ---
+  // --- Car Logos Tab (25 World Car Brand Logo Interactive Levels) ---
   { id: "clwarmup",  tab: "carlogos", title: "Emblem Spotlight Quiz",   skill: "Classic 4-choice", host: "rally",    hostName: "Rally Ruby",
     art: "badgeaudi",       keepsake: "badgeaudi",       time: "2 min", thumb: "thumb-clwarmup",
     say: "Welcome to Car Logos! Look closely at each famous car emblem and tap the matching brand name!" },
@@ -1789,6 +1844,51 @@ const GAMES = [
   { id: "clchamp",   tab: "carlogos", title: "Grand Prix Badge Boss!",  skill: "3-stage finale",   host: "rally",    hostName: "Rally Ruby",
     art: "badgechamp",      keepsake: "badgechamp",      time: "3 min", thumb: "thumb-clchamp",
     say: "Grand Prix Showdown! Crack the shadow silhouette, spot the matching car emblem, and spell the championship brand!" },
+  { id: "clmemory",  tab: "carlogos", title: "Pit-Lane Card Flip",     skill: "Flip & match pairs",host: "turbomax", hostName: "Turbo Max",
+    art: "badgetoyota",     keepsake: "badgetoyota",     time: "2 min", thumb: "thumb-clmemory",
+    say: "Pit-Lane Card Flip! Flip two cards at a time to match every hidden car brand badge pair!" },
+  { id: "clxray",    tab: "carlogos", title: "Dark Garage Headlight",  skill: "Beam & spot",      host: "rally",    hostName: "Rally Ruby",
+    art: "badgeporsche",    keepsake: "badgeporsche",    time: "2 min", thumb: "thumb-clxray",
+    say: "Dark Garage Headlight! Shine your bright beam across the dark wall to spot the hidden emblem, or tap High Beam!" },
+  { id: "clslot",    tab: "carlogos", title: "Split-Half Logo Spinner",skill: "Match badge halves",host: "turbomax", hostName: "Turbo Max",
+    art: "badgevw",         keepsake: "badgevw",         time: "2 min", thumb: "thumb-clslot",
+    say: "Split-Half Logo Spinner! Spin the bottom half until it snaps into place with the top half!" },
+  { id: "clconvey",  tab: "carlogos", title: "Factory Conveyor Grab",  skill: "Catch moving badge",host: "rally",   hostName: "Rally Ruby",
+    art: "badgemazda",      keepsake: "badgemazda",      time: "2 min", thumb: "thumb-clconvey",
+    say: "Factory Conveyor Grab! Watch the shiny badges roll across the belt and tap the matching brand emblem!" },
+  { id: "clspin",    tab: "carlogos", title: "Rotate the Crooked Badge",skill: "Turn upright",    host: "turbomax", hostName: "Turbo Max",
+    art: "badgepeugeot",    keepsake: "badgepeugeot",    time: "2 min", thumb: "thumb-clspin",
+    say: "Rotate the Crooked Badge! Turn each tilted car emblem upright, then lock it cleanly onto the grille!" },
+  { id: "clmulti",   tab: "carlogos", title: "Wings, Rings & Stars Hunt",skill: "Spot the 3 matches",host: "rally",  hostName: "Rally Ruby",
+    art: "badgejaguar",     keepsake: "badgejaguar",     time: "2 min", thumb: "thumb-clmulti",
+    say: "Wings, Rings and Stars Hunt! Read the rule and tap all three car emblems that belong together!" },
+  { id: "clecho",    tab: "carlogos", title: "Pit-Stop Signal Echo",   skill: "Echo flash order", host: "turbomax", hostName: "Turbo Max",
+    art: "badgehonda",      keepsake: "badgehonda",      time: "3 min", thumb: "thumb-clecho",
+    say: "Pit-Stop Signal Echo! Watch the car brand lights flash in order, then tap back the exact same beat!" },
+  { id: "cljigsaw",  tab: "carlogos", title: "4-Piece Emblem Jigsaw",  skill: "Swap & rebuild",   host: "rally",    hostName: "Rally Ruby",
+    art: "badgehyundai",    keepsake: "badgehyundai",    time: "2 min", thumb: "thumb-cljigsaw",
+    say: "Four-Piece Emblem Jigsaw! Tap any two puzzle pieces to swap them until the whole car logo snaps together!" },
+  { id: "clodd",     tab: "carlogos", title: "Look-Alike Odd-One-Out", skill: "Spot look-alike",  host: "turbomax", hostName: "Turbo Max",
+    art: "badgechevy",      keepsake: "badgechevy",      time: "2 min", thumb: "thumb-clodd",
+    say: "Look-Alike Odd One Out! Three badges match cleanly — spot and tap the sneaky look-alike car emblem!" },
+  { id: "clcount",   tab: "carlogos", title: "Ring & Star Counter",    skill: "Count badge shapes",host: "rally",   hostName: "Rally Ruby",
+    art: "badgerenault",    keepsake: "badgerenault",    time: "2 min", thumb: "thumb-clcount",
+    say: "Ring and Star Counter! Count the shapes on each famous emblem and tap the exact number!" },
+  { id: "clhighway", tab: "carlogos", title: "Highway Emblem Dash",    skill: "3-lane gate steer",host: "turbomax", hostName: "Turbo Max",
+    art: "badgesuzuki",     keepsake: "badgesuzuki",     time: "2 min", thumb: "thumb-clhighway",
+    say: "Highway Emblem Dash! Check the overhead brand sign and tap the lane with the matching car logo!" },
+  { id: "clmascot",  tab: "carlogos", title: "Mascot & Symbol Pair",   skill: "Connect clues",    host: "rally",    hostName: "Rally Ruby",
+    art: "badgelexus",      keepsake: "badgelexus",      time: "2 min", thumb: "thumb-clmascot",
+    say: "Mascot and Symbol Pair! Connect each fun symbol clue on the left to its real car brand emblem!" },
+  { id: "clfirstletter", tab: "carlogos", title: "First-Letter Chrome Paddock", skill: "Starting letter", host: "turbomax", hostName: "Turbo Max",
+    art: "badgemclaren",    keepsake: "badgemclaren",    time: "2 min", thumb: "thumb-clfirstletter",
+    say: "First-Letter Chrome Paddock! Spot the starting chrome alphabet letter for each famous car emblem!" },
+  { id: "clgarage",  tab: "carlogos", title: "3-Bay Shape Garage",     skill: "3-bay shape sort", host: "rally",    hostName: "Rally Ruby",
+    art: "badgemaserati",   keepsake: "badgemaserati",   time: "3 min", thumb: "thumb-clgarage",
+    say: "Three-Bay Shape Garage! Sort each badge into the Animal, Circle or Oval, or Sharp Shape bay!" },
+  { id: "clworldboss", tab: "carlogos", title: "World Badge Grand Prix!", skill: "4-stage finale", host: "turbomax", hostName: "Turbo Max",
+    art: "badgeworldcrown", keepsake: "badgeworldcrown", time: "4 min", thumb: "thumb-clworldboss",
+    say: "World Badge Grand Prix! Beat the four-stage finale to unlock the gleaming World Badge Crown!" },
 ];
 const _tabCounts = { ocean: 0, xmas: 0, family: 0, surprise: 0, blippi: 0, glow: 0, carlogos: 0 };
 const _subCounts = { lego: 0, peppa: 0, cars: 0 };
@@ -2477,6 +2577,36 @@ const VOICE_CLIPS = {
   "cwin-clsort": "audio/cwin-clsort.mp3",
   "cwin-clblitz": "audio/cwin-clblitz.mp3",
   "cwin-clchamp": "audio/cwin-clchamp.mp3",
+  "inst-clmemory": "audio/inst-clmemory.mp3",
+  "inst-clxray": "audio/inst-clxray.mp3",
+  "inst-clslot": "audio/inst-clslot.mp3",
+  "inst-clconvey": "audio/inst-clconvey.mp3",
+  "inst-clspin": "audio/inst-clspin.mp3",
+  "inst-clmulti": "audio/inst-clmulti.mp3",
+  "inst-clecho": "audio/inst-clecho.mp3",
+  "inst-cljigsaw": "audio/inst-cljigsaw.mp3",
+  "inst-clodd": "audio/inst-clodd.mp3",
+  "inst-clcount": "audio/inst-clcount.mp3",
+  "inst-clhighway": "audio/inst-clhighway.mp3",
+  "inst-clmascot": "audio/inst-clmascot.mp3",
+  "inst-clfirstletter": "audio/inst-clfirstletter.mp3",
+  "inst-clgarage": "audio/inst-clgarage.mp3",
+  "inst-clworldboss": "audio/inst-clworldboss.mp3",
+  "cwin-clmemory": "audio/cwin-clmemory.mp3",
+  "cwin-clxray": "audio/cwin-clxray.mp3",
+  "cwin-clslot": "audio/cwin-clslot.mp3",
+  "cwin-clconvey": "audio/cwin-clconvey.mp3",
+  "cwin-clspin": "audio/cwin-clspin.mp3",
+  "cwin-clmulti": "audio/cwin-clmulti.mp3",
+  "cwin-clecho": "audio/cwin-clecho.mp3",
+  "cwin-cljigsaw": "audio/cwin-cljigsaw.mp3",
+  "cwin-clodd": "audio/cwin-clodd.mp3",
+  "cwin-clcount": "audio/cwin-clcount.mp3",
+  "cwin-clhighway": "audio/cwin-clhighway.mp3",
+  "cwin-clmascot": "audio/cwin-clmascot.mp3",
+  "cwin-clfirstletter": "audio/cwin-clfirstletter.mp3",
+  "cwin-clgarage": "audio/cwin-clgarage.mp3",
+  "cwin-clworldboss": "audio/cwin-clworldboss.mp3",
   "car-warmup": "audio/car-warmup.mp3",
   "car-match": "audio/car-match.mp3",
   "car-scratch": "audio/car-scratch.mp3",
@@ -2487,6 +2617,21 @@ const VOICE_CLIPS = {
   "car-sort": "audio/car-sort.mp3",
   "car-blitz": "audio/car-blitz.mp3",
   "car-champ": "audio/car-champ.mp3",
+  "car-memory": "audio/car-memory.mp3",
+  "car-xray": "audio/car-xray.mp3",
+  "car-slot": "audio/car-slot.mp3",
+  "car-convey": "audio/car-convey.mp3",
+  "car-spin": "audio/car-spin.mp3",
+  "car-multi": "audio/car-multi.mp3",
+  "car-echo": "audio/car-echo.mp3",
+  "car-jigsaw": "audio/car-jigsaw.mp3",
+  "car-odd": "audio/car-odd.mp3",
+  "car-count": "audio/car-count.mp3",
+  "car-highway": "audio/car-highway.mp3",
+  "car-mascot": "audio/car-mascot.mp3",
+  "car-firstletter": "audio/car-firstletter.mp3",
+  "car-garage": "audio/car-garage.mp3",
+  "car-worldboss": "audio/car-worldboss.mp3",
 };
 const voiceEl = new Audio();
 voiceEl.preload = "auto";
@@ -2739,7 +2884,7 @@ function renderHub(){
   if ($("#missionEyebrow")) $("#missionEyebrow").textContent = isCarlogos ? "Car Brand Quiz" : isGlow ? "Glow in the Dark" : isBlippi ? "Blippi Fun" : isSurprise ? `${subLabelMap[sub]} Challenge` : isFamily ? "Avyan's Family Life" : isXmas ? "Holiday mission" : "Today's mission";
   if ($("#missionTitle")) $("#missionTitle").textContent = isCarlogos ? "Name Every Famous Car Logo!" : isGlow ? "Explore the Glow Spooky House!" : isBlippi ? "Explore, Dig, Splash & Play!" : isSurprise ? `${subLabelMap[sub]}: Build, Play & Race!` : isFamily ? "Avyan's Family, Habits & Culture!" : isXmas ? "Help Santa's Christmas Surprise!" : "Find Irving the Giant Squid!";
   if ($("#missionSubtitle")) $("#missionSubtitle").textContent = isCarlogos
-    ? "Spot iconic emblems, wipe muddy badges, unlock showroom fun facts, zoom in on details & spell brand tiles!"
+    ? "Spot iconic emblems, flip memory pairs, sweep headlights, align split badges & conquer 25 interactive levels!"
     : isGlow
     ? "Turn out the lights, bounce UV lasers, crack ciphers, wire logic gates & conquer all 25 Spooky House levels!"
     : isBlippi
@@ -2760,9 +2905,9 @@ function renderHub(){
     </span>`).join("");
   $("#missionStatus").textContent = isCarlogos
     ? (doneCount >= list.length
-        ? "Grand Prix Master!! All 10 Car Logos levels cleared and all 10 brand badge stickers unlocked!"
+        ? "Grand Prix Master!! All 25 Car Logos levels cleared and all 25 brand badge stickers unlocked!"
         : doneCount === 0
-        ? "10 car brand logo quiz challenges await — from 4-choice spotlights to mud reveal & spelling!"
+        ? "25 interactive car emblem challenges await — from memory flips & headlights to highway dash & puzzles!"
         : `${doneCount} of ${list.length} Car Logos quizzes cleared · ${carlogosCount} of ${CARLOGOS_KEEPSAKES.length} Car stickers!`)
     : isGlow
     ? (doneCount >= list.length
@@ -2806,7 +2951,7 @@ function renderHub(){
     nextPill.dataset.game = nextGame.id;
   }
   if ($("#gamesTitle")) $("#gamesTitle").textContent = isCarlogos ? "Car Brand Logo Quizzes" : isGlow ? "Glow in the Dark adventures" : isBlippi ? "Blippi Fun adventures" : isSurprise ? `${subLabelMap[sub]} adventures` : isFamily ? "Avyan's Family adventures" : isXmas ? "Christmas Surprise adventures" : "Choose an adventure";
-  if ($("#gamesHint")) $("#gamesHint").textContent = isCarlogos ? "10 progressive car emblem quizzes — spot rings, shields, flags & letter tiles" : isGlow ? "25 spooky glow rooms, logic brainteasers & animated adventures" : isBlippi ? "5 playful Curiosity Club games & surprises" : isSurprise ? `${list.length} creative, hands-on & action games (${surpriseCount}/${SURPRISE_KEEPSAKES.length} stickers)` : isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
+  if ($("#gamesHint")) $("#gamesHint").textContent = isCarlogos ? "25 interactive car emblem adventures — flip cards, sweep headlights, build puzzles & race lanes" : isGlow ? "25 spooky glow rooms, logic brainteasers & animated adventures" : isBlippi ? "5 playful Curiosity Club games & surprises" : isSurprise ? `${list.length} creative, hands-on & action games (${surpriseCount}/${SURPRISE_KEEPSAKES.length} stickers)` : isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
 
   // game cards for active tab
   $("#gameGrid").innerHTML = list.map(g => {
@@ -2861,7 +3006,7 @@ function renderHub(){
       const owned = (state.carlogos || []).includes(k.id);
       if (owned){
         const gid = (GAMES.find(g => g.keepsake === k.id && g.tab === "carlogos") || {}).id;
-        return `<button type="button" class="sticker owned ${k.gold ? "gold" : ""}" data-cwin="${gid || ""}" aria-label="Celebrate ${k.name}">
+        return `<button type="button" class="sticker owned is-car-sticker ${k.gold ? "gold" : ""}" data-cwin="${gid || ""}" aria-label="Celebrate ${k.name}">
           ${creature(k.id)}
           <span class="s-name">${k.name}</span>
           <span class="s-fact">${k.fact}</span>
@@ -6740,6 +6885,21 @@ const FAM_VOICE_COPY = {
   "car-sort": "Check the emblem color! Red or Gold goes left, and Blue or Silver goes right!",
   "car-blitz": "Spot each car brand logo cleanly, or tap 50/50 Lifeline to remove two wrong options!",
   "car-champ": "Crack the Grand Prix shadow emblem, pick the matching car logo, and spell the championship brand!",
+  "car-memory": "Tap two cards to flip and match each famous car emblem pair!",
+  "car-xray": "Move your headlight beam across the dark garage to spot the hidden emblem, or tap High Beam!",
+  "car-slot": "Use the arrows to spin the bottom badge half until both halves match, then tap Snap Badge!",
+  "car-convey": "Watch the conveyor belt roll past and tap the car brand logo named on the sign above!",
+  "car-spin": "Tap Turn ninety degrees until the crooked emblem stands upright, then tap Mount Upright!",
+  "car-multi": "Read the glowing badge rule and tap all three car emblems that belong together!",
+  "car-echo": "Watch and listen as the pit-stop badges flash, then tap the exact same sequence back!",
+  "car-jigsaw": "Tap any two puzzle pieces to swap them until the four-piece car badge matches the mini picture!",
+  "car-odd": "Look closely at all four car badges and tap the one brand emblem that is different!",
+  "car-count": "Count the highlighted shapes on this famous car emblem and tap the matching number!",
+  "car-highway": "Look at the brand sign above the highway and tap the lane with that matching car badge!",
+  "car-mascot": "Tap a mascot or symbol clue on the left, then tap the matching car brand badge on the right!",
+  "car-firstletter": "Look closely at this famous car emblem and tap the big starting chrome letter for its brand!",
+  "car-garage": "Check the emblem shape and park it in the matching pit bay — Animals, Circles, or Sharp Shapes!",
+  "car-worldboss": "Finish all four World Grand Prix challenges step by step to lift the World Badge Crown!",
 };
 
 function famBanner(html, clipKey){
@@ -12772,7 +12932,7 @@ function startGmansion(stage, { finish }){
 }
 
 /* ============================================================
-   CAR LOGOS TAB (10 World Car Brand Logo Quiz Levels)
+   CAR LOGOS TAB (25 World Car Brand Logo Interactive Levels)
    ============================================================ */
 function carChoiceDeck(ansId, count = 4){
   const others = shuffle(Object.keys(CAR_BRANDS).filter(k => k !== ansId)).slice(0, count - 1);
@@ -13274,6 +13434,1000 @@ function startClchamp(stage, { finish }){
   onCleanup(() => { alive = false; });
 }
 
+/* ---- CAR 11: Pit-Lane Card Flip ---- */
+function startClmemory(stage, { finish }){
+  const pairCount = TUNING.carMemoryPairs[level()];
+  const chosen = shuffle(["toyota", "audi", "tesla", "ferrari", "vw", "mercedes", "bmw", "mclaren"]).slice(0, pairCount);
+  const deck = shuffle([...chosen, ...chosen]);
+  let open = [], doneIds = new Set(), locked = false, alive = true;
+  setDots(0, pairCount);
+
+  function render(isInit = false){
+    if (!alive) return;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Card Flip ${doneIds.size}/${pairCount}: Tap two cards to match every hidden emblem pair!`, "car-memory")}
+      <div class="car-flip-grid ${pairCount >= 4 ? "is-eight" : ""}">
+        ${deck.map((id, i) => {
+          const isDone = doneIds.has(id), isOpen = open.includes(i);
+          return `<button type="button" class="car-flip-card ${isDone ? "is-done" : isOpen ? "is-open" : ""}" data-cmem="${i}" data-cmembrand="${id}" ${isDone || isOpen ? "disabled" : ""} aria-label="${isDone || isOpen ? CAR_BRANDS[id].name : `Hidden garage card ${i + 1}`}">
+            ${isDone || isOpen ? carLogoSvg(id) : "?"}
+          </button>`;
+        }).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-memory", true);
+
+    $$("[data-cmem]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const idx = Number(b.dataset.cmem);
+      if (open.includes(idx) || doneIds.has(deck[idx])) return;
+      open.push(idx); sfxPop(1);
+      if (open.length < 2){ render(false); return; }
+      const [a, c] = open;
+      if (deck[a] === deck[c]){
+        const br = CAR_BRANDS[deck[a]];
+        doneIds.add(deck[a]); open = []; setDots(doneIds.size, pairCount); sfxBell(820 + doneIds.size * 50);
+        render(false);
+        const rect = stage.getBoundingClientRect();
+        burst(stage, rect.width / 2, rect.height * .45);
+        feedback(`Matched ${br.name}! ${br.clue}`);
+        if (doneIds.size >= pairCount){ alive = false; sfxGood(); gameTimeout(finish, 800); }
+        return;
+      }
+      locked = true; sfxGentle(); render(false);
+      feedback("Not a match — remember where those emblems sit!");
+      gameTimeout(() => { open = []; locked = false; render(false); }, 680);
+    }));
+  }
+  render(true);
+  feedback("Flip two cards to pair every famous car emblem!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 12: Dark Garage Headlight ---- */
+function startClxray(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.carXrayRounds[level()];
+  const qs = shuffle(["porsche", "ferrari", "lambo", "bmw", "maserati", "mclaren"]).slice(0, rounds).map(ansId => ({
+    ansId, opts: carChoiceDeck(ansId, big ? 4 : 3), beamFull: false,
+  }));
+  let rIdx = 0, locked = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const q = qs[rIdx], br = CAR_BRANDS[q.ansId];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Headlight Scout ${rIdx + 1}/${rounds}: Drag or tap across the dark wall to spot this emblem!`, "car-xray")}
+      <div class="car-xray-box" data-cxraybox="1">
+        <div class="car-xray-under ${q.beamFull ? "is-lit" : ""}">${carLogoSvg(q.ansId)}</div>
+        <div class="car-xray-beam ${q.beamFull ? "is-off" : ""}" style="--bx:50%;--by:50%;"></div>
+      </div>
+      <div class="xstem-controls">
+        <button type="button" class="chip-btn" data-cxraybeam="1" style="min-height:44px;font-size:.92rem;">🔦 ${q.beamFull ? "Night Beam" : "High Beam"}</button>
+      </div>
+      <div class="car-choice-grid">
+        ${q.opts.map(id => `<button type="button" class="car-choice-btn" data-cxraybrand="${id}">${CAR_BRANDS[id].name}</button>`).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-xray", true);
+
+    const box = $("[data-cxraybox]", stage);
+    const beam = $(".car-xray-beam", stage);
+    const moveBeam = e => {
+      if (!box || !beam || q.beamFull) return;
+      const r = box.getBoundingClientRect();
+      const x = Math.max(12, Math.min(r.width - 12, e.clientX - r.left));
+      const y = Math.max(12, Math.min(r.height - 12, e.clientY - r.top));
+      beam.style.setProperty("--bx", `${x}px`);
+      beam.style.setProperty("--by", `${y}px`);
+    };
+    box?.addEventListener("pointerdown", moveBeam);
+    box?.addEventListener("pointermove", moveBeam);
+
+    $("[data-cxraybeam]", stage)?.addEventListener("click", () => {
+      if (!alive || locked) return;
+      q.beamFull = !q.beamFull; sfxPop(2); render(false);
+    });
+    $$("[data-cxraybrand]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const id = b.dataset.cxraybrand;
+      if (id !== q.ansId){
+        xWiggle(b); sfxGentle();
+        feedback(`Not ${CAR_BRANDS[id].name}! Shine your beam to see: ${br.clue}`);
+        return;
+      }
+      locked = true; q.beamFull = true;
+      $(".car-xray-beam", stage)?.classList.add("is-off");
+      $(".car-xray-under", stage)?.classList.add("is-lit");
+      b.classList.add("is-right"); sfxBell(880);
+      rIdx++; setDots(rIdx, rounds);
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .42);
+      feedback(`Spotted! ${br.name} glowing under the headlight!`);
+      if (rIdx >= rounds){ alive = false; sfxGood(); gameTimeout(finish, 820); return; }
+      gameTimeout(() => { locked = false; render(false); }, 780);
+    }));
+  }
+  render(true);
+  feedback("Sweep your beam or switch High Beam on to identify the hidden badge!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 13: Split-Half Logo Spinner ---- */
+function startClslot(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.carSlotRounds[level()];
+  const pool = ["vw", "bmw", "mercedes", "toyota", "audi", "tesla", "ferrari", "chevy"];
+  const qs = shuffle([...pool]).slice(0, rounds).map(topId => {
+    const decoys = shuffle(pool.filter(k => k !== topId)).slice(0, big ? 3 : 2);
+    const reel = shuffle([topId, ...decoys]);
+    let botIdx = reel.findIndex(k => k !== topId);
+    if (botIdx < 0) botIdx = 0;
+    return { topId, reel, botIdx };
+  });
+  let rIdx = 0, locked = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const q = qs[rIdx], br = CAR_BRANDS[q.topId], botId = q.reel[q.botIdx];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Split Spinner ${rIdx + 1}/${rounds}: Match the bottom half to <strong>${br.name}</strong>!`, "car-slot")}
+      <div class="car-slot-wrap">
+        <div class="car-slot-half is-top">${carLogoSvg(q.topId)}</div>
+        <div class="car-slot-half is-bot" data-cslotbot="${botId}">${carLogoSvg(botId)}</div>
+      </div>
+      <div class="xstem-controls">
+        <button type="button" class="chip-btn" data-cslotprev="1" style="min-height:46px;">◀ Spin Left</button>
+        <button type="button" class="chip-btn" data-cslotnext="1" style="min-height:46px;">Spin Right ▶</button>
+      </div>
+      <div class="xstem-controls">
+        <button type="button" class="big-btn primary" data-cslotlock="1" style="min-height:52px;padding:10px 26px;">🔧 Snap Badge!</button>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-slot", true);
+
+    $("[data-cslotprev]", stage)?.addEventListener("click", () => {
+      if (!alive || locked) return;
+      q.botIdx = (q.botIdx - 1 + q.reel.length) % q.reel.length;
+      sfxPop(1); render(false);
+    });
+    $("[data-cslotnext]", stage)?.addEventListener("click", () => {
+      if (!alive || locked) return;
+      q.botIdx = (q.botIdx + 1) % q.reel.length;
+      sfxPop(1); render(false);
+    });
+    $("[data-cslotlock]", stage)?.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const curBot = q.reel[q.botIdx];
+      if (curBot !== q.topId){
+        const botEl = $(".car-slot-half.is-bot", stage);
+        if (botEl) xWiggle(botEl);
+        sfxGentle();
+        feedback(`That bottom half is ${CAR_BRANDS[curBot].name} — spin until it matches ${br.name}!`);
+        return;
+      }
+      locked = true; rIdx++; setDots(rIdx, rounds); sfxBell(880);
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .45);
+      feedback(`Snapped tight! ${br.name} emblem aligned cleanly!`);
+      if (rIdx >= rounds){ alive = false; sfxGood(); gameTimeout(finish, 800); return; }
+      gameTimeout(() => { locked = false; render(false); }, 720);
+    });
+  }
+  render(true);
+  feedback("Spin the bottom half until both halves match!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 14: Factory Conveyor Grab ---- */
+function startClconvey(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.carConveyRounds[level()];
+  const pool = ["mazda", "honda", "suzuki", "audi", "subaru", "mitsubishi", "lexus", "tesla"];
+  const targets = shuffle([...pool]).slice(0, rounds);
+  let rIdx = 0, locked = false, alive = true, rafId = 0;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    cancelAnimationFrame(rafId);
+    if (!alive) return;
+    const ansId = targets[rIdx], br = CAR_BRANDS[ansId];
+    const items = shuffle([ansId, ...shuffle(pool.filter(k => k !== ansId)).slice(0, 2)]);
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Conveyor ${rIdx + 1}/${rounds}: Tap the moving <strong>${br.name}</strong> badge on the belt!`, "car-convey")}
+      <div class="car-info-pill" style="border-color:#f59e0b;color:#fde047;">Grab: <strong>${br.name}</strong> — ${br.clue}</div>
+      <div class="car-convey-stage">
+        <div class="car-convey-belt" data-cbeltrun="1">
+          ${items.map(id => `<button type="button" class="car-convey-item" data-cconvey="${id}" aria-label="${CAR_BRANDS[id].name}">${carLogoSvg(id)}</button>`).join("")}
+        </div>
+        <div class="car-convey-rail"></div>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-convey", true);
+
+    const belt = $("[data-cbeltrun]", stage);
+    const els = $$("[data-cconvey]", stage);
+    const speed = big ? 48 : 34;
+    let t0 = 0;
+    function stepBelt(ts){
+      if (!alive || locked || !belt) return;
+      if (!t0) t0 = ts;
+      const w = Math.max(300, belt.clientWidth || 340);
+      const track = w + 120;
+      const gap = track / items.length;
+      const dt = (ts - t0) / 1000;
+      els.forEach((el, i) => {
+        const x = ((i * gap + dt * speed) % track) - 102;
+        el.style.left = `${x.toFixed(1)}px`;
+      });
+      rafId = requestAnimationFrame(stepBelt);
+    }
+    rafId = requestAnimationFrame(stepBelt);
+
+    els.forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const id = b.dataset.cconvey;
+      if (id !== ansId){
+        xWiggle(b); sfxGentle();
+        feedback(`Oops, that's ${CAR_BRANDS[id].name}! Wait for ${br.name}!`);
+        return;
+      }
+      locked = true; cancelAnimationFrame(rafId);
+      b.style.borderColor = "#4ade80"; b.style.background = "#14532d";
+      rIdx++; setDots(rIdx, rounds); sfxBell(900);
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .45);
+      feedback(`Nice grab! Caught ${br.name} right off the conveyor!`);
+      if (rIdx >= rounds){ alive = false; sfxGood(); gameTimeout(finish, 800); return; }
+      gameTimeout(() => { locked = false; render(false); }, 720);
+    }));
+  }
+  render(true);
+  feedback("Grab the matching car badge as it rolls across the conveyor belt!");
+  onCleanup(() => { alive = false; cancelAnimationFrame(rafId); });
+}
+
+/* ---- CAR 15: Rotate the Crooked Badge ---- */
+function startClspin(stage, { finish }){
+  const rounds = TUNING.carSpinRounds[level()];
+  const startAngles = [90, 180, 270];
+  const qs = shuffle(["peugeot", "ferrari", "lambo", "tesla", "porsche", "jaguar", "maserati", "mclaren", "vw", "infiniti"])
+    .slice(0, rounds).map((id, i) => ({ id, deg: startAngles[i % startAngles.length] }));
+  let rIdx = 0, locked = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const q = qs[rIdx], br = CAR_BRANDS[q.id];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Grille Mount ${rIdx + 1}/${rounds}: Turn <strong>${br.name}</strong> upright and mount it!`, "car-spin")}
+      <button type="button" class="car-spin-card" data-cspinrot="1" aria-label="Rotate ${br.name} emblem 90 degrees">
+        <div class="car-spin-inner" data-cspindeg="${q.deg % 360}" style="transform:rotate(${q.deg}deg);">${carLogoSvg(q.id)}</div>
+      </button>
+      <div class="xstem-controls">
+        <button type="button" class="chip-btn" data-cspinrot="1" style="min-height:48px;">↻ Turn 90°</button>
+        <button type="button" class="big-btn primary" data-cspinlock="1" style="min-height:52px;padding:10px 24px;">✓ Mount Upright!</button>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-spin", true);
+
+    const inner = $(".car-spin-inner", stage);
+    $$("[data-cspinrot]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      q.deg += 90; sfxPop(1);
+      if (inner){
+        inner.style.transform = `rotate(${q.deg}deg)`;
+        inner.dataset.cspindeg = String(q.deg % 360);
+      }
+    }));
+    $("[data-cspinlock]", stage)?.addEventListener("click", () => {
+      if (!alive || locked) return;
+      if (q.deg % 360 !== 0){
+        const card = $(".car-spin-card", stage);
+        if (card) xWiggle(card);
+        sfxGentle();
+        feedback(`Still tilted! Keep turning ${br.name} until it points straight up!`);
+        return;
+      }
+      locked = true; rIdx++; setDots(rIdx, rounds); sfxBell(880);
+      const card = $(".car-spin-card", stage);
+      if (card) card.style.borderColor = "#4ade80";
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .45);
+      feedback(`Mounted upright! ${br.name} looks showroom-ready!`);
+      if (rIdx >= rounds){ alive = false; sfxGood(); gameTimeout(finish, 800); return; }
+      gameTimeout(() => { locked = false; render(false); }, 720);
+    });
+  }
+  render(true);
+  feedback("Tap the badge or Turn 90° until upright, then tap Mount Upright!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 16: Wings, Rings & Stars Hunt ---- */
+function startClmulti(stage, { finish }){
+  const rounds = TUNING.carMultiRounds[level()];
+  const cats = shuffle([
+    { label: "Find 3 Animal Badges! (Horse, Bull, Lion, Cat)",
+      right: ["ferrari", "lambo", "porsche", "jaguar", "peugeot"],
+      wrong: ["audi", "bmw", "vw", "toyota", "honda", "tesla", "renault", "lexus"] },
+    { label: "Find 3 Red / Orange Badges!",
+      right: ["ferrari", "tesla", "mitsubishi", "suzuki", "mclaren"],
+      wrong: ["audi", "bmw", "mercedes", "subaru", "vw", "honda", "jaguar", "lexus"] },
+    { label: "Find 3 Circle or Oval Badges!",
+      right: ["audi", "bmw", "mercedes", "toyota", "vw", "subaru", "mazda", "hyundai", "lexus", "infiniti"],
+      wrong: ["ferrari", "lambo", "tesla", "mitsubishi", "chevy", "renault", "jaguar", "mclaren"] },
+  ]).slice(0, rounds).map(c => {
+    const r = shuffle([...c.right]).slice(0, 3);
+    const w = shuffle([...c.wrong]).slice(0, 3);
+    return { label: c.label, rightSet: new Set(r), tray: shuffle([...r, ...w]), found: new Set() };
+  });
+  let rIdx = 0, locked = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const q = cats[rIdx];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Badge Hunt ${rIdx + 1}/${rounds}: ${q.label}`, "car-multi")}
+      <div class="car-info-pill" style="border-color:#06b6d4;color:#67e8f9;">Found ${q.found.size} of 3</div>
+      <div class="car-multi-grid">
+        ${q.tray.map(id => {
+          const hit = q.found.has(id);
+          return `<button type="button" class="car-emblem-pick ${hit ? "is-hit" : ""}" data-cmulti="${id}" data-cmultihit="${q.rightSet.has(id) ? 1 : 0}" ${hit ? "disabled" : ""} style="min-height:92px;">
+            ${carLogoSvg(id)}
+          </button>`;
+        }).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-multi", true);
+
+    $$("[data-cmulti]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const id = b.dataset.cmulti;
+      if (!q.rightSet.has(id)){
+        xWiggle(b); sfxGentle();
+        feedback(`${CAR_BRANDS[id].name} doesn't fit "${q.label}" — look closer!`);
+        return;
+      }
+      if (q.found.has(id)) return;
+      q.found.add(id); sfxBell(760 + q.found.size * 60);
+      if (q.found.size >= 3){
+        locked = true; render(false);
+        rIdx++; setDots(rIdx, rounds);
+        const rect = stage.getBoundingClientRect();
+        burst(stage, rect.width / 2, rect.height * .45);
+        feedback("Clean trio! You spotted all 3 matching emblems!");
+        if (rIdx >= rounds){ alive = false; sfxGood(); gameTimeout(finish, 820); return; }
+        gameTimeout(() => { locked = false; render(false); }, 750);
+        return;
+      }
+      render(false);
+    }));
+  }
+  render(true);
+  feedback("Tap all 3 car emblems that match the glowing rule!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 17: Pit-Stop Signal Echo ---- */
+function startClecho(stage, { finish }){
+  const big = level() === "big";
+  const pads = [
+    { id: "honda", hz: 523 },
+    { id: "audi", hz: 659 },
+    { id: "ferrari", hz: 784 },
+    { id: "subaru", hz: 880 },
+  ];
+  const lens = big ? [3, 3, 4] : [2, 3];
+  const rounds = lens.map(len => Array.from({ length: len }, (_, k) => pads[(Math.floor(Math.random() * 4) + k) % 4].id));
+  let rIdx = 0, step = 0, showing = true, locked = false, alive = true;
+  setDots(0, rounds.length);
+
+  function playSeq(){
+    if (!alive) return;
+    showing = true; step = 0; render(false, false);
+    const seq = rounds[rIdx];
+    seq.forEach((id, i) => {
+      gameTimeout(() => {
+        if (!alive) return;
+        const padEl = $(`[data-cecho="${id}"]`, stage);
+        const pInfo = pads.find(p => p.id === id);
+        if (padEl){ padEl.classList.add("is-lit"); sfxBell(pInfo.hz); }
+        gameTimeout(() => { padEl?.classList.remove("is-lit"); }, 380);
+      }, 360 + i * 560);
+    });
+    gameTimeout(() => {
+      if (!alive) return;
+      showing = false; render(false, false);
+      feedback(`Your turn! Tap ${seq.length} badges in order!`);
+    }, 360 + seq.length * 560 + 80);
+  }
+
+  function render(isInit = false, startFlash = false){
+    if (!alive) return;
+    const seq = rounds[rIdx];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Signal Echo ${rIdx + 1}/${rounds.length}: ${showing ? "Watch the pit lights..." : `Tap ${step + 1} of ${seq.length}!`}`, "car-echo")}
+      <div class="car-echo-grid" data-cechoready="${showing ? 0 : 1}" data-cechonext="${showing ? "" : (seq[step] || "")}">
+        ${pads.map(p => `<button type="button" class="car-echo-pad" data-cecho="${p.id}" ${showing ? "disabled" : ""}>
+          ${carLogoSvg(p.id)}
+          <span>${CAR_BRANDS[p.id].name}</span>
+        </button>`).join("")}
+      </div>
+      <div class="xstem-controls">
+        <button type="button" class="chip-btn" data-cechoreplay="1" ${showing ? "disabled" : ""} style="min-height:44px;">🔁 Replay Signal</button>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-echo", true);
+    if (startFlash){ playSeq(); return; }
+
+    $("[data-cechoreplay]", stage)?.addEventListener("click", () => {
+      if (!alive || locked || showing) return;
+      playSeq();
+    });
+    $$("[data-cecho]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked || showing) return;
+      const id = b.dataset.cecho;
+      const pInfo = pads.find(p => p.id === id);
+      if (id !== seq[step]){
+        xWiggle(b); sfxGentle(); step = 0;
+        feedback("Oops, wrong order — watch the signal again or tap Replay!");
+        playSeq();
+        return;
+      }
+      b.classList.add("is-lit"); sfxBell(pInfo.hz);
+      step++;
+      const gridEl = $(".car-echo-grid", stage);
+      if (gridEl) gridEl.dataset.cechonext = seq[step] || "";
+      if (step >= seq.length){
+        locked = true; rIdx++; setDots(rIdx, rounds.length);
+        const rect = stage.getBoundingClientRect();
+        burst(stage, rect.width / 2, rect.height * .45);
+        feedback("Awesome pit echo! Signal locked!");
+        if (rIdx >= rounds.length){ alive = false; sfxGood(); gameTimeout(finish, 820); return; }
+        gameTimeout(() => { locked = false; playSeq(); }, 760);
+        return;
+      }
+      gameTimeout(() => { if (alive && !locked) render(false, false); }, 260);
+    }));
+  }
+  render(true, true);
+  feedback("Watch the flashing car emblems, then repeat the sequence!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 18: 4-Piece Emblem Jigsaw ---- */
+function startCljigsaw(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.carJigsawRounds[level()];
+  const qs = shuffle(["hyundai", "bmw", "vw", "toyota", "audi", "subaru", "bentley", "chevy"]).slice(0, rounds).map(id => {
+    let tiles = big ? shuffle([0, 1, 2, 3]) : [1, 0, 2, 3];
+    if (!big){
+      const swaps = shuffle([[1, 0, 2, 3], [0, 3, 2, 1], [2, 1, 0, 3], [0, 1, 3, 2]]);
+      tiles = swaps[0];
+    } else if (tiles.every((v, i) => v === i)){
+      tiles = [1, 2, 3, 0];
+    }
+    return { id, tiles, sel: null, solved: false };
+  });
+  let rIdx = 0, locked = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const q = qs[rIdx], br = CAR_BRANDS[q.id];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Emblem Jigsaw ${rIdx + 1}/${rounds}: Swap pieces until <strong>${br.name}</strong> matches the guide!`, "car-jigsaw")}
+      <div class="car-jigsaw-top">
+        <div class="car-jigsaw-ref" title="Reference ${br.name}">${carLogoSvg(q.id)}</div>
+        <div class="car-jigsaw-grid ${q.solved ? "is-solved" : ""}">
+          ${q.tiles.map((val, pos) => {
+            const left = -(val % 2) * 96, top = -Math.floor(val / 2) * 80;
+            const svgStr = carLogoSvg(q.id).replace("<svg ", `<svg style="left:${left}px;top:${top}px;" `);
+            return `<button type="button" class="car-jigsaw-tile ${q.sel === pos ? "is-sel" : ""}" data-cjigpos="${pos}" data-cjigval="${val}" aria-label="Puzzle tile ${pos + 1}">${svgStr}</button>`;
+          }).join("")}
+        </div>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-jigsaw", true);
+
+    $$("[data-cjigpos]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const pos = Number(b.dataset.cjigpos);
+      if (q.sel === null){ q.sel = pos; sfxPop(1); render(false); return; }
+      if (q.sel === pos){ q.sel = null; sfxPop(0); render(false); return; }
+      const tmp = q.tiles[q.sel];
+      q.tiles[q.sel] = q.tiles[pos];
+      q.tiles[pos] = tmp;
+      q.sel = null; sfxPop(2);
+      if (q.tiles.every((v, i) => v === i)){
+        q.solved = true; locked = true; sfxBell(900);
+        render(false);
+        rIdx++; setDots(rIdx, rounds);
+        const rect = stage.getBoundingClientRect();
+        burst(stage, rect.width / 2, rect.height * .48);
+        feedback(`Perfect snap! You rebuilt ${br.name}'s emblem!`);
+        if (rIdx >= rounds){ alive = false; sfxGood(); gameTimeout(finish, 820); return; }
+        gameTimeout(() => { locked = false; render(false); }, 820);
+        return;
+      }
+      render(false);
+    }));
+  }
+  render(true);
+  feedback("Tap two puzzle tiles to swap them until the whole emblem matches!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 19: Look-Alike Odd-One-Out ---- */
+function startClodd(stage, { finish }){
+  const rounds = TUNING.carOddRounds[level()];
+  const pairs = shuffle([
+    ["ferrari", "porsche"],
+    ["audi", "toyota"],
+    ["honda", "hyundai"],
+    ["lexus", "infiniti"],
+    ["suzuki", "mitsubishi"],
+    ["bmw", "vw"],
+  ]).slice(0, rounds).map(([sameId, oddId]) => ({
+    sameId, oddId, cards: shuffle([sameId, sameId, sameId, oddId]),
+  }));
+  let rIdx = 0, locked = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const q = pairs[rIdx];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Odd One Out ${rIdx + 1}/${rounds}: Three are <strong>${CAR_BRANDS[q.sameId].name}</strong> — tap the sneaky look-alike!`, "car-odd")}
+      <div class="car-choice-grid">
+        ${q.cards.map((id, i) => `<button type="button" class="car-emblem-pick" data-coddidx="${i}" data-codd="${id === q.oddId ? 1 : 0}" aria-label="${CAR_BRANDS[id].name} card ${i + 1}">
+          ${carLogoSvg(id)}
+        </button>`).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-odd", true);
+
+    $$("[data-codd]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      if (b.dataset.codd !== "1"){
+        xWiggle(b); sfxGentle();
+        feedback(`That one matches ${CAR_BRANDS[q.sameId].name}! Find the ONE different emblem!`);
+        return;
+      }
+      locked = true; b.classList.add("is-hit"); rIdx++; setDots(rIdx, rounds); sfxBell(890);
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .48);
+      feedback(`Eagle eyes! You spotted ${CAR_BRANDS[q.oddId].name} hiding among ${CAR_BRANDS[q.sameId].name}!`);
+      if (rIdx >= rounds){ alive = false; sfxGood(); gameTimeout(finish, 820); return; }
+      gameTimeout(() => { locked = false; render(false); }, 780);
+    }));
+  }
+  render(true);
+  feedback("Find and tap the one look-alike car badge that doesn't match!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 20: Ring & Star Counter ---- */
+function startClcount(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.carCountRounds[level()];
+  const bank = shuffle([
+    { id: "audi", ask: "How many chrome rings link in Audi's emblem?", ans: 4, opts: [2, 3, 4, 5] },
+    { id: "mitsubishi", ask: "How many bright red diamonds form Mitsubishi's badge?", ans: 3, opts: [2, 3, 4, 6] },
+    { id: "subaru", ask: "How many bright stars shine inside Subaru's blue oval?", ans: 6, opts: [3, 4, 5, 6] },
+    { id: "mercedes", ask: "How many star points are inside Mercedes-Benz's circle?", ans: 3, opts: [3, 4, 5, 6] },
+    { id: "toyota", ask: "How many silver ovals combine inside Toyota's badge?", ans: 3, opts: [2, 3, 4, 5] },
+    { id: "bmw", ask: "How many sky slices fill BMW's inner circle?", ans: 4, opts: [2, 3, 4, 6] },
+  ]).slice(0, rounds).map(q => ({
+    ...q,
+    choices: big ? q.opts : shuffle([q.ans, ...shuffle(q.opts.filter(n => n !== q.ans)).slice(0, 2)]).sort((a, b) => a - b),
+  }));
+  let rIdx = 0, locked = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const q = bank[rIdx], br = CAR_BRANDS[q.id];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Shape Count ${rIdx + 1}/${rounds}: ${q.ask}`, "car-count")}
+      <div class="car-logo-card">${carLogoSvg(q.id)}</div>
+      <div class="car-choice-grid">
+        ${q.choices.map(n => `<button type="button" class="car-choice-btn" data-ccount="${n}" style="font-size:1.5rem;">${n}</button>`).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-count", true);
+
+    $$("[data-ccount]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const val = Number(b.dataset.ccount);
+      if (val !== q.ans){
+        xWiggle(b); sfxGentle();
+        feedback(`Count each shape on ${br.name} again carefully!`);
+        return;
+      }
+      locked = true; b.classList.add("is-right"); rIdx++; setDots(rIdx, rounds); sfxBell(880);
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .45);
+      feedback(`Exact count! ${br.name} has ${q.ans}!`);
+      if (rIdx >= rounds){ alive = false; sfxGood(); gameTimeout(finish, 820); return; }
+      gameTimeout(() => { locked = false; render(false); }, 760);
+    }));
+  }
+  render(true);
+  feedback("Count the shapes on each famous car emblem!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 21: Highway Emblem Dash ---- */
+function startClhighway(stage, { finish }){
+  const rounds = TUNING.carHighwayRounds[level()];
+  const pool = ["suzuki", "mclaren", "audi", "ferrari", "toyota", "bmw", "tesla", "lexus"];
+  const qs = shuffle([...pool]).slice(0, rounds).map(ansId => ({
+    ansId,
+    lanes: shuffle([ansId, ...shuffle(pool.filter(k => k !== ansId)).slice(0, 2)]),
+  }));
+  let rIdx = 0, carLane = 1, locked = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const q = qs[rIdx], br = CAR_BRANDS[q.ansId];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Highway Gate ${rIdx + 1}/${rounds}: Steer into the <strong>${br.name}</strong> lane!`, "car-highway")}
+      <div class="car-info-pill" style="border-color:#ef4444;color:#fef08a;">🚧 TARGET SIGN: <strong>${br.name}</strong></div>
+      <div class="car-road-wrap">
+        <div class="car-road-lanes">
+          ${q.lanes.map((id, li) => `<button type="button" class="car-road-lane ${carLane === li ? "is-car" : ""}" data-hlane="${li}" data-hbrand="${id}" aria-label="Lane ${li + 1}: ${CAR_BRANDS[id].name}">
+            <span>${carLogoSvg(id)}</span>
+            <span style="font-size:.82rem;">Lane ${li + 1} ${carLane === li ? "🏎️" : ""}</span>
+          </button>`).join("")}
+        </div>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-highway", true);
+
+    $$("[data-hlane]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const li = Number(b.dataset.hlane), id = b.dataset.hbrand;
+      carLane = li;
+      if (id !== q.ansId){
+        render(false);
+        const curBtn = $(`[data-hlane="${li}"]`, stage);
+        if (curBtn) xWiggle(curBtn);
+        sfxGentle();
+        feedback(`Lane ${li + 1} is ${CAR_BRANDS[id].name} — steer toward ${br.name}!`);
+        return;
+      }
+      locked = true; sfxBell(920);
+      render(false);
+      rIdx++; setDots(rIdx, rounds);
+      const hitBtn = $(`[data-hlane="${li}"]`, stage);
+      if (hitBtn){ hitBtn.style.borderColor = "#4ade80"; hitBtn.style.background = "rgba(20,83,45,.72)"; }
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .48);
+      feedback(`Zoom zoom! Steered cleanly through the ${br.name} gate!`);
+      if (rIdx >= rounds){ alive = false; sfxGood(); gameTimeout(finish, 800); return; }
+      gameTimeout(() => { locked = false; render(false); }, 680);
+    }));
+  }
+  render(true);
+  feedback("Read the highway sign and tap the lane showing that car logo!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 22: Mascot & Symbol Pair ---- */
+function startClmascot(stage, { finish }){
+  const pairCount = TUNING.carMascotPairs[level()];
+  const rounds = 2;
+  const catalog = shuffle([
+    { id: "ferrari", clue: "🐎 Prancing Horse" },
+    { id: "lambo", clue: "🐂 Charging Bull" },
+    { id: "jaguar", clue: "🐆 Leaping Cat" },
+    { id: "peugeot", clue: "🦁 Roaring Lion" },
+    { id: "maserati", clue: "🔱 Silver Trident" },
+    { id: "audi", clue: "⭕ Four Rings" },
+    { id: "mitsubishi", clue: "💎 Three Diamonds" },
+    { id: "subaru", clue: "⭐ Six Stars" },
+  ]);
+  const waves = [catalog.slice(0, pairCount), catalog.slice(pairCount, pairCount * 2)];
+  let rIdx = 0, pickClue = null, matched = [], locked = false, alive = true;
+  let lefts = [], rights = [];
+  function loadWave(){
+    lefts = shuffle([...waves[rIdx]]);
+    rights = shuffle([...waves[rIdx]]);
+    pickClue = null; matched = [];
+  }
+  loadWave();
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Mascot Match ${rIdx + 1}/${rounds}: Tap a symbol clue on the left, then its matching car emblem!`, "car-mascot")}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(450px,100%);">
+        <div style="display:flex;flex-direction:column;gap:8px;justify-content:center;">
+          ${lefts.map(item => {
+            const done = matched.includes(item.id), sel = pickClue === item.id;
+            return `<button type="button" class="car-choice-btn ${done ? "is-right" : ""}" data-cmclue="${item.id}" ${done ? "disabled" : ""}
+              style="min-height:76px;font-size:.94rem;${sel ? "border-color:#facc15;background:#fef9c3;" : ""}">${item.clue}</button>`;
+          }).join("")}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${rights.map(item => {
+            const done = matched.includes(item.id);
+            return `<button type="button" class="car-emblem-pick ${done ? "is-hit" : ""}" data-cmb="${item.id}" ${done ? "disabled" : ""} style="min-height:76px;">
+              ${carLogoSvg(item.id)}
+            </button>`;
+          }).join("")}
+        </div>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-mascot", true);
+
+    $$("[data-cmclue]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      pickClue = b.dataset.cmclue; sfxPop(1); render(false);
+    }));
+    $$("[data-cmb]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked || !pickClue){ feedback("Tap a symbol clue on the left first!"); return; }
+      const id = b.dataset.cmb;
+      if (id !== pickClue){
+        xWiggle(b); sfxGentle();
+        feedback(`That emblem is ${CAR_BRANDS[id].name} — look closer for the symbol clue!`);
+        return;
+      }
+      matched.push(id); pickClue = null; sfxBell(780 + matched.length * 55);
+      if (matched.length >= pairCount){
+        locked = true; rIdx++; setDots(rIdx, rounds);
+        const rect = stage.getBoundingClientRect();
+        burst(stage, rect.width / 2, rect.height * .45);
+        feedback(`Awesome! Matched every mascot and symbol cleanly!`);
+        if (rIdx >= rounds){ alive = false; sfxGood(); gameTimeout(finish, 800); return; }
+        render(false);
+        gameTimeout(() => { locked = false; loadWave(); render(false); }, 720);
+        return;
+      }
+      render(false);
+    }));
+  }
+  render(true);
+  feedback("Connect each symbol clue on the left to the right car logo!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 23: First-Letter Chrome Paddock ---- */
+function startClfirstletter(stage, { finish }){
+  const big = level() === "big";
+  const rounds = TUNING.carFirstRounds[level()];
+  const pool = ["audi", "bmw", "chevy", "ferrari", "honda", "jaguar", "lexus", "mclaren", "porsche", "renault", "subaru", "tesla"];
+  const alpha = "ABCFHJLMPQRST".split("");
+  const qs = shuffle([...pool]).slice(0, rounds).map(ansId => {
+    const ch = CAR_BRANDS[ansId].name[0].toUpperCase();
+    const decoys = shuffle(alpha.filter(c => c !== ch)).slice(0, big ? 5 : 3);
+    return { ansId, ch, opts: shuffle([ch, ...decoys]) };
+  });
+  let rIdx = 0, locked = false, alive = true;
+  setDots(0, rounds);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const q = qs[rIdx], br = CAR_BRANDS[q.ansId];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Chrome Letter ${rIdx + 1}/${rounds}: Which letter starts this car brand's name?`, "car-firstletter")}
+      <div class="car-logo-card">${carLogoSvg(q.ansId)}</div>
+      <div class="car-tile-tray">
+        ${q.opts.map(letter => `<button type="button" class="car-tile-btn" data-cfl="${letter}" style="min-width:58px;height:58px;font-size:1.45rem;">${letter}</button>`).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-firstletter", true);
+
+    $$("[data-cfl]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const picked = b.dataset.cfl;
+      if (picked !== q.ch){
+        xWiggle(b); sfxGentle();
+        feedback(`Not ${picked}! Hint: ${br.clue}`);
+        return;
+      }
+      locked = true; b.style.background = "#dcfce7"; b.style.borderColor = "#22c55e";
+      rIdx++; setDots(rIdx, rounds); sfxBell(900);
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .45);
+      feedback(`${q.ch} is for ${br.name}! Clean paddock pick!`);
+      if (rIdx >= rounds){ alive = false; sfxGood(); gameTimeout(finish, 820); return; }
+      gameTimeout(() => { locked = false; render(false); }, 760);
+    }));
+  }
+  render(true);
+  feedback("Tap the starting chrome letter for each famous car emblem!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 24: 3-Bay Shape Garage ---- */
+function startClgarage(stage, { finish }){
+  const total = TUNING.carGarageCount[level()];
+  const groups = [
+    { bay: "animal", items: shuffle(["ferrari", "lambo", "porsche", "jaguar", "peugeot"]) },
+    { bay: "circle", items: shuffle(["audi", "bmw", "mercedes", "toyota", "vw", "subaru", "mazda", "lexus"]) },
+    { bay: "sharp", items: shuffle(["mitsubishi", "renault", "chevy", "tesla", "suzuki", "mclaren"]) },
+  ];
+  const deck = [];
+  for (let i = 0; i < total; i++){
+    const g = groups[i % 3];
+    const id = g.items[Math.floor(i / 3) % g.items.length];
+    deck.push({ id, bay: g.bay });
+  }
+  const order = shuffle(deck);
+  let idx = 0, locked = false, alive = true;
+  setDots(0, total);
+
+  function render(isInit = false){
+    if (!alive) return;
+    const item = order[idx], br = CAR_BRANDS[item.id];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`3-Bay Garage ${idx + 1}/${total}: Park <strong>${br.name}</strong> in its matching shape bay!`, "car-garage")}
+      <div class="car-logo-card">${carLogoSvg(item.id)}</div>
+      <div class="car-bay-grid">
+        <button type="button" class="car-bay-btn" data-cgabay="animal" style="border-color:#facc15;background:#713f12;">🐾 ANIMALS<br><span style="font-size:.74rem;opacity:.88;">Horse · Bull · Lion</span></button>
+        <button type="button" class="car-bay-btn" data-cgabay="circle" style="border-color:#38bdf8;background:#0c4a6e;">⭕ CIRCLES<br><span style="font-size:.74rem;opacity:.88;">Rings · Ovals</span></button>
+        <button type="button" class="car-bay-btn" data-cgabay="sharp" style="border-color:#f87171;background:#7f1d1d;">🔷 SHARP<br><span style="font-size:.74rem;opacity:.88;">Diamonds · Swoosh</span></button>
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    if (isInit) famSayStep("car-garage", true);
+
+    $$("[data-cgabay]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      if (b.dataset.cgabay !== item.bay){
+        xWiggle(b); sfxGentle();
+        feedback(`Check ${br.name}'s emblem shape again: ${br.clue}`);
+        return;
+      }
+      locked = true; b.style.borderColor = "#4ade80"; idx++; setDots(idx, total); sfxBell(880);
+      const rect = stage.getBoundingClientRect();
+      burst(stage, rect.width / 2, rect.height * .45);
+      feedback(`Parked cleanly! ${br.name} belongs right there!`);
+      if (idx >= total){ alive = false; sfxGood(); gameTimeout(finish, 820); return; }
+      gameTimeout(() => { locked = false; render(false); }, 640);
+    }));
+  }
+  render(true);
+  feedback("Sort every emblem into the Animal, Circle/Oval, or Sharp Shape garage bay!");
+  onCleanup(() => { alive = false; });
+}
+
+/* ---- CAR 25: World Badge Grand Prix! ---- */
+function startClworldboss(stage, { finish }){
+  const big = level() === "big";
+  const st1Brand = big ? "subaru" : "audi";
+  const st1Ans = big ? 6 : 4;
+  const st1Opts = big ? [3, 4, 5, 6] : [2, 3, 4, 5];
+  const st2Brand = big ? "maserati" : "porsche";
+  let spinDeg = 180;
+  const st3Clue = big ? { id: "mitsubishi", txt: "💎 Three Diamonds" } : { id: "ferrari", txt: "🐎 Prancing Horse" };
+  const st3Opts = carChoiceDeck(st3Clue.id, 4);
+  const podiumOrder = ["lexus", "mclaren", "maserati"];
+  const podiumTray = shuffle([...podiumOrder]);
+  let part = 0, podiumStep = 0, locked = false, alive = true;
+  setDots(0, 4);
+
+  function render(isInit = false){
+    if (!alive) return;
+    if (part === 0){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Finale 1/4 — Shape Gate: How many ${big ? "stars shine on Subaru's oval" : "rings link in Audi's logo"}?`, "car-worldboss")}
+        <div class="car-logo-card">${carLogoSvg(st1Brand)}</div>
+        <div class="car-choice-grid">
+          ${st1Opts.map(n => `<button type="button" class="car-choice-btn" data-wb1="${n}" style="font-size:1.5rem;">${n}</button>`).join("")}
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      if (isInit) famSayStep("car-worldboss", true);
+      $$("[data-wb1]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive || locked) return;
+        if (Number(b.dataset.wb1) !== st1Ans){ xWiggle(b); sfxGentle(); feedback("Count the shapes carefully!"); return; }
+        part = 1; setDots(1, 4); sfxBell(820); render(false);
+      }));
+      return;
+    }
+    if (part === 1){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Finale 2/4 — Pit Alignment: Turn <strong>${CAR_BRANDS[st2Brand].name}</strong> upright and mount it!`, "car-worldboss")}
+        <button type="button" class="car-spin-card" data-wb2rot="1">
+          <div class="car-spin-inner" style="transform:rotate(${spinDeg}deg);">${carLogoSvg(st2Brand)}</div>
+        </button>
+        <div class="xstem-controls">
+          <button type="button" class="chip-btn" data-wb2rot="1" style="min-height:48px;">↻ Turn 90°</button>
+          <button type="button" class="big-btn primary" data-wb2lock="1" style="min-height:52px;padding:10px 24px;">✓ Mount Upright!</button>
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      const inner = $(".car-spin-inner", stage);
+      $$("[data-wb2rot]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive || locked) return;
+        spinDeg += 90; sfxPop(1);
+        if (inner) inner.style.transform = `rotate(${spinDeg}deg)`;
+      }));
+      $("[data-wb2lock]", stage)?.addEventListener("click", () => {
+        if (!alive || locked) return;
+        if (spinDeg % 360 !== 0){ xWiggle($(".car-spin-card", stage)); sfxGentle(); feedback("Keep turning until upright!"); return; }
+        part = 2; setDots(2, 4); sfxBell(880); render(false);
+      });
+      return;
+    }
+    if (part === 2){
+      stage.innerHTML = `<div class="xstem-wrap">
+        ${famBanner(`Finale 3/4 — Mascot Match: Tap the emblem for <strong>${st3Clue.txt}</strong>!`, "car-worldboss")}
+        <div class="car-choice-grid">
+          ${st3Opts.map(id => `<button type="button" class="car-emblem-pick" data-wb3="${id}">${carLogoSvg(id)}</button>`).join("")}
+        </div>
+      </div>`;
+      famBindSpeak(stage);
+      $$("[data-wb3]", stage).forEach(b => b.addEventListener("click", () => {
+        if (!alive || locked) return;
+        if (b.dataset.wb3 !== st3Clue.id){ xWiggle(b); sfxGentle(); feedback(`Hint: Look for ${st3Clue.txt}!`); return; }
+        part = 3; setDots(3, 4); sfxBell(920); render(false);
+      }));
+      return;
+    }
+    const nextPodium = podiumOrder[podiumStep];
+    stage.innerHTML = `<div class="xstem-wrap">
+      ${famBanner(`Finale 4/4 — World Podium: Tap <strong>1. Lexus → 2. McLaren → 3. Maserati</strong> in order!`, "car-worldboss")}
+      <div class="car-info-pill" style="border-color:#facc15;color:#fef08a;">${nextPodium ? `Next Podium Spot: <strong>#${podiumStep + 1} ${CAR_BRANDS[nextPodium].name}</strong>` : "Podium Complete! <strong>🏆</strong>"}</div>
+      <div class="car-multi-grid">
+        ${podiumTray.map(id => {
+          const doneIdx = podiumOrder.indexOf(id);
+          const lit = doneIdx < podiumStep;
+          return `<button type="button" class="car-emblem-pick ${lit ? "is-hit" : ""}" data-wb4="${id}" ${lit ? "disabled" : ""} style="min-height:102px;">
+            ${carLogoSvg(id)}
+          </button>`;
+        }).join("")}
+      </div>
+    </div>`;
+    famBindSpeak(stage);
+    $$("[data-wb4]", stage).forEach(b => b.addEventListener("click", () => {
+      if (!alive || locked) return;
+      const picked = b.dataset.wb4;
+      if (picked !== podiumOrder[podiumStep]){
+        xWiggle(b); sfxGentle();
+        feedback(`Tap #${podiumStep + 1} (${CAR_BRANDS[podiumOrder[podiumStep]].name}) next!`);
+        return;
+      }
+      podiumStep++; sfxBell(860 + podiumStep * 60);
+      if (podiumStep >= podiumOrder.length){
+        locked = true; setDots(4, 4); alive = false; sfxGood();
+        render(false);
+        const rect = stage.getBoundingClientRect();
+        burst(stage, rect.width / 2, rect.height * .45);
+        feedback("WORLD CAR LOGO CHAMPION!! You earned the World Badge Crown!");
+        gameTimeout(finish, 880);
+        return;
+      }
+      render(false);
+    }));
+  }
+  render(true);
+  feedback("Conquer all 4 World Badge Grand Prix stages!");
+  onCleanup(() => { alive = false; });
+}
+
 const GAME_STARTERS = {
   hello: startStarter, colors: startStarter, bubblesort: startStarter, shapes: startStarter, matching: startStarter,
   bigsmall: startStarter, patterns: startStarter, rescue: startStarter, moreless: startStarter, sequence: startStarter,
@@ -13302,6 +14456,9 @@ const GAME_STARTERS = {
   gbridge: startGbridge, gsorting: startGsorting, gorgan: startGorgan, glaser: startGlaser, gmansion: startGmansion,
   clwarmup: startClwarmup, clmatch: startClmatch, clscratch: startClscratch, clcountry: startClcountry, clparts: startClparts,
   clzoom: startClzoom, clspell: startClspell, clsort: startClsort, clblitz: startClblitz, clchamp: startClchamp,
+  clmemory: startClmemory, clxray: startClxray, clslot: startClslot, clconvey: startClconvey, clspin: startClspin,
+  clmulti: startClmulti, clecho: startClecho, cljigsaw: startCljigsaw, clodd: startClodd, clcount: startClcount,
+  clhighway: startClhighway, clmascot: startClmascot, clfirstletter: startClfirstletter, clgarage: startClgarage, clworldboss: startClworldboss,
 };
 
 /* ============================================================
@@ -13348,7 +14505,7 @@ $$(".mode-btn").forEach(b => b.addEventListener("click", () => {
   } else if (nextTab === "carlogos"){
     stopHolidayMusic();
     sfxBell(920);
-    toast("Car Logos! Recognize 10 world car brand badges & collect all stickers!");
+    toast("Car Logos! Explore 25 interactive car brand badge games & collect all stickers!");
   } else if (nextTab === "glow"){
     stopHolidayMusic();
     sfxBell(880);

@@ -377,6 +377,21 @@ body.is-carlogos .mission-next-btn.primary{background:#dc2626; box-shadow:0 6px 
 .thumb-clsort{background:linear-gradient(160deg,#1e293b,#16a34a);}
 .thumb-clblitz{background:linear-gradient(160deg,#7f1d1d,#facc15);}
 .thumb-clchamp{background:linear-gradient(160deg,#090418,#fde047);}
+.thumb-clmemory{background:linear-gradient(160deg,#0f172a,#38bdf8);}
+.thumb-clxray{background:linear-gradient(160deg,#090d16,#eab308);}
+.thumb-clslot{background:linear-gradient(160deg,#1e1b4b,#f97316);}
+.thumb-clconvey{background:linear-gradient(160deg,#14532d,#22c55e);}
+.thumb-clspin{background:linear-gradient(160deg,#3b0764,#ec4899);}
+.thumb-clmulti{background:linear-gradient(160deg,#0c4a6e,#06b6d4);}
+.thumb-clecho{background:linear-gradient(160deg,#450a0a,#ef4444);}
+.thumb-cljigsaw{background:linear-gradient(160deg,#1e293b,#a855f7);}
+.thumb-clodd{background:linear-gradient(160deg,#0f172a,#10b981);}
+.thumb-clcount{background:linear-gradient(160deg,#172554,#facc15);}
+.thumb-clhighway{background:linear-gradient(160deg,#1f2937,#dc2626);}
+.thumb-clmascot{background:linear-gradient(160deg,#312e81,#f59e0b);}
+.thumb-clfirstletter{background:linear-gradient(160deg,#064e3b,#38bdf8);}
+.thumb-clgarage{background:linear-gradient(160deg,#3f1d0b,#eab308);}
+.thumb-clworldboss{background:linear-gradient(160deg,#090418,#fb923c);}
 
 /* --- Christmas Surprise mini-games --- */
 .xmas-panel{display:flex; flex-direction:column; align-items:center; gap:14px; position:relative; z-index:1; text-align:center;}
@@ -952,11 +967,82 @@ body.is-glow .game-card:hover .thumb svg{animation:glowFloat 1.6s ease-in-out in
 .car-emblem-pick svg{width:128px; height:92px;}
 .car-emblem-pick.is-hit{border-color:#4ade80; background:#14532d;}
 .car-silhouette svg{filter:brightness(0) drop-shadow(0 0 8px rgba(250,204,21,.75));}
+body.is-carlogos .win-sticker{background:radial-gradient(circle,#1e293b,#0f172a);}
+.sticker.is-car-sticker.owned svg{background:radial-gradient(circle,#1e293b,#0f172a); border-radius:14px; padding:6px; width:82px; height:64px; box-sizing:border-box; border:1.5px solid rgba(250,204,21,.45);}
+.car-flip-grid{display:grid; grid-template-columns:repeat(3,minmax(84px,112px)); gap:10px; justify-content:center; width:100%;}
+.car-flip-grid.is-eight{grid-template-columns:repeat(4,minmax(72px,96px));}
+.car-flip-card{min-height:92px; border-radius:18px; border:3px solid #64748b; background:linear-gradient(145deg,#334155,#1e293b);
+  color:#fef08a; display:grid; place-items:center; padding:8px; cursor:pointer; box-shadow:0 5px 0 #0f172a; font-weight:900; font-size:1.5rem; transition:transform .14s ease;}
+.car-flip-card.is-open{background:#0f172a; border-color:#38bdf8; box-shadow:0 4px 0 #0369a1;}
+.car-flip-card.is-done{background:#14532d; border-color:#4ade80; box-shadow:0 4px 0 #15803d;}
+.car-flip-card svg{width:76px; height:60px; pointer-events:none;}
+.car-xray-box{position:relative; width:min(280px,86vw); height:174px; margin:0 auto; border-radius:22px; border:3px solid #475569;
+  background:#050811; overflow:hidden; display:grid; place-items:center; cursor:crosshair; touch-action:none;}
+.car-xray-under{width:190px; height:140px; opacity:1; transition:transform .25s ease;}
+.car-xray-under.is-lit{transform:scale(1.04);}
+.car-xray-under svg{width:100%; height:100%; display:block;}
+.car-xray-beam{position:absolute; inset:0; pointer-events:none; transition:opacity .25s ease;
+  background:radial-gradient(circle 82px at var(--bx,-120px) var(--by,-120px), rgba(254,240,138,.12) 0%, rgba(5,8,17,.08) 46%, rgba(5,8,17,.97) 78%);}
+.car-xray-beam.is-off{opacity:0;}
+.car-slot-wrap{display:flex; flex-direction:column; align-items:center; gap:4px; margin:0 auto;}
+.car-slot-half{width:196px; height:72px; overflow:hidden; background:radial-gradient(circle at 50% 60%,#334155,#0f172a);
+  border:3px solid #facc15; display:grid; place-items:start center;}
+.car-slot-half.is-top{border-radius:18px 18px 6px 6px; border-bottom:2px dashed rgba(250,204,21,.55);}
+.car-slot-half.is-bot{border-radius:6px 6px 18px 18px; border-top:2px dashed rgba(250,204,21,.55);}
+.car-slot-half svg{width:184px; height:140px; display:block; flex:none;}
+.car-slot-half.is-bot svg{transform:translateY(-72px);}
+.car-convey-stage{position:relative; width:min(440px,100%); height:136px; border-radius:20px; border:3px solid #f59e0b;
+  background:linear-gradient(180deg,#0f172a,#1e293b 78%,#475569 78%,#334155); overflow:hidden; margin:0 auto;}
+.car-convey-rail{position:absolute; bottom:8px; left:0; right:0; height:14px;
+  background:repeating-linear-gradient(90deg,#facc15 0 18px,#1e293b 18px 36px);}
+.car-convey-belt{position:relative; height:112px; width:100%;}
+.car-convey-item{position:absolute; top:10px; width:96px; height:90px; border-radius:18px; border:3px solid #38bdf8;
+  background:#0f172a; display:grid; place-items:center; padding:6px; cursor:pointer; box-shadow:0 4px 0 #0284c7;}
+.car-convey-item svg{width:76px; height:64px; pointer-events:none;}
+.car-spin-card{width:min(210px,74vw); height:176px; border-radius:24px; border:4px solid #ec4899; background:radial-gradient(circle,#334155,#0f172a);
+  display:grid; place-items:center; margin:0 auto; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,.45);}
+.car-spin-inner{width:154px; height:128px; display:grid; place-items:center; transition:transform .24s cubic-bezier(.34,1.56,.64,1);}
+.car-spin-inner svg{width:100%; height:100%; pointer-events:none;}
+.car-multi-grid{display:grid; grid-template-columns:repeat(3,minmax(90px,132px)); gap:10px; justify-content:center; width:100%;}
+.car-echo-grid{display:grid; grid-template-columns:repeat(2,minmax(122px,170px)); gap:12px; justify-content:center; width:100%;}
+.car-echo-pad{min-height:112px; border-radius:22px; border:4px solid rgba(255,255,255,.45); background:#1e293b;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:8px; cursor:pointer;
+  color:#f8fafc; font-weight:800; font-size:.94rem; transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease;}
+.car-echo-pad svg{width:92px; height:68px; pointer-events:none;}
+.car-echo-pad.is-lit{transform:scale(1.06); border-color:#fde047; background:#334155; box-shadow:0 0 24px rgba(253,224,71,.78);}
+.car-jigsaw-top{display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap;}
+.car-jigsaw-ref{width:76px; height:64px; border-radius:14px; border:2px solid #94a3b8; background:#0f172a; display:grid; place-items:center; padding:4px;}
+.car-jigsaw-ref svg{width:64px; height:52px;}
+.car-jigsaw-grid{display:grid; grid-template-columns:repeat(2,96px); gap:6px; padding:8px; border-radius:20px; background:#0f172a; border:3px solid #a855f7; transition:gap .25s ease;}
+.car-jigsaw-grid.is-solved{gap:0; border-color:#4ade80;}
+.car-jigsaw-tile{position:relative; width:96px; height:80px; padding:0; border:2px solid rgba(255,255,255,.35); border-radius:10px;
+  background:#1e293b; overflow:hidden; cursor:pointer;}
+.car-jigsaw-grid.is-solved .car-jigsaw-tile{border:0; border-radius:0;}
+.car-jigsaw-tile.is-sel{border-color:#facc15; box-shadow:0 0 0 3px rgba(250,204,21,.6);}
+.car-jigsaw-tile svg{position:absolute; width:192px; height:160px; max-width:none; pointer-events:none;}
+.car-road-wrap{position:relative; width:min(440px,100%); background:linear-gradient(180deg,#1e293b,#334155);
+  border-radius:22px; border:3px solid #facc15; padding:12px 10px 10px; box-sizing:border-box; overflow:hidden;}
+.car-road-lanes{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;}
+.car-road-lane{min-height:142px; border-radius:16px; border:2px dashed rgba(255,255,255,.28); background:rgba(15,23,42,.55);
+  display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:10px 6px; cursor:pointer; color:#f8fafc; font-weight:800;}
+.car-road-lane.is-car{border-color:#facc15; background:rgba(220,38,38,.22);}
+.car-road-lane svg{width:84px; height:64px; pointer-events:none;}
+.car-bay-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; width:min(460px,100%);}
+.car-bay-btn{min-height:66px; border-radius:16px; border:3px solid #f8fafc; background:#1e293b; color:#fff;
+  font-weight:900; font-size:.88rem; padding:8px 6px; cursor:pointer; box-shadow:0 4px 0 #0f172a;}
 @media (max-width:480px){
   .car-choice-grid{grid-template-columns:repeat(2,minmax(108px,1fr)); gap:8px;}
   .car-choice-btn{min-height:52px; font-size:.96rem; padding:6px 8px;}
   .car-letter-slot,.car-tile-btn{min-width:40px; height:46px; font-size:1.1rem;}
   .car-emblem-pick svg{width:108px; height:78px;}
+  .car-flip-grid{grid-template-columns:repeat(3,minmax(78px,102px)); gap:8px;}
+  .car-flip-grid.is-eight{grid-template-columns:repeat(4,minmax(66px,82px)); gap:6px;}
+  .car-flip-card{min-height:76px;}
+  .car-flip-card svg{width:60px; height:48px;}
+  .car-multi-grid{grid-template-columns:repeat(3,minmax(82px,106px)); gap:8px;}
+  .car-echo-grid{grid-template-columns:repeat(2,minmax(110px,156px)); gap:8px;}
+  .car-bay-btn{font-size:.8rem; padding:6px 4px;}
+  .car-road-lane svg{width:68px; height:54px;}
 }
 
 /* album */
