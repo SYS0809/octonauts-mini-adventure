@@ -167,9 +167,9 @@ All 25 ocean levels award their own collectible General sea-friend sticker; exis
 | 24 | Attic Laser Vault | Glowy the Ghost | Friendly laser dodge vault | Midnight Diamond |
 | 25 | Grand Eclipse Showdown! | Glowy the Ghost | 4-wing animated boss finale | Neon Eclipse Crown |
 
-## New Year 2027 Avyan Levels 1–20
+## New Year 2027 Avyan Levels 1–25
 
-Easy-to-hard puzzles for ages 5–7 inspired by LogicLike, Lingokids, WordLab, and Timewise Maths Workbook (number line hops, column addition, `< > =` compare, rainbow ladders, `T/U` place value, ten-frame bonds, shapes & ordering), using varied, concise `en-IN-NeerjaNeural` (lady-only) voice prompts, an auto-playing New Year 2027 song, and full-screen sparkle + stadium clapping celebrations on every level completion.
+Easy-to-hard puzzles for ages 5–7 inspired by LogicLike, Lingokids, WordLab, Timewise Maths Workbook (number line hops, column addition, `< > =` compare, rainbow ladders, `T/U` place value, ten-frame bonds, shapes & ordering), and Avyan's Central London BMW X3 road trip (car badge & model, traffic lights, Ishu Mama's call, Tower Bridge & Big Ben jigsaws, and trip quiz), using varied, concise `en-IN-NeerjaNeural` (lady-only) voice prompts, an auto-playing New Year 2027 song, and full-screen sparkle + stadium clapping celebrations on every level completion.
 
 | Level | Game | Guide | Focus | Sticker |
 |---|---|---|---|---|
@@ -192,7 +192,12 @@ Easy-to-hard puzzles for ages 5–7 inspired by LogicLike, Lingokids, WordLab, a
 | 17 | Rainbow Make-10 Pairs | Sparky 2027 | Ten-frame glowing number bonds | Golden Ten-Frame |
 | 18 | Shape & Side Builder | Avyan | Tap glowing corners & name shapes | Shape Badge |
 | 19 | Small-to-Big Rocket Sort | Sparky 2027 | Order numbers smallest → biggest | Rocket Rail |
-| 20 | 2027 Sparkle Finale! | Avyan | 4-stage celebration finale | Avyan 2027 Trophy |
+| 20 | Avyan's BMW X3 Garage | Avyan | Spot BMW badge, pick X3 & buckle up | BMW X3 Cruiser |
+| 21 | Red, Yellow, Green Drive! | Sparky 2027 | Traffic light road-safety pedals | London Signal Star |
+| 22 | Ishu Mama's Car Call! | Avyan | Answer once, count `1` call & be kind | Mama Phone Ring |
+| 23 | London Bridge & Clock Tower | Sparky 2027 | Swap-tile Tower Bridge & Big Ben jigsaws | London Landmarks |
+| 24 | Central London Trip Quiz | Avyan | Where, who & helpful-boy quiz | Central London Star |
+| 25 | 2027 Sparkle Finale! | Avyan | 4-stage celebration finale | Avyan 2027 Trophy |
 
 ## Run locally
 
