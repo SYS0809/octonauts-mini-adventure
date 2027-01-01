@@ -167,9 +167,9 @@ All 25 ocean levels award their own collectible General sea-friend sticker; exis
 | 24 | Attic Laser Vault | Glowy the Ghost | Friendly laser dodge vault | Midnight Diamond |
 | 25 | Grand Eclipse Showdown! | Glowy the Ghost | 4-wing animated boss finale | Neon Eclipse Crown |
 
-## New Year 2027 Avyan Levels 1–10
+## New Year 2027 Avyan Levels 1–20
 
-Easy-to-hard puzzles for ages 5–7 inspired by LogicLike, Lingokids, and WordLab, using concise `en-IN-NeerjaNeural` (lady-only) voice prompts and full-screen sparkle + stadium clapping celebrations on every level completion.
+Easy-to-hard puzzles for ages 5–7 inspired by LogicLike, Lingokids, WordLab, and Timewise Maths Workbook (number line hops, column addition, `< > =` compare, rainbow ladders, `T/U` place value, ten-frame bonds, shapes & ordering), using varied, concise `en-IN-NeerjaNeural` (lady-only) voice prompts, an auto-playing New Year 2027 song, and full-screen sparkle + stadium clapping celebrations on every level completion.
 
 | Level | Game | Guide | Focus | Sticker |
 |---|---|---|---|---|
@@ -182,7 +182,17 @@ Easy-to-hard puzzles for ages 5–7 inspired by LogicLike, Lingokids, and WordLa
 | 7 | Festival Sort Baskets | Sparky 2027 | Lingokids · Sky vs Ground sorting | Confetti Box |
 | 8 | 2027 Rocket Math | Avyan | LogicLike · Visual sums & takeaway | 2027 Rocket |
 | 9 | WordLab Letter Builder | Sparky 2027 | WordLab · Letter-tile spelling | Midnight Bell |
-| 10 | 2027 Sparkle Finale! | Avyan | 4-stage celebration finale | Avyan 2027 Trophy |
+| 10 | Rabbit Number Line Hop | Avyan | Number line `+` bunny hops & `T/U` box | Hopper Bunny |
+| 11 | Stacked Card Addition | Sparky 2027 | Vertical column addition flashcards | Sum Flashcard |
+| 12 | Hungry Gator `> < =` | Avyan | Compare numbers (`>`, `<`, `=`) | Clever Gator |
+| 13 | What Comes After? | Sparky 2027 | Rainbow ladder · One more than | Rainbow Step |
+| 14 | One Less & Between! | Avyan | Before & between number bridge | Number Bridge |
+| 15 | Tens & Ones (`T / U`) Lab | Sparky 2027 | Build numbers with 10-sticks & ones | T/U Cube Tower |
+| 16 | Bunny Hop Subtract | Avyan | Backward number line hops (`-`) | Rocket Carrot |
+| 17 | Rainbow Make-10 Pairs | Sparky 2027 | Ten-frame glowing number bonds | Golden Ten-Frame |
+| 18 | Shape & Side Builder | Avyan | Tap glowing corners & name shapes | Shape Badge |
+| 19 | Small-to-Big Rocket Sort | Sparky 2027 | Order numbers smallest → biggest | Rocket Rail |
+| 20 | 2027 Sparkle Finale! | Avyan | 4-stage celebration finale | Avyan 2027 Trophy |
 
 ## Run locally
 

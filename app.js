@@ -1092,6 +1092,73 @@ const CREATURE_ART = {
     <circle cx="100" cy="124" r="12" fill="#f59e0b" stroke="${INK}" stroke-width="4"/>
     <circle cx="100" cy="24" r="8" fill="#f472b6" stroke="${INK}" stroke-width="3.5"/>
     <path d="M80 66c0-14 8-22 18-24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>`),
+  nyrabbit: () => svgWrap(`
+    <ellipse cx="82" cy="40" rx="11" ry="26" fill="#fff" stroke="${INK}" stroke-width="4.5"/>
+    <ellipse cx="118" cy="40" rx="11" ry="26" fill="#fff" stroke="${INK}" stroke-width="4.5"/>
+    <ellipse cx="82" cy="42" rx="5" ry="16" fill="#fbcfe8"/><ellipse cx="118" cy="42" rx="5" ry="16" fill="#fbcfe8"/>
+    <circle cx="100" cy="86" r="36" fill="#fff" stroke="${INK}" stroke-width="4.5"/>
+    <circle cx="88" cy="80" r="4.5" fill="${INK}"/><circle cx="112" cy="80" r="4.5" fill="${INK}"/>
+    <circle cx="100" cy="91" r="4.5" fill="#fb7185"/>
+    <path d="M92 98q8 7 16 0" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M36 130h128" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="56" cy="130" r="9" fill="#fde047" stroke="${INK}" stroke-width="3"/><circle cx="100" cy="130" r="9" fill="#f472b6" stroke="${INK}" stroke-width="3"/><circle cx="144" cy="130" r="9" fill="#4ade80" stroke="${INK}" stroke-width="3"/>`),
+  nypluscard: () => svgWrap(`
+    <rect x="46" y="24" width="108" height="114" rx="18" fill="#fff" stroke="#f59e0b" stroke-width="5"/>
+    <text x="116" y="64" text-anchor="end" font-size="34" font-weight="900" fill="#1e1b4b">4</text>
+    <text x="66" y="96" font-size="30" font-weight="900" fill="#db2777">+</text>
+    <text x="116" y="98" text-anchor="end" font-size="34" font-weight="900" fill="#1e1b4b">3</text>
+    <line x1="60" y1="106" x2="140" y2="106" stroke="#1e1b4b" stroke-width="5" stroke-linecap="round"/>
+    <text x="116" y="130" text-anchor="end" font-size="28" font-weight="900" fill="#16a34a">7</text>`),
+  nygator: () => svgWrap(`
+    <path d="M40 96Q100 32 160 96L140 120H60Z" fill="#22c55e" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="48,74 118,48 118,100" fill="#15803d" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M62 74L108 58M62 74L108 90" stroke="#fde047" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="88" cy="54" r="9" fill="#fff" stroke="${INK}" stroke-width="3.5"/><circle cx="90" cy="54" r="4" fill="${INK}"/>
+    <circle cx="136" cy="84" r="4" fill="#14532d"/><circle cx="148" cy="96" r="3" fill="#14532d"/>`),
+  nyrainbow: () => svgWrap(`
+    <path d="M34 116a66 66 0 0 1 132 0" fill="none" stroke="#ef4444" stroke-width="12" stroke-linecap="round"/>
+    <path d="M48 116a52 52 0 0 1 104 0" fill="none" stroke="#facc15" stroke-width="12" stroke-linecap="round"/>
+    <path d="M62 116a38 38 0 0 1 76 0" fill="none" stroke="#22c55e" stroke-width="12" stroke-linecap="round"/>
+    <path d="M76 116a24 24 0 0 1 48 0" fill="none" stroke="#38bdf8" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="42" cy="118" r="18" fill="#fff" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="158" cy="118" r="18" fill="#fff" stroke="${INK}" stroke-width="3.5"/>`),
+  nybridge: () => svgWrap(`
+    <path d="M22 108Q100 50 178 108" fill="none" stroke="#22d3ee" stroke-width="16" stroke-linecap="round"/>
+    <rect x="30" y="96" width="38" height="32" rx="8" fill="#fde047" stroke="${INK}" stroke-width="4"/>
+    <rect x="81" y="76" width="38" height="32" rx="8" fill="#4ade80" stroke="${INK}" stroke-width="4"/>
+    <rect x="132" y="96" width="38" height="32" rx="8" fill="#f472b6" stroke="${INK}" stroke-width="4"/>
+    <text x="49" y="119" text-anchor="middle" font-size="18" font-weight="900" fill="#1e1b4b">4</text>
+    <text x="100" y="99" text-anchor="middle" font-size="18" font-weight="900" fill="#1e1b4b">5</text>
+    <text x="151" y="119" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">6</text>`),
+  nyblocks: () => svgWrap(`
+    <rect x="44" y="28" width="34" height="104" rx="8" fill="#38bdf8" stroke="${INK}" stroke-width="4.5"/>
+    <line x1="44" y1="54" x2="78" y2="54" stroke="#fff" stroke-width="3"/><line x1="44" y1="80" x2="78" y2="80" stroke="#fff" stroke-width="3"/><line x1="44" y1="106" x2="78" y2="106" stroke="#fff" stroke-width="3"/>
+    <text x="61" y="148" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">T</text>
+    <rect x="100" y="100" width="28" height="28" rx="6" fill="#fde047" stroke="${INK}" stroke-width="4"/>
+    <rect x="134" y="100" width="28" height="28" rx="6" fill="#fde047" stroke="${INK}" stroke-width="4"/>
+    <rect x="116" y="66" width="28" height="28" rx="6" fill="#fb923c" stroke="${INK}" stroke-width="4"/>
+    <text x="130" y="148" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">U</text>`),
+  nycarrot: () => svgWrap(`
+    <path d="M100 132L66 56q34-22 68 0z" fill="#f97316" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M84 68l22 0M88 88l26 0M94 108l14 0" stroke="#fed7aa" stroke-width="4" stroke-linecap="round"/>
+    <path d="M100 44L82 18M100 44l0-28M100 44l18-26" stroke="#22c55e" stroke-width="9" stroke-linecap="round"/>`),
+  nytenframe: () => svgWrap(`
+    <rect x="26" y="42" width="148" height="76" rx="14" fill="#1e1b6b" stroke="#fde047" stroke-width="5"/>
+    <g stroke="#fff" stroke-width="2.5">
+      <circle cx="48" cy="64" r="10" fill="#38bdf8"/><circle cx="74" cy="64" r="10" fill="#38bdf8"/><circle cx="100" cy="64" r="10" fill="#38bdf8"/><circle cx="126" cy="64" r="10" fill="#38bdf8"/><circle cx="152" cy="64" r="10" fill="#38bdf8"/>
+      <circle cx="48" cy="96" r="10" fill="#fde047"/><circle cx="74" cy="96" r="10" fill="#fde047"/><circle cx="100" cy="96" r="10" fill="#fde047"/><circle cx="126" cy="96" r="10" fill="#fde047"/><circle cx="152" cy="96" r="10" fill="#fde047"/>
+    </g>`),
+  nyshapes: () => svgWrap(`
+    <polygon points="62,36 96,102 28,102" fill="#f472b6" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="108" y="48" width="60" height="60" rx="8" fill="#38bdf8" stroke="${INK}" stroke-width="4.5"/>
+    <circle cx="100" cy="116" r="24" fill="#fde047" stroke="${INK}" stroke-width="4.5"/>`),
+  nyladder: () => svgWrap(`
+    <rect x="34" y="102" width="38" height="36" rx="8" fill="#38bdf8" stroke="${INK}" stroke-width="4"/>
+    <rect x="81" y="72" width="38" height="66" rx="8" fill="#f472b6" stroke="${INK}" stroke-width="4"/>
+    <rect x="128" y="40" width="38" height="98" rx="8" fill="#4ade80" stroke="${INK}" stroke-width="4"/>
+    <text x="53" y="126" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">1</text>
+    <text x="100" y="102" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">2</text>
+    <text x="147" y="78" text-anchor="middle" font-size="18" font-weight="900" fill="#052e16">3</text>`),
   nytrophy: () => svgWrap(`
     <rect x="64" y="120" width="72" height="18" rx="6" fill="#4c1d95" stroke="${INK}" stroke-width="4.5"/>
     <rect x="88" y="96" width="24" height="26" fill="#f59e0b" stroke="${INK}" stroke-width="4"/>
@@ -1346,7 +1413,7 @@ const CREW = [
   { id: "glowy",     name: "Glowy the Ghost",   job: "Glowy the Ghost is super friendly! Turn out the lights in the Spooky House to see his neon glow and meet every shy night friend!", glow: true },
   { id: "hoots",     name: "Hoots the Owl",     job: "Hoots the Neon Owl shines his bright glow lantern in the belfry, weaving glowing webs and playing midnight bone xylophones!", glow: true },
   { id: "skelly",    name: "Skelly",            job: "Skelly the Skeleton guards the secret belfry gears and haunted pipe organ! He loves tricky number puzzles and glow-in-the-dark music!", glow: true },
-  { id: "sparky",    name: "Sparky 2027",       job: "Happy New Year 2027, Avyan! Let's play ten sparkle puzzles!", ny2027: true },
+  { id: "sparky",    name: "Sparky 2027",       job: "Happy New Year 2027, Avyan! Let's play twenty sparkle puzzles!", ny2027: true },
 ];
 
 const XMAS_KEEPSAKES = [
@@ -1503,7 +1570,17 @@ const NY2027_KEEPSAKES = [
   { id: "nygift",    name: "Confetti Box",     fact: "Sorted sky, ground, toys & treats into neat baskets!", hint: "Play New Year 2027 Level 7!" },
   { id: "nyrocket",  name: "2027 Rocket",      fact: "Powered up rocket math sums & takeaways!", gold: true, hint: "Play New Year 2027 Level 8!" },
   { id: "nybell",    name: "Midnight Bell",    fact: "Built whole words from shiny scrambled letter tiles!", hint: "Play New Year 2027 Level 9!" },
-  { id: "nytrophy",  name: "Avyan 2027 Trophy",fact: "Conquered all 10 New Year 2027 sparkle puzzles!", gold: true, hint: "Play New Year 2027 Level 10!" },
+  { id: "nyrabbit",  name: "Hopper Bunny",     fact: "Hopped Mr. Rabbit along the colorful 0–10 number line!", hint: "Play New Year 2027 Level 10!" },
+  { id: "nypluscard",name: "Sum Flashcard",    fact: "Mastered vertical stacked addition flashcards!", hint: "Play New Year 2027 Level 11!" },
+  { id: "nygator",   name: "Clever Gator",     fact: "Fed the hungry gator >, <, and = like a pro!", gold: true, hint: "Play New Year 2027 Level 12!" },
+  { id: "nyrainbow", name: "Rainbow Step",     fact: "Climbed the rainbow ladder to find what comes after!", hint: "Play New Year 2027 Level 13!" },
+  { id: "nybridge",  name: "Number Bridge",    fact: "Solved before and between number bridges!", hint: "Play New Year 2027 Level 14!" },
+  { id: "nyblocks",  name: "T/U Cube Tower",   fact: "Built two-digit numbers with tens sticks & ones cubes!", gold: true, hint: "Play New Year 2027 Level 15!" },
+  { id: "nycarrot",  name: "Rocket Carrot",    fact: "Hopped the bunny backward to subtract on the line!", hint: "Play New Year 2027 Level 16!" },
+  { id: "nytenframe",name: "Golden Ten-Frame", fact: "Filled glowing ten-frames to make perfect tens!", hint: "Play New Year 2027 Level 17!" },
+  { id: "nyshapes",  name: "Shape Badge",      fact: "Counted glowing corners and named every shape!", hint: "Play New Year 2027 Level 18!" },
+  { id: "nyladder",  name: "Rocket Rail",      fact: "Sorted scrambled numbers from smallest to biggest!", gold: true, hint: "Play New Year 2027 Level 19!" },
+  { id: "nytrophy",  name: "Avyan 2027 Trophy",fact: "Conquered all 20 New Year 2027 sparkle puzzles!", gold: true, hint: "Play New Year 2027 Level 20!" },
 ];
 const ny2027ById = id => NY2027_KEEPSAKES.find(c => c.id === id);
 
@@ -1989,10 +2066,40 @@ const GAMES = [
   { id: "nymath",     tab: "ny2027", title: "2027 Rocket Math",        skill: "LogicLike · Sums",     host: "avyan", hostName: "Avyan",
     art: "nyrocket",  keepsake: "nyrocket",  time: "3 min", thumb: "thumb-nymath",
     say: "Solve the sum and tap the number!" },
-  { id: "nybuild",    tab: "ny2027", title: "WordLab Letter Builder",  skill: "WordLab · Spelling",   host: "sparky", hostName: "Sparky 2027",
+  { id: "nybuild",    tab: "ny2027", title: "WordLab Letter Builder",  skill: "WordLab · Spelling",    host: "sparky", hostName: "Sparky 2027",
     art: "nybell",    keepsake: "nybell",    time: "3 min", thumb: "thumb-nybuild",
     say: "Tap the letters in order to spell the word!" },
-  { id: "nyboss",     tab: "ny2027", title: "2027 Sparkle Finale!",    skill: "All-in-One · 4 Stages", host: "avyan", hostName: "Avyan",
+  { id: "nyhop",      tab: "ny2027", title: "Rabbit Number Line Hop",  skill: "Number Line · + Hops",  host: "avyan",  hostName: "Avyan",
+    art: "nyrabbit",  keepsake: "nyrabbit",  time: "3 min", thumb: "thumb-nyhop",
+    say: "Help the bunny hop on the number line to add!" },
+  { id: "nycolumn",   tab: "ny2027", title: "Stacked Card Addition",   skill: "Column Math · + Cards", host: "sparky", hostName: "Sparky 2027",
+    art: "nypluscard",keepsake: "nypluscard",time: "2 min", thumb: "thumb-nycolumn",
+    say: "Add the top and bottom numbers on the card!" },
+  { id: "nycompare",  tab: "ny2027", title: "Hungry Gator > < =",      skill: "Compare · > < =",       host: "avyan",  hostName: "Avyan",
+    art: "nygator",   keepsake: "nygator",   time: "2 min", thumb: "thumb-nycompare",
+    say: "Feed the gator the right sign: greater, less, or equal!" },
+  { id: "nyafter",    tab: "ny2027", title: "What Comes After?",       skill: "Rainbow · One More",    host: "sparky", hostName: "Sparky 2027",
+    art: "nyrainbow", keepsake: "nyrainbow", time: "2 min", thumb: "thumb-nyafter",
+    say: "Tap the number that comes right after!" },
+  { id: "nybefore",   tab: "ny2027", title: "One Less & Between!",     skill: "Before & Between",      host: "avyan",  hostName: "Avyan",
+    art: "nybridge",  keepsake: "nybridge",  time: "2 min", thumb: "thumb-nybefore",
+    say: "Tap the missing number before or between!" },
+  { id: "nytens",     tab: "ny2027", title: "Tens & Ones (T / U) Lab", skill: "Place Value · T & U",   host: "sparky", hostName: "Sparky 2027",
+    art: "nyblocks",  keepsake: "nyblocks",  time: "3 min", thumb: "thumb-nytens",
+    say: "Build the number using tens and ones blocks!" },
+  { id: "nybackhop",  tab: "ny2027", title: "Bunny Hop Subtract",      skill: "Number Line · - Hops",  host: "avyan",  hostName: "Avyan",
+    art: "nycarrot",  keepsake: "nycarrot",  time: "3 min", thumb: "thumb-nybackhop",
+    say: "Hop the bunny backward on the number line!" },
+  { id: "nymake",     tab: "ny2027", title: "Rainbow Make-10 Pairs",   skill: "Ten-Frame · Make 10",   host: "sparky", hostName: "Sparky 2027",
+    art: "nytenframe",keepsake: "nytenframe",time: "3 min", thumb: "thumb-nymake",
+    say: "Fill the ten frame to make ten!" },
+  { id: "nyshapes",   tab: "ny2027", title: "Shape & Side Builder",    skill: "Geometry · Corners",    host: "avyan",  hostName: "Avyan",
+    art: "nyshapes",  keepsake: "nyshapes",  time: "2 min", thumb: "thumb-nyshapes",
+    say: "Count the corners and tap the matching shape!" },
+  { id: "nyorder",    tab: "ny2027", title: "Small-to-Big Rocket Sort",skill: "Order · Small to Big",  host: "sparky", hostName: "Sparky 2027",
+    art: "nyladder",  keepsake: "nyladder",  time: "3 min", thumb: "thumb-nyorder",
+    say: "Tap the numbers from smallest to biggest!" },
+  { id: "nyboss",     tab: "ny2027", title: "2027 Sparkle Finale!",    skill: "All-in-One · 4 Stages", host: "avyan",  hostName: "Avyan",
     art: "nytrophy",  keepsake: "nytrophy",  time: "3 min", thumb: "thumb-nyboss",
     say: "Beat four sparkle stages for twenty twenty seven!" },
 ];
@@ -2851,6 +2958,32 @@ const VOICE_CLIPS = {
   "ny-boss-three": "audio/ny-boss-three.mp3",
   "ny-boss-four": "audio/ny-boss-four.mp3",
   "ny-song": "audio/ny-song.mp3",
+  "ny-praise-b": "audio/ny-praise-b.mp3",
+  "ny-praise-c": "audio/ny-praise-c.mp3",
+  "ny-praise-d": "audio/ny-praise-d.mp3",
+  "ny-praise-e": "audio/ny-praise-e.mp3",
+  "ny-praise-f": "audio/ny-praise-f.mp3",
+  "ny-try-b": "audio/ny-try-b.mp3",
+  "inst-nyhop": "audio/inst-nyhop.mp3",
+  "inst-nycolumn": "audio/inst-nycolumn.mp3",
+  "inst-nycompare": "audio/inst-nycompare.mp3",
+  "inst-nyafter": "audio/inst-nyafter.mp3",
+  "inst-nybefore": "audio/inst-nybefore.mp3",
+  "inst-nytens": "audio/inst-nytens.mp3",
+  "inst-nybackhop": "audio/inst-nybackhop.mp3",
+  "inst-nymake": "audio/inst-nymake.mp3",
+  "inst-nyshapes": "audio/inst-nyshapes.mp3",
+  "inst-nyorder": "audio/inst-nyorder.mp3",
+  "nwin-nyhop": "audio/nwin-nyhop.mp3",
+  "nwin-nycolumn": "audio/nwin-nycolumn.mp3",
+  "nwin-nycompare": "audio/nwin-nycompare.mp3",
+  "nwin-nyafter": "audio/nwin-nyafter.mp3",
+  "nwin-nybefore": "audio/nwin-nybefore.mp3",
+  "nwin-nytens": "audio/nwin-nytens.mp3",
+  "nwin-nybackhop": "audio/nwin-nybackhop.mp3",
+  "nwin-nymake": "audio/nwin-nymake.mp3",
+  "nwin-nyshapes": "audio/nwin-nyshapes.mp3",
+  "nwin-nyorder": "audio/nwin-nyorder.mp3",
 };
 const voiceEl = new Audio();
 voiceEl.preload = "auto";
@@ -3216,7 +3349,7 @@ function renderHub(){
   if ($("#missionEyebrow")) $("#missionEyebrow").textContent = isNy2027 ? "Happy New Year 2027!" : isCarlogos ? "Car Brand Quiz" : isGlow ? "Glow in the Dark" : isBlippi ? "Blippi Fun" : isSurprise ? `${subLabelMap[sub]} Challenge` : isFamily ? "Avyan's Family Life" : isXmas ? "Holiday mission" : "Today's mission";
   if ($("#missionTitle")) $("#missionTitle").textContent = isNy2027 ? "Avyan's 2027 Sparkle Puzzles!" : isCarlogos ? "Name Every Famous Car Logo!" : isGlow ? "Explore the Glow Spooky House!" : isBlippi ? "Explore, Dig, Splash & Play!" : isSurprise ? `${subLabelMap[sub]}: Build, Play & Race!` : isFamily ? "Avyan's Family, Habits & Culture!" : isXmas ? "Help Santa's Christmas Surprise!" : "Find Irving the Giant Squid!";
   if ($("#missionSubtitle")) $("#missionSubtitle").textContent = isNy2027
-    ? "10 easy-to-hard puzzles for ages 5–7 — logic patterns, kindness, rhymes, rocket math & word building with stadium cheers!"
+    ? "20 easy-to-hard puzzles for ages 5–7 — logic, kindness, rhymes, number lines, gator compare, tens/ones & word building!"
     : isCarlogos
     ? "Spot iconic emblems, flip memory pairs, sweep headlights, align split badges & conquer 25 interactive levels!"
     : isGlow
@@ -3239,9 +3372,9 @@ function renderHub(){
     </span>`).join("");
   $("#missionStatus").textContent = isNy2027
     ? (doneCount >= list.length
-        ? "Happy New Year 2027, Avyan!! All 10 sparkle puzzles cleared & all 10 2027 stickers unlocked!"
+        ? "Happy New Year 2027, Avyan!! All 20 sparkle puzzles cleared & all 20 2027 stickers unlocked!"
         : doneCount === 0
-        ? "10 New Year 2027 puzzles from easy to hard await — complete each one for sparkles & stadium cheers!"
+        ? "20 New Year 2027 puzzles from easy to hard await — complete each one for sparkles & stadium cheers!"
         : `${doneCount} of ${list.length} New Year 2027 puzzles cleared · ${ny2027Count} of ${NY2027_KEEPSAKES.length} 2027 stickers!`)
     : isCarlogos
     ? (doneCount >= list.length
@@ -3291,7 +3424,7 @@ function renderHub(){
     nextPill.dataset.game = nextGame.id;
   }
   if ($("#gamesTitle")) $("#gamesTitle").textContent = isNy2027 ? "New Year 2027 Avyan" : isCarlogos ? "Car Brand Logo Quizzes" : isGlow ? "Glow in the Dark adventures" : isBlippi ? "Blippi Fun adventures" : isSurprise ? `${subLabelMap[sub]} adventures` : isFamily ? "Avyan's Family adventures" : isXmas ? "Christmas Surprise adventures" : "Choose an adventure";
-  if ($("#gamesHint")) $("#gamesHint").textContent = isNy2027 ? "10 easy-to-hard sparkle puzzles — LogicLike, Lingokids & WordLab inspired!" : isCarlogos ? "25 interactive car emblem adventures — flip cards, sweep headlights, build puzzles & race lanes" : isGlow ? "25 spooky glow rooms, logic brainteasers & animated adventures" : isBlippi ? "5 playful Curiosity Club games & surprises" : isSurprise ? `${list.length} creative, hands-on & action games (${surpriseCount}/${SURPRISE_KEEPSAKES.length} stickers)` : isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
+  if ($("#gamesHint")) $("#gamesHint").textContent = isNy2027 ? "20 easy-to-hard sparkle & maths workbook puzzles — mobile friendly!" : isCarlogos ? "25 interactive car emblem adventures — flip cards, sweep headlights, build puzzles & race lanes" : isGlow ? "25 spooky glow rooms, logic brainteasers & animated adventures" : isBlippi ? "5 playful Curiosity Club games & surprises" : isSurprise ? `${list.length} creative, hands-on & action games (${surpriseCount}/${SURPRISE_KEEPSAKES.length} stickers)` : isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
 
   // game cards for active tab
   $("#gameGrid").innerHTML = list.map(g => {
@@ -3678,15 +3811,15 @@ function finishGame(){
     state.done[g.id] = true; save();
     const ks = ny2027ById(ksId);
     $("#winSticker").innerHTML = creature(ksId || g.art);
-    $("#winTitle").textContent = g.id === "nyboss" ? "Happy New Year 2027, Avyan!" : isNew ? "Yay! Awesome Job, Avyan!" : "Sparkle Replay!";
+    $("#winTitle").textContent = g.id === "nyboss" ? "Happy New Year 2027, Avyan!" : isNew ? "Awesome Job, Avyan!" : "Sparkle Replay!";
     $("#winText").textContent = ks
       ? (isNew ? `2027 Sticker unlocked: ${ks.name}! ${ks.fact}` : `You already earned ${ks.name}. Play another 2027 puzzle!`)
       : "New Year 2027 puzzle complete!";
     $("#winPanel").hidden = false;
     $("#nextBtn").textContent = g.level < list.length ? `Next: Level ${g.level + 1}` : "Replay Level 1";
     requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
-    triggerLevelCelebration(stage, r, g.id === "nyboss" ? "🎆 HAPPY 2027, AVYAN! 🎆" : "✨ YAY, AVYAN! ✨");
-    speak("Yay! Great job, Avyan!", "nwin-" + g.id);
+    triggerLevelCelebration(stage, r, g.id === "nyboss" ? "🎆 HAPPY 2027, AVYAN! 🎆" : "✨ AWESOME, AVYAN! ✨");
+    speak("Great job, Avyan!", "nwin-" + g.id);
     $("#playAgainBtn").focus({ preventScroll: true });
     return;
   }
@@ -7299,9 +7432,25 @@ const FAM_VOICE_COPY = {
   "inst-nysort": "Tap the right basket for each item!",
   "inst-nymath": "Solve the sum and tap the number!",
   "inst-nybuild": "Tap the letters in order to spell the word!",
+  "inst-nyhop": "Help the bunny hop on the number line to add!",
+  "inst-nycolumn": "Add the top and bottom numbers on the card!",
+  "inst-nycompare": "Feed the gator the right sign: greater, less, or equal!",
+  "inst-nyafter": "Tap the number that comes right after!",
+  "inst-nybefore": "Tap the missing number before or between!",
+  "inst-nytens": "Build the number using tens and ones blocks!",
+  "inst-nybackhop": "Hop the bunny backward on the number line!",
+  "inst-nymake": "Fill the ten frame to make ten!",
+  "inst-nyshapes": "Count the corners and tap the matching shape!",
+  "inst-nyorder": "Tap the numbers from smallest to biggest!",
   "inst-nyboss": "Beat four sparkle stages for twenty twenty seven!",
-  "ny-yes": "Yay! Right!",
+  "ny-yes": "Nice one!",
+  "ny-praise-b": "Spot on!",
+  "ny-praise-c": "Well done!",
+  "ny-praise-d": "Clever thinking!",
+  "ny-praise-e": "Awesome!",
+  "ny-praise-f": "Brilliant!",
   "ny-try": "Almost! Try again.",
+  "ny-try-b": "Good try! Look closely.",
   "ny-stage": "Next stage!",
   "ny-count-ask": "Now tap the right number!",
   "ny-go2027": "Three, two, one! Happy New Year twenty twenty seven!",
@@ -14863,8 +15012,35 @@ function nyYes(stage, el){
   burst(stage, r.left - sr.left + r.width / 2, r.top - sr.top + r.height / 2);
   sfxGood();
 }
-function nyRightSay(){ speak("Yay! Right!", "ny-yes"); }
-function nyTrySay(){ sfxGentle(); speak("Almost! Try again.", "ny-try"); }
+const NY_PRAISE_CLIPS = [
+  ["ny-yes", "Nice one!"],
+  ["ny-praise-b", "Spot on!"],
+  ["ny-praise-c", "Well done!"],
+  ["ny-praise-d", "Clever thinking!"],
+  ["ny-praise-e", "Awesome!"],
+  ["ny-praise-f", "Brilliant!"],
+];
+const NY_RETRY_CLIPS = [
+  ["ny-try", "Almost! Try again."],
+  ["ny-try-b", "Good try! Look closely."],
+];
+let _nyLastPraise = -1;
+let _nyLastRetry = -1;
+function nyRightSay(){
+  let idx = Math.floor(Math.random() * NY_PRAISE_CLIPS.length);
+  if (idx === _nyLastPraise) idx = (idx + 1) % NY_PRAISE_CLIPS.length;
+  _nyLastPraise = idx;
+  const [key, text] = NY_PRAISE_CLIPS[idx];
+  speak(text, key);
+}
+function nyTrySay(){
+  sfxGentle();
+  let idx = Math.floor(Math.random() * NY_RETRY_CLIPS.length);
+  if (idx === _nyLastRetry) idx = (idx + 1) % NY_RETRY_CLIPS.length;
+  _nyLastRetry = idx;
+  const [key, text] = NY_RETRY_CLIPS[idx];
+  speak(text, key);
+}
 function nyHud(stage, html, clipKey){
   stage.innerHTML = `<div class="ny-panel">${famBanner(html, clipKey)}</div>`;
   famBindSpeak(stage);
@@ -15310,7 +15486,7 @@ function startNybuild(stage, { finish }){
   render();
 }
 
-// Level 10 (Finale · All 3 Combined): 2027 Sparkle Grand Finale!
+// Level 20 (Finale · All 3 Combined): 2027 Sparkle Grand Finale!
 function startNyboss(stage, { finish }){
   const big = state.level === "big";
   let st = 0;
@@ -15426,6 +15602,696 @@ function startNyboss(stage, { finish }){
   render();
 }
 
+// Small helper: 4 unique number choices near ans within [min, max]
+function nyNumOpts(ans, min = 0, max = 99, extras = []){
+  const s = new Set([ans]);
+  for (const e of extras){
+    if (s.size < 4 && e >= min && e <= max) s.add(e);
+  }
+  const offsets = [1, -1, 2, -2, 3, -3, 10, -10];
+  for (const d of offsets){
+    if (s.size >= 4) break;
+    const cand = ans + d;
+    if (cand >= min && cand <= max) s.add(cand);
+  }
+  let k = min;
+  while (s.size < 4 && k <= max){ s.add(k); k++; }
+  return nyShuffle([...s]);
+}
+function nySayCount(n){
+  if (n >= 1 && n <= 10) speak(String(n), "num-" + n);
+}
+
+// Level 10 (Workbook): Rabbit Number Line Hop (+)
+function startNyhop(stage, { finish }){
+  const big = state.level === "big";
+  const rounds = big
+    ? [[4, 3], [2, 6], [5, 1], [7, 2]]
+    : [[2, 2], [3, 2], [4, 1], [5, 2]];
+  let idx = 0;
+  setDots(0, rounds.length);
+  function render(){
+    const [a, b] = rounds[idx];
+    const target = a + b;
+    let cur = a, hops = 0, locked = false;
+    const panel = nyHud(stage, `Round ${idx + 1}/${rounds.length} · Hop ${b} forward from ${a}!`, "inst-nyhop");
+    const opts = nyNumOpts(target, 1, 10);
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">🐰 Level 10 · Number Line Hop</span>
+      <div class="ny-tu-row">
+        <span class="ny-eq-big">${a} + ${b} = <span data-eq-ans>?</span></span>
+        <span class="ny-tu-box" aria-label="Tens and Units">
+          <span class="ny-tu-cell"><small>T</small><span data-t>0</span></span>
+          <span class="ny-tu-cell"><small>U</small><span data-u>${a}</span></span>
+        </span>
+      </div>
+      <div class="ny-numline-wrap">
+        <div class="ny-bunny-row">
+          ${Array.from({ length: 11 }, (_, n) => `<div class="ny-bunny-cell" data-bcell="${n}">${n === a ? `<span class="ny-bunny-sprite">🐰</span>` : ""}</div>`).join("")}
+        </div>
+        <div class="ny-bead-line">
+          ${Array.from({ length: 11 }, (_, n) => {
+            const cls = n === 0 || n === 10 ? "is-edge" : (n % 2 === 0 ? "is-even" : "is-odd");
+            return `<button type="button" class="ny-bead ${cls}${n === a ? " is-start is-current" : ""}" data-bead="${n}" aria-label="${n}">${n}</button>`;
+          }).join("")}
+        </div>
+      </div>
+      <div class="ny-choice-row">
+        <button type="button" class="ny-hop-btn" data-hop="1">🐰 Hop +1 (<span data-left>${b}</span> left)</button>
+      </div>
+      <div class="ny-num-row">
+        ${opts.map(n => `<button type="button" class="ny-num-btn" data-n="${n}">${n}</button>`).join("")}
+      </div>`);
+    const hopBtn = panel.querySelector("[data-hop]");
+    const leftEl = panel.querySelector("[data-left]");
+    const tEl = panel.querySelector("[data-t]");
+    const uEl = panel.querySelector("[data-u]");
+    const eqAns = panel.querySelector("[data-eq-ans]");
+    function doHop(){
+      if (locked || cur >= target || cur >= 10) return;
+      const prev = cur;
+      cur++; hops++;
+      const prevCell = panel.querySelector(`[data-bcell="${prev}"]`);
+      const nextCell = panel.querySelector(`[data-bcell="${cur}"]`);
+      const prevBead = panel.querySelector(`[data-bead="${prev}"]`);
+      const nextBead = panel.querySelector(`[data-bead="${cur}"]`);
+      if (prevCell) prevCell.innerHTML = "";
+      if (nextCell) nextCell.innerHTML = `<span class="ny-bunny-sprite">🐰</span>`;
+      if (prevBead){ prevBead.classList.remove("is-current"); prevBead.classList.add("is-visited"); }
+      if (nextBead) nextBead.classList.add("is-current");
+      if (tEl) tEl.textContent = String(Math.floor(cur / 10));
+      if (uEl) uEl.textContent = String(cur % 10);
+      const rem = b - hops;
+      if (leftEl) leftEl.textContent = String(Math.max(0, rem));
+      sfxPop(hops);
+      if (rem === 0){
+        hopBtn.disabled = true;
+        hopBtn.textContent = `Landed on ${cur}! Tap ${cur}`;
+        nySayCount(cur);
+        feedback(`The bunny landed on ${cur}! Tap ${cur} below!`);
+      } else {
+        nySayCount(hops);
+        feedback(`Hop ${hops}! Now on ${cur}. ${rem} more!`);
+      }
+    }
+    hopBtn.addEventListener("click", doHop);
+    $$(".ny-bead", panel).forEach(bd => bd.addEventListener("click", () => {
+      if (Number(bd.dataset.bead) === cur + 1 && cur < target) doHop();
+      else if (cur < target) nyWiggle(bd);
+    }));
+    $$(".ny-num-btn", panel).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      const val = Number(btn.dataset.n);
+      if (val === target){
+        locked = true;
+        if (eqAns) eqAns.textContent = String(target);
+        if (tEl) tEl.textContent = String(Math.floor(target / 10));
+        if (uEl) uEl.textContent = String(target % 10);
+        btn.classList.add("is-right");
+        nyYes(stage, btn);
+        idx++; setDots(idx, rounds.length);
+        feedback(`${a} + ${b} = ${target}!`);
+        if (idx >= rounds.length) gameTimeout(finish, 650);
+        else { nyRightSay(); gameTimeout(render, 850); }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback(`Try tapping Hop +1 to land on the answer!`);
+      }
+    }));
+  }
+  render();
+}
+
+// Level 11 (Workbook): Stacked Card Addition
+function startNycolumn(stage, { finish }){
+  const big = state.level === "big";
+  const pool = big
+    ? [[9, 1], [4, 3], [3, 0], [8, 1], [3, 1], [2, 7]]
+    : [[2, 1], [3, 2], [4, 0], [1, 4], [5, 1]];
+  const rounds = nyShuffle(pool).slice(0, 4);
+  const kids = ["👦", "👧", "🧒", "😄"];
+  let idx = 0;
+  setDots(0, rounds.length);
+  function render(){
+    const [a, b] = rounds[idx];
+    const ans = a + b;
+    const opts = nyNumOpts(ans, 0, 12);
+    const panel = nyHud(stage, `Round ${idx + 1}/${rounds.length} · Add top and bottom!`, "inst-nycolumn");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">➕ Level 11 · Stacked Flashcard</span>
+      <div class="ny-flashcard">
+        <span class="ny-flash-kid" aria-hidden="true">${kids[idx % kids.length]}</span>
+        <div class="ny-col-sum" aria-label="${a} plus ${b}">
+          <span></span><span>${a}</span>
+          <span class="ny-col-op">+</span><span>${b}</span>
+        </div>
+        <div class="ny-col-ans" data-col-ans>?</div>
+      </div>
+      <button type="button" class="ny-hint-btn" data-hint-btn>💡 Show Dots Hint</button>
+      <div class="ny-dot-hint" data-dot-hint hidden>
+        <span>${a > 0 ? "🟡".repeat(a) : "0"}</span>
+        <span>+</span>
+        <span>${b > 0 ? "🔵".repeat(b) : "0"}</span>
+      </div>
+      <div class="ny-num-row">
+        ${opts.map(n => `<button type="button" class="ny-num-btn" data-n="${n}">${n}</button>`).join("")}
+      </div>`);
+    const hintBtn = panel.querySelector("[data-hint-btn]");
+    const hintBox = panel.querySelector("[data-dot-hint]");
+    const ansEl = panel.querySelector("[data-col-ans]");
+    hintBtn.addEventListener("click", () => {
+      hintBox.hidden = !hintBox.hidden;
+      hintBtn.textContent = hintBox.hidden ? "💡 Show Dots Hint" : "🙈 Hide Dots";
+      sfxPop(1);
+    });
+    let locked = false;
+    $$(".ny-num-btn", panel).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      if (Number(btn.dataset.n) === ans){
+        locked = true;
+        ansEl.textContent = String(ans);
+        btn.classList.add("is-right");
+        nyYes(stage, btn);
+        idx++; setDots(idx, rounds.length);
+        feedback(`${a} + ${b} = ${ans}!`);
+        if (idx >= rounds.length) gameTimeout(finish, 650);
+        else { nyRightSay(); gameTimeout(render, 850); }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        hintBox.hidden = false;
+        hintBtn.textContent = "🙈 Hide Dots";
+        feedback(`Count the dots and try again!`);
+      }
+    }));
+  }
+  render();
+}
+
+// Level 12 (Workbook): Hungry Gator > < =
+function startNycompare(stage, { finish }){
+  const big = state.level === "big";
+  const rounds = big
+    ? nyShuffle([[25, 11], [60, 69], [66, 66], [15, 51], [19, 21], [44, 40]])
+        .filter((pair, i, arr) => i < 4)
+    : [[3, 2], [5, 5], [4, 9], [8, 6]];
+  // Ensure big mode always includes at least one equal pair for rich practice
+  if (big && !rounds.some(([x, y]) => x === y)) rounds[1] = [66, 66];
+  if (big && !rounds.some(([x, y]) => x < y)) rounds[2] = [15, 51];
+  let idx = 0;
+  setDots(0, rounds.length);
+  function render(){
+    const [a, b] = rounds[idx];
+    const ans = a > b ? ">" : a < b ? "<" : "=";
+    const panel = nyHud(stage, `Round ${idx + 1}/${rounds.length} · Compare ${a} and ${b}!`, "inst-nycompare");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">🐊 Level 12 · Hungry Gator &gt; &lt; =</span>
+      <div class="ny-compare-row">
+        <div class="ny-cmp-num">${a}</div>
+        <div class="ny-cmp-slot" data-cmp-slot>?</div>
+        <div class="ny-cmp-num">${b}</div>
+      </div>
+      <p class="ny-question">The gator mouth eats the bigger number!</p>
+      <div class="ny-choice-row">
+        <button type="button" class="ny-sign-btn" data-sign=">"><span>&gt;</span><small>Greater</small></button>
+        <button type="button" class="ny-sign-btn" data-sign="="><span>=</span><small>Equal</small></button>
+        <button type="button" class="ny-sign-btn" data-sign="<"><span>&lt;</span><small>Less</small></button>
+      </div>`);
+    const slot = panel.querySelector("[data-cmp-slot]");
+    let locked = false;
+    $$(".ny-sign-btn", panel).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      const pick = btn.dataset.sign;
+      if (pick === ans){
+        locked = true;
+        slot.textContent = ans;
+        slot.classList.add("is-filled");
+        btn.classList.add("is-right");
+        nyYes(stage, btn);
+        idx++; setDots(idx, rounds.length);
+        feedback(`${a} ${ans} ${b}!`);
+        if (idx >= rounds.length) gameTimeout(finish, 650);
+        else { nyRightSay(); gameTimeout(render, 850); }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback(a === b ? `${a} and ${b} are the same!` : `Which is bigger: ${a} or ${b}?`);
+      }
+    }));
+  }
+  render();
+}
+
+// Level 13 (Workbook): What Comes After? Rainbow Ladder
+function startNyafter(stage, { finish }){
+  const big = state.level === "big";
+  const rounds = big
+    ? nyShuffle([83, 39, 70, 19, 76, 41, 89, 10]).slice(0, 4)
+    : [4, 7, 9, 12];
+  let idx = 0;
+  setDots(0, rounds.length);
+  function render(){
+    const n = rounds[idx];
+    const ans = n + 1;
+    const opts = nyNumOpts(ans, 1, 99, [n - 1, n + 2, n % 10 === 9 ? n - 9 : n + 10]);
+    const panel = nyHud(stage, `Round ${idx + 1}/${rounds.length} · One more than ${n}?`, "inst-nyafter");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">🌈 Level 13 · What Comes After?</span>
+      <div class="ny-rainbow-card">
+        <span class="ny-rainbow-top" aria-hidden="true">🌈✨</span>
+        <div class="ny-ladder-row">
+          <div class="ny-ladder-num">${n}</div>
+          <span class="ny-eq-big" style="color:#a21caf">→</span>
+          <div class="ny-ladder-num is-blank" data-after-slot>?</div>
+        </div>
+      </div>
+      <div class="ny-num-row">
+        ${opts.map(v => `<button type="button" class="ny-num-btn" data-n="${v}">${v}</button>`).join("")}
+      </div>`);
+    const slot = panel.querySelector("[data-after-slot]");
+    let locked = false;
+    $$(".ny-num-btn", panel).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      if (Number(btn.dataset.n) === ans){
+        locked = true;
+        slot.textContent = String(ans);
+        slot.classList.remove("is-blank");
+        slot.classList.add("is-filled");
+        btn.classList.add("is-right");
+        nyYes(stage, btn);
+        idx++; setDots(idx, rounds.length);
+        feedback(`Right after ${n} comes ${ans}!`);
+        if (idx >= rounds.length) gameTimeout(finish, 650);
+        else { nyRightSay(); gameTimeout(render, 850); }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback(`Count one more up from ${n}!`);
+      }
+    }));
+  }
+  render();
+}
+
+// Level 14 (Workbook): One Less & Between!
+function startNybefore(stage, { finish }){
+  const big = state.level === "big";
+  const rounds = big
+    ? [{ t: "b", n: 20 }, { t: "m", a: 48, c: 50 }, { t: "b", n: 70 }, { t: "m", a: 18, c: 20 }]
+    : [{ t: "b", n: 6 }, { t: "m", a: 4, c: 6 }, { t: "b", n: 10 }, { t: "m", a: 7, c: 9 }];
+  let idx = 0;
+  setDots(0, rounds.length);
+  function render(){
+    const rd = rounds[idx];
+    const isBefore = rd.t === "b";
+    const ans = isBefore ? rd.n - 1 : rd.a + 1;
+    const opts = nyNumOpts(ans, 1, 99, isBefore ? [rd.n + 1, rd.n - 2, ans - 1] : [rd.a - 1, rd.c + 1, ans + 2]);
+    const prompt = isBefore
+      ? `Round ${idx + 1}/${rounds.length} · What comes before ${rd.n}?`
+      : `Round ${idx + 1}/${rounds.length} · What fits between ${rd.a} and ${rd.c}?`;
+    const panel = nyHud(stage, prompt, "inst-nybefore");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">🌉 Level 14 · ${isBefore ? "One Less (Before)" : "Number Between"}</span>
+      <div class="ny-rainbow-card">
+        <span class="ny-rainbow-top" aria-hidden="true">🌉🔢</span>
+        <div class="ny-ladder-row">
+          ${isBefore
+            ? `<div class="ny-ladder-num is-blank" data-miss-slot>?</div>
+               <span class="ny-eq-big" style="color:#6366f1">→</span>
+               <div class="ny-ladder-num">${rd.n}</div>`
+            : `<div class="ny-ladder-num">${rd.a}</div>
+               <div class="ny-ladder-num is-blank" data-miss-slot>?</div>
+               <div class="ny-ladder-num">${rd.c}</div>`}
+        </div>
+      </div>
+      <div class="ny-num-row">
+        ${opts.map(v => `<button type="button" class="ny-num-btn" data-n="${v}">${v}</button>`).join("")}
+      </div>`);
+    const slot = panel.querySelector("[data-miss-slot]");
+    let locked = false;
+    $$(".ny-num-btn", panel).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      if (Number(btn.dataset.n) === ans){
+        locked = true;
+        slot.textContent = String(ans);
+        slot.classList.remove("is-blank");
+        slot.classList.add("is-filled");
+        btn.classList.add("is-right");
+        nyYes(stage, btn);
+        idx++; setDots(idx, rounds.length);
+        feedback(isBefore ? `${ans} comes right before ${rd.n}!` : `${rd.a}, ${ans}, ${rd.c}!`);
+        if (idx >= rounds.length) gameTimeout(finish, 650);
+        else { nyRightSay(); gameTimeout(render, 850); }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback(isBefore ? `Count one step back from ${rd.n}!` : `Count forward from ${rd.a}!`);
+      }
+    }));
+  }
+  render();
+}
+
+// Level 15 (Workbook): Tens & Ones (T / U) Lab
+function startNytens(stage, { finish }){
+  const big = state.level === "big";
+  const targets = big ? [14, 23, 35, 42] : [12, 15, 21];
+  let idx = 0;
+  setDots(0, targets.length);
+  function render(){
+    const goal = targets[idx];
+    let tens = 0, ones = 0, locked = false;
+    const panel = nyHud(stage, `Round ${idx + 1}/${targets.length} · Build ${goal} with 10s & 1s!`, "inst-nytens");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">🧱 Level 15 · Tens &amp; Ones Lab</span>
+      <div class="ny-tu-row">
+        <span class="ny-eq-big">Goal: ${goal}</span>
+        <span class="ny-tu-box" aria-label="Your tens and ones">
+          <span class="ny-tu-cell"><small>T</small><span data-cur-t>0</span></span>
+          <span class="ny-tu-cell"><small>U</small><span data-cur-u>0</span></span>
+        </span>
+        <span class="ny-eq-big" style="color:#86efac">= <span data-cur-sum>0</span></span>
+      </div>
+      <div class="ny-ten-blocks" data-tray aria-live="polite"></div>
+      <div class="ny-block-btns">
+        <button type="button" class="ny-block-btn is-ten" data-add-ten>+10 Stick</button>
+        <button type="button" class="ny-block-btn is-one" data-add-one>+1 Cube</button>
+        <button type="button" class="ny-block-btn is-clear" data-clear-blk>Clear</button>
+      </div>`);
+    const tray = panel.querySelector("[data-tray]");
+    const curT = panel.querySelector("[data-cur-t]");
+    const curU = panel.querySelector("[data-cur-u]");
+    const curSum = panel.querySelector("[data-cur-sum]");
+    function sync(){
+      const total = tens * 10 + ones;
+      curT.textContent = String(tens);
+      curU.textContent = String(ones);
+      curSum.textContent = String(total);
+      tray.innerHTML =
+        `<span class="ny-stick">10</span>`.repeat(tens) +
+        `<span class="ny-cube">1</span>`.repeat(ones);
+      if (!tray.innerHTML) tray.innerHTML = `<span style="color:#fef9c3;opacity:.92;font-weight:800;">Tap +10 Stick or +1 Cube</span>`;
+      if (total === goal && !locked){
+        locked = true;
+        nyYes(stage, tray);
+        idx++; setDots(idx, targets.length);
+        feedback(`${tens} ten${tens === 1 ? "" : "s"} + ${ones} one${ones === 1 ? "" : "s"} = ${goal}!`);
+        if (idx >= targets.length) gameTimeout(finish, 700);
+        else { nyRightSay(); gameTimeout(render, 950); }
+      }
+    }
+    sync();
+    panel.querySelector("[data-add-ten]").addEventListener("click", () => {
+      if (locked) return;
+      if ((tens + 1) * 10 + ones <= goal && tens < 9){ tens++; sfxPop(2); sync(); }
+      else { nyWiggle(tray); nyTrySay(); feedback(`Too high! Try +1 Cube or Clear.`); }
+    });
+    panel.querySelector("[data-add-one]").addEventListener("click", () => {
+      if (locked) return;
+      if (tens * 10 + ones + 1 <= goal && ones < 9){ ones++; sfxPop(1); sync(); }
+      else { nyWiggle(tray); nyTrySay(); feedback(ones >= 9 ? `Max 9 cubes — trade for a +10 Stick!` : `Too high! Tap Clear to retry.`); }
+    });
+    panel.querySelector("[data-clear-blk]").addEventListener("click", () => {
+      if (locked) return;
+      tens = 0; ones = 0; sfxBloop(); sync();
+    });
+  }
+  render();
+}
+
+// Level 16 (Workbook): Bunny Hop Subtract (-)
+function startNybackhop(stage, { finish }){
+  const big = state.level === "big";
+  const rounds = big
+    ? [[8, 3], [9, 4], [10, 5], [7, 2]]
+    : [[6, 2], [7, 3], [8, 2]];
+  let idx = 0;
+  setDots(0, rounds.length);
+  function render(){
+    const [a, b] = rounds[idx];
+    const target = a - b;
+    let cur = a, hops = 0, locked = false;
+    const panel = nyHud(stage, `Round ${idx + 1}/${rounds.length} · Hop ${b} back from ${a}!`, "inst-nybackhop");
+    const opts = nyNumOpts(target, 0, 10);
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">🥕 Level 16 · Bunny Hop Subtract</span>
+      <div class="ny-tu-row">
+        <span class="ny-eq-big">${a} − ${b} = <span data-eq-ans>?</span></span>
+        <span class="ny-tu-box" aria-label="Tens and Units">
+          <span class="ny-tu-cell"><small>T</small><span data-t>${Math.floor(a / 10)}</span></span>
+          <span class="ny-tu-cell"><small>U</small><span data-u>${a % 10}</span></span>
+        </span>
+      </div>
+      <div class="ny-numline-wrap">
+        <div class="ny-bunny-row">
+          ${Array.from({ length: 11 }, (_, n) => `<div class="ny-bunny-cell" data-bcell="${n}">${n === a ? `<span class="ny-bunny-sprite">🐰</span>` : (n === target ? `🥕` : "")}</div>`).join("")}
+        </div>
+        <div class="ny-bead-line">
+          ${Array.from({ length: 11 }, (_, n) => {
+            const cls = n === 0 || n === 10 ? "is-edge" : (n % 2 === 0 ? "is-even" : "is-odd");
+            return `<button type="button" class="ny-bead ${cls}${n === a ? " is-start is-current" : ""}" data-bead="${n}" aria-label="${n}">${n}</button>`;
+          }).join("")}
+        </div>
+      </div>
+      <div class="ny-choice-row">
+        <button type="button" class="ny-hop-btn is-back" data-hop-back>⬅️ Hop −1 (<span data-left>${b}</span> left)</button>
+      </div>
+      <div class="ny-num-row">
+        ${opts.map(n => `<button type="button" class="ny-num-btn" data-n="${n}">${n}</button>`).join("")}
+      </div>`);
+    const hopBtn = panel.querySelector("[data-hop-back]");
+    const leftEl = panel.querySelector("[data-left]");
+    const tEl = panel.querySelector("[data-t]");
+    const uEl = panel.querySelector("[data-u]");
+    const eqAns = panel.querySelector("[data-eq-ans]");
+    function doBack(){
+      if (locked || cur <= target || cur <= 0) return;
+      const prev = cur;
+      cur--; hops++;
+      const prevCell = panel.querySelector(`[data-bcell="${prev}"]`);
+      const nextCell = panel.querySelector(`[data-bcell="${cur}"]`);
+      const prevBead = panel.querySelector(`[data-bead="${prev}"]`);
+      const nextBead = panel.querySelector(`[data-bead="${cur}"]`);
+      if (prevCell) prevCell.innerHTML = "";
+      if (nextCell) nextCell.innerHTML = `<span class="ny-bunny-sprite">🐰</span>`;
+      if (prevBead){ prevBead.classList.remove("is-current"); prevBead.classList.add("is-visited"); }
+      if (nextBead) nextBead.classList.add("is-current");
+      if (tEl) tEl.textContent = String(Math.floor(cur / 10));
+      if (uEl) uEl.textContent = String(cur % 10);
+      const rem = b - hops;
+      if (leftEl) leftEl.textContent = String(Math.max(0, rem));
+      sfxPop(hops);
+      if (rem === 0){
+        hopBtn.disabled = true;
+        hopBtn.textContent = `Landed on ${cur}! Tap ${cur}`;
+        nySayCount(cur);
+        feedback(`Got the carrot at ${cur}! Tap ${cur} below!`);
+      } else {
+        nySayCount(hops);
+        feedback(`Hop back ${hops}! Now on ${cur}.`);
+      }
+    }
+    hopBtn.addEventListener("click", doBack);
+    $$(".ny-bead", panel).forEach(bd => bd.addEventListener("click", () => {
+      if (Number(bd.dataset.bead) === cur - 1 && cur > target) doBack();
+      else if (cur > target) nyWiggle(bd);
+    }));
+    $$(".ny-num-btn", panel).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      if (Number(btn.dataset.n) === target){
+        locked = true;
+        if (eqAns) eqAns.textContent = String(target);
+        btn.classList.add("is-right");
+        nyYes(stage, btn);
+        idx++; setDots(idx, rounds.length);
+        feedback(`${a} − ${b} = ${target}!`);
+        if (idx >= rounds.length) gameTimeout(finish, 650);
+        else { nyRightSay(); gameTimeout(render, 850); }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback(`Try tapping Hop −1 toward the carrot!`);
+      }
+    }));
+  }
+  render();
+}
+
+// Level 17 (Workbook): Rainbow Make-10 Pairs
+function startNymake(stage, { finish }){
+  const big = state.level === "big";
+  const rounds = big ? [6, 7, 4, 8] : [5, 8, 7];
+  let idx = 0;
+  setDots(0, rounds.length);
+  function render(){
+    const a = rounds[idx];
+    const need = 10 - a;
+    let added = 0, locked = false;
+    const opts = nyNumOpts(need, 1, 9);
+    const panel = nyHud(stage, `Round ${idx + 1}/${rounds.length} · ${a} + ? = 10`, "inst-nymake");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">🌟 Level 17 · Make-10 Ten-Frame</span>
+      <span class="ny-eq-big">${a} + <span data-mk-q>?</span> = 10</span>
+      <div class="ny-tenframe">
+        ${Array.from({ length: 10 }, (_, i) => i < a
+          ? `<div class="ny-tf-slot is-fixed" aria-label="Blue star">⭐</div>`
+          : `<button type="button" class="ny-tf-slot" data-empty="${i}" aria-label="Fill star slot"></button>`).join("")}
+      </div>
+      <p class="ny-question" data-mk-hint>Tap the empty slots to make 10! (${added}/${need})</p>
+      <div class="ny-num-row" data-mk-opts hidden>
+        ${opts.map(n => `<button type="button" class="ny-num-btn" data-n="${n}">${n}</button>`).join("")}
+      </div>`);
+    const hint = panel.querySelector("[data-mk-hint]");
+    const optsRow = panel.querySelector("[data-mk-opts]");
+    const qSpan = panel.querySelector("[data-mk-q]");
+    $$("[data-empty]", panel).forEach(slot => slot.addEventListener("click", () => {
+      if (locked || slot.classList.contains("is-added")) return;
+      slot.classList.add("is-added");
+      slot.textContent = "💛";
+      added++;
+      sfxPop(added);
+      nySayCount(added);
+      if (added >= need){
+        hint.textContent = `Frame is FULL (10)! How many gold hearts did you add?`;
+        optsRow.hidden = false;
+      } else {
+        hint.textContent = `Keep tapping empty slots! (${added}/${need})`;
+      }
+    }));
+    $$(".ny-num-btn", panel).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      if (Number(btn.dataset.n) === need){
+        locked = true;
+        qSpan.textContent = String(need);
+        btn.classList.add("is-right");
+        nyYes(stage, btn);
+        idx++; setDots(idx, rounds.length);
+        feedback(`${a} + ${need} = 10!`);
+        if (idx >= rounds.length) gameTimeout(finish, 650);
+        else { nyRightSay(); gameTimeout(render, 850); }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback(`Count the gold hearts in the frame!`);
+      }
+    }));
+  }
+  render();
+}
+
+// Level 18 (Workbook): Shape & Side Builder
+function startNyshapes(stage, { finish }){
+  const big = state.level === "big";
+  const all = {
+    triangle:  { name: "Triangle",  color: "#f97316", pts: [[84,18],[146,118],[22,118]],  svg: `<polygon points="84,18 146,118 22,118" fill="#fed7aa" stroke="#ea580c" stroke-width="6" stroke-linejoin="round"/>` },
+    square:    { name: "Square",    color: "#3b82f6", pts: [[40,24],[128,24],[128,112],[40,112]], svg: `<rect x="40" y="24" width="88" height="88" rx="4" fill="#bfdbfe" stroke="#2563eb" stroke-width="6"/>` },
+    rectangle: { name: "Rectangle", color: "#8b5cf6", pts: [[20,34],[148,34],[148,104],[20,104]], svg: `<rect x="20" y="34" width="128" height="70" rx="4" fill="#ddd6fe" stroke="#7c3aed" stroke-width="6"/>` },
+    pentagon:  { name: "Pentagon",  color: "#ec4899", pts: [[84,16],[144,58],[122,120],[46,120],[24,58]], svg: `<polygon points="84,16 144,58 122,120 46,120 24,58" fill="#fbcfe8" stroke="#db2777" stroke-width="6" stroke-linejoin="round"/>` },
+    diamond:   { name: "Diamond",   color: "#14b8a6", pts: [[84,14],[144,68],[84,122],[24,68]], svg: `<polygon points="84,14 144,68 84,122 24,68" fill="#99f6e4" stroke="#0d9488" stroke-width="6" stroke-linejoin="round"/>` },
+    circle:    { name: "Circle",    color: "#eab308", pts: [], svg: `<circle cx="84" cy="68" r="50" fill="#fef08a" stroke="#ca8a04" stroke-width="6"/>` },
+  };
+  const order = big
+    ? ["triangle", "rectangle", "pentagon", "diamond"]
+    : ["triangle", "square", "circle"];
+  const allNames = Object.values(all).map(s => s.name);
+  let idx = 0;
+  setDots(0, order.length);
+  function render(){
+    const sh = all[order[idx]];
+    const wrongs = nyShuffle(allNames.filter(n => n !== sh.name)).slice(0, 3);
+    const opts = nyShuffle([sh.name, ...wrongs]);
+    let tapped = 0, locked = false;
+    const panel = nyHud(stage, `Round ${idx + 1}/${order.length} · ${sh.pts.length ? "Tap the corners, then name the shape!" : "0 corners — round shape! Name it!"}`, "inst-nyshapes");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">🔷 Level 18 · Shape &amp; Corner Builder</span>
+      <div class="ny-shape-board">
+        <svg viewBox="0 0 168 136" role="img" aria-label="Mystery shape">
+          ${sh.svg}
+          ${sh.pts.map(([x, y], i) => `<circle class="ny-corner-dot" data-dot="${i}" cx="${x}" cy="${y}" r="11" fill="#fde047" stroke="#0f172a" stroke-width="3"/>`).join("")}
+        </svg>
+      </div>
+      <p class="ny-question" data-sh-cnt>${sh.pts.length ? `Corners tapped: 0/${sh.pts.length}` : "No corners — all round!"}</p>
+      <div class="ny-choice-row">
+        ${opts.map(nm => `<button type="button" class="ny-choice-btn" data-name="${nm}">${nm}</button>`).join("")}
+      </div>`);
+    const cntEl = panel.querySelector("[data-sh-cnt]");
+    $$(".ny-corner-dot", panel).forEach(dot => dot.addEventListener("click", () => {
+      if (locked || dot.dataset.lit === "1") return;
+      dot.dataset.lit = "1";
+      dot.setAttribute("fill", "#4ade80");
+      dot.setAttribute("r", "13");
+      tapped++;
+      sfxPop(tapped);
+      nySayCount(tapped);
+      cntEl.textContent = tapped >= sh.pts.length
+        ? `${tapped} corners counted! Tap the shape name!`
+        : `Corners tapped: ${tapped}/${sh.pts.length}`;
+    }));
+    $$(".ny-choice-btn", panel).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      if (btn.dataset.name === sh.name){
+        locked = true;
+        btn.classList.add("is-right");
+        nyYes(stage, btn);
+        idx++; setDots(idx, order.length);
+        feedback(`Yes! ${sh.name}${sh.pts.length ? ` has ${sh.pts.length} corners` : " has 0 corners"}!`);
+        if (idx >= order.length) gameTimeout(finish, 650);
+        else { nyRightSay(); gameTimeout(render, 850); }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback(`Count the corners on the shape!`);
+      }
+    }));
+  }
+  render();
+}
+
+// Level 19 (Workbook): Small-to-Big Rocket Sort
+function startNyorder(stage, { finish }){
+  const big = state.level === "big";
+  const rounds = big
+    ? [[19, 60, 11, 44], [51, 15, 25, 39], [89, 41, 70, 19]]
+    : [[7, 2, 5], [12, 4, 9], [10, 1, 6]];
+  let idx = 0;
+  setDots(0, rounds.length);
+  function render(){
+    const nums = rounds[idx];
+    const sorted = [...nums].sort((x, y) => x - y);
+    const pool = nyShuffle(nums);
+    let pos = 0, locked = false;
+    const panel = nyHud(stage, `Round ${idx + 1}/${rounds.length} · Smallest to biggest!`, "inst-nyorder");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">🚀 Level 19 · Small-to-Big Rocket Sort</span>
+      <div class="ny-order-rail">
+        ${sorted.map((_, i) => `<span class="ny-order-slot" data-oslot="${i}">?</span>`).join("")}
+      </div>
+      <p class="ny-question">Tap the SMALLEST number left!</p>
+      <div class="ny-num-row">
+        ${pool.map(v => `<button type="button" class="ny-num-btn" data-n="${v}">${v}</button>`).join("")}
+      </div>`);
+    $$(".ny-num-btn", panel).forEach(btn => btn.addEventListener("click", () => {
+      if (locked || btn.disabled) return;
+      const val = Number(btn.dataset.n);
+      if (val === sorted[pos]){
+        const sl = panel.querySelector(`[data-oslot="${pos}"]`);
+        if (sl){ sl.textContent = String(val); sl.classList.add("is-filled"); }
+        btn.disabled = true;
+        sfxPop(pos + 1);
+        nySayCount(pos + 1);
+        pos++;
+        if (pos >= sorted.length){
+          locked = true;
+          nyYes(stage, panel.querySelector(".ny-order-rail"));
+          idx++; setDots(idx, rounds.length);
+          feedback(`Launch order: ${sorted.join(" → ")}!`);
+          if (idx >= rounds.length) gameTimeout(finish, 700);
+          else { nyRightSay(); gameTimeout(render, 950); }
+        } else {
+          feedback(`Good! Now tap the next smallest number.`);
+        }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback(`Look for the smallest number left!`);
+      }
+    }));
+  }
+  render();
+}
+
 const GAME_STARTERS = {
   hello: startStarter, colors: startStarter, bubblesort: startStarter, shapes: startStarter, matching: startStarter,
   bigsmall: startStarter, patterns: startStarter, rescue: startStarter, moreless: startStarter, sequence: startStarter,
@@ -15458,7 +16324,10 @@ const GAME_STARTERS = {
   clmulti: startClmulti, clecho: startClecho, cljigsaw: startCljigsaw, clodd: startClodd, clcount: startClcount,
   clhighway: startClhighway, clmascot: startClmascot, clfirstletter: startClfirstletter, clgarage: startClgarage, clworldboss: startClworldboss,
   nyodd: startNyodd, nycount: startNycount, nypattern: startNypattern, nyfirst: startNyfirst, nyfeelings: startNyfeelings,
-  nyrhyme: startNyrhyme, nysort: startNysort, nymath: startNymath, nybuild: startNybuild, nyboss: startNyboss,
+  nyrhyme: startNyrhyme, nysort: startNysort, nymath: startNymath, nybuild: startNybuild,
+  nyhop: startNyhop, nycolumn: startNycolumn, nycompare: startNycompare, nyafter: startNyafter, nybefore: startNybefore,
+  nytens: startNytens, nybackhop: startNybackhop, nymake: startNymake, nyshapes: startNyshapes, nyorder: startNyorder,
+  nyboss: startNyboss,
 };
 
 /* ============================================================
@@ -15505,7 +16374,7 @@ $$(".mode-btn").forEach(b => b.addEventListener("click", () => {
   } else if (nextTab === "ny2027"){
     sfxSleigh();
     if (bgMusicWanted && !state.muted) startHolidayMusic({ withHoHo: true });
-    toast("Happy New Year 2027, Avyan! 10 sparkle puzzles await!");
+    toast("Happy New Year 2027, Avyan! 20 sparkle puzzles await!");
   } else if (nextTab === "carlogos"){
     stopHolidayMusic();
     sfxBell(920);
