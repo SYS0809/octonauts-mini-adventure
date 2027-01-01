@@ -1,5 +1,5 @@
 // Change this version when the cached game assets change.
-const CACHE = "octonauts-offline-v25";
+const CACHE = "octonauts-offline-v26";
 const ASSETS = [
   "./",
   "index.html",
@@ -612,6 +612,24 @@ const ASSETS = [
   "audio/nwin-nymake.mp3",
   "audio/nwin-nyshapes.mp3",
   "audio/nwin-nyorder.mp3",
+  "audio/inst-nybmw.mp3",
+  "audio/inst-nytraffic.mp3",
+  "audio/inst-nycall.mp3",
+  "audio/inst-nyjigsaw.mp3",
+  "audio/inst-nytrip.mp3",
+  "audio/nwin-nybmw.mp3",
+  "audio/nwin-nytraffic.mp3",
+  "audio/nwin-nycall.mp3",
+  "audio/nwin-nyjigsaw.mp3",
+  "audio/nwin-nytrip.mp3",
+  "audio/ny-bmw-model.mp3",
+  "audio/ny-bmw-ready.mp3",
+  "audio/ny-call-ask.mp3",
+  "audio/ny-call-hi.mp3",
+  "audio/ny-call-kind.mp3",
+  "audio/ny-jig-bridge.mp3",
+  "audio/ny-jig-clock.mp3",
+  "audio/ny-trip-help.mp3",
 ];
 
 self.addEventListener("install", event => {

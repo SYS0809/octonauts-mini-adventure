@@ -426,6 +426,11 @@ body.is-ny2027 .mission-next-btn.primary{background:#db2777; box-shadow:0 6px 0 
 .thumb-nymake{background:linear-gradient(160deg,#0c4a6e,#fbbf24);}
 .thumb-nyshapes{background:linear-gradient(160deg,#312e81,#34d399);}
 .thumb-nyorder{background:linear-gradient(160deg,#1e293b,#f59e0b);}
+.thumb-nybmw{background:linear-gradient(160deg,#0f172a,#0284c7);}
+.thumb-nytraffic{background:linear-gradient(160deg,#14532d,#ef4444);}
+.thumb-nycall{background:linear-gradient(160deg,#065f46,#34d399);}
+.thumb-nyjigsaw{background:linear-gradient(160deg,#1e3a8a,#f59e0b);}
+.thumb-nytrip{background:linear-gradient(160deg,#4c1d95,#fb7185);}
 
 /* --- New Year 2027 Avyan mini-games --- */
 .ny-poster-ico{border-radius:50%; object-fit:cover; object-position:center 40%; border:2.5px solid #fde047; box-shadow:0 2px 6px rgba(0,0,0,.35);}
@@ -609,6 +614,118 @@ body.is-ny2027 .mission-next-btn.primary{background:#db2777; box-shadow:0 6px 0 
   .ny-cmp-num{min-width:72px; min-height:72px;}
   .ny-cmp-slot{min-width:62px; min-height:62px;}
   .ny-tenframe{grid-template-columns:repeat(5,minmax(42px,52px)); gap:6px;}
+}
+
+/* --- Central London BMW X3 Road Trip levels 20-24 --- */
+.ny-emblem-grid{display:grid; grid-template-columns:repeat(2,minmax(122px,168px)); gap:12px; justify-content:center; width:100%;}
+.ny-emblem-btn{min-height:112px; padding:12px; border-radius:22px; border:4px solid rgba(253,224,71,.78); background:linear-gradient(180deg,#1e293b,#0f172a);
+  color:#f8fafc; font-family:"Fredoka","Nunito",system-ui,sans-serif; font-weight:900; font-size:1rem;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; cursor:pointer;
+  box-shadow:0 6px 0 rgba(15,23,42,.75); transition:transform .14s ease;}
+.ny-emblem-btn svg{width:64px; height:64px;}
+.ny-emblem-btn:active{transform:translateY(3px);}
+.ny-emblem-btn.is-right{border-color:#4ade80; background:linear-gradient(180deg,#166534,#14532d); color:#fff; box-shadow:0 6px 0 #052e16;}
+.ny-model-hero{width:min(340px,92vw); padding:12px 16px; border-radius:24px;
+  background:linear-gradient(135deg,#0f172a,#1e3a8a); border:3.5px solid #38bdf8;
+  display:flex; flex-direction:column; align-items:center; gap:6px; color:#fff;}
+.ny-model-hero svg{width:190px; height:86px;}
+.ny-model-badge{display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:999px;
+  background:rgba(255,255,255,.16); font-weight:900; font-size:.88rem; color:#fde047;}
+.ny-model-grid{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; width:100%; max-width:380px;}
+.ny-model-btn{min-width:86px; min-height:66px; padding:8px 18px; border-radius:20px; border:4px solid #38bdf8;
+  background:#fff; color:#0f172a; font-family:"Fredoka","Nunito",system-ui,sans-serif; font-size:1.75rem; font-weight:900;
+  box-shadow:0 6px 0 #0369a1; cursor:pointer;}
+.ny-model-btn:active{transform:translateY(3px);}
+.ny-model-btn.is-right{background:#86efac; border-color:#15803d; color:#052e16; box-shadow:0 6px 0 #166534;}
+.ny-cockpit-grid{display:grid; grid-template-columns:repeat(3,minmax(92px,118px)); gap:10px; justify-content:center; width:100%;}
+.ny-cockpit-btn{min-height:94px; padding:10px 6px; border-radius:20px; border:3.5px solid #fde047;
+  background:rgba(15,23,42,.82); color:#fff; font-weight:900; font-size:.86rem; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; box-shadow:0 5px 0 rgba(0,0,0,.45);}
+.ny-cockpit-btn span{font-size:2rem; line-height:1;}
+.ny-cockpit-btn.is-done{background:#16a34a; border-color:#bbf7d0; color:#fff; box-shadow:0 5px 0 #14532d;}
+
+.ny-traffic-stage{width:100%; max-width:440px; padding:12px; border-radius:24px;
+  background:linear-gradient(180deg,#1e3a8a 0%,#38bdf8 58%,#475569 58%,#1e293b 100%);
+  border:3.5px solid rgba(253,224,71,.75); display:flex; align-items:center; justify-content:space-between; gap:10px;
+  box-sizing:border-box; overflow:hidden; position:relative;}
+.ny-traffic-pole{width:64px; flex:0 0 64px; padding:8px 6px; border-radius:18px; background:#0f172a; border:3px solid #94a3b8;
+  display:flex; flex-direction:column; align-items:center; gap:8px; box-shadow:0 6px 0 rgba(0,0,0,.45);}
+.ny-lamp{width:40px; height:40px; border-radius:50%; background:#334155; border:2.5px solid #1e293b;
+  transition:background .2s ease, box-shadow .2s ease, transform .2s ease;}
+.ny-lamp.is-red.is-lit{background:#ef4444; box-shadow:0 0 18px #f87171, 0 0 6px #fff inset; transform:scale(1.08);}
+.ny-lamp.is-yellow.is-lit{background:#facc15; box-shadow:0 0 18px #fde047, 0 0 6px #fff inset; transform:scale(1.08);}
+.ny-lamp.is-green.is-lit{background:#22c55e; box-shadow:0 0 18px #4ade80, 0 0 6px #fff inset; transform:scale(1.08);}
+.ny-road-lane{flex:1; min-width:0; display:flex; flex-direction:column; justify-content:flex-end; align-items:stretch; height:152px; position:relative;}
+.ny-road-sky{font-size:.82rem; font-weight:900; color:#fff; background:rgba(15,23,42,.55); padding:4px 10px; border-radius:999px;
+  align-self:flex-start; margin-bottom:auto;}
+.ny-road-strip{position:relative; height:64px; display:flex; align-items:flex-end; border-bottom:4px dashed #fde047;}
+.ny-suv-wrap{width:136px; transition:transform .55s cubic-bezier(.22,1.25,.36,1);}
+.ny-suv-wrap svg{width:100%; height:auto; display:block;}
+.ny-suv-wrap.is-go{transform:translateX(72px);}
+.ny-suv-wrap.is-wait{transform:translateX(12px);}
+.ny-pedal-row{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; width:100%; max-width:420px;}
+.ny-pedal-btn{min-height:74px; padding:8px 6px; border-radius:20px; border:3.5px solid #fff; font-family:"Fredoka","Nunito",system-ui,sans-serif;
+  font-size:1.05rem; font-weight:900; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  box-shadow:0 6px 0 rgba(0,0,0,.4);}
+.ny-pedal-btn.is-stop{background:#ef4444; color:#fff;}
+.ny-pedal-btn.is-wait{background:#facc15; color:#422006;}
+.ny-pedal-btn.is-go{background:#22c55e; color:#052e16;}
+.ny-pedal-btn:active{transform:translateY(3px);}
+
+.ny-phone-card{width:min(320px,90vw); padding:16px 14px; border-radius:28px;
+  background:linear-gradient(180deg,#0f172a,#1e293b); border:4px solid #34d399; color:#fff;
+  display:flex; flex-direction:column; align-items:center; gap:8px; box-shadow:0 8px 0 rgba(6,78,59,.7);}
+.ny-phone-card.is-ringing{animation:nyPhoneRing .5s ease-in-out infinite alternate;}
+@keyframes nyPhoneRing{0%{transform:rotate(-2deg);}100%{transform:rotate(2deg);}}
+.ny-phone-avatar{width:88px; height:88px; border-radius:50%; background:#dcfce7; border:4px solid #34d399; overflow:hidden; display:grid; place-items:center;}
+.ny-phone-avatar svg{width:82px; height:82px;}
+.ny-call-log{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px;
+  background:rgba(52,211,153,.2); border:2px solid #34d399; color:#bbf7d0; font-weight:900; font-size:.9rem;}
+.ny-call-btn{min-width:136px; min-height:58px; padding:10px 18px; border-radius:999px; border:3px solid #fff;
+  font-family:"Fredoka","Nunito",system-ui,sans-serif; font-size:1.15rem; font-weight:900; cursor:pointer;
+  box-shadow:0 5px 0 rgba(0,0,0,.45);}
+.ny-call-btn.is-answer{background:#22c55e; color:#052e16;}
+.ny-call-btn.is-bye{background:#fb7185; color:#fff;}
+.ny-call-bubble{padding:10px 14px; border-radius:18px; background:#ecfdf5; color:#064e3b; font-weight:800; font-size:.98rem; line-height:1.3;}
+
+.ny-jig-stage{display:flex; flex-direction:column; align-items:center; gap:10px; width:100%;}
+.ny-jig-top{display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;}
+.ny-jig-ref-wrap{display:flex; flex-direction:column; align-items:center; gap:4px; color:#fef08a; font-size:.78rem; font-weight:900;}
+.ny-jig-ref{width:104px; height:84px; border-radius:14px; overflow:hidden; border:3px solid #fde047; background:#0f172a; box-shadow:0 4px 0 rgba(0,0,0,.4);}
+.ny-jig-ref svg{width:104px; height:84px; display:block;}
+.ny-jig-grid{display:grid; grid-template-columns:repeat(2,140px); grid-template-rows:repeat(2,112px); gap:4px; padding:6px;
+  border-radius:18px; background:rgba(15,23,42,.85); border:4px solid #fde047; box-shadow:0 8px 0 rgba(30,27,75,.6);}
+.ny-jig-grid.is-solved{border-color:#4ade80; box-shadow:0 0 22px rgba(74,222,128,.75); gap:0;}
+.ny-jig-tile{position:relative; width:140px; height:112px; padding:0; border:3px solid rgba(255,255,255,.55);
+  border-radius:10px; overflow:hidden; background:#1e293b; cursor:pointer; transition:transform .12s ease, border-color .12s ease;}
+.ny-jig-grid.is-solved .ny-jig-tile{border-width:0; border-radius:0;}
+.ny-jig-tile.is-sel{border-color:#fde047; transform:scale(.95); box-shadow:0 0 0 4px rgba(253,224,71,.75); z-index:2;}
+.ny-jig-tile svg{position:absolute; width:200%; height:200%; max-width:none; pointer-events:none;}
+.ny-jig-reveal{width:280px; height:224px; border-radius:18px; overflow:hidden; border:4px solid #4ade80; box-shadow:0 0 22px rgba(74,222,128,.65);}
+.ny-jig-reveal svg{width:100%; height:100%; display:block;}
+.ny-jig-bridge-leaf{transition:transform .55s cubic-bezier(.22,1.25,.36,1);}
+.ny-jig-boat{transition:transform .9s ease-out;}
+.ny-jig-bonus-btn{min-height:56px; padding:10px 22px; border-radius:999px; border:3px solid #fff;
+  background:linear-gradient(180deg,#fde047,#f59e0b); color:#422006; font-family:"Fredoka","Nunito",system-ui,sans-serif;
+  font-size:1.12rem; font-weight:900; box-shadow:0 5px 0 #b45309; cursor:pointer;}
+
+.ny-crew-trio{display:inline-flex; align-items:center; justify-content:center; gap:0; margin-bottom:2px;}
+.ny-crew-mini{width:46px; height:46px; border-radius:50%; background:#fff; border:2.5px solid #fde047; overflow:hidden; margin:0 -4px;}
+.ny-crew-mini svg{width:42px; height:42px;}
+.ny-trip-grid{display:grid; grid-template-columns:repeat(2,minmax(130px,196px)); gap:10px; justify-content:center; width:100%;}
+.ny-trip-btn{min-height:102px; padding:10px 8px; border-radius:20px; border:3.5px solid #fde047; background:#fff; color:#1e1b4b;
+  font-family:"Fredoka","Nunito",system-ui,sans-serif; font-weight:900; font-size:.98rem; line-height:1.2; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; box-shadow:0 6px 0 #4c1d95;}
+.ny-trip-btn .ny-t-ico{font-size:2rem; line-height:1;}
+.ny-trip-btn.is-right{background:#86efac; border-color:#15803d; color:#052e16; box-shadow:0 6px 0 #166534;}
+.ny-trip-btn:active{transform:translateY(3px);}
+
+@media (max-width:390px){
+  .ny-jig-grid{grid-template-columns:repeat(2,126px); grid-template-rows:repeat(2,100px);}
+  .ny-jig-tile{width:126px; height:100px;}
+  .ny-jig-reveal{width:252px; height:200px;}
+  .ny-suv-wrap{width:116px;}
+  .ny-suv-wrap.is-go{transform:translateX(56px);}
 }
 
 /* --- Full-screen stadium sparkle celebration overlay --- */

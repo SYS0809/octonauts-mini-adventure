@@ -3815,9 +3815,9 @@
     {
       "id": "crew-sparky",
       "file": "audio/crew-sparky.mp3",
-      "durationSec": 6.034,
-      "bytes": 24364,
-      "text": "Happy New Year twenty twenty seven, Avyan! Let's play twenty sparkle puzzles!"
+      "durationSec": 6.452,
+      "bytes": 26036,
+      "text": "Happy New Year twenty twenty seven, Avyan! Let's play twenty five sparkle puzzles!"
     },
     {
       "id": "inst-nyodd",
@@ -4210,7 +4210,133 @@
       "durationSec": 3.527,
       "bytes": 14333,
       "text": "Rocket order champion! Smooth launch!"
+    },
+    {
+      "id": "inst-nybmw",
+      "file": "audio/inst-nybmw.mp3",
+      "durationSec": 4.362,
+      "bytes": 17677,
+      "text": "Spot Avyan's car logo, then pick the BMW model!"
+    },
+    {
+      "id": "inst-nytraffic",
+      "file": "audio/inst-nytraffic.mp3",
+      "durationSec": 4.78,
+      "bytes": 19349,
+      "text": "Watch the London traffic light and tap stop, wait, or go!"
+    },
+    {
+      "id": "inst-nycall",
+      "file": "audio/inst-nycall.mp3",
+      "durationSec": 5.042,
+      "bytes": 20394,
+      "text": "Answer Ishu Mama's call, then count how many times he called!"
+    },
+    {
+      "id": "inst-nyjigsaw",
+      "file": "audio/inst-nyjigsaw.mp3",
+      "durationSec": 4.153,
+      "bytes": 16841,
+      "text": "Swap the puzzle pieces to build London Bridge and Big Ben!"
+    },
+    {
+      "id": "inst-nytrip",
+      "file": "audio/inst-nytrip.mp3",
+      "durationSec": 3.265,
+      "bytes": 13288,
+      "text": "Answer each Central London road trip clue!"
+    },
+    {
+      "id": "nwin-nybmw",
+      "file": "audio/nwin-nybmw.mp3",
+      "durationSec": 5.277,
+      "bytes": 21334,
+      "text": "Vroom, vroom! Avyan's BMW X3 is ready to roll!"
+    },
+    {
+      "id": "nwin-nytraffic",
+      "file": "audio/nwin-nytraffic.mp3",
+      "durationSec": 3.605,
+      "bytes": 14647,
+      "text": "Safe London driver! Super traffic eyes!"
+    },
+    {
+      "id": "nwin-nycall",
+      "file": "audio/nwin-nycall.mp3",
+      "durationSec": 5.016,
+      "bytes": 20289,
+      "text": "Ring, ring! Ishu Mama called one time! Sweet call!"
+    },
+    {
+      "id": "nwin-nyjigsaw",
+      "file": "audio/nwin-nyjigsaw.mp3",
+      "durationSec": 4.545,
+      "bytes": 18408,
+      "text": "London landmark master! Stunning bridge and clock tower!"
+    },
+    {
+      "id": "nwin-nytrip",
+      "file": "audio/nwin-nytrip.mp3",
+      "durationSec": 4.833,
+      "bytes": 19558,
+      "text": "Central London road trip complete! Helpful boy, Avyan!"
+    },
+    {
+      "id": "ny-bmw-model",
+      "file": "audio/ny-bmw-model.mp3",
+      "durationSec": 3.971,
+      "bytes": 16109,
+      "text": "Now tap which BMW model is Avyan's car!"
+    },
+    {
+      "id": "ny-bmw-ready",
+      "file": "audio/ny-bmw-ready.mp3",
+      "durationSec": 3.918,
+      "bytes": 15900,
+      "text": "Buckle up, lock the doors, and start the engine!"
+    },
+    {
+      "id": "ny-call-ask",
+      "file": "audio/ny-call-ask.mp3",
+      "durationSec": 3.553,
+      "bytes": 14438,
+      "text": "How many times did Ishu Mama call in the car?"
+    },
+    {
+      "id": "ny-call-hi",
+      "file": "audio/ny-call-hi.mp3",
+      "durationSec": 3.683,
+      "bytes": 14960,
+      "text": "Hi Avyan! Enjoy your Central London trip!"
+    },
+    {
+      "id": "ny-call-kind",
+      "file": "audio/ny-call-kind.mp3",
+      "durationSec": 3.265,
+      "bytes": 13288,
+      "text": "What kind words do we say to Ishu Mama?"
+    },
+    {
+      "id": "ny-jig-bridge",
+      "file": "audio/ny-jig-bridge.mp3",
+      "durationSec": 2.508,
+      "bytes": 10258,
+      "text": "Tap to lift the bridge for the boat!"
+    },
+    {
+      "id": "ny-jig-clock",
+      "file": "audio/ny-jig-clock.mp3",
+      "durationSec": 3.422,
+      "bytes": 13915,
+      "text": "Tap to ring Big Ben! Chime, chime!"
+    },
+    {
+      "id": "ny-trip-help",
+      "file": "audio/ny-trip-help.mp3",
+      "durationSec": 3.971,
+      "bytes": 16109,
+      "text": "Was Avyan a helpful boy while Daddy Abhi drove?"
     }
   ],
-  "totalBytes": 14367424
+  "totalBytes": 14665858
 }

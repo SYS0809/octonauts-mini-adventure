@@ -586,7 +586,7 @@ CLIPS = [
     ("car-garage", "Check the emblem shape and park it in the matching pit bay — Animals, Circles, or Sharp Shapes!"),
     ("car-worldboss", "Finish all four World Grand Prix challenges step by step to lift the World Badge Crown!"),
     # --- New Year 2027 Avyan Tab (en-IN-NeerjaNeural lady-only voice clips) ---
-    ("crew-sparky", "Happy New Year twenty twenty seven, Avyan! Let's play twenty sparkle puzzles!"),
+    ("crew-sparky", "Happy New Year twenty twenty seven, Avyan! Let's play twenty five sparkle puzzles!"),
     ("inst-nyodd", "Tap the one picture that is different!"),
     ("inst-nycount", "Count the party items, then tap the number!"),
     ("inst-nypattern", "What comes next in the sparkle pattern?"),
@@ -644,6 +644,25 @@ CLIPS = [
     ("nwin-nymake", "Perfect ten! Fantastic job!"),
     ("nwin-nyshapes", "Shape detective! Spot on!"),
     ("nwin-nyorder", "Rocket order champion! Smooth launch!"),
+    # --- Levels 20-24: Central London BMW X3 Road Trip & Landmarks ---
+    ("inst-nybmw", "Spot Avyan's car logo, then pick the BMW model!"),
+    ("inst-nytraffic", "Watch the London traffic light and tap stop, wait, or go!"),
+    ("inst-nycall", "Answer Ishu Mama's call, then count how many times he called!"),
+    ("inst-nyjigsaw", "Swap the puzzle pieces to build London Bridge and Big Ben!"),
+    ("inst-nytrip", "Answer each Central London road trip clue!"),
+    ("nwin-nybmw", "Vroom, vroom! Avyan's BMW X3 is ready to roll!"),
+    ("nwin-nytraffic", "Safe London driver! Super traffic eyes!"),
+    ("nwin-nycall", "Ring, ring! Ishu Mama called one time! Sweet call!"),
+    ("nwin-nyjigsaw", "London landmark master! Stunning bridge and clock tower!"),
+    ("nwin-nytrip", "Central London road trip complete! Helpful boy, Avyan!"),
+    ("ny-bmw-model", "Now tap which BMW model is Avyan's car!"),
+    ("ny-bmw-ready", "Buckle up, lock the doors, and start the engine!"),
+    ("ny-call-ask", "How many times did Ishu Mama call in the car?"),
+    ("ny-call-hi", "Hi Avyan! Enjoy your Central London trip!"),
+    ("ny-call-kind", "What kind words do we say to Ishu Mama?"),
+    ("ny-jig-bridge", "Tap to lift the bridge for the boat!"),
+    ("ny-jig-clock", "Tap to ring Big Ben! Chime, chime!"),
+    ("ny-trip-help", "Was Avyan a helpful boy while Daddy Abhi drove?"),
 ]
 
 

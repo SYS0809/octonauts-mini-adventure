@@ -1159,6 +1159,42 @@ const CREATURE_ART = {
     <text x="53" y="126" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">1</text>
     <text x="100" y="102" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">2</text>
     <text x="147" y="78" text-anchor="middle" font-size="18" font-weight="900" fill="#052e16">3</text>`),
+  nybmw: () => svgWrap(`
+    <rect x="26" y="78" width="148" height="44" rx="14" fill="#0284c7" stroke="${INK}" stroke-width="5"/>
+    <path d="M50 78l16-30h62l22 30z" fill="#38bdf8" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="68" y="54" width="26" height="18" rx="4" fill="#e0f2fe" stroke="${INK}" stroke-width="3"/>
+    <rect x="102" y="54" width="28" height="18" rx="4" fill="#e0f2fe" stroke="${INK}" stroke-width="3"/>
+    <circle cx="62" cy="122" r="18" fill="#1e293b" stroke="${INK}" stroke-width="4.5"/><circle cx="62" cy="122" r="8" fill="#cbd5e1"/>
+    <circle cx="138" cy="122" r="18" fill="#1e293b" stroke="${INK}" stroke-width="4.5"/><circle cx="138" cy="122" r="8" fill="#cbd5e1"/>
+    <text x="100" y="106" text-anchor="middle" font-size="22" font-weight="900" fill="#fde047">X3</text>`),
+  nytraffic: () => svgWrap(`
+    <rect x="68" y="20" width="64" height="118" rx="16" fill="#1e293b" stroke="${INK}" stroke-width="5"/>
+    <rect x="92" y="136" width="16" height="22" fill="#475569" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="100" cy="46" r="15" fill="#ef4444" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="100" cy="79" r="15" fill="#facc15" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="100" cy="112" r="15" fill="#22c55e" stroke="${INK}" stroke-width="3.5"/>`),
+  nycall: () => svgWrap(`
+    <rect x="60" y="20" width="80" height="122" rx="16" fill="#0f172a" stroke="#34d399" stroke-width="5"/>
+    <rect x="70" y="34" width="60" height="82" rx="8" fill="#dcfce7"/>
+    <circle cx="100" cy="68" r="20" fill="#16a34a" stroke="${INK}" stroke-width="3.5"/>
+    <text x="100" y="76" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">1</text>
+    <circle cx="100" cy="130" r="6" fill="#34d399"/>
+    <path d="M44 48q-8 14 0 28M156 48q8 14 0 28" fill="none" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>`),
+  nybigben: () => svgWrap(`
+    <rect x="72" y="48" width="56" height="106" rx="4" fill="#d97706" stroke="${INK}" stroke-width="4.5"/>
+    <polygon points="100,14 68,52 132,52" fill="#334155" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="100" cy="84" r="20" fill="#fef3c7" stroke="${INK}" stroke-width="4"/>
+    <line x1="100" y1="84" x2="100" y2="70" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+    <line x1="100" y1="84" x2="112" y2="84" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="82" y="116" width="12" height="22" rx="3" fill="#fef08a"/><rect x="106" y="116" width="12" height="22" rx="3" fill="#fef08a"/>`),
+  nylondon: () => svgWrap(`
+    <rect x="24" y="112" width="152" height="32" rx="8" fill="#0284c7" stroke="${INK}" stroke-width="4"/>
+    <rect x="44" y="44" width="32" height="72" rx="4" fill="#e2e8f0" stroke="${INK}" stroke-width="4"/>
+    <rect x="124" y="44" width="32" height="72" rx="4" fill="#e2e8f0" stroke="${INK}" stroke-width="4"/>
+    <polygon points="60,22 40,46 80,46" fill="#38bdf8" stroke="${INK}" stroke-width="4"/>
+    <polygon points="140,22 120,46 160,46" fill="#38bdf8" stroke="${INK}" stroke-width="4"/>
+    <rect x="74" y="64" width="52" height="10" rx="3" fill="#0ea5e9" stroke="${INK}" stroke-width="3"/>
+    <rect x="74" y="96" width="52" height="12" rx="3" fill="#facc15" stroke="${INK}" stroke-width="3"/>`),
   nytrophy: () => svgWrap(`
     <rect x="64" y="120" width="72" height="18" rx="6" fill="#4c1d95" stroke="${INK}" stroke-width="4.5"/>
     <rect x="88" y="96" width="24" height="26" fill="#f59e0b" stroke="${INK}" stroke-width="4"/>
@@ -1580,7 +1616,12 @@ const NY2027_KEEPSAKES = [
   { id: "nytenframe",name: "Golden Ten-Frame", fact: "Filled glowing ten-frames to make perfect tens!", hint: "Play New Year 2027 Level 17!" },
   { id: "nyshapes",  name: "Shape Badge",      fact: "Counted glowing corners and named every shape!", hint: "Play New Year 2027 Level 18!" },
   { id: "nyladder",  name: "Rocket Rail",      fact: "Sorted scrambled numbers from smallest to biggest!", gold: true, hint: "Play New Year 2027 Level 19!" },
-  { id: "nytrophy",  name: "Avyan 2027 Trophy",fact: "Conquered all 20 New Year 2027 sparkle puzzles!", gold: true, hint: "Play New Year 2027 Level 20!" },
+  { id: "nybmw",     name: "BMW X3 Cruiser",   fact: "Spotted the BMW logo, picked X3, and buckled up!", gold: true, hint: "Play New Year 2027 Level 20!" },
+  { id: "nytraffic", name: "London Signal Star",fact: "Stopped on red, waited on yellow, and drove on green!", hint: "Play New Year 2027 Level 21!" },
+  { id: "nycall",    name: "Mama Phone Ring",  fact: "Answered Ishu Mama's 1 happy call in the car!", hint: "Play New Year 2027 Level 22!" },
+  { id: "nybigben",  name: "London Landmarks", fact: "Rebuilt Tower Bridge and Big Ben Clock Tower!", gold: true, hint: "Play New Year 2027 Level 23!" },
+  { id: "nylondon",  name: "Central London Star",fact: "Helpful boy riding to Central London with Mumma & Daddy!", gold: true, hint: "Play New Year 2027 Level 24!" },
+  { id: "nytrophy",  name: "Avyan 2027 Trophy",fact: "Conquered all 25 New Year 2027 sparkle puzzles!", gold: true, hint: "Play New Year 2027 Level 25!" },
 ];
 const ny2027ById = id => NY2027_KEEPSAKES.find(c => c.id === id);
 
@@ -2099,6 +2140,21 @@ const GAMES = [
   { id: "nyorder",    tab: "ny2027", title: "Small-to-Big Rocket Sort",skill: "Order · Small to Big",  host: "sparky", hostName: "Sparky 2027",
     art: "nyladder",  keepsake: "nyladder",  time: "3 min", thumb: "thumb-nyorder",
     say: "Tap the numbers from smallest to biggest!" },
+  { id: "nybmw",      tab: "ny2027", title: "Avyan's BMW X3 Garage",   skill: "Logo & Model · X3",     host: "avyan",  hostName: "Avyan",
+    art: "nybmw",     keepsake: "nybmw",     time: "2 min", thumb: "thumb-nybmw",
+    say: "Spot Avyan's car logo, then pick the BMW model!" },
+  { id: "nytraffic",  tab: "ny2027", title: "Red, Yellow, Green Drive!",skill: "Traffic Light Safety", host: "sparky", hostName: "Sparky 2027",
+    art: "nytraffic", keepsake: "nytraffic", time: "2 min", thumb: "thumb-nytraffic",
+    say: "Watch the London traffic light and tap stop, wait, or go!" },
+  { id: "nycall",     tab: "ny2027", title: "Ishu Mama's Car Call!",   skill: "Count & Kindness",      host: "avyan",  hostName: "Avyan",
+    art: "nycall",    keepsake: "nycall",    time: "2 min", thumb: "thumb-nycall",
+    say: "Answer Ishu Mama's call, then count how many times he called!" },
+  { id: "nyjigsaw",   tab: "ny2027", title: "London Bridge & Big Ben", skill: "Jigsaw · Landmarks",    host: "sparky", hostName: "Sparky 2027",
+    art: "nybigben",  keepsake: "nybigben",  time: "3 min", thumb: "thumb-nyjigsaw",
+    say: "Swap the puzzle pieces to build London Bridge and Big Ben!" },
+  { id: "nytrip",     tab: "ny2027", title: "Central London Trip Quiz",skill: "Story · Helper Boy",    host: "avyan",  hostName: "Avyan",
+    art: "nylondon",  keepsake: "nylondon",  time: "2 min", thumb: "thumb-nytrip",
+    say: "Answer each Central London road trip clue!" },
   { id: "nyboss",     tab: "ny2027", title: "2027 Sparkle Finale!",    skill: "All-in-One · 4 Stages", host: "avyan",  hostName: "Avyan",
     art: "nytrophy",  keepsake: "nytrophy",  time: "3 min", thumb: "thumb-nyboss",
     say: "Beat four sparkle stages for twenty twenty seven!" },
@@ -2984,6 +3040,24 @@ const VOICE_CLIPS = {
   "nwin-nymake": "audio/nwin-nymake.mp3",
   "nwin-nyshapes": "audio/nwin-nyshapes.mp3",
   "nwin-nyorder": "audio/nwin-nyorder.mp3",
+  "inst-nybmw": "audio/inst-nybmw.mp3",
+  "inst-nytraffic": "audio/inst-nytraffic.mp3",
+  "inst-nycall": "audio/inst-nycall.mp3",
+  "inst-nyjigsaw": "audio/inst-nyjigsaw.mp3",
+  "inst-nytrip": "audio/inst-nytrip.mp3",
+  "nwin-nybmw": "audio/nwin-nybmw.mp3",
+  "nwin-nytraffic": "audio/nwin-nytraffic.mp3",
+  "nwin-nycall": "audio/nwin-nycall.mp3",
+  "nwin-nyjigsaw": "audio/nwin-nyjigsaw.mp3",
+  "nwin-nytrip": "audio/nwin-nytrip.mp3",
+  "ny-bmw-model": "audio/ny-bmw-model.mp3",
+  "ny-bmw-ready": "audio/ny-bmw-ready.mp3",
+  "ny-call-ask": "audio/ny-call-ask.mp3",
+  "ny-call-hi": "audio/ny-call-hi.mp3",
+  "ny-call-kind": "audio/ny-call-kind.mp3",
+  "ny-jig-bridge": "audio/ny-jig-bridge.mp3",
+  "ny-jig-clock": "audio/ny-jig-clock.mp3",
+  "ny-trip-help": "audio/ny-trip-help.mp3",
 };
 const voiceEl = new Audio();
 voiceEl.preload = "auto";
@@ -3349,7 +3423,7 @@ function renderHub(){
   if ($("#missionEyebrow")) $("#missionEyebrow").textContent = isNy2027 ? "Happy New Year 2027!" : isCarlogos ? "Car Brand Quiz" : isGlow ? "Glow in the Dark" : isBlippi ? "Blippi Fun" : isSurprise ? `${subLabelMap[sub]} Challenge` : isFamily ? "Avyan's Family Life" : isXmas ? "Holiday mission" : "Today's mission";
   if ($("#missionTitle")) $("#missionTitle").textContent = isNy2027 ? "Avyan's 2027 Sparkle Puzzles!" : isCarlogos ? "Name Every Famous Car Logo!" : isGlow ? "Explore the Glow Spooky House!" : isBlippi ? "Explore, Dig, Splash & Play!" : isSurprise ? `${subLabelMap[sub]}: Build, Play & Race!` : isFamily ? "Avyan's Family, Habits & Culture!" : isXmas ? "Help Santa's Christmas Surprise!" : "Find Irving the Giant Squid!";
   if ($("#missionSubtitle")) $("#missionSubtitle").textContent = isNy2027
-    ? "20 easy-to-hard puzzles for ages 5–7 — logic, kindness, rhymes, number lines, gator compare, tens/ones & word building!"
+    ? "25 easy-to-hard puzzles for ages 5–7 — logic, kindness, maths workbook, BMW X3 London road trip, jigsaws & word building!"
     : isCarlogos
     ? "Spot iconic emblems, flip memory pairs, sweep headlights, align split badges & conquer 25 interactive levels!"
     : isGlow
@@ -3372,9 +3446,9 @@ function renderHub(){
     </span>`).join("");
   $("#missionStatus").textContent = isNy2027
     ? (doneCount >= list.length
-        ? "Happy New Year 2027, Avyan!! All 20 sparkle puzzles cleared & all 20 2027 stickers unlocked!"
+        ? "Happy New Year 2027, Avyan!! All 25 sparkle puzzles cleared & all 25 2027 stickers unlocked!"
         : doneCount === 0
-        ? "20 New Year 2027 puzzles from easy to hard await — complete each one for sparkles & stadium cheers!"
+        ? "25 New Year 2027 puzzles from easy to hard await — complete each one for sparkles & stadium cheers!"
         : `${doneCount} of ${list.length} New Year 2027 puzzles cleared · ${ny2027Count} of ${NY2027_KEEPSAKES.length} 2027 stickers!`)
     : isCarlogos
     ? (doneCount >= list.length
@@ -3424,7 +3498,7 @@ function renderHub(){
     nextPill.dataset.game = nextGame.id;
   }
   if ($("#gamesTitle")) $("#gamesTitle").textContent = isNy2027 ? "New Year 2027 Avyan" : isCarlogos ? "Car Brand Logo Quizzes" : isGlow ? "Glow in the Dark adventures" : isBlippi ? "Blippi Fun adventures" : isSurprise ? `${subLabelMap[sub]} adventures` : isFamily ? "Avyan's Family adventures" : isXmas ? "Christmas Surprise adventures" : "Choose an adventure";
-  if ($("#gamesHint")) $("#gamesHint").textContent = isNy2027 ? "20 easy-to-hard sparkle & maths workbook puzzles — mobile friendly!" : isCarlogos ? "25 interactive car emblem adventures — flip cards, sweep headlights, build puzzles & race lanes" : isGlow ? "25 spooky glow rooms, logic brainteasers & animated adventures" : isBlippi ? "5 playful Curiosity Club games & surprises" : isSurprise ? `${list.length} creative, hands-on & action games (${surpriseCount}/${SURPRISE_KEEPSAKES.length} stickers)` : isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
+  if ($("#gamesHint")) $("#gamesHint").textContent = isNy2027 ? "25 easy-to-hard sparkle, maths workbook & London road trip puzzles!" : isCarlogos ? "25 interactive car emblem adventures — flip cards, sweep headlights, build puzzles & race lanes" : isGlow ? "25 spooky glow rooms, logic brainteasers & animated adventures" : isBlippi ? "5 playful Curiosity Club games & surprises" : isSurprise ? `${list.length} creative, hands-on & action games (${surpriseCount}/${SURPRISE_KEEPSAKES.length} stickers)` : isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
 
   // game cards for active tab
   $("#gameGrid").innerHTML = list.map(g => {
@@ -7442,6 +7516,19 @@ const FAM_VOICE_COPY = {
   "inst-nymake": "Fill the ten frame to make ten!",
   "inst-nyshapes": "Count the corners and tap the matching shape!",
   "inst-nyorder": "Tap the numbers from smallest to biggest!",
+  "inst-nybmw": "Spot Avyan's car logo, then pick the BMW model!",
+  "inst-nytraffic": "Watch the London traffic light and tap stop, wait, or go!",
+  "inst-nycall": "Answer Ishu Mama's call, then count how many times he called!",
+  "inst-nyjigsaw": "Swap the puzzle pieces to build London Bridge and Big Ben!",
+  "inst-nytrip": "Answer each Central London road trip clue!",
+  "ny-bmw-model": "Now tap which BMW model is Avyan's car!",
+  "ny-bmw-ready": "Buckle up, lock the doors, and start the engine!",
+  "ny-call-ask": "How many times did Ishu Mama call in the car?",
+  "ny-call-hi": "Hi Avyan! Enjoy your Central London trip!",
+  "ny-call-kind": "What kind words do we say to Ishu Mama?",
+  "ny-jig-bridge": "Tap to lift the bridge for the boat!",
+  "ny-jig-clock": "Tap to ring Big Ben! Chime, chime!",
+  "ny-trip-help": "Was Avyan a helpful boy while Daddy Abhi drove?",
   "inst-nyboss": "Beat four sparkle stages for twenty twenty seven!",
   "ny-yes": "Nice one!",
   "ny-praise-b": "Spot on!",
@@ -15486,7 +15573,7 @@ function startNybuild(stage, { finish }){
   render();
 }
 
-// Level 20 (Finale · All 3 Combined): 2027 Sparkle Grand Finale!
+// Level 25 (Finale · All Combined): 2027 Sparkle Grand Finale!
 function startNyboss(stage, { finish }){
   const big = state.level === "big";
   let st = 0;
@@ -16292,6 +16379,571 @@ function startNyorder(stage, { finish }){
   render();
 }
 
+// --- Levels 20-24: Central London BMW X3 Road Trip & Landmarks ---
+function nyBmwSuvSvg(badgeText = "X3"){
+  return `<svg viewBox="0 0 220 96" aria-hidden="true">
+    <path d="M18 62Q20 46 38 44L62 20Q70 14 86 14H152Q172 14 184 36L200 44Q210 48 210 60V68H18Z" fill="#0284c7" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M68 22H112V42H52Z" fill="#e0f2fe" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M120 22H154Q164 22 172 42H120Z" fill="#e0f2fe" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="66" y="10" width="84" height="5" rx="2.5" fill="#cbd5e1"/>
+    <rect x="196" y="48" width="14" height="10" rx="3" fill="#fef08a"/>
+    <rect x="16" y="48" width="10" height="10" rx="3" fill="#ef4444"/>
+    <rect x="92" y="48" width="44" height="20" rx="6" fill="#0f172a" stroke="#fde047" stroke-width="2"/>
+    <text x="114" y="63" text-anchor="middle" font-size="14" font-weight="900" fill="#fde047">${badgeText}</text>
+    <circle cx="58" cy="70" r="18" fill="#1e293b" stroke="#0f172a" stroke-width="3.5"/>
+    <circle cx="58" cy="70" r="8" fill="#cbd5e1"/>
+    <circle cx="164" cy="70" r="18" fill="#1e293b" stroke="#0f172a" stroke-width="3.5"/>
+    <circle cx="164" cy="70" r="8" fill="#cbd5e1"/>
+  </svg>`;
+}
+
+function nyTowerBridgeSvg(lifted = false){
+  const leftRot = lifted ? 'transform="rotate(-34 90 156)"' : "";
+  const rightRot = lifted ? 'transform="rotate(34 190 156)"' : "";
+  const boatX = lifted ? 'transform="translate(85 0)"' : "";
+  return `<svg viewBox="0 0 280 224" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="nyTbSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1e3a8a"/>
+        <stop offset="68%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#fde68a"/>
+      </linearGradient>
+    </defs>
+    <rect width="280" height="224" fill="url(#nyTbSky)"/>
+    <circle cx="42" cy="36" r="18" fill="#fef08a"/>
+    <path d="M188 42h44a12 12 0 0 0 0-24 16 16 0 0 0-30-4 11 11 0 0 0-14 28z" fill="#fff" opacity=".9"/>
+    <circle cx="140" cy="24" r="3" fill="#fef08a"/><circle cx="110" cy="40" r="2.5" fill="#fff"/>
+    <rect x="0" y="168" width="280" height="56" fill="#0369a1"/>
+    <path d="M18 184q16-6 32 0t32 0M162 192q16-6 32 0t32 0M86 208q18-6 36 0t36 0" stroke="#7dd3fc" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M0 154Q34 128 60 88M280 154Q246 128 220 88" stroke="#0284c7" stroke-width="6" fill="none"/>
+    <rect x="0" y="152" width="58" height="12" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+    <rect x="222" y="152" width="58" height="12" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+    <rect x="82" y="72" width="116" height="14" rx="3" fill="#0ea5e9" stroke="#0f172a" stroke-width="2.5"/>
+    <line x1="94" y1="79" x2="186" y2="79" stroke="#fef08a" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <g class="ny-jig-bridge-leaf" ${leftRot}>
+      <rect x="86" y="150" width="54" height="12" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="2.5"/>
+    </g>
+    <g class="ny-jig-bridge-leaf" ${rightRot}>
+      <rect x="140" y="150" width="54" height="12" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="2.5"/>
+    </g>
+    <g class="ny-jig-boat" ${boatX}>
+      <path d="M24 186h46l-8 14H32z" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/>
+      <rect x="44" y="170" width="6" height="16" fill="#fff"/>
+      <polygon points="50,170 68,180 50,182" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/>
+    </g>
+    <g stroke="#0f172a" stroke-width="3">
+      <rect x="56" y="64" width="34" height="114" rx="3" fill="#f1f5f9"/>
+      <rect x="190" y="64" width="34" height="114" rx="3" fill="#f1f5f9"/>
+      <polygon points="73,32 52,66 94,66" fill="#0284c7"/>
+      <polygon points="207,32 186,66 228,66" fill="#0284c7"/>
+    </g>
+    <rect x="65" y="96" width="16" height="22" rx="7" fill="#0284c7"/>
+    <rect x="199" y="96" width="16" height="22" rx="7" fill="#0284c7"/>
+    <rect x="65" y="132" width="16" height="22" rx="3" fill="#fef08a" stroke="#0f172a" stroke-width="2"/>
+    <rect x="199" y="132" width="16" height="22" rx="3" fill="#fef08a" stroke="#0f172a" stroke-width="2"/>
+    <rect x="6" y="136" width="32" height="18" rx="4" fill="#dc2626" stroke="#0f172a" stroke-width="2"/>
+    <rect x="10" y="140" width="10" height="6" fill="#e0f2fe"/><rect x="23" y="140" width="10" height="6" fill="#e0f2fe"/>
+  </svg>`;
+}
+
+function nyBigBenSvg(ringing = false){
+  return `<svg viewBox="0 0 280 224" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="nyBbSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#312e81"/>
+        <stop offset="65%" stop-color="#7c3aed"/>
+        <stop offset="100%" stop-color="#f472b6"/>
+      </linearGradient>
+    </defs>
+    <rect width="280" height="224" fill="url(#nyBbSky)"/>
+    <circle cx="48" cy="40" r="18" fill="#fef9c3"/>
+    <circle cx="226" cy="34" r="3" fill="#fde047"/><circle cx="204" cy="64" r="2.5" fill="#fff"/>
+    <circle cx="76" cy="78" r="2.5" fill="#fde047"/><circle cx="242" cy="84" r="3" fill="#fff"/>
+    ${ringing ? `<g fill="none" stroke="#fde047" stroke-width="5" stroke-linecap="round">
+      <path d="M84 82q-18 18 0 36"/><path d="M70 72q-28 28 0 56"/>
+      <path d="M196 82q18 18 0 36"/><path d="M210 72q28 28 0 56"/>
+    </g>` : ""}
+    <rect x="0" y="176" width="280" height="48" fill="#0f172a"/>
+    <rect x="18" y="156" width="84" height="44" rx="3" fill="#f59e0b" stroke="#0f172a" stroke-width="3"/>
+    <rect x="178" y="156" width="84" height="44" rx="3" fill="#f59e0b" stroke="#0f172a" stroke-width="3"/>
+    <g fill="#fef08a">
+      <rect x="28" y="168" width="12" height="18" rx="4"/><rect x="52" y="168" width="12" height="18" rx="4"/><rect x="76" y="168" width="12" height="18" rx="4"/>
+      <rect x="190" y="168" width="12" height="18" rx="4"/><rect x="214" y="168" width="12" height="18" rx="4"/><rect x="238" y="168" width="12" height="18" rx="4"/>
+    </g>
+    <rect x="102" y="68" width="76" height="148" fill="#fbbf24" stroke="#0f172a" stroke-width="3.5"/>
+    <polygon points="140,12 100,68 180,68" fill="#1e293b" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+    <line x1="140" y1="2" x2="140" y2="18" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="140" cy="100" r="28" fill="#fef3c7" stroke="#0f172a" stroke-width="4"/>
+    <circle cx="140" cy="100" r="23" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="4 4"/>
+    <line x1="140" y1="100" x2="140" y2="82" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+    <line x1="140" y1="100" x2="155" y2="100" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="140" cy="100" r="3.5" fill="#0f172a"/>
+    <rect x="116" y="142" width="16" height="28" rx="4" fill="#fef08a" stroke="#0f172a" stroke-width="2.5"/>
+    <rect x="148" y="142" width="16" height="28" rx="4" fill="#fef08a" stroke="#0f172a" stroke-width="2.5"/>
+    <rect x="116" y="182" width="16" height="24" rx="3" fill="#fef08a" stroke="#0f172a" stroke-width="2.5"/>
+    <rect x="148" y="182" width="16" height="24" rx="3" fill="#fef08a" stroke="#0f172a" stroke-width="2.5"/>
+    <rect x="16" y="200" width="248" height="24" fill="#0284c7" opacity=".4"/>
+  </svg>`;
+}
+
+// Level 20: Avyan's BMW X3 Garage (logo + model X1/X2/X3 + cockpit ready check)
+function startNybmw(stage, { finish }){
+  const big = state.level === "big";
+  let st = 0;
+  setDots(0, 3);
+  function render(){
+    if (st === 0){
+      const brands = nyShuffle(["bmw", "audi", "mercedes", "toyota"]);
+      const panel = nyHud(stage, "Stage 1/3 · Which car logo does Avyan have?", "inst-nybmw");
+      panel.insertAdjacentHTML("beforeend", `
+        <span class="ny-banner">🚘 Level 20 · Spot Avyan's Car Logo</span>
+        <div class="ny-emblem-grid">
+          ${brands.map(id => `
+            <button type="button" class="ny-emblem-btn" data-brand="${id}" aria-label="${CAR_BRANDS[id].name}">
+              ${carLogoSvg(id)}
+              <span>${CAR_BRANDS[id].name}</span>
+            </button>`).join("")}
+        </div>`);
+      let locked = false;
+      $$(".ny-emblem-btn", panel).forEach(btn => btn.addEventListener("click", () => {
+        if (locked) return;
+        if (btn.dataset.brand === "bmw"){
+          locked = true; btn.classList.add("is-right");
+          nyYes(stage, btn);
+          st = 1; setDots(1, 3);
+          feedback("Yes! Avyan's car is a BMW!");
+          speak("Now tap which BMW model is Avyan's car!", "ny-bmw-model");
+          gameTimeout(render, 850);
+        } else {
+          nyWiggle(btn); nyTrySay();
+          feedback("Hint: Look for the blue and white circle!");
+        }
+      }));
+      return;
+    }
+    if (st === 1){
+      const models = big ? ["X1", "X2", "X3", "X5"] : ["X1", "X2", "X3"];
+      const panel = nyHud(stage, "Stage 2/3 · Which BMW model is Avyan's car?", "ny-bmw-model");
+      panel.insertAdjacentHTML("beforeend", `
+        <span class="ny-banner">✨ Pick the BMW Model</span>
+        <div class="ny-model-hero">
+          <span class="ny-model-badge">BMW Family SUV</span>
+          <div data-suv-box>${nyBmwSuvSvg("?")}</div>
+        </div>
+        <div class="ny-model-grid">
+          ${models.map(m => `<button type="button" class="ny-model-btn" data-model="${m}">${m}</button>`).join("")}
+        </div>`);
+      let locked = false;
+      $$(".ny-model-btn", panel).forEach(btn => btn.addEventListener("click", () => {
+        if (locked) return;
+        if (btn.dataset.model === "X3"){
+          locked = true; btn.classList.add("is-right");
+          const suvBox = panel.querySelector("[data-suv-box]");
+          if (suvBox) suvBox.innerHTML = nyBmwSuvSvg("X3");
+          nyYes(stage, btn);
+          st = 2; setDots(2, 3);
+          feedback("Vroom! Avyan's car is a BMW X3!");
+          speak("Buckle up, lock the doors, and start the engine!", "ny-bmw-ready");
+          gameTimeout(render, 950);
+        } else {
+          nyWiggle(btn); nyTrySay();
+          feedback("Not that one — look for number 3 after X!");
+        }
+      }));
+      return;
+    }
+    const steps = [
+      { id: "belt", ico: "🦺", label: "Seatbelt Click" },
+      { id: "lock", ico: "🔒", label: "Lock Doors" },
+      { id: "start", ico: "🔑", label: "Start Engine" },
+    ];
+    const done = new Set();
+    const panel = nyHud(stage, "Stage 3/3 · Get the BMW X3 ready to go!", "ny-bmw-ready");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">🚗 BMW X3 Ready Check!</span>
+      <div class="ny-model-hero">
+        <span class="ny-model-badge">Avyan's BMW X3</span>
+        ${nyBmwSuvSvg("X3")}
+      </div>
+      <div class="ny-cockpit-grid">
+        ${steps.map(s => `<button type="button" class="ny-cockpit-btn" data-step="${s.id}"><span>${s.ico}</span><small>${s.label}</small></button>`).join("")}
+      </div>`);
+    $$(".ny-cockpit-btn", panel).forEach(btn => btn.addEventListener("click", () => {
+      if (btn.classList.contains("is-done")) return;
+      btn.classList.add("is-done");
+      done.add(btn.dataset.step);
+      sfxPop(done.size);
+      nyYes(stage, btn);
+      if (done.size >= steps.length){
+        setDots(3, 3);
+        feedback("Beep beep! Ready for Central London!");
+        gameTimeout(finish, 700);
+      } else {
+        feedback(`${done.size}/3 ready! Tap the next button.`);
+      }
+    }));
+  }
+  render();
+}
+
+// Level 21: Red, Yellow, Green Drive! (Traffic light safety in BMW X3)
+function startNytraffic(stage, { finish }){
+  const big = state.level === "big";
+  const rounds = big
+    ? [
+        { light: "red", ans: "stop", msg: "RED light ahead! What should Daddy Abhi do?" },
+        { light: "yellow", ans: "wait", msg: "YELLOW light glows! Get ready..." },
+        { light: "green", ans: "go", msg: "GREEN light! Off toward Central London!" },
+        { light: "red", ans: "stop", msg: "One more RED light by the bridge!" },
+      ]
+    : [
+        { light: "red", ans: "stop", msg: "RED light! Tap STOP!" },
+        { light: "yellow", ans: "wait", msg: "YELLOW light! Tap WAIT!" },
+        { light: "green", ans: "go", msg: "GREEN light! Tap GO!" },
+        { light: "green", ans: "go", msg: "GREEN again! Zoom into London!" },
+      ];
+  let idx = 0;
+  setDots(0, rounds.length);
+  function render(){
+    const rd = rounds[idx];
+    const left = rounds.length - idx;
+    const panel = nyHud(stage, `Signal ${idx + 1}/${rounds.length} · ${rd.msg}`, "inst-nytraffic");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">🚦 Level 21 · London Traffic Lights</span>
+      <div class="ny-traffic-stage">
+        <div class="ny-traffic-pole" aria-label="${rd.light} traffic light">
+          <div class="ny-lamp is-red${rd.light === "red" ? " is-lit" : ""}"></div>
+          <div class="ny-lamp is-yellow${rd.light === "yellow" ? " is-lit" : ""}"></div>
+          <div class="ny-lamp is-green${rd.light === "green" ? " is-lit" : ""}"></div>
+        </div>
+        <div class="ny-road-lane">
+          <span class="ny-road-sky">🏙️ Central London · ${left} stop${left === 1 ? "" : "s"} left</span>
+          <div class="ny-road-strip">
+            <div class="ny-suv-wrap" data-suv>${nyBmwSuvSvg("X3")}</div>
+          </div>
+        </div>
+      </div>
+      <div class="ny-pedal-row">
+        <button type="button" class="ny-pedal-btn is-stop" data-act="stop"><span>🛑</span><span>STOP</span></button>
+        <button type="button" class="ny-pedal-btn is-wait" data-act="wait"><span>⏳</span><span>WAIT</span></button>
+        <button type="button" class="ny-pedal-btn is-go" data-act="go"><span>🚀</span><span>GO!</span></button>
+      </div>`);
+    const suv = panel.querySelector("[data-suv]");
+    let locked = false;
+    $$(".ny-pedal-btn", panel).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      const act = btn.dataset.act;
+      if (act === rd.ans){
+        locked = true;
+        if (act === "go") suv.classList.add("is-go");
+        else if (act === "wait") suv.classList.add("is-wait");
+        nyYes(stage, btn);
+        idx++; setDots(idx, rounds.length);
+        feedback(act === "stop" ? "Red means STOP safely!" : act === "wait" ? "Yellow means WAIT & get ready!" : "Green means GO! Vroom!");
+        if (idx >= rounds.length) gameTimeout(finish, 780);
+        else { nyRightSay(); gameTimeout(render, 950); }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback(`Look at the glowing ${rd.light.toUpperCase()} circle!`);
+      }
+    }));
+  }
+  render();
+}
+
+// Level 22: Ishu Mama's Car Call! (answer 1 call, count = 1, kind words)
+function startNycall(stage, { finish }){
+  let st = 0, calls = 0, alive = true;
+  onCleanup(() => { alive = false; });
+  setDots(0, 3);
+  function ringChime(){
+    sfxBell(880);
+    gameTimeout(() => { if (alive && st === 0) sfxBell(1046); }, 240);
+  }
+  function render(){
+    if (!alive) return;
+    if (st === 0){
+      let answered = false;
+      const panel = nyHud(stage, "Ring ring! Ishu Mama is calling the BMW X3!", "inst-nycall");
+      panel.insertAdjacentHTML("beforeend", `
+        <span class="ny-banner">📞 Level 22 · Ishu Mama's Car Call</span>
+        <div class="ny-phone-card is-ringing" data-phone>
+          <span class="ny-call-log" data-log>Calls in car: ${calls}</span>
+          <div class="ny-phone-avatar">${crewArt("ishumama")}</div>
+          <strong style="font-size:1.25rem;">Ishu Mama</strong>
+          <div class="ny-call-bubble" data-bubble hidden>"Hi Avyan! Enjoy your Central London trip!"</div>
+          <button type="button" class="ny-call-btn is-answer" data-phone-btn>📞 Answer Call</button>
+        </div>`);
+      ringChime();
+      const phone = panel.querySelector("[data-phone]");
+      const log = panel.querySelector("[data-log]");
+      const bubble = panel.querySelector("[data-bubble]");
+      const pbtn = panel.querySelector("[data-phone-btn]");
+      pbtn.addEventListener("click", () => {
+        if (!answered){
+          answered = true; calls = 1;
+          phone.classList.remove("is-ringing");
+          log.textContent = "Calls in car: 1";
+          bubble.hidden = false;
+          pbtn.textContent = "👋 Say Bye-Bye";
+          pbtn.classList.remove("is-answer");
+          pbtn.classList.add("is-bye");
+          sfxPop(2);
+          speak("Hi Avyan! Enjoy your Central London trip!", "ny-call-hi");
+          feedback("Listen to Ishu Mama, then tap Say Bye-Bye!");
+        } else {
+          pbtn.disabled = true;
+          nyYes(stage, phone);
+          st = 1; setDots(1, 3);
+          speak("How many times did Ishu Mama call in the car?", "ny-call-ask");
+          gameTimeout(render, 850);
+        }
+      });
+      return;
+    }
+    if (st === 1){
+      const opts = [1, 2, 3, 4];
+      const panel = nyHud(stage, "How many times did Ishu Mama call in the car?", "ny-call-ask");
+      panel.insertAdjacentHTML("beforeend", `
+        <span class="ny-banner">🔢 Count Ishu Mama's Calls</span>
+        <div class="ny-scene-card" style="color:#0f172a;">
+          <div class="ny-phone-avatar" style="margin:0 auto 6px;">${crewArt("ishumama")}</div>
+          <p class="ny-scene-text">While Avyan was in the BMW X3, how many times did Ishu Mama call?</p>
+        </div>
+        <div class="ny-num-row">
+          ${opts.map(n => `<button type="button" class="ny-num-btn" data-n="${n}">${n}</button>`).join("")}
+        </div>`);
+      let locked = false;
+      $$(".ny-num-btn", panel).forEach(btn => btn.addEventListener("click", () => {
+        if (locked) return;
+        if (Number(btn.dataset.n) === 1){
+          locked = true; btn.classList.add("is-right");
+          nyYes(stage, btn);
+          st = 2; setDots(2, 3);
+          feedback("Right! Ishu Mama called 1 time!");
+          speak("What kind words do we say to Ishu Mama?", "ny-call-kind");
+          gameTimeout(render, 850);
+        } else {
+          nyWiggle(btn); nyTrySay();
+          feedback("Remember — the phone only rang 1 time!");
+        }
+      }));
+      return;
+    }
+    const choices = nyShuffle([
+      { ico: "😊", txt: "Hi Mama! Thank you!", ok: true },
+      { ico: "🙈", txt: "Hang up fast!", ok: false },
+      { ico: "😤", txt: "No talking!", ok: false },
+      { ico: "🙉", txt: "Ignore the phone!", ok: false },
+    ]);
+    const panel = nyHud(stage, "What kind words do we say to Ishu Mama?", "ny-call-kind");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">💚 Kind Phone Manners</span>
+      <div class="ny-trip-grid">
+        ${choices.map(c => `<button type="button" class="ny-trip-btn" data-ok="${c.ok ? "1" : "0"}"><span class="ny-t-ico">${c.ico}</span><span>${c.txt}</span></button>`).join("")}
+      </div>`);
+    let locked = false;
+    $$(".ny-trip-btn", panel).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      if (btn.dataset.ok === "1"){
+        locked = true; btn.classList.add("is-right");
+        nyYes(stage, btn);
+        setDots(3, 3);
+        feedback("So polite! 1 happy call with Ishu Mama!");
+        gameTimeout(finish, 700);
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback("Pick the warm, polite greeting!");
+      }
+    }));
+  }
+  render();
+}
+
+// Level 23: London Bridge & Clock Tower Jigsaw (2x2 swap puzzles + interactive reveal!)
+function startNyjigsaw(stage, { finish }){
+  const big = state.level === "big";
+  const puzzles = [
+    {
+      name: "London Tower Bridge",
+      svg: (b) => nyTowerBridgeSvg(b),
+      btnLabel: "🚢 Lift Bridge!",
+      clip: "ny-jig-bridge",
+      say: "Tap to lift the bridge for the boat!",
+      doneMsg: "WHOA! Tower Bridge lifted for the boat!",
+    },
+    {
+      name: "Big Ben Clock Tower",
+      svg: (b) => nyBigBenSvg(b),
+      btnLabel: "🔔 Ring Big Ben!",
+      clip: "ny-jig-clock",
+      say: "Tap to ring Big Ben! Chime, chime!",
+      doneMsg: "DING DONG! Big Ben chimes for 2027!",
+    },
+  ];
+  let rIdx = 0, sel = null, solved = false, tiles = [], alive = true;
+  onCleanup(() => { alive = false; });
+  setDots(0, puzzles.length);
+
+  function deal(){
+    const easySwaps = [[1, 0, 2, 3], [0, 3, 2, 1], [2, 1, 0, 3], [0, 1, 3, 2]];
+    tiles = big ? nyShuffle([0, 1, 2, 3]) : easySwaps[rIdx % easySwaps.length].slice();
+    if (tiles.every((v, i) => v === i)) tiles = [1, 2, 3, 0];
+    sel = null; solved = false;
+  }
+  function render(){
+    if (!alive) return;
+    const pz = puzzles[rIdx];
+    const panel = nyHud(stage, `${pz.name} (${rIdx + 1}/${puzzles.length}) · Tap 2 tiles to swap!`, "inst-nyjigsaw");
+    if (!solved){
+      panel.insertAdjacentHTML("beforeend", `
+        <span class="ny-banner">🧩 Level 23 · ${pz.name}</span>
+        <div class="ny-jig-stage">
+          <div class="ny-jig-top">
+            <div class="ny-jig-ref-wrap">
+              <span>Guide</span>
+              <div class="ny-jig-ref">${pz.svg(false)}</div>
+            </div>
+            <div class="ny-jig-grid">
+              ${tiles.map((val, pos) => {
+                const left = -(val % 2) * 100;
+                const top = -Math.floor(val / 2) * 100;
+                const art = pz.svg(false).replace("<svg ", `<svg style="left:${left}%;top:${top}%;" `);
+                return `<button type="button" class="ny-jig-tile${sel === pos ? " is-sel" : ""}" data-jpos="${pos}" aria-label="Puzzle piece ${pos + 1}">${art}</button>`;
+              }).join("")}
+            </div>
+          </div>
+          <p class="ny-question">Tap one piece, then another to swap!</p>
+        </div>`);
+      $$(".ny-jig-tile", panel).forEach(btn => btn.addEventListener("click", () => {
+        if (!alive || solved) return;
+        const pos = Number(btn.dataset.jpos);
+        if (sel === null){ sel = pos; sfxPop(1); render(); return; }
+        if (sel === pos){ sel = null; sfxPop(0); render(); return; }
+        [tiles[sel], tiles[pos]] = [tiles[pos], tiles[sel]];
+        sel = null; sfxPop(2);
+        if (tiles.every((v, i) => v === i)){
+          solved = true;
+          nyYes(stage, panel.querySelector(".ny-jig-grid"));
+          speak(pz.say, pz.clip);
+          feedback(`Snapped together! ${pz.say}`);
+        }
+        render();
+      }));
+    } else {
+      panel.insertAdjacentHTML("beforeend", `
+        <span class="ny-banner">✨ ${pz.name} Complete!</span>
+        <div class="ny-jig-stage">
+          <div class="ny-jig-reveal" data-reveal>${pz.svg(false)}</div>
+          <button type="button" class="ny-jig-bonus-btn" data-bonus>${pz.btnLabel}</button>
+        </div>`);
+      const rev = panel.querySelector("[data-reveal]");
+      const bbtn = panel.querySelector("[data-bonus]");
+      bbtn.addEventListener("click", () => {
+        bbtn.disabled = true;
+        rev.innerHTML = pz.svg(true);
+        sfxBell(rIdx === 0 ? 784 : 523);
+        if (rIdx === 1) gameTimeout(() => { if (alive) sfxBell(659); }, 280);
+        nyYes(stage, rev);
+        rIdx++; setDots(rIdx, puzzles.length);
+        feedback(pz.doneMsg);
+        if (rIdx >= puzzles.length) gameTimeout(finish, 950);
+        else { nyRightSay(); gameTimeout(() => { deal(); render(); }, 1100); }
+      });
+    }
+  }
+  deal();
+  render();
+}
+
+// Level 24: Central London Trip Quiz (destination, crew, helpful boy, safety)
+function startNytrip(stage, { finish }){
+  const trioHtml = `<span class="ny-crew-trio" aria-hidden="true">
+    <span class="ny-crew-mini">${crewArt("nancy")}</span>
+    <span class="ny-crew-mini">${crewArt("abhi")}</span>
+    <span class="ny-crew-mini">${crewArt("avyan")}</span>
+  </span>`;
+  const rounds = [
+    {
+      banner: "📍 Where Was Avyan Going?",
+      q: "Where was the BMW X3 driving to?",
+      clip: "inst-nytrip",
+      opts: [
+        { ico: "🎡", txt: "Central London", ok: true },
+        { ico: "🌙", txt: "The Moon", ok: false },
+        { ico: "🐧", txt: "North Pole", ok: false },
+        { ico: "🐙", txt: "Deep Sea", ok: false },
+      ],
+    },
+    {
+      banner: "👨‍👩‍👦 Who Went in the Car?",
+      q: "Who went with Avyan to Central London?",
+      clip: "inst-nytrip",
+      opts: [
+        { html: trioHtml, txt: "Mumma, Daddy & Avyan", ok: true },
+        { ico: "🧸", txt: "Only Teddy Bears", ok: false },
+        { ico: "🤖", txt: "Robots & Dinos", ok: false },
+        { ico: "🐧", txt: "Three Penguins", ok: false },
+      ],
+    },
+    {
+      banner: "⭐ Helpful Boy Check!",
+      q: "While Daddy Abhi was driving, was Avyan a helpful boy?",
+      clip: "ny-trip-help",
+      say: "Was Avyan a helpful boy while Daddy Abhi drove?",
+      opts: [
+        { ico: "👍", txt: "Yes! Calm & helpful!", ok: true },
+        { ico: "📣", txt: "Shouting loudly", ok: false },
+        { ico: "🧸", txt: "Throwing toys", ok: false },
+        { ico: "🙈", txt: "Hiding the belt", ok: false },
+      ],
+    },
+    {
+      banner: "🦺 Safe Car Ride!",
+      q: "What is the best car habit in Central London?",
+      clip: "ny-trip-help",
+      opts: [
+        { ico: "🦺", txt: "Seatbelt on & smile!", ok: true },
+        { ico: "🤸", txt: "Stand on the seat", ok: false },
+        { ico: "🚪", txt: "Open the door", ok: false },
+        { ico: "😵", txt: "Cover Daddy's eyes", ok: false },
+      ],
+    },
+  ];
+  let idx = 0;
+  setDots(0, rounds.length);
+  function render(){
+    const rd = rounds[idx];
+    const opts = nyShuffle(rd.opts);
+    const panel = nyHud(stage, `Clue ${idx + 1}/${rounds.length} · ${rd.q}`, rd.clip);
+    if (rd.say) speak(rd.say, rd.clip);
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">${rd.banner}</span>
+      <div class="ny-trip-grid">
+        ${opts.map(o => `<button type="button" class="ny-trip-btn" data-ok="${o.ok ? "1" : "0"}">
+          ${o.html ? o.html : `<span class="ny-t-ico">${o.ico}</span>`}
+          <span>${o.txt}</span>
+        </button>`).join("")}
+      </div>`);
+    let locked = false;
+    $$(".ny-trip-btn", panel).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      if (btn.dataset.ok === "1"){
+        locked = true; btn.classList.add("is-right");
+        nyYes(stage, btn);
+        idx++; setDots(idx, rounds.length);
+        feedback(`Spot on! ${btn.textContent.trim()}!`);
+        if (idx >= rounds.length) gameTimeout(finish, 750);
+        else { nyRightSay(); gameTimeout(render, 950); }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback("Think about Avyan's happy Central London drive!");
+      }
+    }));
+  }
+  render();
+}
+
 const GAME_STARTERS = {
   hello: startStarter, colors: startStarter, bubblesort: startStarter, shapes: startStarter, matching: startStarter,
   bigsmall: startStarter, patterns: startStarter, rescue: startStarter, moreless: startStarter, sequence: startStarter,
@@ -16327,6 +16979,7 @@ const GAME_STARTERS = {
   nyrhyme: startNyrhyme, nysort: startNysort, nymath: startNymath, nybuild: startNybuild,
   nyhop: startNyhop, nycolumn: startNycolumn, nycompare: startNycompare, nyafter: startNyafter, nybefore: startNybefore,
   nytens: startNytens, nybackhop: startNybackhop, nymake: startNymake, nyshapes: startNyshapes, nyorder: startNyorder,
+  nybmw: startNybmw, nytraffic: startNytraffic, nycall: startNycall, nyjigsaw: startNyjigsaw, nytrip: startNytrip,
   nyboss: startNyboss,
 };
 
@@ -16374,7 +17027,7 @@ $$(".mode-btn").forEach(b => b.addEventListener("click", () => {
   } else if (nextTab === "ny2027"){
     sfxSleigh();
     if (bgMusicWanted && !state.muted) startHolidayMusic({ withHoHo: true });
-    toast("Happy New Year 2027, Avyan! 20 sparkle puzzles await!");
+    toast("Happy New Year 2027, Avyan! 25 sparkle puzzles await!");
   } else if (nextTab === "carlogos"){
     stopHolidayMusic();
     sfxBell(920);
