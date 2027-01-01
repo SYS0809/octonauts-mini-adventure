@@ -3815,9 +3815,9 @@
     {
       "id": "crew-sparky",
       "file": "audio/crew-sparky.mp3",
-      "durationSec": 5.956,
-      "bytes": 24051,
-      "text": "Happy New Year twenty twenty seven, Avyan! Let's play ten sparkle puzzles!"
+      "durationSec": 6.034,
+      "bytes": 24364,
+      "text": "Happy New Year twenty twenty seven, Avyan! Let's play twenty sparkle puzzles!"
     },
     {
       "id": "inst-nyodd",
@@ -3892,16 +3892,16 @@
     {
       "id": "nwin-nyodd",
       "file": "audio/nwin-nyodd.mp3",
-      "durationSec": 3.03,
-      "bytes": 12348,
-      "text": "Super eyes, Avyan! Yay!"
+      "durationSec": 3.318,
+      "bytes": 13497,
+      "text": "Super eyes, Avyan! Well done!"
     },
     {
       "id": "nwin-nycount",
       "file": "audio/nwin-nycount.mp3",
-      "durationSec": 2.429,
-      "bytes": 9945,
-      "text": "Awesome counting! Yay!"
+      "durationSec": 2.351,
+      "bytes": 9631,
+      "text": "Awesome counting, Avyan!"
     },
     {
       "id": "nwin-nypattern",
@@ -3913,9 +3913,9 @@
     {
       "id": "nwin-nyfirst",
       "file": "audio/nwin-nyfirst.mp3",
-      "durationSec": 2.377,
-      "bytes": 9736,
-      "text": "Great phonics! Yay!"
+      "durationSec": 2.769,
+      "bytes": 11303,
+      "text": "Great phonics! Spot on!"
     },
     {
       "id": "nwin-nyfeelings",
@@ -3962,9 +3962,9 @@
     {
       "id": "ny-yes",
       "file": "audio/ny-yes.mp3",
-      "durationSec": 1.881,
-      "bytes": 7750,
-      "text": "Yay! Right!"
+      "durationSec": 1.437,
+      "bytes": 5974,
+      "text": "Nice one!"
     },
     {
       "id": "ny-try",
@@ -4028,7 +4028,189 @@
       "durationSec": 31.53,
       "bytes": 189406,
       "text": "Cheerful celesta and party-bell New Year 2027 celebration song loop."
+    },
+    {
+      "id": "ny-praise-b",
+      "file": "audio/ny-praise-b.mp3",
+      "durationSec": 1.384,
+      "bytes": 5765,
+      "text": "Spot on!"
+    },
+    {
+      "id": "ny-praise-c",
+      "file": "audio/ny-praise-c.mp3",
+      "durationSec": 1.28,
+      "bytes": 5347,
+      "text": "Well done!"
+    },
+    {
+      "id": "ny-praise-d",
+      "file": "audio/ny-praise-d.mp3",
+      "durationSec": 1.489,
+      "bytes": 6183,
+      "text": "Clever thinking!"
+    },
+    {
+      "id": "ny-praise-e",
+      "file": "audio/ny-praise-e.mp3",
+      "durationSec": 1.097,
+      "bytes": 4616,
+      "text": "Awesome!"
+    },
+    {
+      "id": "ny-praise-f",
+      "file": "audio/ny-praise-f.mp3",
+      "durationSec": 1.202,
+      "bytes": 5034,
+      "text": "Brilliant!"
+    },
+    {
+      "id": "ny-try-b",
+      "file": "audio/ny-try-b.mp3",
+      "durationSec": 2.56,
+      "bytes": 10467,
+      "text": "Good try! Look closely."
+    },
+    {
+      "id": "inst-nyhop",
+      "file": "audio/inst-nyhop.mp3",
+      "durationSec": 3.239,
+      "bytes": 13184,
+      "text": "Help the bunny hop on the number line to add!"
+    },
+    {
+      "id": "inst-nycolumn",
+      "file": "audio/inst-nycolumn.mp3",
+      "durationSec": 3.109,
+      "bytes": 12661,
+      "text": "Add the top and bottom numbers on the card!"
+    },
+    {
+      "id": "inst-nycompare",
+      "file": "audio/inst-nycompare.mp3",
+      "durationSec": 4.807,
+      "bytes": 19453,
+      "text": "Feed the gator the right sign: greater, less, or equal!"
+    },
+    {
+      "id": "inst-nyafter",
+      "file": "audio/inst-nyafter.mp3",
+      "durationSec": 2.821,
+      "bytes": 11512,
+      "text": "Tap the number that comes right after!"
+    },
+    {
+      "id": "inst-nybefore",
+      "file": "audio/inst-nybefore.mp3",
+      "durationSec": 3.082,
+      "bytes": 12557,
+      "text": "Tap the missing number before or between!"
+    },
+    {
+      "id": "inst-nytens",
+      "file": "audio/inst-nytens.mp3",
+      "durationSec": 3.5,
+      "bytes": 14229,
+      "text": "Build the number using tens and ones blocks!"
+    },
+    {
+      "id": "inst-nybackhop",
+      "file": "audio/inst-nybackhop.mp3",
+      "durationSec": 3.082,
+      "bytes": 12557,
+      "text": "Hop the bunny backward on the number line!"
+    },
+    {
+      "id": "inst-nymake",
+      "file": "audio/inst-nymake.mp3",
+      "durationSec": 2.508,
+      "bytes": 10258,
+      "text": "Fill the ten frame to make ten!"
+    },
+    {
+      "id": "inst-nyshapes",
+      "file": "audio/inst-nyshapes.mp3",
+      "durationSec": 3.004,
+      "bytes": 12243,
+      "text": "Count the corners and tap the matching shape!"
+    },
+    {
+      "id": "inst-nyorder",
+      "file": "audio/inst-nyorder.mp3",
+      "durationSec": 3.239,
+      "bytes": 13184,
+      "text": "Tap the numbers from smallest to biggest!"
+    },
+    {
+      "id": "nwin-nyhop",
+      "file": "audio/nwin-nyhop.mp3",
+      "durationSec": 3.5,
+      "bytes": 14229,
+      "text": "Boing, boing! Great bunny hopping!"
+    },
+    {
+      "id": "nwin-nycolumn",
+      "file": "audio/nwin-nycolumn.mp3",
+      "durationSec": 2.873,
+      "bytes": 11721,
+      "text": "Stacking star! Awesome adding!"
+    },
+    {
+      "id": "nwin-nycompare",
+      "file": "audio/nwin-nycompare.mp3",
+      "durationSec": 3.291,
+      "bytes": 13393,
+      "text": "Chomp, chomp! Smart gator picker!"
+    },
+    {
+      "id": "nwin-nyafter",
+      "file": "audio/nwin-nyafter.mp3",
+      "durationSec": 3.004,
+      "bytes": 12243,
+      "text": "Rainbow climbed! Super work!"
+    },
+    {
+      "id": "nwin-nybefore",
+      "file": "audio/nwin-nybefore.mp3",
+      "durationSec": 2.821,
+      "bytes": 11512,
+      "text": "Number bridge complete! Clever!"
+    },
+    {
+      "id": "nwin-nytens",
+      "file": "audio/nwin-nytens.mp3",
+      "durationSec": 2.717,
+      "bytes": 11094,
+      "text": "Place value pro! Brilliant!"
+    },
+    {
+      "id": "nwin-nybackhop",
+      "file": "audio/nwin-nybackhop.mp3",
+      "durationSec": 3.213,
+      "bytes": 13079,
+      "text": "Backward bunny master! Well done!"
+    },
+    {
+      "id": "nwin-nymake",
+      "file": "audio/nwin-nymake.mp3",
+      "durationSec": 2.9,
+      "bytes": 11825,
+      "text": "Perfect ten! Fantastic job!"
+    },
+    {
+      "id": "nwin-nyshapes",
+      "file": "audio/nwin-nyshapes.mp3",
+      "durationSec": 2.795,
+      "bytes": 11407,
+      "text": "Shape detective! Spot on!"
+    },
+    {
+      "id": "nwin-nyorder",
+      "file": "audio/nwin-nyorder.mp3",
+      "durationSec": 3.527,
+      "bytes": 14333,
+      "text": "Rocket order champion! Smooth launch!"
     }
   ],
-  "totalBytes": 14072399
+  "totalBytes": 14367424
 }
