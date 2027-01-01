@@ -167,6 +167,23 @@ All 25 ocean levels award their own collectible General sea-friend sticker; exis
 | 24 | Attic Laser Vault | Glowy the Ghost | Friendly laser dodge vault | Midnight Diamond |
 | 25 | Grand Eclipse Showdown! | Glowy the Ghost | 4-wing animated boss finale | Neon Eclipse Crown |
 
+## New Year 2027 Avyan Levels 1–10
+
+Easy-to-hard puzzles for ages 5–7 inspired by LogicLike, Lingokids, and WordLab, using concise `en-IN-NeerjaNeural` (lady-only) voice prompts and full-screen sparkle + stadium clapping celebrations on every level completion.
+
+| Level | Game | Guide | Focus | Sticker |
+|---|---|---|---|---|
+| 1 | Sparkle Odd One Out | Sparky 2027 | LogicLike · Spot the odd one | Golden Star 2027 |
+| 2 | Firework Count & Pop | Avyan | LogicLike · Counting 1–10 | Party Balloon |
+| 3 | Garland Pattern Chain | Sparky 2027 | LogicLike · AB/AAB/ABC patterns | Sparkle Garland |
+| 4 | First-Sound Word Pop | Avyan | WordLab · Starting phonics | Phonics Crown |
+| 5 | Kind Words & Feelings | Avyan | Lingokids · Feelings & manners | Kindness Heart |
+| 6 | Party Rhyme Match | Sparky 2027 | WordLab · Rhyming words | Rhyme Party Hat |
+| 7 | Festival Sort Baskets | Sparky 2027 | Lingokids · Sky vs Ground sorting | Confetti Box |
+| 8 | 2027 Rocket Math | Avyan | LogicLike · Visual sums & takeaway | 2027 Rocket |
+| 9 | WordLab Letter Builder | Sparky 2027 | WordLab · Letter-tile spelling | Midnight Bell |
+| 10 | 2027 Sparkle Finale! | Avyan | 4-stage celebration finale | Avyan 2027 Trophy |
+
 ## Run locally
 
 The app is built with HTML, CSS, and JavaScript; no build step or package installation is required. Serve the project directory with any static server, for example:

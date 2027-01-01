@@ -585,6 +585,38 @@ CLIPS = [
     ("car-firstletter", "Look closely at this famous car emblem and tap the big starting chrome letter for its brand!"),
     ("car-garage", "Check the emblem shape and park it in the matching pit bay — Animals, Circles, or Sharp Shapes!"),
     ("car-worldboss", "Finish all four World Grand Prix challenges step by step to lift the World Badge Crown!"),
+    # --- New Year 2027 Avyan Tab (30 concise en-IN-NeerjaNeural lady-voice clips) ---
+    ("crew-sparky", "Happy New Year twenty twenty seven, Avyan! Let's play ten sparkle puzzles!"),
+    ("inst-nyodd", "Tap the one picture that is different!"),
+    ("inst-nycount", "Count the party items, then tap the number!"),
+    ("inst-nypattern", "What comes next in the sparkle pattern?"),
+    ("inst-nyfirst", "Tap the letter that starts this word!"),
+    ("inst-nyfeelings", "Tap the best feeling or kind word!"),
+    ("inst-nyrhyme", "Tap the picture that rhymes!"),
+    ("inst-nysort", "Tap the right basket for each item!"),
+    ("inst-nymath", "Solve the sum and tap the number!"),
+    ("inst-nybuild", "Tap the letters in order to spell the word!"),
+    ("inst-nyboss", "Beat four sparkle stages for twenty twenty seven!"),
+    ("nwin-nyodd", "Super eyes, Avyan! Yay!"),
+    ("nwin-nycount", "Awesome counting! Yay!"),
+    ("nwin-nypattern", "Pattern star! Well done!"),
+    ("nwin-nyfirst", "Great phonics! Yay!"),
+    ("nwin-nyfeelings", "So kind and smart!"),
+    ("nwin-nyrhyme", "Rhyme time champion!"),
+    ("nwin-nysort", "Tidy sorting, Avyan!"),
+    ("nwin-nymath", "Rocket math superstar!"),
+    ("nwin-nybuild", "Brilliant word builder!"),
+    ("nwin-nyboss", "Happy New Year twenty twenty seven, Avyan! You did it!"),
+    ("ny-yes", "Yay! Right!"),
+    ("ny-try", "Almost! Try again."),
+    ("ny-stage", "Next stage!"),
+    ("ny-count-ask", "Now tap the right number!"),
+    ("ny-go2027", "Three, two, one! Happy New Year twenty twenty seven!"),
+    ("ny-boss-one", "Stage one! Finish the pattern."),
+    ("ny-boss-two", "Stage two! Solve the sum."),
+    ("ny-boss-three", "Stage three! Spell the word."),
+    ("ny-boss-four", "Stage four! Tap three, two, one, go!"),
+    ("ny-song", "Cheerful celesta and party-bell New Year 2027 celebration song loop."),
 ]
 
 
@@ -671,6 +703,100 @@ def synth_jingle_bells(wav_path: str) -> None:
         wf.writeframes(pcm.tobytes())
 
 
+def synth_new_year_song(wav_path: str) -> None:
+    """Synthesize a cheerful upbeat celesta + sparkle-chime Auld Lang Syne loop WAV."""
+    sr = 22050
+    beat_sec = 60.0 / 124.0  # ~124 BPM festive New Year bounce
+    freqs = {
+        "C3": 130.81, "D3": 146.83, "F3": 174.61, "G3": 196.00, "A3": 220.00, "Bb3": 233.08,
+        "C4": 261.63, "D4": 293.66, "F4": 349.23, "G4": 392.00, "A4": 440.00, "Bb4": 466.16,
+        "C5": 523.25, "D5": 587.33, "E5": 659.25, "F5": 698.46, "G5": 783.99, "A5": 880.00,
+    }
+    # Auld Lang Syne (public domain) in F major — (note_or_None, beats, bass_root_or_None)
+    score = [
+        # Pickup
+        ("C4", 1.0, None),
+        # Phrase 1: Should auld acquaintance be forgot
+        ("F4", 1.5, "F3"), ("F4", 0.5, None), ("F4", 1.0, "F3"), ("A4", 1.0, None),
+        ("G4", 1.5, "C3"), ("F4", 0.5, None), ("G4", 1.0, "C3"), ("A4", 1.0, None),
+        # And never brought to mind
+        ("F4", 1.5, "F3"), ("F4", 0.5, None), ("A4", 1.0, "A3"), ("C5", 1.0, None),
+        ("D5", 3.0, "Bb3"), ("D5", 1.0, None),
+        # Phrase 2: Should auld acquaintance be forgot
+        ("C5", 1.5, "F3"), ("A4", 0.5, None), ("A4", 1.0, "F3"), ("F4", 1.0, None),
+        ("G4", 1.5, "C3"), ("F4", 0.5, None), ("G4", 1.0, "C3"), ("A4", 1.0, None),
+        # And auld lang syne
+        ("F4", 1.5, "Bb3"), ("D4", 0.5, None), ("D4", 1.0, "C3"), ("C4", 1.0, None),
+        ("F4", 3.0, "F3"), ("D5", 1.0, None),
+        # Chorus 1: For auld lang syne, my dear
+        ("C5", 1.5, "F3"), ("A4", 0.5, None), ("A4", 1.0, "F3"), ("F4", 1.0, None),
+        ("G4", 1.5, "C3"), ("F4", 0.5, None), ("G4", 1.0, "C3"), ("D5", 1.0, None),
+        # For auld lang syne
+        ("C5", 1.5, "F3"), ("A4", 0.5, None), ("A4", 1.0, "A3"), ("C5", 1.0, None),
+        ("D5", 3.0, "Bb3"), ("F5", 1.0, None),
+        # Chorus 2: We'll take a cup o' kindness yet
+        ("C5", 1.5, "F3"), ("A4", 0.5, None), ("A4", 1.0, "F3"), ("F4", 1.0, None),
+        ("G4", 1.5, "C3"), ("F4", 0.5, None), ("G4", 1.0, "C3"), ("A4", 1.0, None),
+        # For auld lang syne!
+        ("F4", 1.5, "Bb3"), ("D4", 0.5, None), ("D4", 1.0, "C3"), ("C4", 1.0, None),
+        ("F4", 3.0, "F3"), (None, 1.0, None),
+    ]
+    total_beats = sum(b for _, b, _ in score)
+    total_samples = int(round(total_beats * beat_sec * sr))
+    buf = [0.0] * total_samples
+    tau = 2.0 * math.pi
+
+    def mix_tone(start_idx: int, dur_sec: float, f: float, amp: float, decay: float, bright: bool) -> None:
+        end_idx = min(total_samples, start_idx + int(dur_sec * sr))
+        attack = max(1, int(0.008 * sr))
+        for i in range(start_idx, end_idx):
+            dt = (i - start_idx) / sr
+            env = min(1.0, (i - start_idx + 1) / attack) * math.exp(-decay * dt)
+            if end_idx - i < int(0.03 * sr):
+                env *= max(0.0, (end_idx - i) / (0.03 * sr))
+            sig = math.sin(tau * f * dt) + 0.28 * math.sin(tau * f * 2.0 * dt)
+            if bright:
+                sig += 0.16 * math.exp(-9.0 * dt) * math.sin(tau * f * 3.0 * dt)
+            buf[i] += amp * env * sig
+
+    def mix_sparkle(start_idx: int, amp: float, high: bool = False) -> None:
+        dur_samples = min(total_samples - start_idx, int(0.16 * sr))
+        f1 = 2637.0 if high else 2093.0
+        f2 = 3951.0 if high else 3136.0
+        for i in range(start_idx, start_idx + dur_samples):
+            dt = (i - start_idx) / sr
+            env = min(1.0, (i - start_idx + 1) / 28.0) * math.exp(-26.0 * dt)
+            chime = math.sin(tau * f1 * dt) + 0.55 * math.sin(tau * f2 * dt)
+            buf[i] += amp * env * chime
+
+    beat_cursor = 0.0
+    for note, beats, bass in score:
+        idx = int(round(beat_cursor * beat_sec * sr))
+        if note:
+            # Play melody + gentle sparkle octave shimmer above
+            mix_tone(idx, max(0.36, beats * beat_sec * 1.18), freqs[note], 0.42, 2.7, True)
+            mix_tone(idx, max(0.28, beats * beat_sec * 0.9), freqs[note] * 2.0, 0.12, 4.8, False)
+        if bass:
+            mix_tone(idx, beat_sec * 2.2, freqs[bass], 0.24, 1.65, False)
+            # Light warm fifth pulse on downbeats
+            mix_tone(idx, beat_sec * 1.1, freqs[bass] * 1.5, 0.08, 3.2, False)
+        beat_cursor += beats
+
+    # Twinkling New Year party chimes on every beat & shimmer on upbeat
+    for hb in range(int(round(total_beats * 2))):
+        idx = int(round((hb * 0.5) * beat_sec * sr))
+        mix_sparkle(idx, 0.036 if hb % 2 == 0 else 0.018, high=(hb % 4 == 0))
+
+    peak = max((abs(s) for s in buf), default=1.0) or 1.0
+    scale = 27000.0 / peak
+    pcm = array.array("h", (max(-32767, min(32767, int(s * scale))) for s in buf))
+    with wave.open(wav_path, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(pcm.tobytes())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--voice", default="en-IN-NeerjaNeural")
@@ -685,11 +811,15 @@ def main():
 
     results = []
     for cid, text in CLIPS:
-        raw = os.path.join(OUT_DIR, f"{cid}_raw.wav" if cid == "xmas-song" else f"{cid}_raw.mp3")
+        is_song = cid in ("xmas-song", "ny-song")
+        raw = os.path.join(OUT_DIR, f"{cid}_raw.wav" if is_song else f"{cid}_raw.mp3")
         out = os.path.join(OUT_DIR, f"{cid}.mp3")
         if not (args.only_missing and os.path.exists(out)):
-            if cid == "xmas-song":
-                synth_jingle_bells(raw)
+            if is_song:
+                if cid == "ny-song":
+                    synth_new_year_song(raw)
+                else:
+                    synth_jingle_bells(raw)
                 subprocess.run(
                     [ffmpeg, "-y", "-v", "error", "-i", raw,
                      "-af", "loudnorm=I=-18:TP=-1.5:LRA=9",

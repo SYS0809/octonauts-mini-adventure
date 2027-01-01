@@ -1,5 +1,5 @@
 // Change this version when the cached game assets change.
-const CACHE = "octonauts-offline-v21";
+const CACHE = "octonauts-offline-v23";
 const ASSETS = [
   "./",
   "index.html",
@@ -554,6 +554,37 @@ const ASSETS = [
   "audio/car-firstletter.mp3",
   "audio/car-garage.mp3",
   "audio/car-worldboss.mp3",
+  "audio/crew-sparky.mp3",
+  "audio/inst-nyodd.mp3",
+  "audio/inst-nycount.mp3",
+  "audio/inst-nypattern.mp3",
+  "audio/inst-nyfirst.mp3",
+  "audio/inst-nyfeelings.mp3",
+  "audio/inst-nyrhyme.mp3",
+  "audio/inst-nysort.mp3",
+  "audio/inst-nymath.mp3",
+  "audio/inst-nybuild.mp3",
+  "audio/inst-nyboss.mp3",
+  "audio/nwin-nyodd.mp3",
+  "audio/nwin-nycount.mp3",
+  "audio/nwin-nypattern.mp3",
+  "audio/nwin-nyfirst.mp3",
+  "audio/nwin-nyfeelings.mp3",
+  "audio/nwin-nyrhyme.mp3",
+  "audio/nwin-nysort.mp3",
+  "audio/nwin-nymath.mp3",
+  "audio/nwin-nybuild.mp3",
+  "audio/nwin-nyboss.mp3",
+  "audio/ny-yes.mp3",
+  "audio/ny-try.mp3",
+  "audio/ny-stage.mp3",
+  "audio/ny-count-ask.mp3",
+  "audio/ny-go2027.mp3",
+  "audio/ny-boss-one.mp3",
+  "audio/ny-boss-two.mp3",
+  "audio/ny-boss-three.mp3",
+  "audio/ny-boss-four.mp3",
+  "audio/ny-song.mp3",
 ];
 
 self.addEventListener("install", event => {

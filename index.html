@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Octo Mini">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="A friendly mobile-web mini-game adventure for ages 4–8: 25 Christmas Surprise levels, 25 Ocean Adventures, 10 Avyan's Family games, 30 Surprise World missions, 5 Blippi Fun sandboxes, 25 Glow House adventures, and 25 Car Logos quizzes!">
-<title>Octonauts Mini Adventure — Christmas, Ocean, Family, Surprise, Blippi, Glow House &amp; Car Logos!</title>
+<meta name="description" content="A friendly mobile-web mini-game adventure for ages 4–8: 25 Christmas Surprise levels, 25 Ocean Adventures, 10 Avyan's Family games, 30 Surprise World missions, 5 Blippi Fun sandboxes, 25 Glow House adventures, 25 Car Logos quizzes, and 10 New Year 2027 Avyan sparkle puzzles!">
+<title>Octonauts Mini Adventure — Christmas, Ocean, Family, Surprise, Blippi, Glow House, Car Logos &amp; New Year 2027!</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -139,6 +139,17 @@
         <small>25 Brand Badge Quizzes</small>
       </span>
     </button>
+    <button id="tabNy2027" type="button" role="tab" data-tab="ny2027" class="mode-btn is-ny2027-tab" aria-selected="false">
+      <svg class="mode-ico" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="#1e1b4b" stroke="#fde047" stroke-width="2.5"/>
+        <path d="M20 6 L23 15 L32 15 L25 21 L28 30 L20 24.5 L12 30 L15 21 L8 15 L17 15 Z" fill="#facc15" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>
+        <circle cx="11" cy="11" r="2" fill="#f472b6"/><circle cx="30" cy="10" r="2" fill="#38bdf8"/>
+      </svg>
+      <span class="mode-copy">
+        <span class="mode-title">New Year 2027</span>
+        <small>Avyan's 10 Sparkle Puzzles</small>
+      </span>
+    </button>
   </nav>
 
   <section class="mission-card" aria-labelledby="missionTitle">
@@ -260,6 +271,43 @@
           <path d="M452 28l16 32-16 26-16-26z" fill="#fde047"/>
         </g>
       </svg>
+      <svg id="sceneNy2027" class="scene-landscape" viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice" hidden>
+        <defs>
+          <linearGradient id="nySkyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0f0738"/>
+            <stop offset="65%" stop-color="#1e1b6b"/>
+            <stop offset="100%" stop-color="#4c1d95"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 0h600v180H0z" fill="url(#nySkyGrad)"/>
+        <g stroke-linecap="round">
+          <g transform="translate(105 56)" stroke="#fde047" stroke-width="3">
+            <line x1="0" y1="-34" x2="0" y2="-16"/><line x1="0" y1="16" x2="0" y2="34"/>
+            <line x1="-34" y1="0" x2="-16" y2="0"/><line x1="16" y1="0" x2="34" y2="0"/>
+            <line x1="-24" y1="-24" x2="-11" y2="-11"/><line x1="11" y1="11" x2="24" y2="24"/>
+            <line x1="24" y1="-24" x2="11" y2="-11"/><line x1="-11" y1="11" x2="-24" y2="24"/>
+          </g>
+          <g transform="translate(490 52)" stroke="#f472b6" stroke-width="3">
+            <line x1="0" y1="-30" x2="0" y2="-14"/><line x1="0" y1="14" x2="0" y2="30"/>
+            <line x1="-30" y1="0" x2="-14" y2="0"/><line x1="14" y1="0" x2="30" y2="0"/>
+            <line x1="-21" y1="-21" x2="-10" y2="-10"/><line x1="10" y1="10" x2="21" y2="21"/>
+            <line x1="21" y1="-21" x2="10" y2="-10"/><line x1="-10" y1="10" x2="-21" y2="21"/>
+          </g>
+          <g transform="translate(300 44)" stroke="#38bdf8" stroke-width="2.6">
+            <line x1="0" y1="-26" x2="0" y2="-12"/><line x1="0" y1="12" x2="0" y2="26"/>
+            <line x1="-26" y1="0" x2="-12" y2="0"/><line x1="12" y1="0" x2="26" y2="0"/>
+            <line x1="-18" y1="-18" x2="-8" y2="-8"/><line x1="8" y1="8" x2="18" y2="18"/>
+            <line x1="18" y1="-18" x2="8" y2="-8"/><line x1="-8" y1="8" x2="-18" y2="18"/>
+          </g>
+        </g>
+        <g fill="#fef08a">
+          <circle cx="52" cy="24" r="3"/><circle cx="195" cy="22" r="2.5"/><circle cx="395" cy="26" r="3"/>
+          <circle cx="552" cy="28" r="2.5"/><circle cx="165" cy="96" r="2.2"/><circle cx="430" cy="92" r="2.4"/>
+        </g>
+        <text x="275" y="128" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="800" font-size="56" fill="#fde047" stroke="#0f0738" stroke-width="6" paint-order="stroke">2027</text>
+        <path d="M0 152c115-24 230 14 355-6s165-16 245 8v26H0z" fill="#312e81"/>
+        <path d="M0 164c140-16 240 12 370 0s150-8 230 6v10H0z" fill="#facc15" opacity=".25"/>
+      </svg>
       <div class="mission-art" id="missionArt"></div>
     </div>
     <div class="mission-copy">
@@ -348,6 +396,10 @@
         <span>Car Logo Stickers</span>
         <span class="album-count" id="albumTabCarlogosCount">0/25</span>
       </button>
+      <button id="albumTabNy2027" type="button" role="tab" data-album="ny2027" class="album-tab is-ny2027-album" aria-selected="false">
+        <span>2027 Stickers</span>
+        <span class="album-count" id="albumTabNy2027Count">0/10</span>
+      </button>
     </div>
     <div id="albumGrid" class="album-grid"></div>
   </section>
@@ -411,7 +463,7 @@
     <li><strong>Built for the web:</strong> works in a phone or tablet browser — no install, no ads, no accounts.</li>
     <li><strong>Add to your home screen:</strong> on iPhone or iPad, open this page in Safari, tap Share, then Add to Home Screen. On Android, open the browser menu and choose Install app or Add to Home screen. Open the game once online to prepare it for offline play; the Crew's online answers need a connection.</li>
     <li><strong>For ages 4–8:</strong> huge tap targets (64px+), pictures before words, no timers, no losing.</li>
-    <li><strong>7 worlds &amp; 145 collectible stickers:</strong> Switch between <em>Christmas Surprise</em> (25 holiday, STEM &amp; Gup levels), <em>Ocean Adventures</em> (25 sea levels), <em>Avyan's Family</em> (10 habits, London &amp; India levels), <em>Surprise World</em> (30 LEGO, Peppa &amp; Car levels), <em>Blippi Fun</em> (5 Curiosity Club sandboxes), <em>Glow House</em> (25 glow-in-the-dark spooky rooms &amp; brainteasers!), and <em>Car Logos</em> (25 world car-brand emblem puzzles, mini-games &amp; quizzes!). Browse all seven sticker collections anytime using the album tabs.</li>
+    <li><strong>8 worlds &amp; 155 collectible stickers:</strong> Switch between <em>Christmas Surprise</em> (25 holiday, STEM &amp; Gup levels), <em>Ocean Adventures</em> (25 sea levels), <em>Avyan's Family</em> (10 habits, London &amp; India levels), <em>Surprise World</em> (30 LEGO, Peppa &amp; Car levels), <em>Blippi Fun</em> (5 Curiosity Club sandboxes), <em>Glow House</em> (25 glow-in-the-dark spooky rooms &amp; brainteasers!), <em>Car Logos</em> (25 world car-brand emblem puzzles &amp; quizzes!), and <em>New Year 2027 Avyan</em> (10 logic, feelings, rhyme, math &amp; word-building puzzles for ages 5–7!). Browse all eight sticker collections anytime using the album tabs.</li>
     <li><strong>Ask the Crew (AI Buddy):</strong> <em>Ask the Crew!</em> uses Groq's free tier (<code>openai/gpt-oss-20b</code>) via <code>/api/crew-buddy</code> for fresh ocean facts, stories, and riddles (never storing child data), with browser voice and automatic offline fallback.</li>
     <li><strong>Two levels:</strong> Ages 4–5 uses fewer choices and shorter rounds; Ages 6–8 adds bigger numbers and longer memory strings.</li>
     <li><strong>Sound:</strong> gentle synthesized pops and chimes. Use the speaker button to mute everything.</li>
