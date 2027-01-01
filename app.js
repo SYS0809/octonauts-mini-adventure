@@ -1039,6 +1039,65 @@ const CREATURE_ART = {
     <circle cx="100" cy="38" r="8" fill="#fef08a" stroke="${INK}" stroke-width="3"/>
     <circle cx="156" cy="50" r="7" fill="#38bdf8" stroke="${INK}" stroke-width="3"/>
     <polygon points="100,66 105,78 118,80 108,88 110,101 100,94 90,101 92,88 82,80 95,78" fill="#fff"/>`),
+  nystar: () => svgWrap(`
+    <circle cx="100" cy="80" r="58" fill="#1e1b6b" stroke="#fde047" stroke-width="5"/>
+    <polygon points="100,26 116,60 154,64 126,88 134,126 100,106 66,126 74,88 46,64 84,60" fill="#facc15" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="90" cy="76" r="4" fill="${INK}"/><circle cx="110" cy="76" r="4" fill="${INK}"/>
+    <path d="M90 88q10 8 20 0" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="52" cy="40" r="5" fill="#f472b6"/><circle cx="148" cy="40" r="5" fill="#38bdf8"/>`),
+  nyballoon: () => svgWrap(`
+    <path d="M100 116q-10 18 0 34" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="76" cy="66" rx="28" ry="34" fill="#ec4899" stroke="${INK}" stroke-width="4.5"/>
+    <ellipse cx="122" cy="62" rx="30" ry="36" fill="#38bdf8" stroke="${INK}" stroke-width="4.5"/>
+    <ellipse cx="100" cy="74" rx="26" ry="32" fill="#facc15" stroke="${INK}" stroke-width="4.5"/>
+    <circle cx="90" cy="62" r="6" fill="#fff" opacity=".7"/><circle cx="114" cy="48" r="6" fill="#fff" opacity=".7"/>
+    <polygon points="94,106 106,106 100,115" fill="#f59e0b" stroke="${INK}" stroke-width="3"/>`),
+  nygarland: () => svgWrap(`
+    <path d="M22 46Q100 118 178 46" fill="none" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>
+    <polygon points="38,60 54,102 68,72" fill="#ec4899" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="74,76 88,120 104,80" fill="#38bdf8" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="108,80 124,118 136,74" fill="#22c55e" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="140,68 156,100 166,58" fill="#facc15" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`),
+  nycrown: () => svgWrap(`
+    <path d="M40 112L30 48l38 30 32-44 32 44 38-30-10 64z" fill="#facc15" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="40" y="110" width="120" height="20" rx="8" fill="#db2777" stroke="${INK}" stroke-width="4"/>
+    <circle cx="30" cy="46" r="8" fill="#38bdf8" stroke="${INK}" stroke-width="3"/>
+    <circle cx="100" cy="30" r="9" fill="#f472b6" stroke="${INK}" stroke-width="3"/>
+    <circle cx="170" cy="46" r="8" fill="#38bdf8" stroke="${INK}" stroke-width="3"/>
+    <text x="100" y="102" text-anchor="middle" font-size="24" font-weight="900" fill="#1e1b4b">ABC</text>`),
+  nyheart: () => svgWrap(`
+    <path d="M100 132C40 94 34 40 72 34c16-2 24 8 28 18 4-10 12-20 28-18 38 6 32 60-28 98z" fill="#fb7185" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="84" cy="72" r="5" fill="${INK}"/><circle cx="116" cy="72" r="5" fill="${INK}"/>
+    <path d="M86 88q14 10 28 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="52" cy="30" r="5" fill="#fde047"/><circle cx="150" cy="32" r="5" fill="#fde047"/>`),
+  nyhat: () => svgWrap(`
+    <polygon points="100,24 52,126 148,126" fill="#7c3aed" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M74 82l52-18M64 108l68-22" stroke="#fde047" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="100" cy="24" r="12" fill="#f472b6" stroke="${INK}" stroke-width="4"/>
+    <ellipse cx="100" cy="126" rx="52" ry="12" fill="#fde047" stroke="${INK}" stroke-width="4.5"/>`),
+  nygift: () => svgWrap(`
+    <rect x="46" y="64" width="108" height="72" rx="10" fill="#06b6d4" stroke="${INK}" stroke-width="5"/>
+    <rect x="40" y="48" width="120" height="24" rx="8" fill="#22d3ee" stroke="${INK}" stroke-width="5"/>
+    <rect x="90" y="48" width="20" height="88" fill="#fde047" stroke="${INK}" stroke-width="3.5"/>
+    <path d="M100 48c-18-24-40-10-26 2M100 48c18-24 40-10 26 2" fill="#f472b6" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>`),
+  nyrocket: () => svgWrap(`
+    <path d="M100 18c26 24 32 62 32 90H68c0-28 6-66 32-90z" fill="#f8fafc" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M100 18c12 12 20 26 24 40H76c4-14 12-28 24-40z" fill="#ec4899" stroke="${INK}" stroke-width="4"/>
+    <circle cx="100" cy="78" r="14" fill="#38bdf8" stroke="${INK}" stroke-width="4"/>
+    <polygon points="68,86 44,116 68,108" fill="#facc15" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="132,86 156,116 132,108" fill="#facc15" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M84 110l16 34 16-34z" fill="#f97316" stroke="${INK}" stroke-width="3.5"/>`),
+  nybell: () => svgWrap(`
+    <path d="M100 28c-28 0-42 24-42 58v16l-14 14h112l-14-14V86c0-34-14-58-42-58z" fill="#facc15" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="100" cy="124" r="12" fill="#f59e0b" stroke="${INK}" stroke-width="4"/>
+    <circle cx="100" cy="24" r="8" fill="#f472b6" stroke="${INK}" stroke-width="3.5"/>
+    <path d="M80 66c0-14 8-22 18-24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>`),
+  nytrophy: () => svgWrap(`
+    <rect x="64" y="120" width="72" height="18" rx="6" fill="#4c1d95" stroke="${INK}" stroke-width="4.5"/>
+    <rect x="88" y="96" width="24" height="26" fill="#f59e0b" stroke="${INK}" stroke-width="4"/>
+    <path d="M58 34h84v30c0 24-18 40-42 40s-42-16-42-40z" fill="#facc15" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M58 46H40c0 18 8 28 20 28M142 46h18c0 18-8 28-20 28" fill="none" stroke="#facc15" stroke-width="8" stroke-linecap="round"/>
+    <text x="100" y="72" text-anchor="middle" font-size="22" font-weight="900" fill="#1e1b4b">2027</text>`),
 };
 function familyFaceSvg({ skin, hair, style, shirt, trim, glasses, bindi, mustache, beard, flower }){
   const hairBack = style === "woman"
@@ -1210,6 +1269,13 @@ const CREW_ART = {
     <path d="M52 88q10 7 20 0" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
     <path d="M30 98h64l6 18H24z" fill="#1e293b" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
     <circle cx="96" cy="96" r="10" fill="#facc15" stroke="${INK}" stroke-width="3"/>`, "0 0 124 124"),
+  sparky: () => svgWrap(`
+    <circle cx="62" cy="62" r="54" fill="#1e1b6b" stroke="#fde047" stroke-width="4.5"/>
+    <polygon points="62,14 75,44 108,47 83,68 90,101 62,84 34,101 41,68 16,47 49,44" fill="#facc15" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="52" cy="58" r="4.5" fill="${INK}"/><circle cx="72" cy="58" r="4.5" fill="${INK}"/>
+    <circle cx="44" cy="66" r="4" fill="#fb7185" opacity=".75"/><circle cx="80" cy="66" r="4" fill="#fb7185" opacity=".75"/>
+    <path d="M51 72q11 9 22 0" fill="none" stroke="${INK}" stroke-width="3.8" stroke-linecap="round"/>
+    <circle cx="26" cy="28" r="4.5" fill="#f472b6"/><circle cx="98" cy="24" r="4" fill="#38bdf8"/>`, "0 0 124 124"),
 };
 const crewArt = id => (CREW_ART[id] || CREW_ART.barnacles)();
 
@@ -1269,7 +1335,7 @@ const CREW = [
   { id: "tweak",     name: "Tweak",             job: "Tweak the rabbit is the engineer. She fixes everything with gadgets!" },
   { id: "dashi",     name: "Dashi",             job: "Dashi the dog works the computers and takes pictures of creatures." },
   { id: "santa",     name: "Santa Claus",       job: "Santa Claus rides his sleigh with Rudolph to bring Christmas gifts, music, and cheer!", xmas: true },
-  { id: "avyan",     name: "Avyan",             job: "Avyan is a cheerful 5-year-old boy living in London with Indian-origin parents!", family: true },
+  { id: "avyan",     name: "Avyan",             job: "Avyan is a cheerful 5-year-old boy living in London with Indian-origin parents!", family: true, ny2027: true },
   { id: "nancy",     name: "Nancy",             job: "Nancy is Avyan's loving Mummy in London who cooks warm tiffins and teaches kind habits!", family: true },
   { id: "abhi",      name: "Abhi",              job: "Abhi is Avyan's caring Daddy in London who rides the red bus with him!", family: true },
   { id: "ishumama",  name: "Ishu Mama",         job: "Ishu Mama is Mummy Nancy's fun brother who loves cricket and warm chai!", family: true },
@@ -1286,6 +1352,7 @@ const CREW = [
   { id: "glowy",     name: "Glowy the Ghost",   job: "Glowy the Ghost is super friendly! Turn out the lights in the Spooky House to see his neon glow and meet every shy night friend!", glow: true },
   { id: "hoots",     name: "Hoots the Owl",     job: "Hoots the Neon Owl shines his bright glow lantern in the belfry, weaving glowing webs and playing midnight bone xylophones!", glow: true },
   { id: "skelly",    name: "Skelly",            job: "Skelly the Skeleton guards the secret belfry gears and haunted pipe organ! He loves tricky number puzzles and glow-in-the-dark music!", glow: true },
+  { id: "sparky",    name: "Sparky 2027",       job: "Happy New Year 2027, Avyan! Let's play ten sparkle puzzles!", ny2027: true },
 ];
 
 const XMAS_KEEPSAKES = [
@@ -1431,6 +1498,20 @@ const CARLOGOS_KEEPSAKES = [
   { id: "badgeworldcrown", name: "World Badge Crown",       fact: "You mastered every single Car Logo pit stop, highway race, puzzle & garage bay!", gold: true, hint: "Play Car Logos Level 25: World Badge Grand Prix!" },
 ];
 const carlogosById = id => CARLOGOS_KEEPSAKES.find(c => c.id === id);
+
+const NY2027_KEEPSAKES = [
+  { id: "nystar",    name: "Golden Star 2027", fact: "Sharp detective eyes spotted every odd picture out!", hint: "Play New Year 2027 Level 1!" },
+  { id: "nyballoon", name: "Party Balloon",    fact: "Counted sparkling balloons & party stars up to 10!", hint: "Play New Year 2027 Level 2!" },
+  { id: "nygarland", name: "Sparkle Garland",  fact: "Cracked every glowing AB & ABC pattern chain!", hint: "Play New Year 2027 Level 3!" },
+  { id: "nycrown",   name: "Phonics Crown",    fact: "Heard every starting letter sound like a WordLab pro!", gold: true, hint: "Play New Year 2027 Level 4!" },
+  { id: "nyheart",   name: "Kindness Heart",   fact: "Picked kind words, sharing & happy feelings every time!", hint: "Play New Year 2027 Level 5!" },
+  { id: "nyhat",     name: "Rhyme Party Hat",  fact: "Matched catchy rhyming words like STAR & CAR!", hint: "Play New Year 2027 Level 6!" },
+  { id: "nygift",    name: "Confetti Box",     fact: "Sorted sky, ground, toys & treats into neat baskets!", hint: "Play New Year 2027 Level 7!" },
+  { id: "nyrocket",  name: "2027 Rocket",      fact: "Powered up rocket math sums & takeaways!", gold: true, hint: "Play New Year 2027 Level 8!" },
+  { id: "nybell",    name: "Midnight Bell",    fact: "Built whole words from shiny scrambled letter tiles!", hint: "Play New Year 2027 Level 9!" },
+  { id: "nytrophy",  name: "Avyan 2027 Trophy",fact: "Conquered all 10 New Year 2027 sparkle puzzles!", gold: true, hint: "Play New Year 2027 Level 10!" },
+];
+const ny2027ById = id => NY2027_KEEPSAKES.find(c => c.id === id);
 
 const CAR_BRANDS = {
   audi: { name: "Audi", word: "AUDI", country: "Germany", flag: "\ud83c\udde9\ud83c\uddea", tone: "cool", clue: "Count 4 silver interlocking rings!", vb: "0 0 512 512", zoom: "110 155 240 200", art: "<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M401.087 180.001C383.517 179.972 366.481 186.049 352.888 197.194C339.204 186.048 322.094 179.975 304.451 180.001C286.876 179.931 269.829 186.013 256.259 197.194C243.018 186.476 226.285 180.001 208.053 180.001C190.485 179.974 173.452 186.051 159.861 197.194C146.626 186.476 129.893 180.001 111.655 180.001C69.212 180.001 35 214.137 35 256.5C35 298.857 69.212 333 111.662 333C129.893 333 146.871 326.518 159.861 315.806C173.095 326.518 189.828 332.994 208.053 332.994C226.285 332.994 243.262 326.518 256.252 315.806C269.939 326.951 287.052 333.023 304.696 332.994C323.178 332.994 339.905 326.518 353.139 315.806C366.374 326.518 383.107 332.994 401.338 332.994C443.788 332.994 478 298.864 478 256.5C477.749 214.388 443.537 180.001 401.087 180.001ZM352.888 290.888C345.712 280.864 341.869 268.833 341.905 256.5C341.905 243.793 345.898 231.833 352.888 222.113C360.067 232.136 363.912 244.167 363.879 256.5C363.879 269.458 359.634 281.168 352.888 290.888ZM256.252 290.888C249.074 280.864 245.229 268.833 245.262 256.5C245.262 243.793 249.256 231.833 256.252 222.113C263.429 232.137 267.272 244.168 267.236 256.5C267.236 269.458 262.992 281.168 256.252 290.888ZM159.61 290.888C152.431 280.864 148.586 268.833 148.62 256.5C148.62 243.793 152.62 231.833 159.61 222.113C166.786 232.137 170.629 244.168 170.594 256.5C170.594 269.458 166.35 281.168 159.61 290.888ZM51.733 256.5C51.733 223.857 78.2023 197.194 111.167 197.194C124.251 197.155 136.98 201.448 147.372 209.406C137.134 222.364 131.141 238.56 131.141 256.5C131.141 274.19 137.134 290.637 147.372 303.595C137.385 311.32 124.896 315.806 111.167 315.806C78.4531 315.806 51.733 289.394 51.733 256.5ZM171.591 303.595C181.829 290.637 187.822 274.441 187.822 256.5C187.822 238.804 181.829 222.364 171.591 209.406C181.578 201.681 194.066 197.194 207.796 197.194C221.532 197.194 234.021 201.681 244.002 209.406C233.77 222.364 227.777 238.56 227.777 256.5C227.777 274.19 233.77 290.637 244.008 303.595C234.021 311.32 221.532 315.806 207.803 315.806C194.066 315.806 181.578 311.32 171.591 303.595ZM268.233 303.595C278.471 290.637 284.464 274.441 284.464 256.5C284.464 238.804 278.471 222.364 268.233 209.406C278.22 201.681 290.702 197.194 304.439 197.194C317.522 197.155 330.252 201.448 340.644 209.406C330.413 222.364 324.419 238.56 324.419 256.5C324.419 274.19 330.413 290.637 340.651 303.595C330.657 311.32 318.175 315.806 304.445 315.806C291.359 315.847 278.627 311.554 268.233 303.595ZM401.081 315.806C387.997 315.846 375.267 311.553 364.875 303.595C375.107 290.637 381.1 274.441 381.1 256.5C381.1 238.804 375.107 222.364 364.869 209.406C374.862 201.681 387.345 197.194 401.075 197.194C433.795 197.194 460.515 223.606 460.515 256.5C460.515 289.394 433.795 315.806 401.081 315.806Z\" fill=\"white\"/>" },
@@ -1889,10 +1970,41 @@ const GAMES = [
   { id: "clworldboss", tab: "carlogos", title: "World Badge Grand Prix!", skill: "4-stage finale", host: "turbomax", hostName: "Turbo Max",
     art: "badgeworldcrown", keepsake: "badgeworldcrown", time: "4 min", thumb: "thumb-clworldboss",
     say: "World Badge Grand Prix! Beat the four-stage finale to unlock the gleaming World Badge Crown!" },
+  // --- New Year 2027 Avyan Tab (10 Easy-to-Hard Puzzles for Ages 5-7) ---
+  { id: "nyodd",      tab: "ny2027", title: "Sparkle Odd One Out",     skill: "LogicLike · Spot it",  host: "sparky", hostName: "Sparky 2027",
+    art: "nystar",    keepsake: "nystar",    time: "2 min", thumb: "thumb-nyodd",
+    say: "Tap the one picture that is different!" },
+  { id: "nycount",    tab: "ny2027", title: "Firework Count & Pop",    skill: "LogicLike · Count 1–10", host: "avyan", hostName: "Avyan",
+    art: "nyballoon", keepsake: "nyballoon", time: "2 min", thumb: "thumb-nycount",
+    say: "Count the party items, then tap the number!" },
+  { id: "nypattern",  tab: "ny2027", title: "Garland Pattern Chain",   skill: "LogicLike · Patterns", host: "sparky", hostName: "Sparky 2027",
+    art: "nygarland", keepsake: "nygarland", time: "2 min", thumb: "thumb-nypattern",
+    say: "What comes next in the sparkle pattern?" },
+  { id: "nyfirst",    tab: "ny2027", title: "First-Sound Word Pop",    skill: "WordLab · Phonics",    host: "avyan", hostName: "Avyan",
+    art: "nycrown",   keepsake: "nycrown",   time: "2 min", thumb: "thumb-nyfirst",
+    say: "Tap the letter that starts this word!" },
+  { id: "nyfeelings", tab: "ny2027", title: "Kind Words & Feelings",   skill: "Lingokids · Kindness", host: "avyan", hostName: "Avyan",
+    art: "nyheart",   keepsake: "nyheart",   time: "2 min", thumb: "thumb-nyfeelings",
+    say: "Tap the best feeling or kind word!" },
+  { id: "nyrhyme",    tab: "ny2027", title: "Party Rhyme Match",       skill: "WordLab · Rhymes",     host: "sparky", hostName: "Sparky 2027",
+    art: "nyhat",     keepsake: "nyhat",     time: "2 min", thumb: "thumb-nyrhyme",
+    say: "Tap the picture that rhymes!" },
+  { id: "nysort",     tab: "ny2027", title: "Festival Sort Baskets",   skill: "Lingokids · Sorting",  host: "sparky", hostName: "Sparky 2027",
+    art: "nygift",    keepsake: "nygift",    time: "2 min", thumb: "thumb-nysort",
+    say: "Tap the right basket for each item!" },
+  { id: "nymath",     tab: "ny2027", title: "2027 Rocket Math",        skill: "LogicLike · Sums",     host: "avyan", hostName: "Avyan",
+    art: "nyrocket",  keepsake: "nyrocket",  time: "3 min", thumb: "thumb-nymath",
+    say: "Solve the sum and tap the number!" },
+  { id: "nybuild",    tab: "ny2027", title: "WordLab Letter Builder",  skill: "WordLab · Spelling",   host: "sparky", hostName: "Sparky 2027",
+    art: "nybell",    keepsake: "nybell",    time: "3 min", thumb: "thumb-nybuild",
+    say: "Tap the letters in order to spell the word!" },
+  { id: "nyboss",     tab: "ny2027", title: "2027 Sparkle Finale!",    skill: "All-in-One · 4 Stages", host: "avyan", hostName: "Avyan",
+    art: "nytrophy",  keepsake: "nytrophy",  time: "3 min", thumb: "thumb-nyboss",
+    say: "Beat four sparkle stages for twenty twenty seven!" },
 ];
-const _tabCounts = { ocean: 0, xmas: 0, family: 0, surprise: 0, blippi: 0, glow: 0, carlogos: 0 };
+const _tabCounts = { ocean: 0, xmas: 0, family: 0, surprise: 0, blippi: 0, glow: 0, carlogos: 0, ny2027: 0 };
 const _subCounts = { lego: 0, peppa: 0, cars: 0 };
-const normalizeTab = t => (t === "xmas" || t === "family" || t === "ocean" || t === "surprise" || t === "blippi" || t === "glow" || t === "carlogos") ? t : "xmas";
+const normalizeTab = t => (t === "xmas" || t === "family" || t === "ocean" || t === "surprise" || t === "blippi" || t === "glow" || t === "carlogos" || t === "ny2027") ? t : "xmas";
 const normalizeSub = s => (s === "lego" || s === "peppa" || s === "cars") ? s : "lego";
 GAMES.forEach(g => {
   g.tab = normalizeTab(g.tab || "ocean");
@@ -1922,7 +2034,7 @@ const gameById = id => GAMES.find(g => g.id === id);
    ============================================================ */
 const SAVE_KEY = "octonauts-mini-adventure-v1";            // legacy single-profile save (migrated once)
 const PROFILE_KEY = "octonauts-mini-profiles-v2";
-let state = { stickers: [], xmas: [], family: [], surprise: [], blippi: [], glow: [], carlogos: [], done: {}, muted: false, level: "little", sequential: false, tab: "xmas", albumTab: "xmas", surpriseSub: "lego" };
+let state = { stickers: [], xmas: [], family: [], surprise: [], blippi: [], glow: [], carlogos: [], ny2027: [], done: {}, muted: false, level: "little", sequential: false, tab: "xmas", albumTab: "xmas", surpriseSub: "lego" };
 let profiles = {}, currentProfile = "explorer", prefs = { muted: false, level: "little", sequential: false, tab: "xmas", surpriseSub: "lego", homeVersion: "xmas-default-v1" };
 
 function sanitizeProfileName(name){
@@ -1931,7 +2043,7 @@ function sanitizeProfileName(name){
 }
 function displayName(name){ return name ? name.charAt(0).toUpperCase() + name.slice(1) : "Explorer"; }
 function encodeState(s){
-  const json = JSON.stringify({ stickers: s.stickers, xmas: s.xmas || [], family: s.family || [], surprise: s.surprise || [], blippi: s.blippi || [], glow: s.glow || [], carlogos: s.carlogos || [], done: s.done });
+  const json = JSON.stringify({ stickers: s.stickers, xmas: s.xmas || [], family: s.family || [], surprise: s.surprise || [], blippi: s.blippi || [], glow: s.glow || [], carlogos: s.carlogos || [], ny2027: s.ny2027 || [], done: s.done });
   return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 const validStickerSet = () => new Set(SEA_FRIENDS.map(f => f.id));
@@ -1941,6 +2053,7 @@ const validSurpriseSet = () => new Set(SURPRISE_KEEPSAKES.map(s => s.id));
 const validBlippiSet = () => new Set(BLIPPI_KEEPSAKES.map(b => b.id));
 const validGlowSet = () => new Set(GLOW_KEEPSAKES.map(g => g.id));
 const validCarlogosSet = () => new Set(CARLOGOS_KEEPSAKES.map(c => c.id));
+const validNy2027Set = () => new Set(NY2027_KEEPSAKES.map(n => n.id));
 function decodeState(str){
   try {
     const b64 = str.replace(/-/g, "+").replace(/_/g, "/");
@@ -1953,6 +2066,7 @@ function decodeState(str){
     const validBlippi = validBlippiSet();
     const validGlow = validGlowSet();
     const validCarlogos = validCarlogosSet();
+    const validNy2027 = validNy2027Set();
     const validGames = new Set(GAMES.map(g => g.id));
     return {
       stickers: (obj.stickers || []).filter(id => validStickers.has(id)),
@@ -1962,6 +2076,7 @@ function decodeState(str){
       blippi: (obj.blippi || []).filter(id => validBlippi.has(id)),
       glow: (obj.glow || []).filter(id => validGlow.has(id)),
       carlogos: (obj.carlogos || []).filter(id => validCarlogos.has(id)),
+      ny2027: (obj.ny2027 || []).filter(id => validNy2027.has(id)),
       done: Object.fromEntries(Object.entries(obj.done || {}).filter(([k, v]) => validGames.has(k) && v)),
     };
   } catch (e) { return null; }
@@ -1970,15 +2085,15 @@ function persistAll(){
   try { localStorage.setItem(PROFILE_KEY, JSON.stringify({ current: currentProfile, profiles, prefs })); } catch (e) {}
 }
 function save(){
-  profiles[currentProfile] = { stickers: state.stickers, xmas: state.xmas, family: state.family, surprise: state.surprise, blippi: state.blippi, glow: state.glow, carlogos: state.carlogos, done: state.done };
+  profiles[currentProfile] = { stickers: state.stickers, xmas: state.xmas, family: state.family, surprise: state.surprise, blippi: state.blippi, glow: state.glow, carlogos: state.carlogos, ny2027: state.ny2027, done: state.done };
   prefs = { muted: state.muted, level: state.level, sequential: !!state.sequential, tab: normalizeTab(state.tab), surpriseSub: normalizeSub(state.surpriseSub), homeVersion: prefs.homeVersion || "xmas-default-v1" };
   persistAll();
 }
 function applyProfile(name, imported){
   currentProfile = name;
-  if (imported) profiles[name] = { stickers: imported.stickers, xmas: imported.xmas || [], family: imported.family || [], surprise: imported.surprise || [], blippi: imported.blippi || [], glow: imported.glow || [], carlogos: imported.carlogos || [], done: imported.done };
-  else if (!profiles[name]) profiles[name] = { stickers: [], xmas: [], family: [], surprise: [], blippi: [], glow: [], carlogos: [], done: {} };
-  const validStickers = validStickerSet(), validXmas = validXmasSet(), validFamily = validFamilySet(), validSurprise = validSurpriseSet(), validBlippi = validBlippiSet(), validGlow = validGlowSet(), validCarlogos = validCarlogosSet();
+  if (imported) profiles[name] = { stickers: imported.stickers, xmas: imported.xmas || [], family: imported.family || [], surprise: imported.surprise || [], blippi: imported.blippi || [], glow: imported.glow || [], carlogos: imported.carlogos || [], ny2027: imported.ny2027 || [], done: imported.done };
+  else if (!profiles[name]) profiles[name] = { stickers: [], xmas: [], family: [], surprise: [], blippi: [], glow: [], carlogos: [], ny2027: [], done: {} };
+  const validStickers = validStickerSet(), validXmas = validXmasSet(), validFamily = validFamilySet(), validSurprise = validSurpriseSet(), validBlippi = validBlippiSet(), validGlow = validGlowSet(), validCarlogos = validCarlogosSet(), validNy2027 = validNy2027Set();
   const defaultTab = normalizeTab(prefs.tab);
   const defaultSub = normalizeSub(prefs.surpriseSub);
   state = {
@@ -1989,6 +2104,7 @@ function applyProfile(name, imported){
     blippi: [...new Set((profiles[name].blippi || []).filter(id => validBlippi.has(id)))],
     glow: [...new Set((profiles[name].glow || []).filter(id => validGlow.has(id)))],
     carlogos: [...new Set((profiles[name].carlogos || []).filter(id => validCarlogos.has(id)))],
+    ny2027: [...new Set((profiles[name].ny2027 || []).filter(id => validNy2027.has(id)))],
     done: { ...(profiles[name].done || {}) },
     muted: prefs.muted, level: prefs.level, sequential: !!prefs.sequential,
     tab: defaultTab,
@@ -2014,14 +2130,14 @@ function loadProfiles(){
       const legacy = localStorage.getItem(SAVE_KEY);
       if (legacy){
         const old = JSON.parse(legacy);
-        profiles.explorer = { stickers: old.stickers || [], xmas: [], family: [], surprise: [], blippi: [], glow: [], carlogos: [], done: old.done || {} };
+        profiles.explorer = { stickers: old.stickers || [], xmas: [], family: [], surprise: [], blippi: [], glow: [], carlogos: [], ny2027: [], done: old.done || {} };
         prefs = { muted: !!old.muted, level: old.level === "big" ? "big" : "little", tab: "xmas", surpriseSub: "lego", homeVersion: "xmas-default-v1" };
       }
     }
   } catch (e) { /* private mode: play unsaved */ }
   const params = new URLSearchParams(location.search);
   const urlTab = params.get("tab");
-  if (urlTab === "xmas" || urlTab === "ocean" || urlTab === "family" || urlTab === "surprise" || urlTab === "blippi" || urlTab === "glow" || urlTab === "carlogos") prefs.tab = urlTab;
+  if (urlTab === "xmas" || urlTab === "ocean" || urlTab === "family" || urlTab === "surprise" || urlTab === "blippi" || urlTab === "glow" || urlTab === "carlogos" || urlTab === "ny2027") prefs.tab = urlTab;
   const urlSub = params.get("sub");
   if (urlSub === "lego" || urlSub === "peppa" || urlSub === "cars") prefs.surpriseSub = urlSub;
   const urlProfile = sanitizeProfileName(params.get("profile"));
@@ -2040,7 +2156,7 @@ loadProfiles();
 function profileShareUrl(){
   const u = new URL(location.href);
   u.searchParams.set("profile", currentProfile);
-  u.searchParams.set("s", encodeState({ stickers: state.stickers, xmas: state.xmas, family: state.family, surprise: state.surprise, blippi: state.blippi, glow: state.glow, carlogos: state.carlogos, done: state.done }));
+  u.searchParams.set("s", encodeState({ stickers: state.stickers, xmas: state.xmas, family: state.family, surprise: state.surprise, blippi: state.blippi, glow: state.glow, carlogos: state.carlogos, ny2027: state.ny2027, done: state.done }));
   return u.toString();
 }
 function renderProfileChip(){
@@ -2081,6 +2197,84 @@ const sfxGentle= () => tone(240, .22, "sine", .1);
 const sfxBloop = () => tone(rand(300, 420), .16, "sine", .14);
 const sfxBell  = (freq = 880, delay = 0) => { tone(freq, .28, "sine", .15, delay); tone(freq * 2, .16, "sine", .05, delay); };
 const sfxSleigh= () => [659, 784, 988, 1047].forEach((f, i) => sfxBell(f, i * .07));
+let activeClapNodes = [];
+function stopStadiumClap(){
+  activeClapNodes.forEach(n => { try { n.stop?.(); n.disconnect?.(); } catch (e) {} });
+  activeClapNodes = [];
+}
+function sfxStadiumClap(durationSec = 2.9){
+  if (state.muted) return;
+  const ctx = audioCtx(); if (!ctx) return;
+  stopStadiumClap();
+  const sr = ctx.sampleRate;
+  const len = Math.floor(sr * durationSec);
+  const now = ctx.currentTime;
+
+  // Multi-handclap stadium applause texture + gentle crowd cheer swell
+  const clapBuf = ctx.createBuffer(1, len, sr);
+  const clapData = clapBuf.getChannelData(0);
+  // Seeded organic overlapping claps (approx 110 individual claps across 2.9s)
+  const numClaps = Math.round(durationSec * 42);
+  for (let c = 0; c < numClaps; c++){
+    const startRatio = Math.pow(Math.random(), 0.9);
+    const start = Math.floor(startRatio * (len - Math.floor(sr * 0.06)));
+    const envScale = startRatio < 0.14 ? (0.35 + startRatio * 4.5) : startRatio > 0.72 ? Math.max(0.08, 1 - (startRatio - 0.72) / 0.28) : 1;
+    const clapDur = Math.floor(sr * rand(0.018, 0.048));
+    const amp = rand(0.22, 0.55) * envScale;
+    const decay = rand(55, 115);
+    for (let i = 0; i < clapDur && start + i < len; i++){
+      const dt = i / sr;
+      const e = Math.exp(-decay * dt);
+      clapData[start + i] += (Math.random() * 2 - 1) * e * amp;
+    }
+  }
+  // Soft crowd roar/cheer bed underneath
+  const cheerBuf = ctx.createBuffer(1, len, sr);
+  const cheerData = cheerBuf.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < len; i++){
+    const r = i / len;
+    const swell = r < 0.15 ? (r / 0.15) : r > 0.68 ? Math.max(0, 1 - (r - 0.68) / 0.32) : 1;
+    const white = Math.random() * 2 - 1;
+    last = (last + 0.045 * white) / 1.045;
+    cheerData[i] = last * swell * 0.65;
+  }
+
+  const master = ctx.createGain();
+  master.gain.setValueAtTime(0.001, now);
+  master.gain.linearRampToValueAtTime(0.36, now + 0.12);
+  master.gain.setValueAtTime(0.32, now + durationSec * 0.68);
+  master.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
+  master.connect(ctx.destination);
+
+  const clapSrc = ctx.createBufferSource();
+  clapSrc.buffer = clapBuf;
+  const clapBand = ctx.createBiquadFilter();
+  clapBand.type = "bandpass";
+  clapBand.frequency.value = 1480;
+  clapBand.Q.value = 0.72;
+  const clapGain = ctx.createGain();
+  clapGain.gain.value = 0.9;
+  clapSrc.connect(clapBand).connect(clapGain).connect(master);
+
+  const cheerSrc = ctx.createBufferSource();
+  cheerSrc.buffer = cheerBuf;
+  const cheerBand = ctx.createBiquadFilter();
+  cheerBand.type = "bandpass";
+  cheerBand.frequency.value = 680;
+  cheerBand.Q.value = 0.85;
+  const cheerGain = ctx.createGain();
+  cheerGain.gain.value = 0.42;
+  cheerSrc.connect(cheerBand).connect(cheerGain).connect(master);
+
+  clapSrc.start(now);
+  cheerSrc.start(now);
+  activeClapNodes.push(clapSrc, cheerSrc, master);
+  setTimeout(() => { if (activeClapNodes[0] === clapSrc) activeClapNodes = []; }, (durationSec + 0.15) * 1000);
+
+  // Sparkling celebratory chime cascade over the applause
+  [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => sfxBell(f, i * 0.08));
+}
 
 /* Human storyteller voice: clips pre-generated with edge-tts
    (en-IN-NeerjaNeural, -8% rate, +6Hz pitch, loudnorm -16 LUFS) by
@@ -2632,6 +2826,36 @@ const VOICE_CLIPS = {
   "car-firstletter": "audio/car-firstletter.mp3",
   "car-garage": "audio/car-garage.mp3",
   "car-worldboss": "audio/car-worldboss.mp3",
+  "crew-sparky": "audio/crew-sparky.mp3",
+  "inst-nyodd": "audio/inst-nyodd.mp3",
+  "inst-nycount": "audio/inst-nycount.mp3",
+  "inst-nypattern": "audio/inst-nypattern.mp3",
+  "inst-nyfirst": "audio/inst-nyfirst.mp3",
+  "inst-nyfeelings": "audio/inst-nyfeelings.mp3",
+  "inst-nyrhyme": "audio/inst-nyrhyme.mp3",
+  "inst-nysort": "audio/inst-nysort.mp3",
+  "inst-nymath": "audio/inst-nymath.mp3",
+  "inst-nybuild": "audio/inst-nybuild.mp3",
+  "inst-nyboss": "audio/inst-nyboss.mp3",
+  "nwin-nyodd": "audio/nwin-nyodd.mp3",
+  "nwin-nycount": "audio/nwin-nycount.mp3",
+  "nwin-nypattern": "audio/nwin-nypattern.mp3",
+  "nwin-nyfirst": "audio/nwin-nyfirst.mp3",
+  "nwin-nyfeelings": "audio/nwin-nyfeelings.mp3",
+  "nwin-nyrhyme": "audio/nwin-nyrhyme.mp3",
+  "nwin-nysort": "audio/nwin-nysort.mp3",
+  "nwin-nymath": "audio/nwin-nymath.mp3",
+  "nwin-nybuild": "audio/nwin-nybuild.mp3",
+  "nwin-nyboss": "audio/nwin-nyboss.mp3",
+  "ny-yes": "audio/ny-yes.mp3",
+  "ny-try": "audio/ny-try.mp3",
+  "ny-stage": "audio/ny-stage.mp3",
+  "ny-count-ask": "audio/ny-count-ask.mp3",
+  "ny-go2027": "audio/ny-go2027.mp3",
+  "ny-boss-one": "audio/ny-boss-one.mp3",
+  "ny-boss-two": "audio/ny-boss-two.mp3",
+  "ny-boss-three": "audio/ny-boss-three.mp3",
+  "ny-boss-four": "audio/ny-boss-four.mp3",
 };
 const voiceEl = new Audio();
 voiceEl.preload = "auto";
@@ -2703,8 +2927,8 @@ function pickFemaleSynthVoice(){
   if (!vs.length) return null;
   const en = vs.filter(v => /^en/i.test(v.lang || ""));
   const list = en.length ? en : vs;
-  const femaleRx = /neerja|heera|veena|samantha|victoria|karen|moira|tessa|kate|serena|fiona|zira|aria|jenny|ava|allison|susan|female/i;
-  const maleRx = /rishi|daniel|alex|fred|thomas|oliver|arthur|david|mark|george|ryan|guy|prabhat|male/i;
+  const femaleRx = /neerja|heera|veena|samantha|victoria|karen|moira|tessa|kate|serena|fiona|zira|aria|jenny|ava|allison|susan|priya|kavya|ananya|swara|female/i;
+  const maleRx = /rishi|daniel|alex|fred|thomas|oliver|arthur|david|mark|george|ryan|guy|prabhat|aaron|albert|james|john|lee|matthew|nathan|paul|peter|richard|sam|tom|william|male|man|boy/i;
   cachedSynthVoice =
     list.find(v => /en[-_]in/i.test(v.lang || "") && femaleRx.test(v.name || "")) ||
     list.find(v => femaleRx.test(v.name || "")) ||
@@ -2740,7 +2964,9 @@ function speak(text, clipKey, dataUri, opts = {}){
   voiceEl.src = src;
   voiceEl.onerror = () => {
     if (seq !== speakSeq) return;
-    voiceBusy = false; duckMusic(false); synthSpeak(text);
+    voiceBusy = false; duckMusic(false);
+    // Keep lady-only consistency: never swap a pre-recorded MP3 clip to an OS fallback voice.
+    if (!clipKey || !VOICE_CLIPS[clipKey]) synthSpeak(text);
   };
   const played = voiceEl.play();
   if (played && played.catch){
@@ -2790,6 +3016,95 @@ function burst(stage, x, y){
     } else setTimeout(() => p.remove(), 550);
   }
 }
+let sparkleTimer = null;
+function clearSparkleCelebration(){
+  clearTimeout(sparkleTimer); sparkleTimer = null;
+  const old = document.getElementById("sparkleOverlay");
+  if (old) old.remove();
+}
+function launchSparkleCelebration(label = "YAY! SUPERSTAR!"){
+  clearSparkleCelebration();
+  const overlay = document.createElement("div");
+  overlay.id = "sparkleOverlay";
+  overlay.className = "sparkle-overlay";
+  overlay.setAttribute("aria-hidden", "true");
+  document.body.appendChild(overlay);
+
+  const banner = document.createElement("div");
+  banner.className = "sparkle-banner";
+  banner.textContent = label;
+  overlay.appendChild(banner);
+
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  if (!reduced){
+    const colors = ["#fde047", "#f472b6", "#38bdf8", "#4ade80", "#fb923c", "#c084fc", "#ffffff"];
+    const glyphs = ["✨", "⭐", "🎉", "🌟", "💫", "🎊"];
+    const vw = window.innerWidth || 390;
+    const vh = window.innerHeight || 720;
+    // 5 multi-burst firework centers across the whole viewport
+    const centers = [
+      [vw * 0.2, vh * 0.28], [vw * 0.8, vh * 0.26],
+      [vw * 0.5, vh * 0.42],
+      [vw * 0.24, vh * 0.68], [vw * 0.76, vh * 0.66],
+    ];
+    centers.forEach(([cx, cy], cIdx) => {
+      const delayBase = cIdx * 110;
+      for (let i = 0; i < 14; i++){
+        const el = document.createElement("span");
+        const mode = i % 3;
+        if (mode === 0){
+          el.className = "sparkle-piece";
+          el.textContent = pick(glyphs);
+          el.style.fontSize = `${rand(18, 34)}px`;
+        } else if (mode === 1){
+          el.className = "sparkle-dot";
+          const sz = rand(7, 13);
+          el.style.width = el.style.height = `${sz}px`;
+          const col = pick(colors);
+          el.style.background = col;
+          el.style.color = col;
+        } else {
+          el.className = "sparkle-ribbon";
+          el.style.background = pick(colors);
+        }
+        el.style.left = `${cx}px`;
+        el.style.top = `${cy}px`;
+        overlay.appendChild(el);
+        const ang = (i / 14) * Math.PI * 2 + rand(-0.22, 0.22);
+        const dist = rand(Math.min(vw, vh) * 0.14, Math.min(vw, vh) * 0.42);
+        const dx = Math.cos(ang) * dist;
+        const dy = Math.sin(ang) * dist + rand(40, 120);
+        const rot = rand(-420, 420);
+        const dur = rand(1200, 2100);
+        if (el.animate){
+          el.animate([
+            { transform: "translate(-50%,-50%) scale(.2) rotate(0deg)", opacity: 0 },
+            { transform: `translate(calc(-50% + ${dx * 0.45}px), calc(-50% + ${dy * 0.2}px)) scale(1.18) rotate(${rot * 0.4}deg)`, opacity: 1, offset: 0.28 },
+            { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.55) rotate(${rot}deg)`, opacity: 0 },
+          ], { duration: dur, delay: delayBase + rand(0, 140), easing: "cubic-bezier(.16,.84,.44,1)", fill: "both" });
+        }
+      }
+    });
+    // Bottom fountain of rising sparkle stars across full screen width
+    for (let i = 0; i < 18; i++){
+      const s = document.createElement("span");
+      s.className = "sparkle-piece";
+      s.textContent = i % 2 === 0 ? "✨" : "⭐";
+      s.style.fontSize = `${rand(16, 28)}px`;
+      s.style.left = `${rand(5, 95)}vw`;
+      s.style.top = `${vh + 10}px`;
+      overlay.appendChild(s);
+      if (s.animate){
+        s.animate([
+          { transform: "translate(-50%, 0) scale(.6)", opacity: 0 },
+          { transform: `translate(-50%, ${-rand(vh * 0.45, vh * 0.92)}px) scale(1.2) rotate(${rand(-180, 180)}deg)`, opacity: 1, offset: 0.55 },
+          { transform: `translate(-50%, ${-rand(vh * 0.65, vh * 1.05)}px) scale(.4)`, opacity: 0 },
+        ], { duration: rand(1700, 2600), delay: rand(0, 650), easing: "ease-out", fill: "both" });
+      }
+    }
+  }
+  sparkleTimer = setTimeout(clearSparkleCelebration, 3200);
+}
 let toastTimer = null;
 function toast(msg){
   const t = $("#toast"); t.textContent = msg; t.classList.add("show");
@@ -2829,13 +3144,14 @@ let activeCrewId = "inkling";
 function renderHub(){
   const tab = normalizeTab(state.tab);
   const sub = normalizeSub(state.surpriseSub);
-  const isXmas = tab === "xmas", isFamily = tab === "family", isSurprise = tab === "surprise", isBlippi = tab === "blippi", isGlow = tab === "glow", isCarlogos = tab === "carlogos";
+  const isXmas = tab === "xmas", isFamily = tab === "family", isSurprise = tab === "surprise", isBlippi = tab === "blippi", isGlow = tab === "glow", isCarlogos = tab === "carlogos", isNy2027 = tab === "ny2027";
   document.body.classList.toggle("is-xmas", isXmas);
   document.body.classList.toggle("is-family", isFamily);
   document.body.classList.toggle("is-surprise", isSurprise);
   document.body.classList.toggle("is-blippi", isBlippi);
   document.body.classList.toggle("is-glow", isGlow);
   document.body.classList.toggle("is-carlogos", isCarlogos);
+  document.body.classList.toggle("is-ny2027", isNy2027);
   $$(".mode-btn").forEach(b => {
     const on = b.dataset.tab === tab;
     b.classList.toggle("is-active", on);
@@ -2867,12 +3183,13 @@ function renderHub(){
   const blippiCount = BLIPPI_KEEPSAKES.filter(b => (state.blippi || []).includes(b.id)).length;
   const glowCount = GLOW_KEEPSAKES.filter(g => (state.glow || []).includes(g.id)).length;
   const carlogosCount = CARLOGOS_KEEPSAKES.filter(c => (state.carlogos || []).includes(c.id)).length;
+  const ny2027Count = NY2027_KEEPSAKES.filter(n => (state.ny2027 || []).includes(n.id)).length;
 
-  $("#stickerCount").textContent = isCarlogos ? carlogosCount : isGlow ? glowCount : isBlippi ? blippiCount : isSurprise ? surpriseCount : isFamily ? familyCount : isXmas ? keepsakeCount : state.stickers.length;
-  $("#stickerCountBtn")?.setAttribute("aria-label", isCarlogos ? "Open Car Logo sticker album" : isGlow ? "Open Glow sticker album" : isBlippi ? "Open Blippi sticker album" : isSurprise ? "Open Surprise sticker album" : isFamily ? "Open Family sticker album" : isXmas ? "Open Christmas sticker album" : "Open sticker album");
-  $("#brandBadge").innerHTML = isCarlogos ? crewArt("rally") : isGlow ? crewArt("glowy") : isBlippi ? crewArt("blippi") : isSurprise ? crewArt(subHostMap[sub]) : isFamily ? crewArt("avyan") : isXmas ? crewArt("santa") : crewArt("inkling");
-  $("#missionArt").innerHTML = isCarlogos ? crewArt("rally") : isGlow ? crewArt("glowy") : isBlippi ? crewArt("blippi") : isSurprise ? crewArt(subHostMap[sub]) : isFamily ? crewArt("avyan") : isXmas ? crewArt("santa") : missionArt();
-  const scOcean = $("#sceneOcean"), scXmas = $("#sceneXmas"), scFamily = $("#sceneFamily"), scSurprise = $("#sceneSurprise"), scBlippi = $("#sceneBlippi"), scGlow = $("#sceneGlow"), scCarlogos = $("#sceneCarlogos");
+  $("#stickerCount").textContent = isNy2027 ? ny2027Count : isCarlogos ? carlogosCount : isGlow ? glowCount : isBlippi ? blippiCount : isSurprise ? surpriseCount : isFamily ? familyCount : isXmas ? keepsakeCount : state.stickers.length;
+  $("#stickerCountBtn")?.setAttribute("aria-label", isNy2027 ? "Open New Year 2027 sticker album" : isCarlogos ? "Open Car Logo sticker album" : isGlow ? "Open Glow sticker album" : isBlippi ? "Open Blippi sticker album" : isSurprise ? "Open Surprise sticker album" : isFamily ? "Open Family sticker album" : isXmas ? "Open Christmas sticker album" : "Open sticker album");
+  $("#brandBadge").innerHTML = isNy2027 ? crewArt("sparky") : isCarlogos ? crewArt("rally") : isGlow ? crewArt("glowy") : isBlippi ? crewArt("blippi") : isSurprise ? crewArt(subHostMap[sub]) : isFamily ? crewArt("avyan") : isXmas ? crewArt("santa") : crewArt("inkling");
+  $("#missionArt").innerHTML = isNy2027 ? crewArt("sparky") : isCarlogos ? crewArt("rally") : isGlow ? crewArt("glowy") : isBlippi ? crewArt("blippi") : isSurprise ? crewArt(subHostMap[sub]) : isFamily ? crewArt("avyan") : isXmas ? crewArt("santa") : missionArt();
+  const scOcean = $("#sceneOcean"), scXmas = $("#sceneXmas"), scFamily = $("#sceneFamily"), scSurprise = $("#sceneSurprise"), scBlippi = $("#sceneBlippi"), scGlow = $("#sceneGlow"), scCarlogos = $("#sceneCarlogos"), scNy2027 = $("#sceneNy2027");
   if (scOcean) scOcean.toggleAttribute("hidden", tab !== "ocean");
   if (scXmas) scXmas.toggleAttribute("hidden", !isXmas);
   if (scFamily) scFamily.toggleAttribute("hidden", !isFamily);
@@ -2880,10 +3197,13 @@ function renderHub(){
   if (scBlippi) scBlippi.toggleAttribute("hidden", !isBlippi);
   if (scGlow) scGlow.toggleAttribute("hidden", !isGlow);
   if (scCarlogos) scCarlogos.toggleAttribute("hidden", !isCarlogos);
-  if ($("#missionSceneLabel")) $("#missionSceneLabel").textContent = isCarlogos ? "CAR BRAND SHOWROOM" : isGlow ? "GLOW SPOOKY HOUSE" : isBlippi ? "BLIPPI'S CURIOSITY CLUB" : isSurprise ? `SURPRISE · ${subLabelMap[sub].toUpperCase()}` : isFamily ? "LONDON & INDIA HOME" : isXmas ? "CHRISTMAS SURPRISE" : "OCEAN ADVENTURE";
-  if ($("#missionEyebrow")) $("#missionEyebrow").textContent = isCarlogos ? "Car Brand Quiz" : isGlow ? "Glow in the Dark" : isBlippi ? "Blippi Fun" : isSurprise ? `${subLabelMap[sub]} Challenge` : isFamily ? "Avyan's Family Life" : isXmas ? "Holiday mission" : "Today's mission";
-  if ($("#missionTitle")) $("#missionTitle").textContent = isCarlogos ? "Name Every Famous Car Logo!" : isGlow ? "Explore the Glow Spooky House!" : isBlippi ? "Explore, Dig, Splash & Play!" : isSurprise ? `${subLabelMap[sub]}: Build, Play & Race!` : isFamily ? "Avyan's Family, Habits & Culture!" : isXmas ? "Help Santa's Christmas Surprise!" : "Find Irving the Giant Squid!";
-  if ($("#missionSubtitle")) $("#missionSubtitle").textContent = isCarlogos
+  if (scNy2027) scNy2027.toggleAttribute("hidden", !isNy2027);
+  if ($("#missionSceneLabel")) $("#missionSceneLabel").textContent = isNy2027 ? "NEW YEAR 2027 · AVYAN" : isCarlogos ? "CAR BRAND SHOWROOM" : isGlow ? "GLOW SPOOKY HOUSE" : isBlippi ? "BLIPPI'S CURIOSITY CLUB" : isSurprise ? `SURPRISE · ${subLabelMap[sub].toUpperCase()}` : isFamily ? "LONDON & INDIA HOME" : isXmas ? "CHRISTMAS SURPRISE" : "OCEAN ADVENTURE";
+  if ($("#missionEyebrow")) $("#missionEyebrow").textContent = isNy2027 ? "Happy New Year 2027!" : isCarlogos ? "Car Brand Quiz" : isGlow ? "Glow in the Dark" : isBlippi ? "Blippi Fun" : isSurprise ? `${subLabelMap[sub]} Challenge` : isFamily ? "Avyan's Family Life" : isXmas ? "Holiday mission" : "Today's mission";
+  if ($("#missionTitle")) $("#missionTitle").textContent = isNy2027 ? "Avyan's 2027 Sparkle Puzzles!" : isCarlogos ? "Name Every Famous Car Logo!" : isGlow ? "Explore the Glow Spooky House!" : isBlippi ? "Explore, Dig, Splash & Play!" : isSurprise ? `${subLabelMap[sub]}: Build, Play & Race!` : isFamily ? "Avyan's Family, Habits & Culture!" : isXmas ? "Help Santa's Christmas Surprise!" : "Find Irving the Giant Squid!";
+  if ($("#missionSubtitle")) $("#missionSubtitle").textContent = isNy2027
+    ? "10 easy-to-hard puzzles for ages 5–7 — logic patterns, kindness, rhymes, rocket math & word building with stadium cheers!"
+    : isCarlogos
     ? "Spot iconic emblems, flip memory pairs, sweep headlights, align split badges & conquer 25 interactive levels!"
     : isGlow
     ? "Turn out the lights, bounce UV lasers, crack ciphers, wire logic gates & conquer all 25 Spooky House levels!"
@@ -2903,7 +3223,13 @@ function renderHub(){
         ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
         : `<span class="dot-num">${g.level}</span>`}
     </span>`).join("");
-  $("#missionStatus").textContent = isCarlogos
+  $("#missionStatus").textContent = isNy2027
+    ? (doneCount >= list.length
+        ? "Happy New Year 2027, Avyan!! All 10 sparkle puzzles cleared & all 10 2027 stickers unlocked!"
+        : doneCount === 0
+        ? "10 New Year 2027 puzzles from easy to hard await — complete each one for sparkles & stadium cheers!"
+        : `${doneCount} of ${list.length} New Year 2027 puzzles cleared · ${ny2027Count} of ${NY2027_KEEPSAKES.length} 2027 stickers!`)
+    : isCarlogos
     ? (doneCount >= list.length
         ? "Grand Prix Master!! All 25 Car Logos levels cleared and all 25 brand badge stickers unlocked!"
         : doneCount === 0
@@ -2950,8 +3276,8 @@ function renderHub(){
     nextPill.textContent = doneCount >= list.length ? "Play Level 1 again" : `Play Level ${nextGame.level}: ${nextGame.title}`;
     nextPill.dataset.game = nextGame.id;
   }
-  if ($("#gamesTitle")) $("#gamesTitle").textContent = isCarlogos ? "Car Brand Logo Quizzes" : isGlow ? "Glow in the Dark adventures" : isBlippi ? "Blippi Fun adventures" : isSurprise ? `${subLabelMap[sub]} adventures` : isFamily ? "Avyan's Family adventures" : isXmas ? "Christmas Surprise adventures" : "Choose an adventure";
-  if ($("#gamesHint")) $("#gamesHint").textContent = isCarlogos ? "25 interactive car emblem adventures — flip cards, sweep headlights, build puzzles & race lanes" : isGlow ? "25 spooky glow rooms, logic brainteasers & animated adventures" : isBlippi ? "5 playful Curiosity Club games & surprises" : isSurprise ? `${list.length} creative, hands-on & action games (${surpriseCount}/${SURPRISE_KEEPSAKES.length} stickers)` : isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
+  if ($("#gamesTitle")) $("#gamesTitle").textContent = isNy2027 ? "New Year 2027 Avyan" : isCarlogos ? "Car Brand Logo Quizzes" : isGlow ? "Glow in the Dark adventures" : isBlippi ? "Blippi Fun adventures" : isSurprise ? `${subLabelMap[sub]} adventures` : isFamily ? "Avyan's Family adventures" : isXmas ? "Christmas Surprise adventures" : "Choose an adventure";
+  if ($("#gamesHint")) $("#gamesHint").textContent = isNy2027 ? "10 easy-to-hard sparkle puzzles — LogicLike, Lingokids & WordLab inspired!" : isCarlogos ? "25 interactive car emblem adventures — flip cards, sweep headlights, build puzzles & race lanes" : isGlow ? "25 spooky glow rooms, logic brainteasers & animated adventures" : isBlippi ? "5 playful Curiosity Club games & surprises" : isSurprise ? `${list.length} creative, hands-on & action games (${surpriseCount}/${SURPRISE_KEEPSAKES.length} stickers)` : isFamily ? "10 habits, London & Indian culture games" : isXmas ? "25 festive holiday, STEM & Gup games" : "Tap a card to play";
 
   // game cards for active tab
   $("#gameGrid").innerHTML = list.map(g => {
@@ -2993,13 +3319,38 @@ function renderHub(){
   if ($("#albumTabBlippiCount")) $("#albumTabBlippiCount").textContent = `${blippiCount}/${BLIPPI_KEEPSAKES.length}`;
   if ($("#albumTabGlowCount")) $("#albumTabGlowCount").textContent = `${glowCount}/${GLOW_KEEPSAKES.length}`;
   if ($("#albumTabCarlogosCount")) $("#albumTabCarlogosCount").textContent = `${carlogosCount}/${CARLOGOS_KEEPSAKES.length}`;
+  if ($("#albumTabNy2027Count")) $("#albumTabNy2027Count").textContent = `${ny2027Count}/${NY2027_KEEPSAKES.length}`;
   $$(".album-tab").forEach(b => {
     const on = b.dataset.album === albumTab;
     b.classList.toggle("is-active", on);
     b.setAttribute("aria-selected", String(on));
   });
 
-  if (albumTab === "carlogos"){
+  if (albumTab === "ny2027"){
+    if ($("#albumTitle")) $("#albumTitle").textContent = "My sticker album";
+    $("#albumHint").textContent = `${ny2027Count} of ${NY2027_KEEPSAKES.length} New Year 2027 stickers found`;
+    $("#albumGrid").innerHTML = NY2027_KEEPSAKES.map(k => {
+      const owned = (state.ny2027 || []).includes(k.id);
+      if (owned){
+        const gid = (GAMES.find(g => g.keepsake === k.id && g.tab === "ny2027") || {}).id;
+        return `<button type="button" class="sticker owned ${k.gold ? "gold" : ""}" data-nwin="${gid || ""}" aria-label="Celebrate ${k.name}">
+          ${creature(k.id)}
+          <span class="s-name">${k.name}</span>
+          <span class="s-fact">${k.fact}</span>
+        </button>`;
+      }
+      return `<div class="sticker locked">
+        ${creature(k.id)}
+        <span class="s-name">???</span>
+        <span class="s-fact">${k.hint}</span>
+      </div>`;
+    }).join("");
+    $$("#albumGrid button.sticker.owned").forEach(btn => btn.addEventListener("click", () => {
+      sfxStadiumClap(1.6);
+      launchSparkleCelebration("✨ 2027 STAR! ✨");
+      if (btn.dataset.nwin) speak("", "nwin-" + btn.dataset.nwin);
+    }));
+  } else if (albumTab === "carlogos"){
     if ($("#albumTitle")) $("#albumTitle").textContent = "My sticker album";
     $("#albumHint").textContent = `${carlogosCount} of ${CARLOGOS_KEEPSAKES.length} Car Logo stickers found`;
     $("#albumGrid").innerHTML = CARLOGOS_KEEPSAKES.map(k => {
@@ -3162,9 +3513,11 @@ function renderHub(){
   }
 
   // crew strip (Glow guides in Glow mode; Blippi/Surprise/Family in their modes; Santa + Octonauts in Xmas; Octonauts in Ocean)
-  if ($("#crewTitle")) $("#crewTitle").textContent = isCarlogos ? "Meet Rally Ruby & Turbo Max" : isGlow ? "Meet Glowy, Hoots & Skelly" : isBlippi ? "Meet Blippi & Meekah" : isSurprise ? "Meet the Surprise Builders" : isFamily ? "Meet Avyan's Family" : "Meet the crew";
-  if ($("#crewHint")) $("#crewHint").textContent = isCarlogos ? "Tap Rally Ruby or Turbo Max to hear about famous car brand emblems!" : isGlow ? "Tap Glowy, Hoots, or Skelly to hear about the Glow Spooky House!" : isBlippi ? "Tap Blippi or Meekah to hear all about their curious world!" : isSurprise ? "Tap Leo, Pip, or Max to hear about their Surprise worlds!" : isFamily ? "Tap a family member to say Namaste & hear their story!" : "Tap a friend to hear their job";
-  const crewList = isCarlogos
+  if ($("#crewTitle")) $("#crewTitle").textContent = isNy2027 ? "Meet Avyan & Sparky 2027" : isCarlogos ? "Meet Rally Ruby & Turbo Max" : isGlow ? "Meet Glowy, Hoots & Skelly" : isBlippi ? "Meet Blippi & Meekah" : isSurprise ? "Meet the Surprise Builders" : isFamily ? "Meet Avyan's Family" : "Meet the crew";
+  if ($("#crewHint")) $("#crewHint").textContent = isNy2027 ? "Tap Avyan or Sparky 2027 to say Happy New Year!" : isCarlogos ? "Tap Rally Ruby or Turbo Max to hear about famous car brand emblems!" : isGlow ? "Tap Glowy, Hoots, or Skelly to hear about the Glow Spooky House!" : isBlippi ? "Tap Blippi or Meekah to hear all about their curious world!" : isSurprise ? "Tap Leo, Pip, or Max to hear about their Surprise worlds!" : isFamily ? "Tap a family member to say Namaste & hear their story!" : "Tap a friend to hear their job";
+  const crewList = isNy2027
+    ? CREW.filter(c => c.ny2027)
+    : isCarlogos
     ? CREW.filter(c => c.carlogos)
     : isGlow
     ? CREW.filter(c => c.glow)
@@ -3175,8 +3528,9 @@ function renderHub(){
     : isFamily
     ? CREW.filter(c => c.family)
     : isXmas
-    ? [CREW.find(c => c.xmas), ...CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow && !c.carlogos)]
-    : CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow && !c.carlogos);
+    ? [CREW.find(c => c.xmas), ...CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow && !c.carlogos && !c.ny2027)]
+    : CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow && !c.carlogos && !c.ny2027);
+  if (isNy2027 && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "sparky";
   if (isCarlogos && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "rally";
   if (isGlow && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "glowy";
   if (isBlippi && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "blippi";
@@ -3185,14 +3539,14 @@ function renderHub(){
   if (isXmas && !crewList.some(c => c.id === activeCrewId)) activeCrewId = "santa";
   $("#crewRow").innerHTML = crewList.map(c => `
     <button type="button" class="crew-btn" data-crew="${c.id}" aria-label="${c.name}">
-      ${crewArt(c.id)}<span>${c.id === "santa" ? "Santa" : (c.family || c.surprise || c.blippi || c.glow || c.carlogos) ? c.name : c.name.split(" ").pop()}</span>
+      ${crewArt(c.id)}<span>${c.id === "santa" ? "Santa" : (c.family || c.surprise || c.blippi || c.glow || c.carlogos || c.ny2027) ? c.name : c.name.split(" ").pop()}</span>
     </button>`).join("");
   $$("#crewRow .crew-btn").forEach(btn => btn.addEventListener("click", () => {
     const c = CREW.find(x => x.id === btn.dataset.crew);
     activeCrewId = c.id;
     $("#crewFact").textContent = c.job;
     const cb = $("#crewBuddyBtn");
-    if (cb) cb.textContent = (c.id === "santa" || c.family || c.surprise || c.blippi || c.glow || c.carlogos) ? "Ask the Octonauts Crew for a Story!" : `Ask ${c.name} for a Story or Riddle!`;
+    if (cb) cb.textContent = (c.id === "santa" || c.family || c.surprise || c.blippi || c.glow || c.carlogos || c.ny2027) ? "Ask the Octonauts Crew for a Story!" : `Ask ${c.name} for a Story or Riddle!`;
     if (c.id === "santa") sfxSleigh(); else sfxPop(randInt(0, 3));
     speak(c.job, "crew-" + c.id);
     btn.animate?.([{ transform: "scale(1)" }, { transform: "scale(.92)" }, { transform: "scale(1)" }], { duration: 250 });
@@ -3244,6 +3598,7 @@ function openGame(id, opener){
   $("#gameTitle").textContent = currentGame.title;
   const worldLbl = currentGame.tab === "surprise"
     ? (currentGame.sub === "lego" ? "LEGO " : currentGame.sub === "peppa" ? "Peppa World " : "Car Garage ")
+    : currentGame.tab === "ny2027" ? "New Year 2027 "
     : currentGame.tab === "carlogos" ? "Car Logos "
     : currentGame.tab === "blippi" ? "Blippi Fun "
     : currentGame.tab === "xmas" ? "Christmas " : currentGame.tab === "family" ? "Family " : "";
@@ -3270,6 +3625,8 @@ function closeGame(){
 function cleanupGame(){
   activeTimers.forEach(clearTimeout);
   activeTimers = [];
+  clearSparkleCelebration();
+  stopStadiumClap();
   if (currentCleanup){ try { currentCleanup(); } catch (e) {} currentCleanup = null; }
   const stage = $("#gameStage");
   stage.innerHTML = "";
@@ -3290,10 +3647,35 @@ const BONUS_CELEBRATIONS = {
   "sequence": { title: "Number trail complete!", text: "You followed the number patterns all the way to the end!" },
 };
 
+function triggerLevelCelebration(stage, r, label){
+  burst(stage, r.width / 2, r.height / 2.4);
+  launchSparkleCelebration(label);
+  sfxStadiumClap(3.0);
+}
 function finishGame(){
   const g = currentGame; if (!g) return;
   const list = gamesForTab(g.tab, g.sub);
   const stage = $("#gameStage"), r = stage.getBoundingClientRect();
+  if (g.tab === "ny2027"){
+    const ksId = g.keepsake;
+    if (!state.ny2027) state.ny2027 = [];
+    const isNew = !!ksId && !state.ny2027.includes(ksId);
+    if (isNew) state.ny2027.push(ksId);
+    state.done[g.id] = true; save();
+    const ks = ny2027ById(ksId);
+    $("#winSticker").innerHTML = creature(ksId || g.art);
+    $("#winTitle").textContent = g.id === "nyboss" ? "Happy New Year 2027, Avyan!" : isNew ? "Yay! Awesome Job, Avyan!" : "Sparkle Replay!";
+    $("#winText").textContent = ks
+      ? (isNew ? `2027 Sticker unlocked: ${ks.name}! ${ks.fact}` : `You already earned ${ks.name}. Play another 2027 puzzle!`)
+      : "New Year 2027 puzzle complete!";
+    $("#winPanel").hidden = false;
+    $("#nextBtn").textContent = g.level < list.length ? `Next: Level ${g.level + 1}` : "Replay Level 1";
+    requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
+    triggerLevelCelebration(stage, r, g.id === "nyboss" ? "🎆 HAPPY 2027, AVYAN! 🎆" : "✨ YAY, AVYAN! ✨");
+    speak("Yay! Great job, Avyan!", "nwin-" + g.id);
+    $("#playAgainBtn").focus({ preventScroll: true });
+    return;
+  }
   if (g.tab === "carlogos"){
     const ksId = g.keepsake;
     if (!state.carlogos) state.carlogos = [];
@@ -3309,9 +3691,8 @@ function finishGame(){
     $("#winPanel").hidden = false;
     $("#nextBtn").textContent = g.level < list.length ? `Next: Level ${g.level + 1}` : "Replay Level 1";
     requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
-    sfxBell(920, 0); sfxGood();
+    triggerLevelCelebration(stage, r, "✨ VROOM-TASTIC! ✨");
     speak("Vroom-tastic, car spotter!", "cwin-" + g.id);
-    burst(stage, r.width / 2, r.height / 2.4);
     $("#playAgainBtn").focus({ preventScroll: true });
     return;
   }
@@ -3330,9 +3711,8 @@ function finishGame(){
     $("#winPanel").hidden = false;
     $("#nextBtn").textContent = g.level < list.length ? `Next: Level ${g.level + 1}` : "Replay Level 1";
     requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
-    sfxBell(880, 0); sfxGood();
+    triggerLevelCelebration(stage, r, "✨ GLOW-TASTIC! ✨");
     speak("Glow-tastic, explorer!", "gwin-" + g.id);
-    burst(stage, r.width / 2, r.height / 2.4);
     $("#playAgainBtn").focus({ preventScroll: true });
     return;
   }
@@ -3351,9 +3731,8 @@ function finishGame(){
     $("#winPanel").hidden = false;
     $("#nextBtn").textContent = g.level < list.length ? `Next: Level ${g.level + 1}` : "Replay Level 1";
     requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
-    sfxGood();
+    triggerLevelCelebration(stage, r, "✨ AWESOME JOB! ✨");
     speak("Whoa, awesome explorer!", "bwin-" + g.id);
-    burst(stage, r.width / 2, r.height / 2.4);
     $("#playAgainBtn").focus({ preventScroll: true });
     return;
   }
@@ -3372,9 +3751,8 @@ function finishGame(){
     $("#winPanel").hidden = false;
     $("#nextBtn").textContent = g.level < list.length ? `Next: Level ${g.level + 1}` : "Replay Level 1";
     requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
-    sfxGood();
+    triggerLevelCelebration(stage, r, "🎉 CHAMPION! 🎉");
     speak("Awesome job, Explorer!", "swin-" + g.id);
-    burst(stage, r.width / 2, r.height / 2.4);
     $("#playAgainBtn").focus({ preventScroll: true });
     return;
   }
@@ -3393,9 +3771,8 @@ function finishGame(){
     $("#winPanel").hidden = false;
     $("#nextBtn").textContent = g.level < list.length ? `Next: Level ${g.level + 1}` : "Replay Level 1";
     requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
-    sfxGood();
+    triggerLevelCelebration(stage, r, "✨ SHABASH, AVYAN! ✨");
     speak("Namaste! Wonderful job!", "fwin-" + g.id);
-    burst(stage, r.width / 2, r.height / 2.4);
     $("#playAgainBtn").focus({ preventScroll: true });
     return;
   }
@@ -3415,8 +3792,8 @@ function finishGame(){
     $("#nextBtn").textContent = g.level < list.length ? `Next: Level ${g.level + 1}` : "Replay Level 1";
     requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
     sfxSleigh();
+    triggerLevelCelebration(stage, r, "🎄 HOORAY! 🎄");
     speak("Ho ho ho! Merry Christmas!", "xwin-" + g.id);
-    burst(stage, r.width / 2, r.height / 2.4);
     $("#playAgainBtn").focus({ preventScroll: true });
     return;
   }
@@ -3438,11 +3815,10 @@ function finishGame(){
   $("#nextBtn").textContent = g.level < list.length ? `Next: Level ${g.level + 1}` : "Replay Level 1";
   // bring the reward buttons into view on short screens (no hunting/scrolling needed)
   requestAnimationFrame(() => $("#winPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }));
-  sfxGood();
+  triggerLevelCelebration(stage, r, "🌟 GREAT JOB! 🌟");
   if (friend) speak(`Great job! You earned the ${friend.name} sticker!`, "sticker-" + awarded);
   else if (celebration) speak(`${celebration.title} ${celebration.text}`, "win-" + g.id);
   else speak("Great job, explorer! Adventure complete!", "bonus-win");
-  burst(stage, r.width / 2, r.height / 2.4);
   $("#playAgainBtn").focus({ preventScroll: true });
 }
 
@@ -6900,6 +7276,25 @@ const FAM_VOICE_COPY = {
   "car-firstletter": "Look closely at this famous car emblem and tap the big starting chrome letter for its brand!",
   "car-garage": "Check the emblem shape and park it in the matching pit bay — Animals, Circles, or Sharp Shapes!",
   "car-worldboss": "Finish all four World Grand Prix challenges step by step to lift the World Badge Crown!",
+  "inst-nyodd": "Tap the one picture that is different!",
+  "inst-nycount": "Count the party items, then tap the number!",
+  "inst-nypattern": "What comes next in the sparkle pattern?",
+  "inst-nyfirst": "Tap the letter that starts this word!",
+  "inst-nyfeelings": "Tap the best feeling or kind word!",
+  "inst-nyrhyme": "Tap the picture that rhymes!",
+  "inst-nysort": "Tap the right basket for each item!",
+  "inst-nymath": "Solve the sum and tap the number!",
+  "inst-nybuild": "Tap the letters in order to spell the word!",
+  "inst-nyboss": "Beat four sparkle stages for twenty twenty seven!",
+  "ny-yes": "Yay! Right!",
+  "ny-try": "Almost! Try again.",
+  "ny-stage": "Next stage!",
+  "ny-count-ask": "Now tap the right number!",
+  "ny-go2027": "Three, two, one! Happy New Year twenty twenty seven!",
+  "ny-boss-one": "Stage one! Finish the pattern.",
+  "ny-boss-two": "Stage two! Solve the sum.",
+  "ny-boss-three": "Stage three! Spell the word.",
+  "ny-boss-four": "Stage four! Tap three, two, one, go!",
 };
 
 function famBanner(html, clipKey){
@@ -14428,6 +14823,595 @@ function startClworldboss(stage, { finish }){
   onCleanup(() => { alive = false; });
 }
 
+/* ============================================================
+   NEW YEAR 2027 AVYAN — 10 Easy-to-Hard Puzzles (Ages 5–7)
+   Inspired by LogicLike, Lingokids & WordLab.
+   100% en-IN-NeerjaNeural lady-only voice clips; short & playful.
+   ============================================================ */
+function nyShuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function nyWiggle(el){
+  el?.animate?.([
+    { transform: "translateX(0)" },
+    { transform: "translateX(-7px)" },
+    { transform: "translateX(7px)" },
+    { transform: "translateX(0)" },
+  ], { duration: 280 });
+}
+function nyYes(stage, el){
+  const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+  burst(stage, r.left - sr.left + r.width / 2, r.top - sr.top + r.height / 2);
+  sfxGood();
+}
+function nyRightSay(){ speak("Yay! Right!", "ny-yes"); }
+function nyTrySay(){ sfxGentle(); speak("Almost! Try again.", "ny-try"); }
+function nyHud(stage, html, clipKey){
+  stage.innerHTML = `<div class="ny-panel">${famBanner(html, clipKey)}</div>`;
+  famBindSpeak(stage);
+  return stage.querySelector(".ny-panel");
+}
+
+// Level 1 (Easy · LogicLike): Sparkle Odd One Out
+function startNyodd(stage, { finish }){
+  const big = state.level === "big";
+  const allRounds = [
+    { q: "Which one is different?", same: "⭐", sameLbl: "Star", odd: "🎈", oddLbl: "Balloon" },
+    { q: "Spot the odd one out!", same: "🍎", sameLbl: "Apple", odd: "🚗", oddLbl: "Car" },
+    { q: "Which friend does not belong?", same: "🐶", sameLbl: "Puppy", odd: "🎩", oddLbl: "Hat" },
+    { q: "Category clue: 3 fruits, 1 toy!", items: [{ e: "🍌", l: "Banana" }, { e: "🍓", l: "Berry" }, { e: "🍊", l: "Orange" }, { e: "🧸", l: "Teddy", odd: true }] },
+    { q: "Category clue: 3 sky things, 1 ground!", items: [{ e: "☀️", l: "Sun" }, { e: "🌙", l: "Moon" }, { e: "☁️", l: "Cloud" }, { e: "🚲", l: "Bike", odd: true }] },
+    { q: "Category clue: 3 vehicles, 1 snack!", items: [{ e: "🚌", l: "Bus" }, { e: "🚂", l: "Train" }, { e: "✈️", l: "Plane" }, { e: "🧁", l: "Cupcake", odd: true }] },
+  ];
+  const rounds = big ? allRounds.slice(1, 5) : allRounds.slice(0, 4);
+  let idx = 0;
+  setDots(0, rounds.length);
+  function render(){
+    const rd = rounds[idx];
+    const items = rd.items
+      ? nyShuffle(rd.items)
+      : nyShuffle([
+          { e: rd.same, l: rd.sameLbl },
+          { e: rd.same, l: rd.sameLbl },
+          { e: rd.same, l: rd.sameLbl },
+          { e: rd.odd, l: rd.oddLbl, odd: true },
+        ]);
+    const panel = nyHud(stage, `Round ${idx + 1}/${rounds.length} · ${rd.q}`, "inst-nyodd");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">✨ Level 1 · Logic Detective</span>
+      <div class="ny-grid-4">
+        ${items.map((it, i) => `
+          <button type="button" class="ny-tile" data-i="${i}" data-odd="${it.odd ? "1" : "0"}" aria-label="${it.l}">
+            <span>${it.e}</span><small>${it.l}</small>
+          </button>`).join("")}
+      </div>`);
+    let locked = false;
+    $$(".ny-tile", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      if (btn.dataset.odd === "1"){
+        locked = true; btn.classList.add("is-right");
+        nyYes(stage, btn);
+        idx++; setDots(idx, rounds.length);
+        feedback(`Yes! ${btn.getAttribute("aria-label")} is different!`);
+        if (idx >= rounds.length) gameTimeout(finish, 650);
+        else { nyRightSay(); gameTimeout(render, 850); }
+      } else {
+        btn.classList.add("is-dim"); nyWiggle(btn); nyTrySay();
+        feedback("Look closely — find the one that is different!");
+      }
+    }));
+  }
+  render();
+}
+
+// Level 2 (Easy · LogicLike): Firework Count & Pop
+function startNycount(stage, { finish }){
+  const big = state.level === "big";
+  const targets = big ? [5, 7, 8, 9] : [3, 4, 5, 6];
+  const emojis = ["🎈", "⭐", "🎉", "🎁"];
+  let idx = 0;
+  setDots(0, targets.length);
+  function render(){
+    const target = targets[idx];
+    const em = emojis[idx % emojis.length];
+    const counted = new Set();
+    const wrongSet = new Set();
+    while (wrongSet.size < 3){
+      const w = Math.max(1, Math.min(10, target + pick([-2, -1, 1, 2, 3])));
+      if (w !== target) wrongSet.add(w);
+    }
+    const choices = nyShuffle([target, ...wrongSet]);
+    const panel = nyHud(stage, `Round ${idx + 1}/${targets.length} · Tap each one to count, then tap the number!`, "inst-nycount");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">🎈 Counted: <strong id="nyCntVal">0</strong></span>
+      <div class="ny-count-tray">
+        ${Array.from({ length: target }, (_, i) => `
+          <button type="button" class="ny-pop-item" data-i="${i}" aria-label="Party item ${i + 1}">${em}</button>`).join("")}
+      </div>
+      <p class="ny-question">How many do you see?</p>
+      <div class="ny-num-row">
+        ${choices.map(n => `<button type="button" class="ny-num-btn" data-n="${n}">${n}</button>`).join("")}
+      </div>`);
+    let locked = false;
+    $$(".ny-pop-item", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (locked || counted.has(btn.dataset.i)) return;
+      counted.add(btn.dataset.i);
+      const n = counted.size;
+      btn.classList.add("is-counted");
+      btn.innerHTML = `${em}<span class="ny-pop-num">${n}</span>`;
+      $("#nyCntVal").textContent = String(n);
+      sfxPop(n % 6);
+      if (n >= 1 && n <= 10) speak(String(n), "num-" + n);
+      if (n === target) feedback(`Now tap ${target}!`);
+    }));
+    $$(".ny-num-btn", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      const n = Number(btn.dataset.n);
+      if (n === target){
+        locked = true; btn.classList.add("is-right");
+        nyYes(stage, btn);
+        idx++; setDots(idx, targets.length);
+        feedback(`Yes! ${target} party items!`);
+        if (idx >= targets.length) gameTimeout(finish, 650);
+        else { nyRightSay(); gameTimeout(render, 850); }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback("Tap each item to count, then try again!");
+      }
+    }));
+  }
+  render();
+}
+
+// Level 3 (Easy-Medium · LogicLike): Garland Pattern Chain
+function startNypattern(stage, { finish }){
+  const big = state.level === "big";
+  const all = [
+    { seq: ["⭐", "🎈", "⭐", "🎈"], ans: "⭐", opts: ["⭐", "🎈", "🎂"] },
+    { seq: ["🎉", "🎉", "🌟", "🎉", "🎉"], ans: "🌟", opts: ["🎉", "🌟", "🎁"] },
+    { seq: ["🚀", "🌙", "⭐", "🚀", "🌙"], ans: "⭐", opts: ["🚀", "🌙", "⭐"] },
+    { seq: ["🎩", "🎈", "🎈", "🎩", "🎈"], ans: "🎈", opts: ["🎩", "🎈", "🎵"] },
+    { seq: ["🍎", "🍌", "🍇", "🍎", "🍌"], ans: "🍇", opts: ["🍎", "🍇", "🍉"] },
+  ];
+  const rounds = big ? all.slice(1, 5) : all.slice(0, 4);
+  let idx = 0;
+  setDots(0, rounds.length);
+  function render(){
+    const rd = rounds[idx];
+    const panel = nyHud(stage, `Round ${idx + 1}/${rounds.length} · What comes next?`, "inst-nypattern");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">✨ Sparkle Garland Pattern</span>
+      <div class="ny-pattern-strip">
+        ${rd.seq.map(e => `<span class="ny-pat-cell">${e}</span>`).join("")}
+        <span class="ny-pat-cell is-blank">?</span>
+      </div>
+      <div class="ny-choice-row">
+        ${nyShuffle(rd.opts).map(o => `<button type="button" class="ny-choice-btn is-emoji" data-o="${o}" aria-label="${o}">${o}</button>`).join("")}
+      </div>`);
+    let locked = false;
+    $$(".ny-choice-btn", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      if (btn.dataset.o === rd.ans){
+        locked = true; btn.classList.add("is-right");
+        const blank = stage.querySelector(".ny-pat-cell.is-blank");
+        if (blank){ blank.textContent = rd.ans; blank.classList.remove("is-blank"); }
+        nyYes(stage, btn);
+        idx++; setDots(idx, rounds.length);
+        feedback("Perfect pattern!");
+        if (idx >= rounds.length) gameTimeout(finish, 650);
+        else { nyRightSay(); gameTimeout(render, 850); }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback("Say the pattern out loud and try again!");
+      }
+    }));
+  }
+  render();
+}
+
+// Level 4 (Medium · WordLab): First-Sound Word Pop
+function startNyfirst(stage, { finish }){
+  const big = state.level === "big";
+  const all = [
+    { e: "☀️", rest: "UN", ans: "S", opts: ["S", "M", "B"] },
+    { e: "🐱", rest: "AT", ans: "C", opts: ["C", "D", "T"] },
+    { e: "🎈", rest: "ALL", ans: "B", opts: ["B", "P", "R"] },
+    { e: "🌙", rest: "OON", ans: "M", opts: ["M", "N", "S"] },
+    { e: "🎂", rest: "AKE", ans: "C", opts: ["C", "L", "F"] },
+    { e: "⭐", rest: "TAR", ans: "S", opts: ["S", "T", "R"] },
+    { e: "🐶", rest: "OG", ans: "D", opts: ["D", "B", "G"] },
+    { e: "🎁", rest: "IFT", ans: "G", opts: ["G", "H", "K"] },
+  ];
+  const rounds = nyShuffle(all).slice(0, big ? 5 : 4);
+  let idx = 0;
+  setDots(0, rounds.length);
+  function render(){
+    const rd = rounds[idx];
+    const panel = nyHud(stage, `Round ${idx + 1}/${rounds.length} · Tap the starting letter!`, "inst-nyfirst");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">🔤 WordLab Phonics</span>
+      <div class="ny-hero-pic" aria-hidden="true"><span>${rd.e}</span><small>_ ${rd.rest}</small></div>
+      <div class="ny-choice-row">
+        ${nyShuffle(rd.opts).map(ch => `<button type="button" class="ny-choice-btn" data-ch="${ch}">${ch}</button>`).join("")}
+      </div>`);
+    let locked = false;
+    $$(".ny-choice-btn", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      if (btn.dataset.ch === rd.ans){
+        locked = true; btn.classList.add("is-right");
+        const sm = stage.querySelector(".ny-hero-pic small");
+        if (sm) sm.textContent = rd.ans + rd.rest;
+        nyYes(stage, btn);
+        idx++; setDots(idx, rounds.length);
+        feedback(`${rd.ans}${rd.rest}! Great phonics!`);
+        if (idx >= rounds.length) gameTimeout(finish, 700);
+        else { nyRightSay(); gameTimeout(render, 900); }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback(`Say the word for ${rd.e} and listen to the first sound!`);
+      }
+    }));
+  }
+  render();
+}
+
+// Level 5 (Medium · Lingokids): Kind Words & Feelings
+function startNyfeelings(stage, { finish }){
+  const big = state.level === "big";
+  const all = [
+    { e: "🎁😊", txt: "Your friend gives you a gift!", ans: "Thank you!", opts: [{ t: "Thank you!", e: "💛" }, { t: "Go away", e: "🙅" }, { t: "Mine!", e: "😤" }] },
+    { e: "🧱😭", txt: "You bumped a friend's tower.", ans: "Sorry!", opts: [{ t: "Sorry!", e: "🤗" }, { t: "Ha ha", e: "😜" }, { t: "Later", e: "🏃" }] },
+    { e: "🧸👧👦", txt: "Two friends want one toy.", ans: "Share!", opts: [{ t: "Share!", e: "🤝" }, { t: "Hide it", e: "🙈" }, { t: "Shout", e: "🗣️" }] },
+    { e: "🎉😄", txt: "It is New Year 2027 party time!", ans: "Happy!", opts: [{ t: "Happy!", e: "🥳" }, { t: "Grumpy", e: "😠" }, { t: "Sleepy", e: "😴" }] },
+    { e: "🌙🛏️", txt: "Yawn! Stars are up at bedtime.", ans: "Sleepy", opts: [{ t: "Sleepy", e: "😴" }, { t: "Excited", e: "🤩" }, { t: "Angry", e: "😡" }] },
+  ];
+  const rounds = all.slice(0, big ? 5 : 4);
+  let idx = 0;
+  setDots(0, rounds.length);
+  function render(){
+    const rd = rounds[idx];
+    const panel = nyHud(stage, `Round ${idx + 1}/${rounds.length} · Tap the best kind word or feeling!`, "inst-nyfeelings");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">💛 Kindness &amp; Feelings</span>
+      <div class="ny-scene-card">
+        <div class="ny-scene-emoji">${rd.e}</div>
+        <p class="ny-scene-text">${rd.txt}</p>
+      </div>
+      <div class="ny-choice-row">
+        ${nyShuffle(rd.opts).map(o => `<button type="button" class="ny-choice-btn" data-t="${o.t}"><span style="font-size:1.7rem">${o.e}</span><small>${o.t}</small></button>`).join("")}
+      </div>`);
+    let locked = false;
+    $$(".ny-choice-btn", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      if (btn.dataset.t === rd.ans){
+        locked = true; btn.classList.add("is-right");
+        nyYes(stage, btn);
+        idx++; setDots(idx, rounds.length);
+        feedback(`${rd.ans} So kind!`);
+        if (idx >= rounds.length) gameTimeout(finish, 700);
+        else { nyRightSay(); gameTimeout(render, 900); }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback("Think about what makes a friend smile!");
+      }
+    }));
+  }
+  render();
+}
+
+// Level 6 (Medium · WordLab): Party Rhyme Match
+function startNyrhyme(stage, { finish }){
+  const big = state.level === "big";
+  const all = [
+    { e: "🐱", w: "CAT", ans: "HAT", opts: [{ e: "🎩", w: "HAT" }, { e: "🐶", w: "DOG" }, { e: "☀️", w: "SUN" }] },
+    { e: "⭐", w: "STAR", ans: "CAR", opts: [{ e: "🚗", w: "CAR" }, { e: "🍰", w: "CAKE" }, { e: "🎈", w: "BALL" }] },
+    { e: "☀️", w: "SUN", ans: "RUN", opts: [{ e: "🏃", w: "RUN" }, { e: "🎩", w: "HAT" }, { e: "🐟", w: "FISH" }] },
+    { e: "🐶", w: "DOG", ans: "FROG", opts: [{ e: "🐸", w: "FROG" }, { e: "🚗", w: "CAR" }, { e: "🌙", w: "MOON" }] },
+    { e: "🎂", w: "CAKE", ans: "LAKE", opts: [{ e: "🏞️", w: "LAKE" }, { e: "🐱", w: "CAT" }, { e: "⭐", w: "STAR" }] },
+    { e: "🐝", w: "BEE", ans: "TREE", opts: [{ e: "🌳", w: "TREE" }, { e: "🐶", w: "DOG" }, { e: "🎁", w: "GIFT" }] },
+  ];
+  const rounds = nyShuffle(all).slice(0, big ? 5 : 4);
+  let idx = 0;
+  setDots(0, rounds.length);
+  function render(){
+    const rd = rounds[idx];
+    const panel = nyHud(stage, `Round ${idx + 1}/${rounds.length} · What rhymes with ${rd.w}?`, "inst-nyrhyme");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">🎵 Party Rhyme Match</span>
+      <div class="ny-hero-pic" aria-hidden="true"><span>${rd.e}</span><small>${rd.w}</small></div>
+      <div class="ny-choice-row">
+        ${nyShuffle(rd.opts).map(o => `<button type="button" class="ny-choice-btn is-emoji" data-w="${o.w}"><span>${o.e}</span><small>${o.w}</small></button>`).join("")}
+      </div>`);
+    let locked = false;
+    $$(".ny-choice-btn", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      if (btn.dataset.w === rd.ans){
+        locked = true; btn.classList.add("is-right");
+        nyYes(stage, btn);
+        idx++; setDots(idx, rounds.length);
+        feedback(`${rd.w} and ${rd.ans} rhyme!`);
+        if (idx >= rounds.length) gameTimeout(finish, 700);
+        else { nyRightSay(); gameTimeout(render, 900); }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback(`Say ${rd.w} — which word ends with the same sound?`);
+      }
+    }));
+  }
+  render();
+}
+
+// Level 7 (Medium-Hard · Lingokids + LogicLike): Festival Sort Baskets
+function startNysort(stage, { finish }){
+  const big = state.level === "big";
+  const items = nyShuffle([
+    { e: "🚀", l: "Rocket", cat: "sky" },
+    { e: "⭐", l: "Star", cat: "sky" },
+    { e: "✈️", l: "Plane", cat: "sky" },
+    { e: "🌙", l: "Moon", cat: "sky" },
+    { e: "🚗", l: "Car", cat: "ground" },
+    { e: "🚂", l: "Train", cat: "ground" },
+    { e: "🚲", l: "Bike", cat: "ground" },
+    { e: "🚌", l: "Bus", cat: "ground" },
+  ]).slice(0, big ? 8 : 6);
+  let idx = 0;
+  setDots(0, items.length);
+  function render(){
+    const it = items[idx];
+    const panel = nyHud(stage, `Item ${idx + 1}/${items.length} · Sky or Ground basket?`, "inst-nysort");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">🎁 Festival Sort Baskets</span>
+      <div class="ny-hero-pic" aria-hidden="true"><span>${it.e}</span><small>${it.l}</small></div>
+      <div class="ny-baskets">
+        <button type="button" class="ny-basket" data-cat="sky"><span class="ny-b-ico">☁️</span><span>SKY</span><span class="ny-b-sub">Flies up high</span></button>
+        <button type="button" class="ny-basket" data-cat="ground"><span class="ny-b-ico">🛣️</span><span>GROUND</span><span class="ny-b-sub">Rolls on roads</span></button>
+      </div>`);
+    let locked = false;
+    $$(".ny-basket", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      if (btn.dataset.cat === it.cat){
+        locked = true;
+        nyYes(stage, btn);
+        idx++; setDots(idx, items.length);
+        feedback(`${it.l} goes in ${it.cat.toUpperCase()}!`);
+        if (idx >= items.length) gameTimeout(finish, 650);
+        else { nyRightSay(); gameTimeout(render, 700); }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback(`Does a ${it.l} go in the sky or on the ground?`);
+      }
+    }));
+  }
+  render();
+}
+
+// Level 8 (Hard · LogicLike): 2027 Rocket Math
+function startNymath(stage, { finish }){
+  const big = state.level === "big";
+  const problems = big
+    ? [
+        { a: 4, op: "+", b: 3, ans: 7, e: "⭐" },
+        { a: 5, op: "+", b: 4, ans: 9, e: "🎈" },
+        { a: 7, op: "-", b: 2, ans: 5, e: "🎁" },
+        { a: 6, op: "+", b: 5, ans: 11, e: "🚀" },
+      ]
+    : [
+        { a: 2, op: "+", b: 1, ans: 3, e: "⭐" },
+        { a: 3, op: "+", b: 2, ans: 5, e: "🎈" },
+        { a: 4, op: "+", b: 2, ans: 6, e: "🎉" },
+        { a: 5, op: "-", b: 2, ans: 3, e: "🎁" },
+      ];
+  let idx = 0;
+  setDots(0, problems.length);
+  function render(){
+    const p = problems[idx];
+    const wrong = new Set();
+    while (wrong.size < 3){
+      const w = Math.max(1, p.ans + pick([-2, -1, 1, 2, 3]));
+      if (w !== p.ans) wrong.add(w);
+    }
+    const opts = nyShuffle([p.ans, ...wrong]);
+    const panel = nyHud(stage, `Sum ${idx + 1}/${problems.length} · ${p.a} ${p.op} ${p.b} = ?`, "inst-nymath");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">🚀 2027 Rocket Math</span>
+      <div class="ny-math-box">
+        <span class="ny-math-group">${p.e.repeat(p.a)}</span>
+        <span>${p.op}</span>
+        <span class="ny-math-group">${p.e.repeat(p.b)}</span>
+        <span>= ?</span>
+      </div>
+      <div class="ny-num-row">
+        ${opts.map(n => `<button type="button" class="ny-num-btn" data-n="${n}">${n}</button>`).join("")}
+      </div>`);
+    let locked = false;
+    $$(".ny-num-btn", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (locked) return;
+      if (Number(btn.dataset.n) === p.ans){
+        locked = true; btn.classList.add("is-right");
+        nyYes(stage, btn);
+        idx++; setDots(idx, problems.length);
+        feedback(`${p.a} ${p.op} ${p.b} = ${p.ans}!`);
+        if (idx >= problems.length) gameTimeout(finish, 650);
+        else { nyRightSay(); gameTimeout(render, 850); }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback("Count the sparkle icons together and try again!");
+      }
+    }));
+  }
+  render();
+}
+
+// Level 9 (Hard · WordLab): WordLab Letter Builder
+function startNybuild(stage, { finish }){
+  const big = state.level === "big";
+  const words = big
+    ? [{ e: "⭐", w: "STAR" }, { e: "🎂", w: "CAKE" }, { e: "🌙", w: "MOON" }, { e: "🎁", w: "GIFT" }]
+    : [{ e: "☀️", w: "SUN" }, { e: "🐱", w: "CAT" }, { e: "🎩", w: "HAT" }];
+  let idx = 0;
+  setDots(0, words.length);
+  function render(){
+    const item = words[idx];
+    const target = item.w;
+    const pool = nyShuffle(target.split("").map((ch, i) => ({ ch, id: i })));
+    let pos = 0;
+    const panel = nyHud(stage, `Word ${idx + 1}/${words.length} · Tap the letters in order!`, "inst-nybuild");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">🔔 WordLab Builder</span>
+      <div class="ny-hero-pic" aria-hidden="true"><span>${item.e}</span></div>
+      <div class="ny-slots">
+        ${target.split("").map((_, i) => `<span class="ny-slot" data-slot="${i}">_</span>`).join("")}
+      </div>
+      <div class="ny-letter-tray">
+        ${pool.map(p => `<button type="button" class="ny-letter-btn" data-ch="${p.ch}" data-id="${p.id}">${p.ch}</button>`).join("")}
+      </div>`);
+    let locked = false;
+    $$(".ny-letter-btn", stage).forEach(btn => btn.addEventListener("click", () => {
+      if (locked || btn.disabled) return;
+      if (btn.dataset.ch === target[pos]){
+        const slot = stage.querySelector(`.ny-slot[data-slot="${pos}"]`);
+        if (slot){ slot.textContent = btn.dataset.ch; slot.classList.add("is-filled"); }
+        btn.disabled = true;
+        sfxPop(pos + 1);
+        pos++;
+        if (pos >= target.length){
+          locked = true;
+          nyYes(stage, stage.querySelector(".ny-slots"));
+          idx++; setDots(idx, words.length);
+          feedback(`You spelled ${target}!`);
+          if (idx >= words.length) gameTimeout(finish, 700);
+          else { nyRightSay(); gameTimeout(render, 950); }
+        }
+      } else {
+        nyWiggle(btn); nyTrySay();
+        feedback(`Next letter is "${target[pos]}"!`);
+      }
+    }));
+  }
+  render();
+}
+
+// Level 10 (Finale · All 3 Combined): 2027 Sparkle Grand Finale!
+function startNyboss(stage, { finish }){
+  const big = state.level === "big";
+  let st = 0;
+  setDots(0, 4);
+  function render(){
+    if (st === 0){
+      const seq = big ? ["🚀", "🌙", "⭐", "🚀", "🌙"] : ["⭐", "🎉", "⭐", "🎉"];
+      const ans = "⭐";
+      const opts = ["⭐", "🎉", "🌙"];
+      const panel = nyHud(stage, "Stage 1/4 · Finish the sparkle pattern!", "ny-boss-one");
+      panel.insertAdjacentHTML("beforeend", `
+        <span class="ny-banner">🎆 Stage 1 of 4 · Pattern Lock</span>
+        <div class="ny-pattern-strip">
+          ${seq.map(e => `<span class="ny-pat-cell">${e}</span>`).join("")}
+          <span class="ny-pat-cell is-blank">?</span>
+        </div>
+        <div class="ny-choice-row">
+          ${nyShuffle(opts).map(o => `<button type="button" class="ny-choice-btn is-emoji" data-o="${o}">${o}</button>`).join("")}
+        </div>`);
+      let locked = false;
+      $$(".ny-choice-btn", stage).forEach(b => b.addEventListener("click", () => {
+        if (locked) return;
+        if (b.dataset.o === ans){
+          locked = true; b.classList.add("is-right"); nyYes(stage, b);
+          st = 1; setDots(1, 4);
+          speak("Next stage!", "ny-stage");
+          gameTimeout(render, 800);
+        } else { nyWiggle(b); nyTrySay(); }
+      }));
+      return;
+    }
+    if (st === 1){
+      const a = big ? 4 : 2, b = big ? 3 : 2, ans = a + b;
+      const opts = nyShuffle([ans, ans + 1, ans - 1, ans + 2]);
+      const panel = nyHud(stage, `Stage 2/4 · Solve ${a} + ${b} = ?`, "ny-boss-two");
+      speak("Stage two! Solve the sum.", "ny-boss-two");
+      panel.insertAdjacentHTML("beforeend", `
+        <span class="ny-banner">🚀 Stage 2 of 4 · Sparkle Sum</span>
+        <div class="ny-math-box">
+          <span class="ny-math-group">${"⭐".repeat(a)}</span>
+          <span>+</span>
+          <span class="ny-math-group">${"⭐".repeat(b)}</span>
+          <span>= ?</span>
+        </div>
+        <div class="ny-num-row">
+          ${opts.map(n => `<button type="button" class="ny-num-btn" data-n="${n}">${n}</button>`).join("")}
+        </div>`);
+      let locked = false;
+      $$(".ny-num-btn", stage).forEach(btn => btn.addEventListener("click", () => {
+        if (locked) return;
+        if (Number(btn.dataset.n) === ans){
+          locked = true; btn.classList.add("is-right"); nyYes(stage, btn);
+          st = 2; setDots(2, 4);
+          speak("Next stage!", "ny-stage");
+          gameTimeout(render, 800);
+        } else { nyWiggle(btn); nyTrySay(); }
+      }));
+      return;
+    }
+    if (st === 2){
+      const target = big ? "PLAY" : "STAR";
+      const emoji = big ? "🎉" : "⭐";
+      const pool = nyShuffle(target.split("").map((ch, i) => ({ ch, id: i })));
+      let pos = 0;
+      const panel = nyHud(stage, `Stage 3/4 · Spell ${target}!`, "ny-boss-three");
+      speak("Stage three! Spell the word.", "ny-boss-three");
+      panel.insertAdjacentHTML("beforeend", `
+        <span class="ny-banner">🔤 Stage 3 of 4 · WordLab Lock</span>
+        <div class="ny-hero-pic" aria-hidden="true"><span>${emoji}</span></div>
+        <div class="ny-slots">${target.split("").map((_, i) => `<span class="ny-slot" data-slot="${i}">_</span>`).join("")}</div>
+        <div class="ny-letter-tray">${pool.map(p => `<button type="button" class="ny-letter-btn" data-ch="${p.ch}">${p.ch}</button>`).join("")}</div>`);
+      let locked = false;
+      $$(".ny-letter-btn", stage).forEach(btn => btn.addEventListener("click", () => {
+        if (locked || btn.disabled) return;
+        if (btn.dataset.ch === target[pos]){
+          const sl = stage.querySelector(`.ny-slot[data-slot="${pos}"]`);
+          if (sl){ sl.textContent = btn.dataset.ch; sl.classList.add("is-filled"); }
+          btn.disabled = true; sfxPop(pos + 1); pos++;
+          if (pos >= target.length){
+            locked = true; nyYes(stage, stage.querySelector(".ny-slots"));
+            st = 3; setDots(3, 4);
+            speak("Next stage!", "ny-stage");
+            gameTimeout(render, 800);
+          }
+        } else { nyWiggle(btn); nyTrySay(); feedback(`Tap "${target[pos]}" next!`); }
+      }));
+      return;
+    }
+    let count = 3;
+    const panel = nyHud(stage, "Stage 4/4 · Tap the big button to launch 2027!", "ny-boss-four");
+    speak("Stage four! Tap three, two, one, go!", "ny-boss-four");
+    panel.insertAdjacentHTML("beforeend", `
+      <span class="ny-banner">🏆 Stage 4 of 4 · Launch 2027!</span>
+      <p class="ny-question">Tap for the big countdown!</p>
+      <button type="button" class="ny-countdown-btn" id="nyLaunchBtn">3</button>`);
+    const btn = $("#nyLaunchBtn");
+    btn.addEventListener("click", () => {
+      if (count > 1){
+        speak(String(count), "num-" + count);
+        sfxPop(4 - count);
+        count--;
+        btn.textContent = String(count);
+        nyYes(stage, btn);
+      } else {
+        btn.disabled = true;
+        btn.textContent = "🎆 2027! 🎆";
+        setDots(4, 4);
+        speak("Three, two, one! Happy New Year twenty twenty seven!", "ny-go2027");
+        gameTimeout(finish, 450);
+      }
+    });
+  }
+  render();
+}
+
 const GAME_STARTERS = {
   hello: startStarter, colors: startStarter, bubblesort: startStarter, shapes: startStarter, matching: startStarter,
   bigsmall: startStarter, patterns: startStarter, rescue: startStarter, moreless: startStarter, sequence: startStarter,
@@ -14459,6 +15443,8 @@ const GAME_STARTERS = {
   clmemory: startClmemory, clxray: startClxray, clslot: startClslot, clconvey: startClconvey, clspin: startClspin,
   clmulti: startClmulti, clecho: startClecho, cljigsaw: startCljigsaw, clodd: startClodd, clcount: startClcount,
   clhighway: startClhighway, clmascot: startClmascot, clfirstletter: startClfirstletter, clgarage: startClgarage, clworldboss: startClworldboss,
+  nyodd: startNyodd, nycount: startNycount, nypattern: startNypattern, nyfirst: startNyfirst, nyfeelings: startNyfeelings,
+  nyrhyme: startNyrhyme, nysort: startNysort, nymath: startNymath, nybuild: startNybuild, nyboss: startNyboss,
 };
 
 /* ============================================================
@@ -14502,6 +15488,10 @@ $$(".mode-btn").forEach(b => b.addEventListener("click", () => {
     stopHolidayMusic();
     sfxGood();
     toast("Blippi Fun! Dig, float, brush dinos & make music!");
+  } else if (nextTab === "ny2027"){
+    stopHolidayMusic();
+    sfxSleigh();
+    toast("Happy New Year 2027, Avyan! 10 sparkle puzzles await!");
   } else if (nextTab === "carlogos"){
     stopHolidayMusic();
     sfxBell(920);
@@ -14550,7 +15540,7 @@ $("#missionArt")?.addEventListener("click", () => {
 $$(".album-tab").forEach(b => b.addEventListener("click", () => {
   state.albumTab = normalizeTab(b.dataset.album);
   renderHub();
-  sfxPop(state.albumTab === "xmas" ? 3 : state.albumTab === "family" ? 2 : state.albumTab === "carlogos" ? 7 : state.albumTab === "glow" ? 6 : state.albumTab === "blippi" ? 5 : state.albumTab === "surprise" ? 4 : 1);
+  sfxPop(state.albumTab === "xmas" ? 3 : state.albumTab === "family" ? 2 : state.albumTab === "ny2027" ? 8 : state.albumTab === "carlogos" ? 7 : state.albumTab === "glow" ? 6 : state.albumTab === "blippi" ? 5 : state.albumTab === "surprise" ? 4 : 1);
 }));
 $("#seqBtn")?.addEventListener("click", () => {
   state.sequential = !state.sequential; save(); renderHub();
@@ -14688,7 +15678,7 @@ function renderBuddySheet(){
   if (!buddySheet) return;
   const friends = availableBuddyFriends();
   if (!friends.some(f => f.id === buddyState.creatureId)) buddyState.creatureId = friends[0].id;
-  const oceanCrew = CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow && !c.carlogos);
+  const oceanCrew = CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow && !c.carlogos && !c.ny2027);
   if (!oceanCrew.some(c => c.id === buddyState.crewId)) buddyState.crewId = "inkling";
   const crew = oceanCrew.find(c => c.id === buddyState.crewId) || oceanCrew[0];
   $("#buddyCrewAvatar").innerHTML = crewArt(crew.id);
@@ -14705,7 +15695,7 @@ function renderBuddySheet(){
     badge.classList.remove("is-ai");
   }
 
-  $("#buddyCrewPills").innerHTML = CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow && !c.carlogos).map(c =>
+  $("#buddyCrewPills").innerHTML = CREW.filter(c => !c.xmas && !c.family && !c.surprise && !c.blippi && !c.glow && !c.carlogos && !c.ny2027).map(c =>
     `<button type="button" class="buddy-pill ${c.id === buddyState.crewId ? "is-active" : ""}" data-crew="${c.id}">
        ${crewArt(c.id)}<span>${c.name.split(" ").pop()}</span>
      </button>`).join("");
@@ -14886,7 +15876,7 @@ function renderProfileSheet(){
   const disp = displayName(currentProfile);
   $("#profileSheetName").textContent = disp;
   $("#profileSheetAvatar").textContent = disp.charAt(0) || "E";
-  $("#profileSheetCount").textContent = `${state.stickers.length}/${SEA_FRIENDS.length} General · ${(state.xmas || []).length}/${XMAS_KEEPSAKES.length} Christmas · ${(state.family || []).length}/${FAMILY_KEEPSAKES.length} Family · ${(state.surprise || []).length}/${SURPRISE_KEEPSAKES.length} Surprise · ${(state.blippi || []).length}/${BLIPPI_KEEPSAKES.length} Blippi · ${(state.glow || []).length}/${GLOW_KEEPSAKES.length} Glow`;
+  $("#profileSheetCount").textContent = `${state.stickers.length}/${SEA_FRIENDS.length} General · ${(state.xmas || []).length}/${XMAS_KEEPSAKES.length} Christmas · ${(state.family || []).length}/${FAMILY_KEEPSAKES.length} Family · ${(state.surprise || []).length}/${SURPRISE_KEEPSAKES.length} Surprise · ${(state.blippi || []).length}/${BLIPPI_KEEPSAKES.length} Blippi · ${(state.glow || []).length}/${GLOW_KEEPSAKES.length} Glow · ${(state.carlogos || []).length}/${CARLOGOS_KEEPSAKES.length} Car Logos · ${(state.ny2027 || []).length}/${NY2027_KEEPSAKES.length} 2027`;
   $("#profileInput").value = "";
   const list = $("#profileList");
   list.innerHTML = Object.keys(profiles).sort().map(n =>

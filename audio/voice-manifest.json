@@ -3811,7 +3811,217 @@
       "durationSec": 6.264,
       "bytes": 25409,
       "text": "Finish all four World Grand Prix challenges step by step to lift the World Badge Crown!"
+    },
+    {
+      "id": "crew-sparky",
+      "file": "audio/crew-sparky.mp3",
+      "durationSec": 5.956,
+      "bytes": 24051,
+      "text": "Happy New Year twenty twenty seven, Avyan! Let's play ten sparkle puzzles!"
+    },
+    {
+      "id": "inst-nyodd",
+      "file": "audio/inst-nyodd.mp3",
+      "durationSec": 2.664,
+      "bytes": 10885,
+      "text": "Tap the one picture that is different!"
+    },
+    {
+      "id": "inst-nycount",
+      "file": "audio/inst-nycount.mp3",
+      "durationSec": 3.474,
+      "bytes": 14124,
+      "text": "Count the party items, then tap the number!"
+    },
+    {
+      "id": "inst-nypattern",
+      "file": "audio/inst-nypattern.mp3",
+      "durationSec": 3.004,
+      "bytes": 12243,
+      "text": "What comes next in the sparkle pattern?"
+    },
+    {
+      "id": "inst-nyfirst",
+      "file": "audio/inst-nyfirst.mp3",
+      "durationSec": 2.769,
+      "bytes": 11303,
+      "text": "Tap the letter that starts this word!"
+    },
+    {
+      "id": "inst-nyfeelings",
+      "file": "audio/inst-nyfeelings.mp3",
+      "durationSec": 2.847,
+      "bytes": 11616,
+      "text": "Tap the best feeling or kind word!"
+    },
+    {
+      "id": "inst-nyrhyme",
+      "file": "audio/inst-nyrhyme.mp3",
+      "durationSec": 2.168,
+      "bytes": 8900,
+      "text": "Tap the picture that rhymes!"
+    },
+    {
+      "id": "inst-nysort",
+      "file": "audio/inst-nysort.mp3",
+      "durationSec": 2.926,
+      "bytes": 11930,
+      "text": "Tap the right basket for each item!"
+    },
+    {
+      "id": "inst-nymath",
+      "file": "audio/inst-nymath.mp3",
+      "durationSec": 2.743,
+      "bytes": 11198,
+      "text": "Solve the sum and tap the number!"
+    },
+    {
+      "id": "inst-nybuild",
+      "file": "audio/inst-nybuild.mp3",
+      "durationSec": 2.926,
+      "bytes": 11930,
+      "text": "Tap the letters in order to spell the word!"
+    },
+    {
+      "id": "inst-nyboss",
+      "file": "audio/inst-nyboss.mp3",
+      "durationSec": 3.788,
+      "bytes": 15378,
+      "text": "Beat four sparkle stages for twenty twenty seven!"
+    },
+    {
+      "id": "nwin-nyodd",
+      "file": "audio/nwin-nyodd.mp3",
+      "durationSec": 3.03,
+      "bytes": 12348,
+      "text": "Super eyes, Avyan! Yay!"
+    },
+    {
+      "id": "nwin-nycount",
+      "file": "audio/nwin-nycount.mp3",
+      "durationSec": 2.429,
+      "bytes": 9945,
+      "text": "Awesome counting! Yay!"
+    },
+    {
+      "id": "nwin-nypattern",
+      "file": "audio/nwin-nypattern.mp3",
+      "durationSec": 2.56,
+      "bytes": 10467,
+      "text": "Pattern star! Well done!"
+    },
+    {
+      "id": "nwin-nyfirst",
+      "file": "audio/nwin-nyfirst.mp3",
+      "durationSec": 2.377,
+      "bytes": 9736,
+      "text": "Great phonics! Yay!"
+    },
+    {
+      "id": "nwin-nyfeelings",
+      "file": "audio/nwin-nyfeelings.mp3",
+      "durationSec": 1.933,
+      "bytes": 7959,
+      "text": "So kind and smart!"
+    },
+    {
+      "id": "nwin-nyrhyme",
+      "file": "audio/nwin-nyrhyme.mp3",
+      "durationSec": 1.933,
+      "bytes": 7959,
+      "text": "Rhyme time champion!"
+    },
+    {
+      "id": "nwin-nysort",
+      "file": "audio/nwin-nysort.mp3",
+      "durationSec": 2.325,
+      "bytes": 9527,
+      "text": "Tidy sorting, Avyan!"
+    },
+    {
+      "id": "nwin-nymath",
+      "file": "audio/nwin-nymath.mp3",
+      "durationSec": 2.247,
+      "bytes": 9213,
+      "text": "Rocket math superstar!"
+    },
+    {
+      "id": "nwin-nybuild",
+      "file": "audio/nwin-nybuild.mp3",
+      "durationSec": 1.959,
+      "bytes": 8064,
+      "text": "Brilliant word builder!"
+    },
+    {
+      "id": "nwin-nyboss",
+      "file": "audio/nwin-nyboss.mp3",
+      "durationSec": 4.545,
+      "bytes": 18408,
+      "text": "Happy New Year twenty twenty seven, Avyan! You did it!"
+    },
+    {
+      "id": "ny-yes",
+      "file": "audio/ny-yes.mp3",
+      "durationSec": 1.881,
+      "bytes": 7750,
+      "text": "Yay! Right!"
+    },
+    {
+      "id": "ny-try",
+      "file": "audio/ny-try.mp3",
+      "durationSec": 2.429,
+      "bytes": 9945,
+      "text": "Almost! Try again."
+    },
+    {
+      "id": "ny-stage",
+      "file": "audio/ny-stage.mp3",
+      "durationSec": 1.437,
+      "bytes": 5974,
+      "text": "Next stage!"
+    },
+    {
+      "id": "ny-count-ask",
+      "file": "audio/ny-count-ask.mp3",
+      "durationSec": 2.168,
+      "bytes": 8900,
+      "text": "Now tap the right number!"
+    },
+    {
+      "id": "ny-go2027",
+      "file": "audio/ny-go2027.mp3",
+      "durationSec": 4.702,
+      "bytes": 19035,
+      "text": "Three, two, one! Happy New Year twenty twenty seven!"
+    },
+    {
+      "id": "ny-boss-one",
+      "file": "audio/ny-boss-one.mp3",
+      "durationSec": 2.9,
+      "bytes": 11825,
+      "text": "Stage one! Finish the pattern."
+    },
+    {
+      "id": "ny-boss-two",
+      "file": "audio/ny-boss-two.mp3",
+      "durationSec": 2.769,
+      "bytes": 11303,
+      "text": "Stage two! Solve the sum."
+    },
+    {
+      "id": "ny-boss-three",
+      "file": "audio/ny-boss-three.mp3",
+      "durationSec": 2.691,
+      "bytes": 10989,
+      "text": "Stage three! Spell the word."
+    },
+    {
+      "id": "ny-boss-four",
+      "file": "audio/ny-boss-four.mp3",
+      "durationSec": 4.153,
+      "bytes": 16841,
+      "text": "Stage four! Tap three, two, one, go!"
     }
   ],
-  "totalBytes": 13533247
+  "totalBytes": 13882993
 }
