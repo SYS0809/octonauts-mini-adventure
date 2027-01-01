@@ -2856,6 +2856,7 @@ const VOICE_CLIPS = {
   "ny-boss-two": "audio/ny-boss-two.mp3",
   "ny-boss-three": "audio/ny-boss-three.mp3",
   "ny-boss-four": "audio/ny-boss-four.mp3",
+  "ny-song": "audio/ny-song.mp3",
 };
 const voiceEl = new Audio();
 voiceEl.preload = "auto";
@@ -2866,6 +2867,8 @@ bgMusicEl.volume = 0.34;
 let bgMusicWanted = true;
 let bgMusicPlaying = false;
 let greetedXmas = false;
+let greetedNy2027 = false;
+let currentBgSongSrc = "";
 
 let queuedSpeech = null;
 let voiceBusy = false;
@@ -2882,15 +2885,22 @@ voiceEl.addEventListener("ended", () => {
     speak(q.text, q.clip);
   }
 });
+function isMusicTab(tab = state.tab){
+  return tab === "xmas" || tab === "ny2027";
+}
 function renderMusicBtn(){
   const btn = $("#musicBtn");
   if (!btn) return;
-  btn.hidden = state.tab !== "xmas";
-  const on = bgMusicPlaying && !state.muted;
+  const onMusicTab = isMusicTab(state.tab);
+  btn.hidden = !onMusicTab;
+  const on = bgMusicPlaying && !state.muted && onMusicTab;
   btn.classList.toggle("is-playing", on);
   btn.setAttribute("aria-pressed", String(on));
   const lbl = $("#musicBtnLabel");
-  if (lbl) lbl.textContent = on ? "Jingle Bells: On" : "Play Holiday Song";
+  if (lbl){
+    if (state.tab === "ny2027") lbl.textContent = on ? "New Year 2027 Song: On" : "Play New Year Song";
+    else lbl.textContent = on ? "Jingle Bells: On" : "Play Holiday Song";
+  }
 }
 function stopHolidayMusic(){
   bgMusicPlaying = false;
@@ -2898,17 +2908,27 @@ function stopHolidayMusic(){
   renderMusicBtn();
 }
 function startHolidayMusic({ withHoHo = false } = {}){
-  if (state.muted || !bgMusicWanted || state.tab !== "xmas" || currentGame){
+  if (state.muted || !bgMusicWanted || !isMusicTab(state.tab) || currentGame){
     renderMusicBtn();
     return;
   }
-  const songSrc = VOICE_CLIPS["xmas-song"];
-  if (!bgMusicEl.getAttribute("src")) bgMusicEl.src = songSrc;
+  const isNy = state.tab === "ny2027";
+  const songSrc = VOICE_CLIPS[isNy ? "ny-song" : "xmas-song"];
+  if (currentBgSongSrc !== songSrc){
+    currentBgSongSrc = songSrc;
+    bgMusicEl.src = songSrc;
+    try { bgMusicEl.currentTime = 0; } catch (e) {}
+  }
   bgMusicEl.loop = true;
   duckMusic(false);
-  if (withHoHo && !greetedXmas){
-    greetedXmas = true;
-    speak("Ha ha ha, ho ho ho! Merry Christmas!", "xmas-hoho");
+  if (withHoHo){
+    if (isNy && !greetedNy2027){
+      greetedNy2027 = true;
+      speak("Three, two, one! Happy New Year twenty twenty seven!", "ny-go2027");
+    } else if (!isNy && !greetedXmas){
+      greetedXmas = true;
+      speak("Ha ha ha, ho ho ho! Merry Christmas!", "xmas-hoho");
+    }
   }
   const played = bgMusicEl.play();
   if (played && played.then){
@@ -3618,7 +3638,7 @@ function closeGame(){
   $("#gameScreen").hidden = true;
   $("#hubScreen").hidden = false;
   renderHub();
-  if (state.tab === "xmas" && bgMusicWanted && !state.muted) startHolidayMusic();
+  if (isMusicTab(state.tab) && bgMusicWanted && !state.muted) startHolidayMusic();
   window.scrollTo({ top: 0 });
   if (lastCardBtn) lastCardBtn.focus({ preventScroll: true });
 }
@@ -15489,8 +15509,8 @@ $$(".mode-btn").forEach(b => b.addEventListener("click", () => {
     sfxGood();
     toast("Blippi Fun! Dig, float, brush dinos & make music!");
   } else if (nextTab === "ny2027"){
-    stopHolidayMusic();
     sfxSleigh();
+    if (bgMusicWanted && !state.muted) startHolidayMusic({ withHoHo: true });
     toast("Happy New Year 2027, Avyan! 10 sparkle puzzles await!");
   } else if (nextTab === "carlogos"){
     stopHolidayMusic();
@@ -15523,16 +15543,27 @@ $("#musicBtn")?.addEventListener("click", () => {
   if (bgMusicPlaying && !state.muted){
     bgMusicWanted = false;
     stopHolidayMusic();
-    toast("Holiday song paused");
+    toast(state.tab === "ny2027" ? "New Year 2027 song paused" : "Holiday song paused");
   } else {
     if (state.muted){ state.muted = false; save(); renderSoundBtn(); }
     bgMusicWanted = true;
-    greetedXmas = false;
-    startHolidayMusic({ withHoHo: true });
-    toast("Jingle Bells! Ha ha ha, ho ho ho!");
+    if (state.tab === "ny2027"){
+      greetedNy2027 = false;
+      startHolidayMusic({ withHoHo: true });
+      toast("Happy New Year 2027! Song playing!");
+    } else {
+      greetedXmas = false;
+      startHolidayMusic({ withHoHo: true });
+      toast("Jingle Bells! Ha ha ha, ho ho ho!");
+    }
   }
 });
 $("#missionArt")?.addEventListener("click", () => {
+  if (state.tab === "ny2027"){
+    sfxSleigh();
+    speak("Three, two, one! Happy New Year twenty twenty seven!", "ny-go2027");
+    return;
+  }
   if (state.tab !== "xmas") return;
   sfxSleigh();
   speak("Ha ha ha, ho ho ho! Merry Christmas!", "xmas-hoho");
@@ -15554,7 +15585,7 @@ $("#soundBtn").addEventListener("click", () => {
   toast(state.muted ? "Sound off" : "Sound on");
   if (!state.muted){
     sfxPop(2);
-    if (bgMusicWanted && state.tab === "xmas" && !currentGame) startHolidayMusic();
+    if (bgMusicWanted && isMusicTab(state.tab) && !currentGame) startHolidayMusic();
   }
 });
 $("#stickerCountBtn").addEventListener("click", () => {
@@ -15940,14 +15971,14 @@ document.addEventListener("keydown", e => {
 // unlock audio + resume after iOS Safari backgrounding/interruption + start Christmas jingle on first tap
 document.addEventListener("pointerdown", e => {
   audioCtx();
-  if (state.tab === "xmas" && bgMusicWanted && !bgMusicPlaying && !currentGame && !state.muted
+  if (isMusicTab(state.tab) && bgMusicWanted && !bgMusicPlaying && !currentGame && !state.muted
       && !e.target?.closest?.("#musicBtn, #soundBtn, .mode-btn")){
     startHolidayMusic();
   }
 }, { passive: true });
 
 renderHub();
-if (state.tab === "xmas" && bgMusicWanted && !state.muted) startHolidayMusic();
+if (isMusicTab(state.tab) && bgMusicWanted && !state.muted) startHolidayMusic();
 
 // Cache the game for home-screen and offline use on secure origins.
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {

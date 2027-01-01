@@ -4021,7 +4021,14 @@
       "durationSec": 4.153,
       "bytes": 16841,
       "text": "Stage four! Tap three, two, one, go!"
+    },
+    {
+      "id": "ny-song",
+      "file": "audio/ny-song.mp3",
+      "durationSec": 31.53,
+      "bytes": 189406,
+      "text": "Cheerful celesta and party-bell New Year 2027 celebration song loop."
     }
   ],
-  "totalBytes": 13882993
+  "totalBytes": 14072399
 }

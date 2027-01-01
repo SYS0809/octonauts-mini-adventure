@@ -1,5 +1,5 @@
 // Change this version when the cached game assets change.
-const CACHE = "octonauts-offline-v22";
+const CACHE = "octonauts-offline-v23";
 const ASSETS = [
   "./",
   "index.html",
@@ -584,6 +584,7 @@ const ASSETS = [
   "audio/ny-boss-two.mp3",
   "audio/ny-boss-three.mp3",
   "audio/ny-boss-four.mp3",
+  "audio/ny-song.mp3",
 ];
 
 self.addEventListener("install", event => {
