@@ -3815,9 +3815,9 @@
     {
       "id": "crew-sparky",
       "file": "audio/crew-sparky.mp3",
-      "durationSec": 6.452,
-      "bytes": 26036,
-      "text": "Happy New Year twenty twenty seven, Avyan! Let's play twenty five sparkle puzzles!"
+      "durationSec": 6.635,
+      "bytes": 26767,
+      "text": "Happy New Year twenty twenty seven, Avyaan! Let's play twenty five sparkle puzzles!"
     },
     {
       "id": "inst-nyodd",
@@ -3892,16 +3892,16 @@
     {
       "id": "nwin-nyodd",
       "file": "audio/nwin-nyodd.mp3",
-      "durationSec": 3.318,
-      "bytes": 13497,
-      "text": "Super eyes, Avyan! Well done!"
+      "durationSec": 3.474,
+      "bytes": 14124,
+      "text": "Super eyes, Avyaan! Well done!"
     },
     {
       "id": "nwin-nycount",
       "file": "audio/nwin-nycount.mp3",
-      "durationSec": 2.351,
-      "bytes": 9631,
-      "text": "Awesome counting, Avyan!"
+      "durationSec": 2.56,
+      "bytes": 10467,
+      "text": "Awesome counting, Avyaan!"
     },
     {
       "id": "nwin-nypattern",
@@ -3934,9 +3934,9 @@
     {
       "id": "nwin-nysort",
       "file": "audio/nwin-nysort.mp3",
-      "durationSec": 2.325,
-      "bytes": 9527,
-      "text": "Tidy sorting, Avyan!"
+      "durationSec": 2.482,
+      "bytes": 10154,
+      "text": "Tidy sorting, Avyaan!"
     },
     {
       "id": "nwin-nymath",
@@ -3955,9 +3955,9 @@
     {
       "id": "nwin-nyboss",
       "file": "audio/nwin-nyboss.mp3",
-      "durationSec": 4.545,
-      "bytes": 18408,
-      "text": "Happy New Year twenty twenty seven, Avyan! You did it!"
+      "durationSec": 4.728,
+      "bytes": 19140,
+      "text": "Happy New Year twenty twenty seven, Avyaan! You did it!"
     },
     {
       "id": "ny-yes",
@@ -4214,9 +4214,9 @@
     {
       "id": "inst-nybmw",
       "file": "audio/inst-nybmw.mp3",
-      "durationSec": 4.362,
-      "bytes": 17677,
-      "text": "Spot Avyan's car logo, then pick the BMW model!"
+      "durationSec": 4.467,
+      "bytes": 18095,
+      "text": "Spot Avyaan's car logo, then pick the BMW model!"
     },
     {
       "id": "inst-nytraffic",
@@ -4249,9 +4249,9 @@
     {
       "id": "nwin-nybmw",
       "file": "audio/nwin-nybmw.mp3",
-      "durationSec": 5.277,
-      "bytes": 21334,
-      "text": "Vroom, vroom! Avyan's BMW X3 is ready to roll!"
+      "durationSec": 5.407,
+      "bytes": 21856,
+      "text": "Vroom, vroom! Avyaan's BMW X3 is ready to roll!"
     },
     {
       "id": "nwin-nytraffic",
@@ -4277,16 +4277,16 @@
     {
       "id": "nwin-nytrip",
       "file": "audio/nwin-nytrip.mp3",
-      "durationSec": 4.833,
-      "bytes": 19558,
-      "text": "Central London road trip complete! Helpful boy, Avyan!"
+      "durationSec": 4.937,
+      "bytes": 19976,
+      "text": "Central London road trip complete! Helpful boy, Avyaan!"
     },
     {
       "id": "ny-bmw-model",
       "file": "audio/ny-bmw-model.mp3",
-      "durationSec": 3.971,
-      "bytes": 16109,
-      "text": "Now tap which BMW model is Avyan's car!"
+      "durationSec": 3.892,
+      "bytes": 15796,
+      "text": "Now tap which BMW model is Avyaan's car!"
     },
     {
       "id": "ny-bmw-ready",
@@ -4305,9 +4305,9 @@
     {
       "id": "ny-call-hi",
       "file": "audio/ny-call-hi.mp3",
-      "durationSec": 3.683,
-      "bytes": 14960,
-      "text": "Hi Avyan! Enjoy your Central London trip!"
+      "durationSec": 3.814,
+      "bytes": 15483,
+      "text": "Hi Avyaan! Enjoy your Central London trip!"
     },
     {
       "id": "ny-call-kind",
@@ -4335,8 +4335,8 @@
       "file": "audio/ny-trip-help.mp3",
       "durationSec": 3.971,
       "bytes": 16109,
-      "text": "Was Avyan a helpful boy while Daddy Abhi drove?"
+      "text": "Was Avyaan a helpful boy while Daddy Abhi drove?"
     }
   ],
-  "totalBytes": 14665858
+  "totalBytes": 14670979
 }
