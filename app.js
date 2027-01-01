@@ -1269,13 +1269,7 @@ const CREW_ART = {
     <path d="M52 88q10 7 20 0" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
     <path d="M30 98h64l6 18H24z" fill="#1e293b" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
     <circle cx="96" cy="96" r="10" fill="#facc15" stroke="${INK}" stroke-width="3"/>`, "0 0 124 124"),
-  sparky: () => svgWrap(`
-    <circle cx="62" cy="62" r="54" fill="#1e1b6b" stroke="#fde047" stroke-width="4.5"/>
-    <polygon points="62,14 75,44 108,47 83,68 90,101 62,84 34,101 41,68 16,47 49,44" fill="#facc15" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
-    <circle cx="52" cy="58" r="4.5" fill="${INK}"/><circle cx="72" cy="58" r="4.5" fill="${INK}"/>
-    <circle cx="44" cy="66" r="4" fill="#fb7185" opacity=".75"/><circle cx="80" cy="66" r="4" fill="#fb7185" opacity=".75"/>
-    <path d="M51 72q11 9 22 0" fill="none" stroke="${INK}" stroke-width="3.8" stroke-linecap="round"/>
-    <circle cx="26" cy="28" r="4.5" fill="#f472b6"/><circle cx="98" cy="24" r="4" fill="#38bdf8"/>`, "0 0 124 124"),
+  sparky: () => `<img class="ny-poster-img" src="avyan-2027.jpg" alt="Avyan 2027" decoding="async">`,
 };
 const crewArt = id => (CREW_ART[id] || CREW_ART.barnacles)();
 

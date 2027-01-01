@@ -418,6 +418,17 @@ body.is-ny2027 .mission-next-btn.primary{background:#db2777; box-shadow:0 6px 0 
 .thumb-nyboss{background:linear-gradient(160deg,#3b0764,#fde047);}
 
 /* --- New Year 2027 Avyan mini-games --- */
+.ny-poster-ico{border-radius:50%; object-fit:cover; object-position:center 40%; border:2.5px solid #fde047; box-shadow:0 2px 6px rgba(0,0,0,.35);}
+.ny-poster-img{display:block; width:100%; height:100%; aspect-ratio:1 / 1; border-radius:50%; object-fit:cover; object-position:center 40%;
+  border:3.5px solid #fde047; box-shadow:0 4px 12px rgba(0,0,0,.35); background:#1e1b6b;}
+.mission-scene .mission-art .ny-poster-img{width:clamp(108px,22vw,160px); height:clamp(108px,22vw,160px); margin:0 0 8px auto;
+  border:4.5px solid #fde047; box-shadow:0 0 22px rgba(253,224,71,.48), 0 6px 14px rgba(0,0,0,.42); animation:bob 4s ease-in-out infinite;}
+.crew-btn .ny-poster-img{width:72px; height:72px; border-width:3px;}
+.instruction-avatar .ny-poster-img{width:58px; height:58px; border-width:3px;}
+.brand-badge .ny-poster-img{width:100%; height:100%; border-width:3px;}
+@media (max-width:760px){
+  .mission-scene .mission-art .ny-poster-img{width:118px; height:118px; margin-bottom:6px; border-width:4px;}
+}
 .ny-panel{display:flex; flex-direction:column; align-items:center; gap:14px; width:100%; text-align:center; position:relative; z-index:1;}
 .ny-banner{display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:999px;
   background:linear-gradient(90deg,rgba(253,224,71,.22),rgba(244,114,182,.26)); border:2px solid rgba(253,224,71,.65);
