@@ -1,5 +1,5 @@
 // Change this version when the cached game assets change.
-const CACHE = "octonauts-offline-v23";
+const CACHE = "octonauts-offline-v24";
 const ASSETS = [
   "./",
   "index.html",
@@ -10,6 +10,7 @@ const ASSETS = [
   "icon-192.png",
   "icon-512.png",
   "apple-touch-icon.png",
+  "avyan-2027.jpg",
   "audio/crew-barnacles.mp3",
   "audio/crew-dashi.mp3",
   "audio/crew-inkling.mp3",
